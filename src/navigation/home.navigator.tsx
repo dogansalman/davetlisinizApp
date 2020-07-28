@@ -6,8 +6,7 @@ import {
 } from '@react-navigation/bottom-tabs';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import {View} from 'react-native';
-import {Button, Text} from '@ui-kitten/components';
-import {ImageOverlay} from '../components/image-overlay/image-overlay-component';
+import {Button, Text} from '@ui-kitten/components';s
 
 
 const BottomTab = createBottomTabNavigator();

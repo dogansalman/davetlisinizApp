@@ -1,9 +1,9 @@
 import React from 'react';
 import {StyleSheet, View } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
-import {ImageOverlay} from '../../components/image-overlay/image-overlay-component';
-import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../../components/icons/icons';
-import {KeyboardView} from '../../components/keyboard-view/keyboard-view';
+import {ImageOverlay} from '../components/image-overlay-component';
+import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
+import {KeyboardView} from '../components/keyboard-view';
 
 export const Auth =  ({ navigation }): React.ReactElement => {
 

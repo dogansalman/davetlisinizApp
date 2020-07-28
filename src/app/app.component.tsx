@@ -7,6 +7,7 @@ import { AppNavigator } from '../navigation/app.navigator';
 
 import * as eva from '@eva-design/eva';
 
+
 export const App = (): React.ReactElement => {
 
   return (
