@@ -58,5 +58,7 @@ export const HomeNavigator = (): React.ReactElement => (
 );
 */
 export const HomeNavigator = (): React.ReactElement => (
-  <View></View>
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+        <Text>Blog Details screen</Text>
+    </View>
 );
