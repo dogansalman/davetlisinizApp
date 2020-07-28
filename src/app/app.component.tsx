@@ -22,4 +22,5 @@ export const App = (): React.ReactElement => {
       </AppearanceProvider>
     </React.Fragment>
   );
+  console.disableYellowBox = true;
 };

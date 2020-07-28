@@ -5,7 +5,7 @@ import {ImageOverlay} from '../components/image-overlay-component';
 import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
 
-export const Auth =  ({ navigation }): React.ReactElement => {
+export const Login =  ({ navigation }): React.ReactElement => {
 
   const [email, setEmail] = React.useState<string>();
   const [password, setPassword] = React.useState<string>();
@@ -15,14 +15,14 @@ export const Auth =  ({ navigation }): React.ReactElement => {
   };
 
   const onSignUpButtonPress = (): void => {
-    navigation && navigation.navigate('SignUp1');
+    navigation && navigation.navigate('Signup');
   };
 
   return (
     <KeyboardView>
       <ImageOverlay
         style={styles.container}
-        source={require('../assets/image-background.jpg')}>
+        source={require('../assets/images/image-background.jpg')}>
         <View style={styles.signInContainer}>
           <Text
             style={styles.signInLabel}
