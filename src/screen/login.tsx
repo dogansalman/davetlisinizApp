@@ -35,7 +35,7 @@ export const Login =  ({ navigation }): React.ReactElement => {
             appearance='ghost'
             status='control'
             size='giant'
-            //icon={ArrowForwardIcon}
+            accessoryLeft={ArrowForwardIcon}
             onPress={onSignUpButtonPress}>
             Sign Up
           </Button>
@@ -75,18 +75,21 @@ export const Login =  ({ navigation }): React.ReactElement => {
               appearance='ghost'
               size='giant'
               status='control'
+              accessoryLeft= {GoogleIcon}
               //icon={GoogleIcon}
             />
             <Button
               appearance='ghost'
               size='giant'
               status='control'
+              accessoryLeft={FacebookIcon}
               //icon={FacebookIcon}
             />
             <Button
               appearance='ghost'
               size='giant'
               status='control'
+              accessoryLeft={TwitterIcon}
               //icon={TwitterIcon}
             />
           </View>
