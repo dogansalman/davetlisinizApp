@@ -1,7 +1,7 @@
 import React from 'react';
-import {StyleSheet, View } from 'react-native';
+import {StyleSheet, View, Image } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
-import {ImageOverlay} from '../components/image-overlay-component';
+import {ImageOverlay} from '../components/image-overlay.component';
 import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
 
@@ -11,7 +11,7 @@ export const Login =  ({ navigation }): React.ReactElement => {
   const [password, setPassword] = React.useState<string>();
 
   const onSignInButtonPress = (): void => {
-    navigation && navigation.goBack();
+    navigation && navigation.navigate('Home')
   };
 
   const onSignUpButtonPress = (): void => {
@@ -19,16 +19,17 @@ export const Login =  ({ navigation }): React.ReactElement => {
   };
 
   return (
+
     <KeyboardView>
       <ImageOverlay
         style={styles.container}
-        source={require('../assets/images/image-background.jpg')}>
+        source={require('../assets/images/image-background.png')}>
         <View style={styles.signInContainer}>
           <Text
             style={styles.signInLabel}
             status='control'
             category='h4'>
-            SIGN IN
+            OTURUM AÇ
           </Text>
           <Button
             style={styles.signUpButton}
@@ -37,12 +38,15 @@ export const Login =  ({ navigation }): React.ReactElement => {
             size='giant'
             accessoryLeft={ArrowForwardIcon}
             onPress={onSignUpButtonPress}>
-            Sign Up
+            KAYIT
           </Button>
         </View>
         <View style={styles.formContainer}>
+          <Image
+            source={require('../assets/images/logo.png')}
+          />
           <Input
-            label='EMAIL'
+            label='E-POSTA'
             placeholder='Email'
             status='control'
             value={email}
@@ -51,8 +55,8 @@ export const Login =  ({ navigation }): React.ReactElement => {
           <Input
             style={styles.passwordInput}
             secureTextEntry={true}
-            placeholder='Password'
-            label='PASSWORD'
+            placeholder='****'
+            label='ŞİFRE'
             status='control'
             value={password}
             onChangeText={setPassword}
@@ -62,13 +66,13 @@ export const Login =  ({ navigation }): React.ReactElement => {
           status='control'
           size='large'
           onPress={onSignInButtonPress}>
-          SIGN IN
+          OTURUM AÇ
         </Button>
         <View style={styles.socialAuthContainer}>
           <Text
             style={styles.socialAuthHintText}
             status='control'>
-            Sign with a social account
+            Sosyal hesaplarınız ile kayıt olun
           </Text>
           <View style={styles.socialAuthButtonsContainer}>
             <Button

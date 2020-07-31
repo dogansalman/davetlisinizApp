@@ -10,8 +10,9 @@ import {
   Text,
   useStyleSheet,
 } from '@ui-kitten/components';
-import { ImageOverlay } from '../components/image-overlay-component';
+import { ImageOverlay } from '../components/image-overlay.component';
 import {
+  ArrowForwardIcon,
   ArrowForwardIconOutline,
   FacebookIcon,
   GoogleIcon,
@@ -44,55 +45,50 @@ export const Signup = ({ navigation }): React.ReactElement => {
     <KeyboardView style={styles.container}>
       <ImageOverlay
         style={styles.headerContainer}
-        source={require('../assets/images/image-background.jpg')}>
-        <Button
-          style={styles.evaButton}
-          appearance='ghost'
-          status='control'
-          size='large'
-          //icon={HeartIconFill}
-          >
-          EVA
-        </Button>
+        source={require('../assets/images/image-background.png')}>
         <View style={styles.signUpContainer}>
           <Text
             style={styles.signInLabel}
             category='h4'
             status='control'>
-            SIGN UP
+            KAYIT
           </Text>
           <Button
             style={styles.signInButton}
             appearance='ghost'
             status='control'
             size='giant'
+            accessoryLeft={ArrowForwardIconOutline}
             //icon={ArrowForwardIconOutline}
             onPress={onSignInButtonPress}>
-            Sign In
+            Giriş
           </Button>
         </View>
       </ImageOverlay>
       <View style={styles.socialAuthContainer}>
         <Text style={styles.socialAuthHintText}>
-          Sign with a social account
+          Sosyal hesabınız ile oturum açın
         </Text>
         <View style={styles.socialAuthButtonsContainer}>
           <Button
             appearance='ghost'
             size='giant'
             status='basic'
+            accessoryRight={GoogleIcon}
             //icon={GoogleIcon}
           />
           <Button
             appearance='ghost'
             size='giant'
             status='basic'
+            accessoryRight={FacebookIcon}
             //icon={FacebookIcon}
           />
           <Button
             appearance='ghost'
             size='giant'
             status='basic'
+            accessoryRight={TwitterIcon}
             //icon={TwitterIcon}
           />
         </View>
@@ -102,26 +98,26 @@ export const Signup = ({ navigation }): React.ReactElement => {
         <Text
           style={styles.orLabel}
           category='h5'>
-          OR
+          VEYA
         </Text>
         <Divider style={styles.divider}/>
       </View>
       <Text
         style={styles.emailSignLabel}>
-        Sign up with Email
+        Yeni Hesap Oluştur
       </Text>
       <View style={[styles.container, styles.formContainer]}>
         <Input
-          placeholder='Ally'
-          label='FIRST NAME'
+          placeholder='Doğan'
+          label='AD'
           autoCapitalize='words'
           value={firstName}
           onChangeText={setFirstName}
         />
         <Input
           style={styles.formInput}
-          placeholder='Watsan'
-          label='LAST NAME'
+          placeholder='Salman'
+          label='SOYAD'
           autoCapitalize='words'
           value={lastName}
           onChangeText={setLastName}
@@ -135,15 +131,15 @@ export const Signup = ({ navigation }): React.ReactElement => {
         />
         <Input
           style={styles.formInput}
-          placeholder='ally.watsan@gmail.com'
-          label='EMAIL'
+          placeholder='account@mail.com'
+          label='E-POSTA'
           value={email}
           onChangeText={setEmail}
         />
         <Input
           style={styles.formInput}
-          label='PASSWORD'
-          placeholder='Password'
+          label='ŞİFRE'
+          placeholder='****'
           secureTextEntry={true}
           value={password}
           onChangeText={setPassword}
@@ -152,15 +148,17 @@ export const Signup = ({ navigation }): React.ReactElement => {
           style={styles.termsCheckBox}
           //textStyle={styles.termsCheckBoxText}
           checked={termsAccepted}
-          //text={'By creating an account, I agree to the Ewa Terms of\nUse and Privacy Policy'}
-          onChange={(checked: boolean) => setTermsAccepted(checked)}
-        />
+
+          onChange={(checked: boolean) => setTermsAccepted(checked)}>
+          Bir hesap oluşturarak, Davetlimsiniz kullanım sözleşmesini ve gizlilik politikasını kabul ediyorum.
+        </CheckBox>
+
       </View>
       <Button
         style={styles.signUpButton}
         size='large'
         onPress={onSignUpButtonPress}>
-        SIGN UP
+        KAYIT
       </Button>
     </KeyboardView>
   );

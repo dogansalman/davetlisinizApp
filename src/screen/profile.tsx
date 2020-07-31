@@ -7,7 +7,7 @@ import {
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import {View} from 'react-native';
 import {Button, Text} from '@ui-kitten/components';
-import {ImageOverlay} from '../components/image-overlay-component';
+import {ImageOverlay} from '../components/image-overlay.component';
 
 
 

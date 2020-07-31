@@ -4,9 +4,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
 import { EvaIconsPack } from '@ui-kitten/eva-icons';
 import { AppNavigator } from '../navigation/app.navigator';
-
 import * as eva from '@eva-design/eva';
 
+import SafeAreaView from 'react-native-safe-area-view';
 
 export const App = (): React.ReactElement => {
 
