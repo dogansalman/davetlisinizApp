@@ -46,6 +46,14 @@ export const ListIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='list'/>
 );
 
+export const ArrowForwardIconOutline = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='arrow-forward-outline'/>
+);
+
+export const HeartIconFill = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='heart'/>
+);
+
 export const MenuIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='menu'/>
 );
@@ -178,9 +186,37 @@ export const AssetCardDarkIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} pack='app' name='card-dark'/>
 );
 
+export const ArrowForwardIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='arrow-forward-outline'></Icon>
+)
+
+export const GoogleIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='google'/>
+);
+
+export const FacebookIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='facebook'/>
+);
+
+export const TwitterIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='twitter'/>
+);
+
+export const ShareIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='share-outline'/>
+);
+
 export const AssetCheckBoxIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} pack='app' name='check-box'/>
 );
+export const HeartIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='heart'/>
+);
+
+export const PlusIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='plus'/>
+);
+
 
 export const AssetCheckBoxDarkIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} pack='app' name='check-box-dark'/>

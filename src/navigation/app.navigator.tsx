@@ -6,8 +6,9 @@ import {Home} from '../screen/home';
 import {Login} from '../screen/login';
 import {Profile} from '../screen/profile';
 import {Signup} from '../screen/signup';
-import {Drawer, Icon} from '@ui-kitten/components';
-
+import {Button, Icon} from '@ui-kitten/components';
+import {DrawerThemingShowcase} from './app-drawer';
+import {MenuIcon} from '../components/icons';
 
 /*
  * Navigation theming: https:/navigatorTheme/reactnavigation.org/docs/en/next/themes.html
@@ -25,17 +26,38 @@ const navigatorTheme = {
 
 };
 
-
 const DrawerNavigate = createDrawerNavigator();
+
 const SignUpStack = createStackNavigator();
 const SignUpStackScreen = ({navigation}) => (
   <SignUpStack.Navigator screenOptions={{
     headerShown: false,
   }}>
     <SignUpStack.Screen name='Signup' component={Signup}></SignUpStack.Screen>
-
   </SignUpStack.Navigator>
 )
+
+const HomeStack = createStackNavigator();
+const HomeStackScreen = ({navigation}) => (
+  <HomeStack.Navigator screenOptions={{
+    headerShown: true,
+    headerTitle: null,
+    headerTransparent: false,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={MenuIcon} onPress={() => navigation.toggleDrawer()}></Button>
+    ),
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <HomeStack.Screen name='Home' component={Home}></HomeStack.Screen>
+  </HomeStack.Navigator>
+)
+
+
+
+
+
 const LoginStack = createStackNavigator();
 const LoginStackScreen = ({navigation}) => (
   <LoginStack.Navigator screenOptions={{
@@ -47,10 +69,15 @@ const LoginStackScreen = ({navigation}) => (
   </LoginStack.Navigator>
 )
 
+
+
 const DrawerNavigator = () => {
   return (
-  <DrawerNavigate.Navigator initialRouteName='Login' >
-    <DrawerNavigate.Screen name='Home' component={Home}></DrawerNavigate.Screen>
+
+  <DrawerNavigate.Navigator initialRouteName='Login' screenOptions={{
+    gestureEnabled: true
+  }} drawerContent={(props) => <DrawerThemingShowcase props={props}/>}>
+    <DrawerNavigate.Screen name='Home' component={HomeStackScreen}></DrawerNavigate.Screen>
     <DrawerNavigate.Screen name='Profile' component={Profile}></DrawerNavigate.Screen>
     <DrawerNavigate.Screen name='Signup' component={SignUpStackScreen}></DrawerNavigate.Screen>
     <DrawerNavigate.Screen name='Login' component={LoginStackScreen} options={{gestureEnabled: false}} ></DrawerNavigate.Screen>
@@ -58,7 +85,12 @@ const DrawerNavigator = () => {
   )
 }
 export const AppNavigator = (): React.ReactElement => (
+
+
   <NavigationContainer theme={navigatorTheme}>
     <DrawerNavigator></DrawerNavigator>
   </NavigationContainer>
+
 );
+
+

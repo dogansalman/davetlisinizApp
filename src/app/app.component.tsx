@@ -7,6 +7,7 @@ import { AppNavigator } from '../navigation/app.navigator';
 import * as eva from '@eva-design/eva';
 
 import SafeAreaView from 'react-native-safe-area-view';
+import {StatusBar, View} from 'react-native';
 
 export const App = (): React.ReactElement => {
 
@@ -16,6 +17,9 @@ export const App = (): React.ReactElement => {
       <AppearanceProvider>
       <ApplicationProvider {...eva} theme={eva.light}>
         <SafeAreaProvider>
+          <View>
+            <StatusBar></StatusBar>
+          </View>
           <AppNavigator/>
         </SafeAreaProvider>
       </ApplicationProvider>
