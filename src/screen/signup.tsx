@@ -122,13 +122,6 @@ export const Signup = ({ navigation }): React.ReactElement => {
           value={lastName}
           onChangeText={setLastName}
         />
-        <Datepicker
-          style={styles.formInput}
-          placeholder='18/10/1995'
-          label='Date of Birth'
-          date={dob}
-          onSelect={setDob}
-        />
         <Input
           style={styles.formInput}
           placeholder='account@mail.com'

@@ -41,10 +41,11 @@ export const Login =  ({ navigation }): React.ReactElement => {
             KAYIT
           </Button>
         </View>
+        <View style={styles.logoContainer}>
+          <Image style={styles.logo} source={require('../assets/images/logo.png')}></Image>
+        </View>
+
         <View style={styles.formContainer}>
-          <Image
-            source={require('../assets/images/logo.png')}
-          />
           <Input
             label='E-POSTA'
             placeholder='Email'
@@ -145,5 +146,9 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginBottom: 16,
   },
+  logoContainer: {
+    justifyContent:'center',
+    alignItems:'center'
+  }
 });
 
