@@ -358,3 +358,15 @@ export const AssetTopNavigationDarkIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} pack='app' name='top-navigation-dark'/>
 );
 
+export const MessageCircleIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='message-circle'/>
+);
+
+export const PersonAddIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='person-add'/>
+);
+
+export const PinIcon = (): IconElement => (
+  <Icon width={16} height={16}  name='pin'/>
+);
+

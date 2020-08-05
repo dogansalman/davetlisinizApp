@@ -4,7 +4,7 @@ import {createStackNavigator} from '@react-navigation/stack';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {Home} from '../screen/home';
 import {Login} from '../screen/login';
-import {Profile} from '../screen/profile';
+import {User} from '../screen/profile';
 import {Signup} from '../screen/signup';
 import {Button, Icon} from '@ui-kitten/components';
 import {DrawerThemingShowcase} from './app-drawer';
@@ -32,6 +32,7 @@ const SignUpStack = createStackNavigator();
 const SignUpStackScreen = ({navigation}) => (
   <SignUpStack.Navigator screenOptions={{
     headerShown: false,
+    headerTitle: null,
   }}>
     <SignUpStack.Screen name='Signup' component={Signup}></SignUpStack.Screen>
   </SignUpStack.Navigator>
@@ -54,15 +55,12 @@ const HomeStackScreen = ({navigation}) => (
   </HomeStack.Navigator>
 )
 
-
-
-
-
 const LoginStack = createStackNavigator();
 const LoginStackScreen = ({navigation}) => (
   <LoginStack.Navigator screenOptions={{
     headerShown: true,
     headerTransparent: true,
+    title:null,
     headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
     <LoginStack.Screen name='Login' component={Login}></LoginStack.Screen>
@@ -73,24 +71,20 @@ const LoginStackScreen = ({navigation}) => (
 
 const DrawerNavigator = () => {
   return (
-
   <DrawerNavigate.Navigator initialRouteName='Login' screenOptions={{
     gestureEnabled: true
   }} drawerContent={(props) => <DrawerThemingShowcase props={props}/>}>
     <DrawerNavigate.Screen name='Home' component={HomeStackScreen}></DrawerNavigate.Screen>
-    <DrawerNavigate.Screen name='Profile' component={Profile}></DrawerNavigate.Screen>
+    <DrawerNavigate.Screen name='Profile' component={User}></DrawerNavigate.Screen>
     <DrawerNavigate.Screen name='Signup' component={SignUpStackScreen}></DrawerNavigate.Screen>
     <DrawerNavigate.Screen name='Login' component={LoginStackScreen} options={{gestureEnabled: false}} ></DrawerNavigate.Screen>
   </DrawerNavigate.Navigator>
   )
 }
 export const AppNavigator = (): React.ReactElement => (
-
-
   <NavigationContainer theme={navigatorTheme}>
     <DrawerNavigator></DrawerNavigator>
   </NavigationContainer>
-
 );
 
 

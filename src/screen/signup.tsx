@@ -59,7 +59,6 @@ export const Signup = ({ navigation }): React.ReactElement => {
             status='control'
             size='giant'
             accessoryLeft={ArrowForwardIconOutline}
-            //icon={ArrowForwardIconOutline}
             onPress={onSignInButtonPress}>
             Giriş
           </Button>
@@ -82,14 +81,12 @@ export const Signup = ({ navigation }): React.ReactElement => {
             size='giant'
             status='basic'
             accessoryRight={FacebookIcon}
-            //icon={FacebookIcon}
           />
           <Button
             appearance='ghost'
             size='giant'
             status='basic'
             accessoryRight={TwitterIcon}
-            //icon={TwitterIcon}
           />
         </View>
       </View>
@@ -139,9 +136,7 @@ export const Signup = ({ navigation }): React.ReactElement => {
         />
         <CheckBox
           style={styles.termsCheckBox}
-          //textStyle={styles.termsCheckBoxText}
           checked={termsAccepted}
-
           onChange={(checked: boolean) => setTermsAccepted(checked)}>
           Bir hesap oluşturarak, Davetlimsiniz kullanım sözleşmesini ve gizlilik politikasını kabul ediyorum.
         </CheckBox>

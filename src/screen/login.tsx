@@ -42,7 +42,7 @@ export const Login =  ({ navigation }): React.ReactElement => {
           </Button>
         </View>
         <View style={styles.logoContainer}>
-          <Image style={styles.logo} source={require('../assets/images/logo.png')}></Image>
+          <Image source={require('../assets/images/logo.png')}></Image>
         </View>
 
         <View style={styles.formContainer}>
@@ -81,21 +81,18 @@ export const Login =  ({ navigation }): React.ReactElement => {
               size='giant'
               status='control'
               accessoryLeft= {GoogleIcon}
-              //icon={GoogleIcon}
             />
             <Button
               appearance='ghost'
               size='giant'
               status='control'
               accessoryLeft={FacebookIcon}
-              //icon={FacebookIcon}
             />
             <Button
               appearance='ghost'
               size='giant'
               status='control'
               accessoryLeft={TwitterIcon}
-              //icon={TwitterIcon}
             />
           </View>
         </View>
