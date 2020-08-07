@@ -1,22 +1,11 @@
 import React from 'react';
 import {ImageBackground, ScrollView, StyleSheet, View} from 'react-native';
 import {Divider, Drawer, DrawerItem, Icon, Text} from '@ui-kitten/components';
-
+import { CloseIcon, PersonIcon, BellIcon,HomeIcon, ForwardIcon, CornerLeftIcon, RegisterIcon, EmailIcon } from '../components/icons'
 import {
   DrawerItemList,
 } from '@react-navigation/drawer';
 
-const PersonIcon = (props) => (
-  <Icon {...props} name='person-outline'/>
-);
-
-const BellIcon = (props) => (
-  <Icon {...props} name='bell-outline'/>
-);
-
-const ForwardIcon = (props) => (
-  <Icon {...props} name='arrow-ios-forward'/>
-);
 
 const Header = (props) => (
   <React.Fragment>
@@ -43,6 +32,12 @@ export const DrawerThemingShowcase = ({props}) => {
             onPress={() => props.navigation.closeDrawer()}
           />
           <DrawerItem
+            title='Davetlimsiniz'
+            accessoryLeft={HomeIcon}
+            accessoryRight={ForwardIcon}
+            onPress={() => props.navigation.navigate("Home")}
+          />
+          <DrawerItem
             title='Login'
             accessoryLeft={PersonIcon}
             accessoryRight={ForwardIcon}
@@ -50,20 +45,20 @@ export const DrawerThemingShowcase = ({props}) => {
           />
           <DrawerItem
             title='Davetiyelerim'
-            accessoryLeft={BellIcon}
+            accessoryLeft={EmailIcon}
             accessoryRight={ForwardIcon}
           />
           <DrawerItem
             title='Kayit'
-            accessoryLeft={BellIcon}
+            accessoryLeft={RegisterIcon}
             accessoryRight={ForwardIcon}
             onPress={() => props.navigation.navigate("Signup")}
           />
           <DrawerItem
             title='Profile'
-            accessoryLeft={BellIcon}
+            accessoryLeft={PersonIcon}
             accessoryRight={ForwardIcon}
-            onPress={() => props.navigation.navigate("Profile")}
+            onPress={() => props.navigation.navigate("User")}
           />
         </Drawer>
       </ScrollView>
@@ -71,14 +66,11 @@ export const DrawerThemingShowcase = ({props}) => {
         <Drawer>
           <DrawerItem
           title='Cikis'
-          accessoryLeft={BellIcon}
-          accessoryRight={ForwardIcon}
+          accessoryLeft={CornerLeftIcon}
           ></DrawerItem>
         </Drawer>
       </View>
-
     </View>
-
   );
 };
 

@@ -4,7 +4,7 @@ import {createStackNavigator} from '@react-navigation/stack';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {Home} from '../screen/home';
 import {Login} from '../screen/login';
-import {User} from '../screen/profile';
+import {User} from '../screen/user';
 import {Signup} from '../screen/signup';
 import {Button, Icon} from '@ui-kitten/components';
 import {DrawerThemingShowcase} from './app-drawer';
@@ -55,6 +55,18 @@ const HomeStackScreen = ({navigation}) => (
   </HomeStack.Navigator>
 )
 
+const UserStack = createStackNavigator();
+const UserStackScreen = ({navigation}) => (
+  <UserStack.Navigator screenOptions={{
+    headerShown: true,
+    headerTransparent: true,
+    title: null,
+    headerBackImage: () => <Icon name='arrow-forward-outline'></Icon>
+  }}>
+  <UserStack.Screen name='User' component={User}></UserStack.Screen>
+  </UserStack.Navigator>
+)
+
 const LoginStack = createStackNavigator();
 const LoginStackScreen = ({navigation}) => (
   <LoginStack.Navigator screenOptions={{
@@ -75,7 +87,7 @@ const DrawerNavigator = () => {
     gestureEnabled: true
   }} drawerContent={(props) => <DrawerThemingShowcase props={props}/>}>
     <DrawerNavigate.Screen name='Home' component={HomeStackScreen}></DrawerNavigate.Screen>
-    <DrawerNavigate.Screen name='Profile' component={User}></DrawerNavigate.Screen>
+    <DrawerNavigate.Screen name='User' component={UserStackScreen}></DrawerNavigate.Screen>
     <DrawerNavigate.Screen name='Signup' component={SignUpStackScreen}></DrawerNavigate.Screen>
     <DrawerNavigate.Screen name='Login' component={LoginStackScreen} options={{gestureEnabled: false}} ></DrawerNavigate.Screen>
   </DrawerNavigate.Navigator>

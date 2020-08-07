@@ -11,8 +11,8 @@ import {
 } from '@ui-kitten/components';
 import { ProfileSocial } from '../components/profile-social.component';
 import { CategoryList } from '../components/category-list.component';
-import { MessageCircleIcon, PersonAddIcon, PinIcon } from '../components/icons';
-import { Post, Profile } from '../screen/data/data-profile';
+import { MessageCircleIcon, SettingIcon, PinIcon, CheckMarkIcon } from '../components/icons';
+import { Post, Profile } from './data/data-profile';
 
 const profile: Profile = Profile.helenKuper();
 
@@ -83,49 +83,49 @@ export const User = ({ navigation }): React.ReactElement => {
         <View style={styles.profileButtonsContainer}>
           <Button
             style={styles.profileButton}
-            accessoryLeft={PersonAddIcon}
+            accessoryLeft={CheckMarkIcon}
             onPress={onFollowButtonPress}>
-            FOLLOW
+            DAVET OLUŞTUR
           </Button>
           <Button
             appearance='outline'
             style={styles.profileButton}
-            accessoryLeft={MessageCircleIcon}
+            accessoryLeft={SettingIcon}
             onPress={onMessageButtonPress}>
-            MESSAGE
+            AYARLARIM
           </Button>
         </View>
         <Divider style={styles.profileSocialsDivider}/>
         <View style={styles.profileSocialsContainer}>
           <ProfileSocial
-            hint='Followers'
+            hint='Fotoğraf'
             value={`${profile.followers}`}
           />
           <ProfileSocial
-            hint='Following'
+            hint='Davet'
             value={`${profile.following}`}
           />
           <ProfileSocial
-            hint='Posts'
+            hint='Davetiye'
             value={`${profile.posts}`}
           />
         </View>
       </Layout>
       <CategoryList
         contentContainerStyle={styles.postsList}
-        hint='Plants'
+        hint='@Kerem & Aslı Düğünü'
         data={[...plantPosts, ...plantPosts]}
         renderItem={renderPostItem}
       />
       <CategoryList
         contentContainerStyle={styles.postsList}
-        hint='Travel'
+        hint='@Ayşe & Ali Düğünü'
         data={[...travelPosts, ...travelPosts]}
         renderItem={renderPostItem}
       />
       <CategoryList
         contentContainerStyle={styles.postsList}
-        hint='Style'
+        hint='@Fatma & Mustafa Düğünü'
         data={[...stylePosts, ...stylePosts]}
         renderItem={renderPostItem}
       />

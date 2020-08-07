@@ -13,9 +13,32 @@ export const ArrowIosForwardIcon = (style: ImageStyle): IconElement => (
 export const BookIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='book'/>
 );
+export const LogOutIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='log-out-outline'></Icon>
+)
+export const CornerLeftIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='corner-up-left-outline'></Icon>
+)
+export const RegisterIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='person-add-outline'></Icon>
+)
+export const EmailIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='email-outline'></Icon>
+)
+
+export const HomeIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='home-outline'></Icon>
+)
+export const CheckMarkIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='checkmark-outline'></Icon>
+)
+
+export const SettingIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='checkmark-outline'></Icon>
+)
 
 export const BookmarkIcon = (style: ImageStyle): IconElement => (
-  <Icon {...style} name='bookmark'/>
+  <Icon {...style} name='settings-outline  '/>
 );
 
 export const BookmarkOutlineIcon = (style: ImageStyle): IconElement => (
@@ -24,6 +47,18 @@ export const BookmarkOutlineIcon = (style: ImageStyle): IconElement => (
 
 export const ColorPaletteIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='color-palette-outline'/>
+);
+
+export const PersonIcon = (props) => (
+  <Icon {...props} name='person-outline'/>
+);
+
+export const BellIcon = (props) => (
+  <Icon {...props} name='bell-outline'/>
+);
+
+export const ForwardIcon = (props) => (
+  <Icon {...props} name='arrow-ios-forward'/>
 );
 
 export const CloseIcon = (style: ImageStyle): IconElement => (

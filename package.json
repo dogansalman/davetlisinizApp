@@ -33,6 +33,7 @@
   "devDependencies": {
     "@babel/core": "^7.6.2",
     "@babel/runtime": "^7.6.2",
+    "@expo/webpack-config": "^0.12.22",
     "@react-native-community/eslint-config": "^1.0.0",
     "@types/jest": "^26.0.7",
     "@types/react": "^16.9.43",
@@ -44,6 +45,8 @@
     "jest": "^24.9.0",
     "metro-react-native-babel-preset": "^0.58.0",
     "prettier": "^2.0.2",
+    "react-dom": "^16.13.1",
+    "react-native-web": "^0.13.5",
     "react-test-renderer": "16.11.0",
     "typescript": "^3.9.7"
   },

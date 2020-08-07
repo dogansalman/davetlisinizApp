@@ -17,13 +17,13 @@ export class Profile {
 
   static helenKuper(): Profile {
     return new Profile(
-      'Helen',
-      'Kuper',
-      require('../../assets/images/image-profile.jpg'),
-      'Germany',
-      1500,
-      86,
-      116,
+      'Doğan',
+      'Salman',
+      require('../../assets/images/image-profile.png'),
+      'Turkey/Tekirdağ',
+      10,
+      2,
+      3,
     );
   }
 }
@@ -35,64 +35,64 @@ export class Post {
 
   static plant1(): Post {
     return new Post(
-      require('../../assets/images/image-plant-1.jpg'),
-      'Plants',
+      require('../../assets/images/wedding_photo.jpg'),
+      '@Kerem & Aslı Düğünü',
     );
   }
 
   static plant2(): Post {
     return new Post(
-      require('../../assets/images/image-plant-2.jpg'),
-      'Plants',
+      require('../../assets/images/wedding_photo.jpg'),
+      '@Kerem & Aslı Düğünü',
     );
   }
 
   static plant3(): Post {
     return new Post(
-      require('../../assets/images/image-plant-3.jpg'),
-      'Plants',
+      require('../../assets/images/wedding_photo.jpg'),
+      '@Kerem & Aslı Düğünü',
     );
   }
 
   static travel1(): Post {
     return new Post(
-      require('../../assets/images/image-travel-1.jpg'),
-      'Travel',
+      require('../../assets/images/wedding_photo.jpg'),
+      '@Ayşe & Ali Düğünü',
     );
   }
 
   static travel2(): Post {
     return new Post(
-      require('../../assets/images/image-travel-2.jpg'),
-      'Travel',
+      require('../../assets/images/wedding_photo.jpg'),
+      '@Ayşe & Ali Düğünü',
     );
   }
 
   static travel3(): Post {
     return new Post(
-      require('../../assets/images/image-travel-3.jpg'),
-      'Travel',
+      require('../../assets/images/wedding_photo.jpg'),
+      '@Ayşe & Ali Düğünü',
     );
   }
 
   static style1(): Post {
     return new Post(
-      require('../../assets/images/image-style-1.jpg'),
-      'Style',
+      require('../../assets/images/wedding_photo.jpg'),
+      '@Fatma & Mustafa Düğünü',
     );
   }
 
   static style2(): Post {
     return new Post(
-      require('../../assets/images/image-style-2.jpg'),
-      'Style',
+      require('../../assets/images/wedding_photo.jpg'),
+      '@Fatma & Mustafa Düğünü',
     );
   }
 
   static style3(): Post {
     return new Post(
-      require('../../assets/images/image-style-3.jpg'),
-      'Style',
+      require('../../assets/images/wedding_photo.jpg'),
+      '@Fatma & Mustafa Düğünü',
     );
   }
 }
