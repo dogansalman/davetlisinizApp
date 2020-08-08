@@ -60,21 +60,17 @@ export const Home = ({navigation}): React.ReactElement => {
 
   
   return (
-    <Layout>
+    <ScrollView style={styles.container}>
       <View>
         <Text style={styles.titleHeader} category='h5'>Yakındaki Davetleriniz</Text>
       </View>
-      
       <Divider></Divider>
       <List
-          style={styles.container}
           contentContainerStyle={styles.listContent}
           data={data}
           renderItem={renderItem}
         ></List>
-
-    </Layout>
-
+    </ScrollView>
   );
 };
 
@@ -87,10 +83,7 @@ const styles = StyleSheet.create({
   },
   container: {
     backgroundColor: 'white',
-
-  },
-  list: {
-    flex: 1,
+    flex:1
   },
   listContent: {
     paddingHorizontal: 16,
