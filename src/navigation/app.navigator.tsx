@@ -59,9 +59,13 @@ const UserStack = createStackNavigator();
 const UserStackScreen = ({navigation}) => (
   <UserStack.Navigator screenOptions={{
     headerShown: true,
-    headerTransparent: true,
-    title: null,
-    headerBackImage: () => <Icon name='arrow-forward-outline'></Icon>
+    headerTitle: null,
+    headerTransparent: false,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={MenuIcon} onPress={() => navigation.toggleDrawer()}></Button>
+    ),
   }}>
   <UserStack.Screen name='User' component={User}></UserStack.Screen>
   </UserStack.Navigator>

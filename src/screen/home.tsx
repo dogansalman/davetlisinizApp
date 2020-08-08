@@ -1,9 +1,10 @@
 import React from 'react';
 import { ListRenderItemInfo, StyleSheet, View } from 'react-native';
-import { Button, Card, List, Text } from '@ui-kitten/components';
+import { Button, Card, List, Text, Layout, Divider } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { HeartIcon, PlusIcon, ShareIcon } from '../components/icons';
 import { Training } from './data/data';
+import { ScrollView } from 'react-native-gesture-handler';
 
 const data: Training[] = [
   Training.basketball(),
@@ -57,17 +58,37 @@ export const Home = ({navigation}): React.ReactElement => {
     </Card>
   );
 
+  
   return (
-    <List
-      style={styles.list}
-      contentContainerStyle={styles.listContent}
-      data={data}
-      renderItem={renderItem}
-    />
+    <Layout>
+      <View>
+        <Text style={styles.titleHeader} category='h5'>Yakındaki Davetleriniz</Text>
+      </View>
+      
+      <Divider></Divider>
+      <List
+          style={styles.container}
+          contentContainerStyle={styles.listContent}
+          data={data}
+          renderItem={renderItem}
+        ></List>
+
+    </Layout>
+
   );
 };
 
 const styles = StyleSheet.create({
+
+  titleHeader: {
+    textAlignVertical: 'center',
+    textAlign: 'center',
+    margin: 20
+  },
+  container: {
+    backgroundColor: 'white',
+
+  },
   list: {
     flex: 1,
   },
@@ -78,6 +99,7 @@ const styles = StyleSheet.create({
   item: {
     marginVertical: 8,
   },
+  
   itemHeader: {
     minHeight: 220,
   },
