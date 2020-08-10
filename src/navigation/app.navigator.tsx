@@ -9,7 +9,7 @@ import {Signup} from '../screen/signup';
 import {Button, Icon} from '@ui-kitten/components';
 import {DrawerThemingShowcase} from './app-drawer';
 import {MenuIcon} from '../components/icons';
-
+import {EventOrganizationDetail} from '../screen/event-organization';
 /*
  * Navigation theming: https:/navigatorTheme/reactnavigation.org/docs/en/next/themes.html
  */
@@ -84,6 +84,25 @@ const LoginStackScreen = ({navigation}) => (
 )
 
 
+const EventOrganizationDetailStack = createStackNavigator();
+const EventOrganizationStackScreen = ({navigation}) => (
+  <EventOrganizationDetailStack.Navigator screenOptions={{
+    headerShown: true,
+    headerTitle: null,
+    headerTransparent: false,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={MenuIcon} onPress={() => navigation.toggleDrawer()}></Button>
+    ),
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <EventOrganizationDetailStack.Screen name='EventOrganization' component={EventOrganizationDetail}></EventOrganizationDetailStack.Screen>
+  </EventOrganizationDetailStack.Navigator>
+)
+
+
+
 
 const DrawerNavigator = () => {
   return (
@@ -93,6 +112,7 @@ const DrawerNavigator = () => {
     <DrawerNavigate.Screen name='Home' component={HomeStackScreen}></DrawerNavigate.Screen>
     <DrawerNavigate.Screen name='User' component={UserStackScreen}></DrawerNavigate.Screen>
     <DrawerNavigate.Screen name='Signup' component={SignUpStackScreen}></DrawerNavigate.Screen>
+    <DrawerNavigate.Screen name='EventOrganizationDetail' component={EventOrganizationStackScreen}></DrawerNavigate.Screen>
     <DrawerNavigate.Screen name='Login' component={LoginStackScreen} options={{gestureEnabled: false}} ></DrawerNavigate.Screen>
   </DrawerNavigate.Navigator>
   )

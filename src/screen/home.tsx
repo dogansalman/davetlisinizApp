@@ -14,6 +14,11 @@ const data: Training[] = [
 
 export const Home = ({navigation}): React.ReactElement => {
 
+
+  const OnPressEventOrganizationCard = (): void => {
+    navigation && navigation.navigate("EventOrganizationDetail");
+  }
+
   const renderItemHeader = (info: ListRenderItemInfo<Training>): React.ReactElement => (
     <ImageOverlay
       style={styles.itemHeader}
@@ -45,8 +50,9 @@ export const Home = ({navigation}): React.ReactElement => {
     </View>
   );
 
+
   const renderItem = (info: ListRenderItemInfo<Training>): React.ReactElement => (
-    <Card
+    <Card onPress={OnPressEventOrganizationCard}
       style={styles.item}
       header={() => renderItemHeader(info)}
       footer={renderItemFooter}>
@@ -58,13 +64,13 @@ export const Home = ({navigation}): React.ReactElement => {
     </Card>
   );
 
-  
+
   return (
     <Layout>
       <View>
         <Text style={styles.titleHeader} category='h5'>Yakındaki Davetleriniz</Text>
       </View>
-      
+
       <Divider></Divider>
       <List
           style={styles.container}
@@ -99,7 +105,7 @@ const styles = StyleSheet.create({
   item: {
     marginVertical: 8,
   },
-  
+
   itemHeader: {
     minHeight: 220,
   },
