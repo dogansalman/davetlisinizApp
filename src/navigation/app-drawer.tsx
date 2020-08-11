@@ -28,10 +28,6 @@ export const DrawerThemingShowcase = ({props}) => {
           onSelect={index => setSelectedIndex(index)}>
 
           <DrawerItem
-            title="Close drawer"
-            onPress={() => props.navigation.closeDrawer()}
-          />
-          <DrawerItem
             title='Davetlimsiniz'
             accessoryLeft={HomeIcon}
             accessoryRight={ForwardIcon}

@@ -6,6 +6,10 @@ export const ArrowIosBackIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='arrow-ios-back'/>
 );
 
+export const WeddingIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} pack='app' name='wedding'/>
+);
+
 export const ArrowIosForwardIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='arrow-ios-forward'/>
 );
@@ -404,4 +408,9 @@ export const PersonAddIcon = (style: ImageStyle): IconElement => (
 export const PinIcon = (): IconElement => (
   <Icon width={16} height={16}  name='pin'/>
 );
+
+export const MapPinIcon = (style): IconElement => (
+  <Icon {...style}  name='pin-outline'/>
+);
+
 

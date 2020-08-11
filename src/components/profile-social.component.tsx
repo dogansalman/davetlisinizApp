@@ -15,11 +15,12 @@ export const ProfileSocial = (props: ProfileSocialProps): React.ReactElement => 
     <View
       {...viewProps}
       style={[styles.container, style]}>
-      <Text
+      <Text style={style}
         category='s2'>
         {value}
       </Text>
       <Text
+        style={style}
         appearance='hint'
         category='c2'>
         {props.hint}
@@ -31,5 +32,6 @@ export const ProfileSocial = (props: ProfileSocialProps): React.ReactElement => 
 const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
+
   },
 });
