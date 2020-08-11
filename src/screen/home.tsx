@@ -5,6 +5,9 @@ import { ImageOverlay } from '../components/image-overlay.component';
 import { HeartIcon, PlusIcon, ShareIcon } from '../components/icons';
 import { Training } from './data/data';
 import { ScrollView } from 'react-native-gesture-handler';
+import { Tab,TabBar} from '@ui-kitten/components';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
+import {ProductListScreen} from './product-list.component';
 
 const data: Training[] = [
   Training.basketball(),
@@ -12,8 +15,40 @@ const data: Training[] = [
   Training.workout(),
 ];
 
-export const Home = ({navigation}): React.ReactElement => {
+const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
 
+  const onTabSelect = (index: number): void => {
+    navigation.navigate(state.routeNames[index]);
+  };
+
+  const renderTab = (route: string): React.ReactElement => (
+    <Tab
+      key={route}
+      title={route.toUpperCase()}
+    />
+  );
+
+  return (
+    <TabBar
+      selectedIndex={state.index}
+      onSelect={onTabSelect}>
+      {state.routeNames.map(renderTab)}
+    </TabBar>
+  );
+};
+
+const TopTabs = createMaterialTopTabNavigator();
+
+export const Home = (): React.ReactElement => (
+  <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>
+    <TopTabs.Screen name='Tümü' component={ProductListScreen}/>
+    <TopTabs.Screen name='davetlerim' component={ProductListScreen}/>
+    <TopTabs.Screen name='katilimlarim' component={ProductListScreen}/>
+  </TopTabs.Navigator>
+);
+
+/*
+export const Home = ({navigation}): React.ReactElement => {
 
   const OnPressEventOrganizationCard = (): void => {
     navigation && navigation.navigate("EventOrganizationDetail");
@@ -66,22 +101,38 @@ export const Home = ({navigation}): React.ReactElement => {
 
 
   return (
-    <ScrollView style={styles.container}>
-      <View>
-        <Text style={styles.titleHeader} category='h5'>Yakındaki Davetleriniz</Text>
-      </View>
-      <Divider></Divider>
-      <List
+    <View style={styles.container}>
+      <ScrollView>
+        <View>
+          <Text style={styles.titleHeader} category='h5'>Yakındaki Davetleriniz</Text>
+        </View>
+        <Divider></Divider>
+        <List
           contentContainerStyle={styles.listContent}
           data={data}
           renderItem={renderItem}
         ></List>
-    </ScrollView>
+      </ScrollView>
+      <View style={styles.bottomButton}>
+        <Text>Bottom View</Text>
+      </View>
+    </View>
+
+
   );
 };
 
 const styles = StyleSheet.create({
 
+  bottomButton: {
+    width: '100%',
+    height: 50,
+    backgroundColor: '#FF9800',
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    bottom: 0
+  },
   titleHeader: {
     textAlignVertical: 'center',
     textAlign: 'center',
@@ -125,3 +176,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: 0,
   },
 });
+*/

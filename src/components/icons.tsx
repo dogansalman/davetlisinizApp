@@ -413,4 +413,8 @@ export const MapPinIcon = (style): IconElement => (
   <Icon {...style}  name='pin-outline'/>
 );
 
+export const CartIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='shopping-cart'/>
+);
+
 

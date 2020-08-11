@@ -6,7 +6,8 @@ export class Training {
               readonly description: string,
               readonly photo: ImageSourcePropType,
               readonly time: number,
-              readonly styx: number) {
+              readonly styx: number,
+              readonly category: string) {
 
   }
 
@@ -17,6 +18,7 @@ export class Training {
       require('../../assets/images/wedding_photo.jpg'),
       16,
       55,
+      'davetlerim'
     );
   }
 
@@ -27,6 +29,7 @@ export class Training {
       require('../../assets/images/wedding_photo.jpg'),
       2,
       55,
+      'davetlerim'
     );
   }
 
@@ -37,6 +40,7 @@ export class Training {
       require('../../assets/images/wedding_photo.jpg'),
       16,
       55,
+      'katilimlarim'
     );
   }
 }
