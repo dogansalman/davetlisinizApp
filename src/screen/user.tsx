@@ -12,7 +12,7 @@ import {
 import { ProfileSocial } from '../components/profile-social.component';
 import { CategoryList } from '../components/category-list.component';
 import { MessageCircleIcon, SettingIcon, PinIcon, CheckMarkIcon } from '../components/icons';
-import { Post, Profile } from './data/data-profile';
+import { Post, Profile } from '../model/data-profile';
 
 const profile: Profile = Profile.helenKuper();
 

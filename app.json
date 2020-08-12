@@ -3,5 +3,13 @@
     "name": "DavetlisinizApp",
     "slug": "789861a0963cdef351b3786e1bd3d76c",
     "description": ""
+  },
+  "orientation": "portrait",
+  "userInterfaceStyle": "automatic",
+  "icon": "./src/assets/images/image-app-icon.png",
+  "splash": {
+    "image": "./src/assets/images/image-splash.png",
+    "resizeMode": "cover"
   }
+  
 }

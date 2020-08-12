@@ -2,7 +2,7 @@ import React from 'react';
 import { Dimensions, ImageBackground, ListRenderItemInfo, View, StyleSheet } from 'react-native';
 import { Button, Card, List, StyleService, Text,Divider, Layout, useStyleSheet } from '@ui-kitten/components';
 
-import { Training } from './data/data';
+import { Training } from '../model/data';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { HeartIcon, PlusIcon, ShareIcon } from '../components/icons';
 import { ScrollView } from 'react-native-gesture-handler';

@@ -28,6 +28,8 @@ const navigatorTheme = {
 
 const DrawerNavigate = createDrawerNavigator();
 
+
+/* Signup Screen Stack Options */
 const SignUpStack = createStackNavigator();
 const SignUpStackScreen = ({navigation}) => (
   <SignUpStack.Navigator screenOptions={{
@@ -38,6 +40,7 @@ const SignUpStackScreen = ({navigation}) => (
   </SignUpStack.Navigator>
 )
 
+/* Home Screen Stack Options */
 const HomeStack = createStackNavigator();
 const HomeStackScreen = ({navigation}) => (
   <HomeStack.Navigator screenOptions={{
@@ -55,6 +58,7 @@ const HomeStackScreen = ({navigation}) => (
   </HomeStack.Navigator>
 )
 
+/* Profile Screen Stack Options */
 const UserStack = createStackNavigator();
 const UserStackScreen = ({navigation}) => (
   <UserStack.Navigator screenOptions={{
@@ -71,6 +75,7 @@ const UserStackScreen = ({navigation}) => (
   </UserStack.Navigator>
 )
 
+/* Login Screen Stack Options */
 const LoginStack = createStackNavigator();
 const LoginStackScreen = ({navigation}) => (
   <LoginStack.Navigator screenOptions={{
@@ -83,7 +88,7 @@ const LoginStackScreen = ({navigation}) => (
   </LoginStack.Navigator>
 )
 
-
+/* Event Detail Screen Stack Options */
 const EventOrganizationDetailStack = createStackNavigator();
 const EventOrganizationStackScreen = ({navigation}) => (
   <EventOrganizationDetailStack.Navigator screenOptions={{
@@ -100,8 +105,6 @@ const EventOrganizationStackScreen = ({navigation}) => (
     <EventOrganizationDetailStack.Screen name='EventOrganization' component={EventOrganizationDetail}></EventOrganizationDetailStack.Screen>
   </EventOrganizationDetailStack.Navigator>
 )
-
-
 
 
 const DrawerNavigator = () => {

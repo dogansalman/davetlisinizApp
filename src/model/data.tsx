@@ -15,7 +15,7 @@ export class Training {
     return new Training(
       'Kerem & Aslı',
       'Bu mutlu günümüzde sizleri aramızda görmeyi çok isteriz.',
-      require('../../assets/images/wedding_photo.jpg'),
+      require('../assets/images/wedding_photo.jpg'),
       16,
       55,
       'davetlerim'
@@ -26,7 +26,7 @@ export class Training {
     return new Training(
       'Leyla & Mecnun',
       'Bu mutlu günümüzü birlikte paylaşalım.',
-      require('../../assets/images/wedding_photo.jpg'),
+      require('../assets/images/wedding_photo.jpg'),
       2,
       55,
       'davetlerim'
@@ -37,7 +37,7 @@ export class Training {
     return new Training(
       'Adem & Havva',
       'Bu güzel günü beraber yaşayalım.',
-      require('../../assets/images/wedding_photo.jpg'),
+      require('../assets/images/wedding_photo.jpg'),
       16,
       55,
       'katilimlarim'

@@ -21,7 +21,7 @@ export class Product {
     return new Product(
       'Pink Chair',
       'Furniture',
-      require('../../assets/images/image-profile-3.jpg'),
+      require('../assets/images/image-profile-3.jpg'),
       130,
       1,
     );
@@ -31,7 +31,7 @@ export class Product {
     return new Product(
       'White Chair',
       'Furniture',
-      require('../../assets/images/image-profile-3.jpg'),
+      require('../assets/images/image-profile-3.jpg'),
       150,
       1,
     );
@@ -41,7 +41,7 @@ export class Product {
     return new Product(
       'Wood Chair',
       'Furniture',
-      require('../../assets/images/image-profile-3.jpg'),
+      require('../assets/images/image-profile-3.jpg'),
       125,
       1,
     );
@@ -51,7 +51,7 @@ export class Product {
     return new Product(
       'Black Lamp',
       'Lighting',
-      require('../../assets/images/image-profile-3.jpg'),
+      require('../assets/images/image-profile-3.jpg'),
       80,
       1,
     );

@@ -8,10 +8,23 @@ import * as eva from '@eva-design/eva';
 import {AppIconsPack} from './app-icon-pack';
 import SafeAreaView from 'react-native-safe-area-view';
 import {StatusBar, View} from 'react-native';
+import { SplashImage } from '../components/splash-image.component';
+import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
+
+
+const loadingTasks: Task[] = [
+  // Should be used it when running Expo.
+  // In Bare RN Project this is configured by react-native.config.js
+  () => LoadFontsTask({
+    'opensans-regular': require('../assets/fonts/opensans-regular.ttf'),
+    'roboto-regular': require('../assets/fonts/roboto-regular.ttf'),
+  })
+];
+
 
 export const App = (): React.ReactElement => {
-
-  return (
+  
+  return (    
     <React.Fragment>
       <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>
       <AppearanceProvider>
@@ -28,3 +41,17 @@ export const App = (): React.ReactElement => {
   );
   console.disableYellowBox = true;
 };
+const Splash = ({ loading }): React.ReactElement => (
+  <SplashImage
+    loading={loading}
+    source={require('../assets/images/image-splash.png')}
+  />
+);
+
+export default (): React.ReactElement => (
+  <AppLoading
+    tasks={loadingTasks}
+    placeholder={Splash}>
+    {props => <App {...props}/>}
+  </AppLoading>
+);

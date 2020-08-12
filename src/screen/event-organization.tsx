@@ -4,7 +4,7 @@ import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon } from '@
 import { ImageOverlay } from '../components/image-overlay.component';
 import { ProfileSocial } from '../components/profile-social.component';
 import { MessageCircleIcon, PersonAddIcon, PinIcon, MapPinIcon } from '../components//icons';
-import { Post, Profile } from '../screen/data/data-event';
+import { Post, Profile } from '../model/data-event';
 import {components} from '@eva-design/eva/mapping';
 
 
