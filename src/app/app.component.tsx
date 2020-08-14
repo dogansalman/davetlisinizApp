@@ -10,7 +10,7 @@ import SafeAreaView from 'react-native-safe-area-view';
 import {StatusBar, View} from 'react-native';
 import { SplashImage } from '../components/splash-image.component';
 import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
-
+import { appTheme} from './app-theme';
 
 const loadingTasks: Task[] = [
   // Should be used it when running Expo.
@@ -28,7 +28,7 @@ export const App = (): React.ReactElement => {
     <React.Fragment>
       <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>
       <AppearanceProvider>
-      <ApplicationProvider {...eva} theme={eva.light}>
+      <ApplicationProvider {...eva} theme={{...eva.light, ...appTheme}}>
         <SafeAreaProvider>
           <View>
             <StatusBar></StatusBar>

@@ -72,12 +72,14 @@ export const DrawerThemingShowcase = ({props}) => {
 
 const styles = StyleSheet.create({
   header: {
-    height: 128,
+    height: 75,
     flexDirection: 'row',
     alignItems: 'center',
+    paddingTop: 0,
+    marginTop:0
   },
   container: {
-    paddingTop: 20,
+    paddingTop: 0,
     flex: 1,
   },
   footerContainer: {

@@ -41,9 +41,9 @@ export const Login =  ({ navigation }): React.ReactElement => {
             KAYIT
           </Button>
         </View>
-        <View style={styles.logoContainer}>
+        {/* <View style={styles.logoContainer}>
           <Image source={require('../assets/images/logo.png')}></Image>
-        </View>
+        </View> */}
 
         <View style={styles.formContainer}>
           <Input
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   },
   formContainer: {
     flex: 1,
-    marginTop: 48,
+    marginTop: 200,
   },
   passwordInput: {
     marginTop: 16,

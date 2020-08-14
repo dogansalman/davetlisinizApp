@@ -20,6 +20,11 @@ export const BookIcon = (style: ImageStyle): IconElement => (
 export const LogOutIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='log-out-outline'></Icon>
 )
+
+export const LeftBackButton = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='arrow-back-outline'></Icon>
+)
+
 export const CornerLeftIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='corner-up-left-outline'></Icon>
 )

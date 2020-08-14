@@ -8,7 +8,7 @@ import {User} from '../screen/user';
 import {Signup} from '../screen/signup';
 import {Button, Icon} from '@ui-kitten/components';
 import {DrawerThemingShowcase} from './app-drawer';
-import {MenuIcon} from '../components/icons';
+import {MenuIcon, LeftBackButton} from '../components/icons';
 import {EventOrganizationDetail} from '../screen/event-organization';
 /*
  * Navigation theming: https:/navigatorTheme/reactnavigation.org/docs/en/next/themes.html
@@ -98,7 +98,7 @@ const EventOrganizationStackScreen = ({navigation}) => (
     headerTintColor: '#666',
     headerPressColorAndroid: '#666',
     headerLeft: () => (
-      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={MenuIcon} onPress={() => navigation.toggleDrawer()}></Button>
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
     ),
     headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
