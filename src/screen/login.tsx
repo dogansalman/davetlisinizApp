@@ -25,6 +25,7 @@ export const Login =  ({ navigation }): React.ReactElement => {
         style={styles.container}
         source={require('../assets/images/image-background.png')}>
         <View style={styles.signInContainer}>
+
           <Text
             style={styles.signInLabel}
             status='control'
@@ -41,11 +42,14 @@ export const Login =  ({ navigation }): React.ReactElement => {
             KAYIT
           </Button>
         </View>
-        {/* <View style={styles.logoContainer}>
-          <Image source={require('../assets/images/logo.png')}></Image>
-        </View> */}
+
 
         <View style={styles.formContainer}>
+
+          <View style={styles.logoContainer}>
+            <Image style={styles.logo} source={require('../assets/images/logo.png')}></Image>
+          </View>
+
           <Input
             label='E-POSTA'
             placeholder='Email'
@@ -123,7 +127,8 @@ const styles = StyleSheet.create({
   },
   formContainer: {
     flex: 1,
-    marginTop: 200,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   passwordInput: {
     marginTop: 16,
@@ -141,11 +146,19 @@ const styles = StyleSheet.create({
   },
   socialAuthHintText: {
     alignSelf: 'center',
-    marginBottom: 16,
+    marginBottom: 16
   },
   logoContainer: {
-    justifyContent:'center',
-    alignItems:'center'
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  logo: {
+    width:100,
+    height:100
+  },
+  logoText: {
+  color:'#ffffff',
+  fontSize:22
   }
 });
 

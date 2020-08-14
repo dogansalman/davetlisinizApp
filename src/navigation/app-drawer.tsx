@@ -9,13 +9,17 @@ import {
 
 const Header = (props) => (
   <React.Fragment>
-    <ImageBackground
-      style={[props.style, styles.header]}
-      source={require('../assets/images/logo2.png')}
-    />
+    <View style={styles.headerImageContainer}>
+      <ImageBackground
+        style={[props.style, styles.header]}
+        source={require('../assets/images/logo_d.png')}
+      />
+    </View>
+
     <Divider/>
   </React.Fragment>
 );
+
 export const DrawerThemingShowcase = ({props}) => {
   const [selectedIndex, setSelectedIndex] = React.useState(null);
 
@@ -72,11 +76,16 @@ export const DrawerThemingShowcase = ({props}) => {
 
 const styles = StyleSheet.create({
   header: {
-    height: 75,
+    height:70,
+    width:70,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: 0,
-    marginTop:0
+    justifyContent: 'center',
+    paddingTop: 10,
+    marginTop:10,
+    marginBottom:20
+
+
   },
   container: {
     paddingTop: 0,
@@ -85,4 +94,8 @@ const styles = StyleSheet.create({
   footerContainer: {
     padding: 20,
   },
+  headerImageContainer: {
+    alignItems: 'center',
+    justifyContent: 'center'
+  }
 });
