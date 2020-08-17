@@ -2,7 +2,11 @@
   "expo": {
     "name": "DavetlisinizApp",
     "slug": "789861a0963cdef351b3786e1bd3d76c",
-    "description": ""
+    "description": "",
+    "android": {
+      "package": "com.davetlisinizapp",
+      "googleServicesFile": "./google-services.json"
+    }
   },
   "orientation": "portrait",
   "userInterfaceStyle": "automatic",
