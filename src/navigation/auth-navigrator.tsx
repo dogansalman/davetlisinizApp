@@ -1,50 +1,43 @@
-
 import React, { useState, useEffect, createContext, Component } from 'react'
 import {HomeNavigateStacks} from './home-stack'
 import SignInStack from './signin-stack'
 import * as firebase from 'firebase'
 import  * as firebaseConfig from '../../firebase-web-config.json';
 
-
-let authSubscriber = null;
-
-
-
-export default class AuthNavigator extends Component {  
-    
-
-  
-  componentDidMount = () => {
-  
-   
+export default class AuthNavigator extends React.Component {  
+ 
+  constructor(props) {
+    super(props);
+    this.state = {
+      user: null
+    };
+  }
+  componentDidMount = () => {   
+    // Init firebase
     firebase.initializeApp(firebaseConfig);
-   
-
-  
     
-    firebase.auth().onAuthStateChanged(auth => {
-      if(auth) {
-        console.log("giris yapilmis")
-        authSubscriber = auth;
+    // Auth states
+    firebase.auth().onAuthStateChanged(currentUser => {
+      if(currentUser) {
+        this.setState({user: currentUser})
+        console.log(currentUser, "giris yapildi")
+     
       } else {
-        console.log("giris yapilmamis")
-        authSubscriber = {};
+        this.setState({user: null})
+        console.log("cikis yapildi");
+        this.forceUpdate();
       }
     })
   }
 
   render() {
-    const AuthContext = React.createContext({
-      isLoggedIn: false,
-      user: null
-    })
-
-    return authSubscriber ? (
-      <AuthContext.Provider value={authSubscriber}>
-          <HomeNavigateStacks />
-      </AuthContext.Provider>
+    const isLoggedIn = this.state.user;
+    return  isLoggedIn ? (
+      <HomeNavigateStacks />
     ) : (
       <SignInStack />
     )
   }
   }
+  
+

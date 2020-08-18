@@ -4,6 +4,7 @@ import {Button, Input, Text } from '@ui-kitten/components';
 import {ImageOverlay} from '../components/image-overlay.component';
 import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
+import * as firebase from 'firebase';
 
 export const Login =  ({ navigation }): React.ReactElement => {
 
@@ -11,7 +12,17 @@ export const Login =  ({ navigation }): React.ReactElement => {
   const [password, setPassword] = React.useState<string>();
 
   const onSignInButtonPress = (): void => {
-    navigation && navigation.navigate('Home')
+    firebase.auth().signInAnonymously()
+    .then(() => {
+      console.log("auth in anonymously");
+      navigation && navigation.navigate('Home')
+    }).catch(error => {
+      if (error.code === 'auth/operation-not-allowed') {
+        console.log('Enable anonymous in your firebase console.');
+      }
+      console.log(error);
+    })
+    
   };
 
   const onSignUpButtonPress = (): void => {
@@ -42,8 +53,7 @@ export const Login =  ({ navigation }): React.ReactElement => {
             KAYIT
           </Button>
         </View>
-
-
+        
         <View style={styles.formContainer}>
 
           <View style={styles.logoContainer}>
