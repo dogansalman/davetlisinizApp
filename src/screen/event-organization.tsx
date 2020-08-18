@@ -1,12 +1,10 @@
 import React from 'react';
-import {Image, ImageBackground, ListRenderItemInfo, ScrollView, View, YellowBox} from 'react-native';
-import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon } from '@ui-kitten/components';
+import { ImageBackground, ListRenderItemInfo, ScrollView, View, YellowBox} from 'react-native';
+import { Avatar, Button, List, StyleService, Text, useStyleSheet } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { ProfileSocial } from '../components/profile-social.component';
-import { MessageCircleIcon, PersonAddIcon, PinIcon, MapPinIcon } from '../components//icons';
+import { PersonAddIcon,  MapPinIcon } from '../components//icons';
 import { Post, Profile } from '../model/data-event';
-import {components} from '@eva-design/eva/mapping';
-
 
 /*
  * Will warn because container view is ScrollView that contains 3 List components inside.
@@ -209,12 +207,10 @@ const themedStyle = StyleService.create({
     width: '75%',
     marginVertical: 8,
     color: 'White',
-    tintColor: 'white'
   },
   profileSocial: {
     flex: 1,
     color: 'white',
-    tintColor: 'white'
   },
   sectionLabel: {
     marginTop: 24,

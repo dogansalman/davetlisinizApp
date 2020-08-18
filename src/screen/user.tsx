@@ -11,7 +11,7 @@ import {
 } from '@ui-kitten/components';
 import { ProfileSocial } from '../components/profile-social.component';
 import { CategoryList } from '../components/category-list.component';
-import { MessageCircleIcon, SettingIcon, PinIcon, CheckMarkIcon } from '../components/icons';
+import { PersonIcon, PlusOutLineIcon, PinIcon, CheckMarkIcon } from '../components/icons';
 import { Post, Profile } from '../model/data-profile';
 
 const profile: Profile = Profile.helenKuper();
@@ -43,8 +43,8 @@ export const User = ({ navigation }): React.ReactElement => {
     navigation && navigation.goBack();
   };
 
-  const onMessageButtonPress = (): void => {
-    navigation && navigation.navigate('Chat1');
+  const onUserDetailButtonPress = (): void => {
+    navigation && navigation.navigate('UserDetail');
   };
 
   const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => (
@@ -83,16 +83,16 @@ export const User = ({ navigation }): React.ReactElement => {
         <View style={styles.profileButtonsContainer}>
           <Button
             style={styles.profileButton}
-            accessoryLeft={CheckMarkIcon}
+            accessoryLeft={PlusOutLineIcon}
             onPress={onFollowButtonPress}>
             DAVET OLUŞTUR
           </Button>
           <Button
             appearance='outline'
             style={styles.profileButton}
-            accessoryLeft={SettingIcon}
-            onPress={onMessageButtonPress}>
-            AYARLARIM
+            accessoryLeft={PersonIcon}
+            onPress={onUserDetailButtonPress}>
+            HESABIM
           </Button>
         </View>
         <Divider style={styles.profileSocialsDivider}/>

@@ -74,7 +74,6 @@ export const Signup = ({ navigation }): React.ReactElement => {
             size='giant'
             status='basic'
             accessoryRight={GoogleIcon}
-            //icon={GoogleIcon}
           />
           <Button
             appearance='ghost'

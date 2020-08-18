@@ -15,14 +15,12 @@ export const Login =  ({ navigation }): React.ReactElement => {
     firebase.auth().signInAnonymously()
     .then(() => {
       console.log("auth in anonymously");
-      navigation && navigation.navigate('Home')
     }).catch(error => {
       if (error.code === 'auth/operation-not-allowed') {
         console.log('Enable anonymous in your firebase console.');
       }
       console.log(error);
     })
-    
   };
 
   const onSignUpButtonPress = (): void => {
@@ -30,7 +28,6 @@ export const Login =  ({ navigation }): React.ReactElement => {
   };
 
   return (
-
     <KeyboardView>
       <ImageOverlay
         style={styles.container}

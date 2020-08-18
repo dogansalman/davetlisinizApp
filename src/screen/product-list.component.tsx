@@ -80,12 +80,7 @@ export const ProductListScreen = ({ navigation, route }): React.ReactElement => 
           renderItem={renderItem}
         ></List>
       </ScrollView>
-      <Divider/>
-      <Button
-        style={styles.addButton}
-        size='giant'>
-        YENİ DAVET OLUŞTUR
-      </Button>
+
     </View>
 
 

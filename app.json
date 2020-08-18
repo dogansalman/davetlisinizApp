@@ -12,8 +12,15 @@
   "userInterfaceStyle": "automatic",
   "icon": "./src/assets/images/image-app-icon.png",
   "splash": {
-    "image": "./src/assets/images/image-splash.png",
-    "resizeMode": "cover"
+    "image": "./assets/images/image-splash.png",
+    "resizeMode": "cover",   
+    "ldpi": "./assets/images/image-splash.png",
+    "mdpi": "./assets/images/image-splash.png",
+    "hdpi": "./assets/images/image-splash.png",
+    "xhdpi": "./assets/images/image-splash.png",
+    "xxhdpi": "./assets/images/image-splash.png",
+    "xxxhdpi": "./assets/images/image-splash.png",
+    "backgroundColor": "#FEF9B0"
   }
   
 }

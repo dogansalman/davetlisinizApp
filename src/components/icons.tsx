@@ -7,7 +7,11 @@ export const ArrowIosBackIcon = (style: ImageStyle): IconElement => (
 );
 
 export const WeddingIcon = (style: ImageStyle): IconElement => (
-  <Icon {...style} pack='app' name='wedding'/>
+  <Icon {...style} pack='app' name='wedding-icon'/>
+);
+
+export const LogoIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} pack='app' name='logo-icon'/>
 );
 
 export const ArrowIosForwardIcon = (style: ImageStyle): IconElement => (
@@ -57,6 +61,16 @@ export const BookmarkOutlineIcon = (style: ImageStyle): IconElement => (
 export const ColorPaletteIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='color-palette-outline'/>
 );
+
+export const PlusOutLineIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='plus-outline'/>
+);
+
+
+export const CameraIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='camera'/>
+);
+
 
 export const PersonIcon = (props) => (
   <Icon {...props} name='person-outline'/>

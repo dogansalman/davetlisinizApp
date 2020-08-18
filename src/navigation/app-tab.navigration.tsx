@@ -1,6 +1,6 @@
 import React from 'react';
 import { BottomNavigation, BottomNavigationTab, Divider } from '@ui-kitten/components';
-import { ColorPaletteIcon, LayoutIcon, StarOutlineIcon } from '../components/icons';
+import { PersonIcon, LayoutIcon, BellIcon } from '../components/icons';
 import { View } from 'react-native';
 
 export const HomeBottomNavigation = (props): React.ReactElement => {
@@ -22,11 +22,11 @@ export const HomeBottomNavigation = (props): React.ReactElement => {
             />
             <BottomNavigationTab
                 title='Bildirimler'
-                icon={StarOutlineIcon}
+                icon={BellIcon}
             />
             <BottomNavigationTab
                   title='Profile'
-                  icon={ColorPaletteIcon}
+                  icon={PersonIcon}
               />
         </BottomNavigation>
       </View>
