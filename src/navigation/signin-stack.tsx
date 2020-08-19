@@ -1,8 +1,8 @@
 import * as React from 'react'
 import {NavigationContainer} from '@react-navigation/native'
 import {createStackNavigator} from '@react-navigation/stack'
-import {Login} from '../screen/login'
-import {Signup} from '../screen/signup';
+import Login from '../screen/login'
+import Signup from '../screen/signup';
 import {Icon} from '@ui-kitten/components';
 
 
@@ -17,7 +17,7 @@ const LoginStackScreen = ({navigation}) => (
     title:null,
     headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
-    <LoginStack.Screen name='Login' component={Login}></LoginStack.Screen>
+    <LoginStack.Screen  name='Login' component={Login}></LoginStack.Screen>
   </LoginStack.Navigator>
 )
 

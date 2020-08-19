@@ -1,14 +1,14 @@
 import React from 'react';
-import { ScrollView, View, StyleSheet, BackHandler } from 'react-native';
-import { Button, Layout, StyleService, Text, useStyleSheet, Input, Divider } from '@ui-kitten/components';
+import { ScrollView, View, StyleSheet } from 'react-native';
+import { Button, Layout,  Text, Input, Divider } from '@ui-kitten/components';
 import { ProfileSetting } from '../components/profile-setting.component';
 import { ProfileAvatar } from '../components/profile-avatar.component';
 import { CameraIcon } from '../components/icons';
 import { Profile } from '../model/user-detail';
 import * as firebase from 'firebase';
 import {KeyboardView} from '../components/keyboard-view';
-const profile: Profile = Profile.jenniferGreen();
 
+const profile: Profile = Profile.jenniferGreen();
  
   /* Update Profile */
   const onDoneButtonPress = (navigation): void => {
@@ -33,7 +33,7 @@ const profile: Profile = Profile.jenniferGreen();
     />
   );
 
-export default class UserDetail extends React.Component  {
+  export default class UserDetail extends React.Component  {
 
   constructor(props) {
     super(props);
@@ -114,9 +114,7 @@ export default class UserDetail extends React.Component  {
       </KeyboardView>
     );
   }
-  
 };
-
 
 /* Styles */
 const styles = StyleSheet.create({
