@@ -123,6 +123,21 @@ export default class Signup extends React.Component  {
           />
           <Input
             style={styles.formInput}
+            placeholder='0555000000'
+            label='GSM'
+            onChangeText={(value => this.setState({'gsm': value}))}
+
+          />
+          <TextInputMask
+            refInput={ref => { this.setState({'gsm': ref}) }}
+            onChangeText={(formatted, extracted) => {
+              console.log(formatted) // +1 (123) 456-78-90
+              console.log(extracted) // 1234567890
+            }}
+            mask={"+1 ([000]) [000] [00] [00]"}
+          />
+          <Input
+            style={styles.formInput}
             label='ŞİFRE'
             placeholder='****'
             secureTextEntry={true}

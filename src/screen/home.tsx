@@ -34,10 +34,14 @@ const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
 
 const TopTabs = createMaterialTopTabNavigator();
 
-export const Home = (): React.ReactElement => (
-  <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>
-    <TopTabs.Screen name='Tümü' component={ProductListScreen}/>
-    <TopTabs.Screen name='davetlerim' component={ProductListScreen}/>
-    <TopTabs.Screen name='katilimlarim' component={ProductListScreen}/>
-  </TopTabs.Navigator>
-);
+export default class Home extends React.Component  {
+  render() {
+  return (
+    <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>
+        <TopTabs.Screen name='Tümü' component={ProductListScreen}/>
+        <TopTabs.Screen name='davetlerim' component={ProductListScreen}/>
+        <TopTabs.Screen name='katilimlarim' component={ProductListScreen}/>
+     </TopTabs.Navigator>
+    )
+  }
+}

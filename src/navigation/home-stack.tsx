@@ -2,7 +2,7 @@ import * as React from 'react'
 import { NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import {HomeBottomNavigation} from './app-tab.navigration'
-import {Home} from '../screen/home'
+import Home from '../screen/home'
 import {User} from '../screen/user';
 import UserDetail from '../screen/user-detail'
 import {Button, Icon} from '@ui-kitten/components';
