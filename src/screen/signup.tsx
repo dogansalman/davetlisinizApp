@@ -5,9 +5,10 @@ import {
   CheckBox,
   Divider,
   Input,
-  Text,
+  Text
 } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
+import {TextField} from '../components/textfield';
 import {
   ArrowForwardIconOutline,
   FacebookIcon,
@@ -16,14 +17,13 @@ import {
 } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
 import * as firebase from 'firebase'
+import {SpinnerLoader} from '../components/spinnerloader';
 
-// const onSignUpButtonPress = (navigation): void => {
-//   navigation && navigation.goBack();
-// };
 
 const onSignInButtonPress = (navigation): void => {
   navigation && navigation.navigate('Login');
 };
+
 
 
 export default class Signup extends React.Component  {
@@ -36,14 +36,34 @@ export default class Signup extends React.Component  {
       email: '' ,
       password: '',
       gsm: '',
-      termsAccepted: false
+      termsAccepted: false,
+      showSpinner: false
     }
   }
 
   onSignUpButtonPress = (): void => {
-    alert(this.state.email)
-  };
 
+    this.setState({showSpinner: true})
+
+    firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password)
+    .then((response) => {
+      const uid = response.user.uid
+      const data = {
+        id:uid,
+        email: this.state.email,
+        firstname: this.state.firstname,
+        lastname: this.state.lastname
+      };
+      const usersRef = firebase.firestore().collection('users')
+      usersRef.doc(uid).set(data).then(() => {
+        this.setState({showSpinner: false})
+      })
+    }).catch((error) => {
+      this.setState({showSpinner: false})
+      alert("Ups! Bir şeyler ters gitti :(")
+    }) 
+  };
+ 
   render() {
     return (
       <KeyboardView style={styles.container}>
@@ -68,6 +88,7 @@ export default class Signup extends React.Component  {
             </Button>
           </View>
         </ImageOverlay>
+        
         <View style={styles.socialAuthContainer}>
           <Text style={styles.socialAuthHintText}>
             Sosyal hesabınız ile oturum açın
@@ -107,6 +128,8 @@ export default class Signup extends React.Component  {
           Yeni Hesap Oluştur
         </Text>
         <View style={[styles.container, styles.formContainer]}>
+        
+
           <Input
             placeholder='Doğan'
             label='AD'
@@ -120,19 +143,21 @@ export default class Signup extends React.Component  {
             autoCapitalize='words'
             onChangeText={(value => this.setState({'lastname': value}))}
           />
-          <Input
-            style={styles.formInput}
-            placeholder='account@mail.com'
-            label='E-POSTA'
-            onChangeText={(value => this.setState({'email': value}))}
-          />
-          <Input
-            style={styles.formInput}
-            placeholder='0555000000'
-            label='GSM'
-            onChangeText={(value => this.setState({'gsm': value}))}
+   
+          <TextField
+          label={"E-POSTA"}
+          validate={'email'}
+          val={this.state.email}
+          style={styles.formInput}
+          onChangeText={value => this.setState({'email': value})}/>
 
-          />
+          <TextField
+          label={'GSM'}
+          validate={'gsm'}
+          placeholder='0555000000'
+          val={this.state.gsm}
+          style={styles.formInput}
+          onChangeText={value => this.setState({'gsm': value})}/>
           <Input
             style={styles.formInput}
             label='ŞİFRE'
@@ -146,7 +171,7 @@ export default class Signup extends React.Component  {
             onChange={(checked: boolean) => this.setState({'termsAccepted': checked})}>
             Bir hesap oluşturarak, Davetlimsiniz kullanım sözleşmesini ve gizlilik politikasını kabul ediyorum.
           </CheckBox>
-  
+          <SpinnerLoader visible={this.state.showSpinner} />
         </View>
         <Button
           style={styles.signUpButton}
