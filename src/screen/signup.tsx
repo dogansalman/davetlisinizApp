@@ -15,10 +15,11 @@ import {
   TwitterIcon,
 } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
+import * as firebase from 'firebase'
 
-const onSignUpButtonPress = (navigation): void => {
-  navigation && navigation.goBack();
-};
+// const onSignUpButtonPress = (navigation): void => {
+//   navigation && navigation.goBack();
+// };
 
 const onSignInButtonPress = (navigation): void => {
   navigation && navigation.navigate('Login');
@@ -38,6 +39,10 @@ export default class Signup extends React.Component  {
       termsAccepted: false
     }
   }
+
+  onSignUpButtonPress = (): void => {
+    alert(this.state.email)
+  };
 
   render() {
     return (
@@ -128,14 +133,6 @@ export default class Signup extends React.Component  {
             onChangeText={(value => this.setState({'gsm': value}))}
 
           />
-          <TextInputMask
-            refInput={ref => { this.setState({'gsm': ref}) }}
-            onChangeText={(formatted, extracted) => {
-              console.log(formatted) // +1 (123) 456-78-90
-              console.log(extracted) // 1234567890
-            }}
-            mask={"+1 ([000]) [000] [00] [00]"}
-          />
           <Input
             style={styles.formInput}
             label='ŞİFRE'
@@ -154,7 +151,7 @@ export default class Signup extends React.Component  {
         <Button
           style={styles.signUpButton}
           size='large'
-          onPress={() => onSignUpButtonPress(this.props.navigation)}>
+          onPress={() => this.onSignUpButtonPress()}>
           KAYIT
         </Button>
       </KeyboardView>
