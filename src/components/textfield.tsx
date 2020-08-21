@@ -19,11 +19,25 @@ export const TextField = (props): React.ReactElement => {
           },
         email: {
             presence: {
-                message: '^E-posta adresi zorunludur.'
+                message: '^E-posta adresi gerekli.'
             }, 
             email:  { 
                 message: '^E-posta adresi geçersiz.'
             }
+        },
+        required: {
+          presence: {
+              message: '^Boş bırakılmamalıdır.'
+          }
+        },
+        password: {
+          presence: {
+              message: '^Boş bırakılmamalıdır.'
+          },
+          length: {
+            minimum: 6,
+            tooShort: '^needs to have %{count} words or more'
+          }
         }
     }
     const [err_msg, setErrMsg] = useState('');
@@ -38,16 +52,27 @@ export const TextField = (props): React.ReactElement => {
             const r = validate({gsm: value}, validation_rules) || []
             setErrMsg(r.gsm)
         }
+        if(props.validate == "required") {
+          const r = validate({required: value}, validation_rules) || []
+          setErrMsg(r.required)
+        }
+        if(props.validate == "password") {
+          const r = validate({password: value}, validation_rules) || []
+          setErrMsg(r.password)
+        }
     };
 
     return (
         <View>
         <Input
+        autoCapitalize={props.autoCapitalize}
         style={props.formInput}
+        keyboardType={props.keyboardType}
         label={props.label}
         onChangeText={props.onChangeText}
         onBlur={() => run_validate(props.val)}
         placeholder={props.placeholder}
+        secureTextEntry={props.secureTextEntry}
         />
         {!!err_msg && <Text style={{color:'red'}}>{err_msg}</Text>}
       </View>

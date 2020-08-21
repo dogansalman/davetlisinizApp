@@ -20,7 +20,6 @@ export const SpinnerLoader = (props) => {
 
 const styles = StyleSheet.create({
   container: {
-    minHeight: 200,
     flex:1,
     alignContent: 'center'
   },

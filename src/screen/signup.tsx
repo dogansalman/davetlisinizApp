@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, Alert} from 'react-native';
 import {
   Button,
   CheckBox,
@@ -18,6 +18,8 @@ import {
 import {KeyboardView} from '../components/keyboard-view';
 import * as firebase from 'firebase'
 import {SpinnerLoader} from '../components/spinnerloader';
+import {Validation} from '../components/validation';
+
 
 
 const onSignInButtonPress = (navigation): void => {
@@ -28,14 +30,16 @@ const onSignInButtonPress = (navigation): void => {
 
 export default class Signup extends React.Component  {
 
+
   constructor(props) {
     super(props);
     this.state = {
-      firstname: '',
-      lastname: '',
-      email: '' ,
-      password: '',
-      gsm: '',
+      firstname: null,
+      lastname: null,
+      email: null ,
+      password: null,
+      password_reply: null,
+      gsm: null,
       termsAccepted: false,
       showSpinner: false
     }
@@ -43,25 +47,55 @@ export default class Signup extends React.Component  {
 
   onSignUpButtonPress = (): void => {
 
-    this.setState({showSpinner: true})
 
-    firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password)
-    .then((response) => {
-      const uid = response.user.uid
-      const data = {
-        id:uid,
-        email: this.state.email,
-        firstname: this.state.firstname,
-        lastname: this.state.lastname
-      };
-      const usersRef = firebase.firestore().collection('users')
-      usersRef.doc(uid).set(data).then(() => {
+    /* Validation */
+    if(this.state.password != this.state.password_reply) {
+      alert("asdad")
+      Alert.alert("", "Şifre tekrarı hatalı.", [{text:'Tamam'}]);
+    }
+    Validation([
+      {required: this.state.firstname},
+      {required: this.state.lastname},
+      {email: this.state.email},
+      {password: this.state.password},
+      {password: this.state.password_reply},
+      {gsm: this.state.gsm}
+    ])
+    .then(r => {
+      // Show Spinner
+      this.setState({showSpinner: true})
+
+      firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password)
+      .then((response) => {
+        const uid = response.user.uid
+        const data = {
+          id:uid,
+          email: this.state.email,
+          firstname: this.state.firstname,
+          lastname: this.state.lastname
+        };
+        const usersRef = firebase.firestore().collection('users')
+        usersRef.doc(uid).set(data).then(() => {
+          this.setState({showSpinner: false})
+        })
+      }).catch((error) => {
         this.setState({showSpinner: false})
-      })
-    }).catch((error) => {
-      this.setState({showSpinner: false})
-      alert("Ups! Bir şeyler ters gitti :(")
-    }) 
+        alert("Ups! Bir şeyler ters gitti :(")
+      }) 
+    })
+    .catch(err => {
+      alert(err);
+    })
+
+
+
+ 
+
+    
+
+    
+
+  
   };
  
   render() {
@@ -128,26 +162,30 @@ export default class Signup extends React.Component  {
           Yeni Hesap Oluştur
         </Text>
         <View style={[styles.container, styles.formContainer]}>
-        
-
-          <Input
-            placeholder='Doğan'
-            label='AD'
-            autoCapitalize='words'
-            onChangeText={(value => this.setState({'firstname': value}))}
-          />
-          <Input
-            style={styles.formInput}
-            placeholder='Salman'
-            label='SOYAD'
-            autoCapitalize='words'
-            onChangeText={(value => this.setState({'lastname': value}))}
-          />
+          <TextField
+          label={"AD"}
+          validate={'required'}
+          val={this.state.firstname}
+          placeholder={'Adınız'}
+          autoCapitalize={'words'}
+          style={styles.formInput}
+          onChangeText={value => this.setState({'firstname': value})}/>
+    
+          <TextField
+          label={"SOYAD"}
+          validate={'required'}
+          val={this.state.lastname}
+          placeholder={'Soyadınız'}
+          autoCapitalize={'words'}
+          style={styles.formInput}
+          onChangeText={value => this.setState({'lastname': value})}/>
    
           <TextField
           label={"E-POSTA"}
           validate={'email'}
+          placeholder={'E-posta adresiniz'}
           val={this.state.email}
+          keyboardType={'email-address'}
           style={styles.formInput}
           onChangeText={value => this.setState({'email': value})}/>
 
@@ -156,24 +194,38 @@ export default class Signup extends React.Component  {
           validate={'gsm'}
           placeholder='0555000000'
           val={this.state.gsm}
+          keyboardType={'numeric'}
           style={styles.formInput}
           onChangeText={value => this.setState({'gsm': value})}/>
-          <Input
-            style={styles.formInput}
-            label='ŞİFRE'
-            placeholder='****'
-            secureTextEntry={true}
-            onChangeText={(value => this.setState({'password': value}))}
-          />
+
+          <TextField
+          label={'ŞİFRE'}
+          secureTextEntry={true}
+          validate={'password'}
+          placeholder='*****'
+          val={this.state.password}
+          style={styles.formInput}
+          onChangeText={value => this.setState({'password': value})}/>
+
+          <TextField
+          label={'ŞİFRE (TEKRAR)'}
+          secureTextEntry={true}
+          validate={'password'}
+          placeholder='*****'
+          val={this.state.password_reply}
+          style={styles.formInput}
+          onChangeText={value => this.setState({'password_reply': value})}/>
+     
           <CheckBox
             style={styles.termsCheckBox}
-            checked={false}
+            checked={this.state.termsAccepted}
             onChange={(checked: boolean) => this.setState({'termsAccepted': checked})}>
             Bir hesap oluşturarak, Davetlimsiniz kullanım sözleşmesini ve gizlilik politikasını kabul ediyorum.
           </CheckBox>
           <SpinnerLoader visible={this.state.showSpinner} />
         </View>
         <Button
+          disabled={!this.state.termsAccepted}
           style={styles.signUpButton}
           size='large'
           onPress={() => this.onSignUpButtonPress()}>
@@ -233,7 +285,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
   },
   socialAuthIcon: {
-    tintColor: 'text-basic-color',
+    tintColor: '#ffffff',
   },
   orContainer: {
     flexDirection: 'row',
@@ -260,7 +312,7 @@ const styles = StyleSheet.create({
   termsCheckBoxText: {
     fontSize: 11,
     lineHeight: 14,
-    color: 'text-hint-color',
+    color: '#666',
   },
 })
 
