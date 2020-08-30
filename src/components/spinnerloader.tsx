@@ -3,19 +3,24 @@ import { StyleSheet, View } from 'react-native';
 import { Spinner, Card, Modal, Text } from '@ui-kitten/components';
 
 export const SpinnerLoader = (props) => {
-    
-  return (
-    <View style={styles.container}>
-      <Modal
-        visible={props.visible}
-        backdropStyle={styles.backdrop}
-        >
-        <Card disabled={true}>
-            <Spinner size='large' style={styles.spinner}></Spinner>
-        </Card>
-      </Modal>
-    </View>
-  );
+  
+  if(props.visible) {
+    return (
+      <View style={styles.container}>
+        <Modal
+          visible={props.visible}
+          backdropStyle={styles.backdrop}
+          >
+          <Card disabled={true}>
+              <Spinner size='large' style={styles.spinner}></Spinner>
+          </Card>
+        </Modal>
+      </View>
+    );
+  } else {
+    return null;
+  }
+
 };
 
 const styles = StyleSheet.create({

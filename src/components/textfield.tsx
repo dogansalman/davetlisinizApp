@@ -65,6 +65,7 @@ export const TextField = (props): React.ReactElement => {
     return (
         <View>
         <Input
+        editable={props.editable}
         autoCapitalize={props.autoCapitalize}
         style={props.formInput}
         keyboardType={props.keyboardType}
@@ -72,10 +73,11 @@ export const TextField = (props): React.ReactElement => {
         onChangeText={props.onChangeText}
         onBlur={() => run_validate(props.val)}
         placeholder={props.placeholder}
+        value={props.value}
         secureTextEntry={props.secureTextEntry}
+        disabled={props.disabled}
         />
         {!!err_msg && <Text style={{color:'red'}}>{err_msg}</Text>}
       </View>
     )
 }
-

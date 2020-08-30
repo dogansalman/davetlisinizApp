@@ -1,15 +1,16 @@
 import React from 'react';
-import { ScrollView, View, StyleSheet } from 'react-native';
-import { Button, Layout,  Text, Input, Divider } from '@ui-kitten/components';
+import { ScrollView, View, StyleSheet, Alert } from 'react-native';
+import { Button, Layout,  Text, Input, Divider, ButtonGroup } from '@ui-kitten/components';
 import { ProfileSetting } from '../components/profile-setting.component';
 import { ProfileAvatar } from '../components/profile-avatar.component';
 import { CameraIcon } from '../components/icons';
-import { Profile } from '../model/user-detail';
 import * as firebase from 'firebase';
 import {KeyboardView} from '../components/keyboard-view';
+import {SpinnerLoader} from '../components/spinnerloader';
+import {TextField} from '../components/textfield';
+import {Validation} from '../components/validation';
+import {EmailIcon, EditIcon} from '../components/icons';
 
-const profile: Profile = Profile.jenniferGreen();
- 
   /* Update Profile */
   const onDoneButtonPress = (navigation): void => {
     navigation && navigation.goBack();
@@ -22,6 +23,11 @@ const profile: Profile = Profile.jenniferGreen();
       alert("Bir sorun oldu. Oturum kapatılamadı.")
       console.log(error)
     })
+  }
+
+  /* Change Phone */
+  const onChangePhoneButtonPress = (props): void => {
+    props.navigate('ChangePhone') 
   }
 
   const renderPhotoButton = (): React.ReactElement => (
@@ -38,9 +44,17 @@ const profile: Profile = Profile.jenniferGreen();
   constructor(props) {
     super(props);
     this.state = {
-      firstName : null,
-      lastName: null
+      'user' : '',
+      'showSpinner': false
     };
+  }
+
+  // Get user detail
+  componentDidMount() {
+    firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
+    .then(snapshot => {
+      this.setState({"user": snapshot.data()})
+    })
   }
 
   render() {
@@ -54,52 +68,76 @@ const profile: Profile = Profile.jenniferGreen();
           level='1'>
           <ProfileAvatar
             style={styles.photo}
-            source={profile.photo}
+            source={this.state.user.photo}
             editButton={renderPhotoButton}
           />
           <View style={styles.nameSection}>
             <ProfileSetting
               style={styles.setting}
-              value={profile.firstName}
+              value={this.state.user.firstname}
             />
             <ProfileSetting
               style={styles.setting}
-              value={profile.lastName}
+              value={this.state.user.lastname}
             />
           </View>
         </Layout>
-        <Text
-          style={styles.description}
-          appearance='hint'>
-          {profile.description}
-        </Text>
         <View style={[styles.container, styles.formContainer]}>
-  
-        <Input
-            placeholder={profile.firstName}
-            label='AD'
-            autoCapitalize='words'
-            value={profile.firstName}
-            onChangeText={(value) => this.setState({'firstname': value})}
-          />
-  
-          <Input
-            placeholder={profile.lastName}
-            label='Soyad'
-            autoCapitalize='words'
-            value={profile.lastName}
-            onChangeText={(value) => this.setState({'firstname': value})}
-          />
-  
-            <Input
-            placeholder={profile.email}
-            label='E-Posta'
-            autoCapitalize='words'
-            value={profile.email}
-            onChangeText={(value) => this.setState({'firstname': value})}
-          />
+
+        <TextField
+          label={"AD"}
+          validate={'required'}
+          val={this.state.user.firstname}
+          value={this.state.user.firstname}
+          placeholder={'Adınız'}
+          autoCapitalize={'words'}
+          onChangeText={value => this.setState({'firstname': value})}/>
+
+          <TextField
+          label={"SOYAD"}
+          validate={'required'}
+          val={this.state.user.lastname}
+          value={this.state.user.lastname}
+          placeholder={'Soyadınız'}
+          autoCapitalize={'words'}
+          onChangeText={value => this.setState({'lastname': value})}/>
+
+          <View  style={styles.containerInputButton}>
+            <View style={{'flex': 0.8}}>
+                <TextField
+                label={'GSM'}
+                validate={'gsm'}
+                placeholder='0555000000'
+                val={this.state.user.phone}
+                value={this.state.user.phone}
+                keyboardType={'numeric'}
+                disabled={true}
+                onChangeText={value => this.setState({'gsm': value})}/>
+            </View>
+            <View  style={{flex:0.2}}>
+              <Button size="medium" appearance='ghost' status='basic' style={{marginTop:20, height:43}}  accessoryLeft={EditIcon}  onPress={() => onChangePhoneButtonPress(this.props.navigation)}></Button>
+            </View>
+          </View>
+
+          <View  style={styles.containerInputButton}>
+            <View style={{'flex': 0.8}}>
+                <TextField
+                label={'E-Posta'}
+                validate={'email'}
+                placeholder='0555000000'
+                val={this.state.user.email}
+                value={this.state.user.email}
+                keyboardType={'email-address'}
+                disabled={true}
+                onChangeText={value => this.setState({'email': value})}/>
+            </View>
+            <View  style={{flex:0.2}}>
+              <Button size="medium" appearance='ghost' status='basic' style={{marginTop:20, height:43}}  accessoryLeft={EditIcon} onPress={() => Alert.alert("EMAIL DEGİSTİRME EKRANI")}></Button>
+            </View>
+          </View>
+
         <Divider></Divider>
-      <Button
+        <Button
           style={styles.doneButton}
           onPress={onDoneButtonPress}>
           TAMAM
@@ -110,14 +148,19 @@ const profile: Profile = Profile.jenniferGreen();
           OTURUMU KAPAT
         </Button>
         </View>
+        <SpinnerLoader visible={this.state.showSpinner} />
       </ScrollView>
       </KeyboardView>
     );
   }
 };
 
+
 /* Styles */
 const styles = StyleSheet.create({
+  containerInputButton: {
+    flexDirection: 'row',
+  },
   container: {
     flex: 1,
     backgroundColor: '#ffffff',
@@ -143,6 +186,13 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: 16,
   },
+  emailButton: {
+    textAlign:'left',
+    alignContent: 'flex-start',
+    flex:1,
+    paddingLeft:0,
+    margin:0
+  },
   nameSection: {
     flex: 1,
     marginHorizontal: 8,
@@ -152,7 +202,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
   },
   doneButton: {
-    marginHorizontal: 24,
     marginTop: 24,
   },
   setting: {

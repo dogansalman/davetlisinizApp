@@ -50,7 +50,6 @@ export default class Signup extends React.Component  {
 
     /* Validation */
     if(this.state.password != this.state.password_reply) {
-      alert("asdad")
       Alert.alert("", "Şifre tekrarı hatalı.", [{text:'Tamam'}]);
     }
     Validation([
@@ -68,14 +67,19 @@ export default class Signup extends React.Component  {
       firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password)
       .then((response) => {
         const uid = response.user.uid
-        const data = {
+        const userDetail = {
           id:uid,
           email: this.state.email,
           firstname: this.state.firstname,
-          lastname: this.state.lastname
+          lastname: this.state.lastname,
+          phone: this.state.gsm,
+          created_at: Date.now(),
+          last_login: Date.now(),
+          photo: null
         };
+
         const usersRef = firebase.firestore().collection('users')
-        usersRef.doc(uid).set(data).then(() => {
+        usersRef.doc(uid).set(userDetail).then(() => {
           this.setState({showSpinner: false})
         })
       }).catch((error) => {
@@ -84,18 +88,8 @@ export default class Signup extends React.Component  {
       }) 
     })
     .catch(err => {
-      alert(err);
-    })
-
-
-
- 
-
-    
-
-    
-
-  
+      Alert.alert("", err, [{text: "Tamam"}]);
+    })  
   };
  
   render() {
@@ -168,7 +162,7 @@ export default class Signup extends React.Component  {
           val={this.state.firstname}
           placeholder={'Adınız'}
           autoCapitalize={'words'}
-          style={styles.formInput}
+          style={{'backgroundColor': 'color-danger-background'}}
           onChangeText={value => this.setState({'firstname': value})}/>
     
           <TextField
@@ -305,6 +299,7 @@ const styles = StyleSheet.create({
   },
   formInput: {
     marginTop: 16,
+    backgroundColor:'#a83432',
   },
   termsCheckBox: {
     marginTop: 20,

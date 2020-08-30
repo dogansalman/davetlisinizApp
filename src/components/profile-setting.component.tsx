@@ -26,7 +26,7 @@ export const ProfileSetting = (props: ProfileSettingProps): React.ReactElement =
         {...layoutProps}
         style={[styles.container, style]}>
         {hint && renderHintElement()}
-        <Text category='s1'>
+        <Text style={styles.textDec} category='s1'>
           {value}
         </Text>
       </Layout>
@@ -41,4 +41,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  textDec: {
+    textTransform: 'capitalize'
+  }
 });

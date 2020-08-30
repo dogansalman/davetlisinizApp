@@ -5,6 +5,7 @@ import {HomeBottomNavigation} from './app-tab.navigration'
 import Home from '../screen/home'
 import {User} from '../screen/user';
 import UserDetail from '../screen/user-detail'
+import ChangePhone from '../screen/change-phone';
 import {Button, Icon} from '@ui-kitten/components';
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {MenuIcon, LeftBackButton, LogoIcon} from '../components/icons';
@@ -84,6 +85,27 @@ const EventOrganizationStackScreen = ({navigation}) => (
   </EventOrganizationDetailStack.Navigator>
 )
 
+
+
+/* Change Password Screen Stack Options */
+const ChangePhoneStack = createStackNavigator();
+
+const ChangePhoneStackScreen = ({navigation}) => (
+  <ChangePhoneStack.Navigator screenOptions={{
+    headerShown: true,
+    headerTitle: null,
+    headerTransparent: false,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+    ),
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <ChangePhoneStack.Screen name='ChangePhone' component={ChangePhone}></ChangePhoneStack.Screen>
+  </ChangePhoneStack.Navigator>
+)
+
 export const HomeNavigateStacks = (): React.ReactElement => (
   <NavigationContainer>
     <BottomTab.Navigator
@@ -92,6 +114,7 @@ export const HomeNavigateStacks = (): React.ReactElement => (
       <BottomTab.Screen name='EventOrganizationDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='UserDetail' component={UserDetailStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
     </BottomTab.Navigator>
   </NavigationContainer>
   );

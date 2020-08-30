@@ -19,12 +19,9 @@ export default class AuthNavigator extends React.Component {
     // Auth states
     firebase.auth().onAuthStateChanged(currentUser => {
       if(currentUser) {
-        this.setState({user: currentUser})
-        console.log(currentUser, "giris yapildi")
-     
+        this.setState({user: currentUser})     
       } else {
         this.setState({user: null})
-        console.log("cikis yapildi");
         this.forceUpdate();
       }
     })

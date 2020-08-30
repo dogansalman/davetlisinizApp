@@ -39,9 +39,6 @@ export const User = ({ navigation }): React.ReactElement => {
 
   const styles = useStyleSheet(themedStyle);
 
-  const onFollowButtonPress = (): void => {
-    navigation && navigation.goBack();
-  };
 
   const onUserDetailButtonPress = (): void => {
     navigation && navigation.navigate('UserDetail');
@@ -83,8 +80,7 @@ export const User = ({ navigation }): React.ReactElement => {
         <View style={styles.profileButtonsContainer}>
           <Button
             style={styles.profileButton}
-            accessoryLeft={PlusOutLineIcon}
-            onPress={onFollowButtonPress}>
+            accessoryLeft={PlusOutLineIcon}>
             DAVET OLUŞTUR
           </Button>
           <Button

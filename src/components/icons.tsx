@@ -32,9 +32,21 @@ export const LeftBackButton = (style: ImageStyle): IconElement => (
 export const CornerLeftIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='corner-up-left-outline'></Icon>
 )
+
+export const PhoneIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='smartphone-outline'></Icon>
+)
+
+
+
 export const RegisterIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='person-add-outline'></Icon>
 )
+
+export const EditIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='edit-2-outline'></Icon>
+)
+
 export const EmailIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='email-outline'></Icon>
 )

@@ -1,22 +1,11 @@
 import React from 'react';
-import {StyleSheet, View, Image } from 'react-native';
+import {StyleSheet, View, Image, Alert } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
 import {ImageOverlay} from '../components/image-overlay.component';
 import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
 import * as firebase from 'firebase';
-
-const onSignInButtonPress = (): void => {
-  firebase.auth().signInAnonymously()
-  .then(() => {
-    console.log("auth in anonymously");
-  }).catch(error => {
-    if (error.code === 'auth/operation-not-allowed') {
-      console.log('Enable anonymous in your firebase console.');
-    }
-    console.log(error);
-  })
-};
+import {SpinnerLoader} from '../components/spinnerloader';
 
 const onSignUpButtonPress = (props): void => {
   props.navigate('Signup')
@@ -28,12 +17,41 @@ export default class Login extends React.Component {
     super(props)
     this.state = {
       'email': '',
-      'password': ''
+      'password': '',
+      'showSpinner': false
     }
- 
-
-    console.log(props)
   }
+  
+  onSignInButtonPress = (): void => {
+    this.setState({"showSpinner": true})
+    firebase.auth().
+    signInWithEmailAndPassword(this.state.email, this.state.password)
+    .then(u => {
+      this.setState({"showSpiner": false})
+    }).catch(err => {
+      this.setState({"showSpiner": false})
+      switch(err.code) {
+        case 'auth/network-request-failed':
+          Alert.alert("", "İsteğiniz zaman aşımına uğradı.", [{text:'Tamam'}]);
+          break;
+        case 'auth/too-many-requests':
+          Alert.alert("", "Çok fazla giriş isteği gerçekleşti.", [{text:'Tamam'}]);
+          break;
+        case 'auth/invalid-email':
+          Alert.alert("", "Geçersiz e-posta adresi.", [{text:'Tamam'}]);
+          break;
+        case 'auth/wrong-password':
+          Alert.alert("", "E-posta veya şifre bilgisi geçersiz", [{text:'Tamam'}]);
+          break;
+        case 'auth/user-not-found':
+          Alert.alert("", "E-posta veya şifre bilgisi geçersiz", [{text:'Tamam'}]);
+          break;
+        default:
+          Alert.alert("", err.message, [{text:'Tamam'}]);
+      }
+    }).finally(() =>  this.setState({"showSpinner": false}))
+};
+
   render() {
     return (
       <KeyboardView>
@@ -41,7 +59,6 @@ export default class Login extends React.Component {
           style={styles.container}
           source={require('../assets/images/image-background.png')}>
           <View style={styles.signInContainer}>
-  
             <Text
               style={styles.signInLabel}
               status='control'
@@ -77,13 +94,14 @@ export default class Login extends React.Component {
               placeholder='****'
               label='ŞİFRE'
               status='control'
-              onChangeText={(value => this.setState({'email': value}))}
+              onChangeText={(value => this.setState({'password': value}))}
             />
           </View>
+
           <Button
             status='control'
             size='large'
-            onPress={onSignInButtonPress}>
+            onPress={() => this.onSignInButtonPress()}>
             OTURUM AÇ
           </Button>
           <View style={styles.socialAuthContainer}>
@@ -113,9 +131,11 @@ export default class Login extends React.Component {
               />
             </View>
           </View>
-  
+          <SpinnerLoader  visible={this.state.showSpinner} />
         </ImageOverlay>
+       
   </KeyboardView>
+   
     );
   } 
 };
