@@ -9,6 +9,9 @@ export const HomeBottomNavigation = (props): React.ReactElement => {
     props.navigation.navigate(props.state.routeNames[index]);
   };
 
+  /* TabBar show only on */
+  if(props.state.index > 2) return null
+
   return (
       <View>
           <Divider/>

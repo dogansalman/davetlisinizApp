@@ -1,8 +1,6 @@
 import React from 'react';
 import { ScrollView, View, StyleSheet, Alert } from 'react-native';
 import { Button, Layout,  Divider, Text, Icon } from '@ui-kitten/components';
-import { ProfileSetting } from '../components/profile-setting.component';
-import { ProfileAvatar } from '../components/profile-avatar.component';
 import * as firebase from 'firebase';
 import {KeyboardView} from '../components/keyboard-view';
 import {SpinnerLoader} from '../components/spinnerloader';
@@ -10,16 +8,9 @@ import {TextField} from '../components/textfield';
 import {Validation} from '../components/validation';
 
 
-
-
 const onChangePhoneButtonPress = (): void => {
   Validation([
-    {required: this.state.firstname},
-    {required: this.state.lastname},
-    {email: this.state.email},
-    {password: this.state.password},
-    {password: this.state.password_reply},
-    {gsm: this.state.gsm}
+    {phone: this.state.phone}
   ])
   .then(r => {
   }).catch(err => {
@@ -50,12 +41,9 @@ export default class ChangePhone extends React.Component {
             <Layout
               style={styles.layoutSection}
               level='1'>
-              <View style={styles.description}>
-                
-              
-              <Text category="h5">Unutmayın !</Text>
-              <Text category="s1">GSM numaranızı değiştirdiğinizde gönderilen onay kodu ile gsm numarasının size ait olduğunu onaylamanız gerekmektedir. </Text>
-              
+              <View style={styles.description}>              
+                <Text category="h5">Unutmayın !</Text>
+                <Text category="s1">GSM numaranızı değiştirdiğinizde gönderilen onay kodu ile gsm numarasının size ait olduğunu onaylamanız gerekmektedir. </Text>
               </View>
             </Layout>
             <Divider style={{marginTop:40}}></Divider>
@@ -69,17 +57,17 @@ export default class ChangePhone extends React.Component {
               placeholder={'GSM No'}
               autoCapitalize={'words'}
               keyboardType={'numeric'}
-              onChangeText={value => this.setState({'phone': value})}/>
-    
-            <Divider></Divider>
-            <Button
-              style={styles.doneButton}
-              onPress={onChangePhoneButtonPress}>
-              TAMAM
-            </Button>
+              onChangeText={value => this.setState({'phone': value})}/>     
             </View>
             <SpinnerLoader visible={this.state.showSpinner} />
           </ScrollView>
+          <View style={styles.footerContainer}>
+            <Button
+                style={styles.doneButton}
+                onPress={onChangePhoneButtonPress}>
+                TAMAM
+            </Button>
+          </View>
           </KeyboardView>
         );
       }
@@ -113,5 +101,9 @@ export default class ChangePhone extends React.Component {
       },
       doneButton: {
         marginTop: 24,
+      },
+      footerContainer: {
+        padding:16,
+        backgroundColor:'white'
       }
     })

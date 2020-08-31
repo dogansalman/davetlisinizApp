@@ -11,10 +11,7 @@ import {TextField} from '../components/textfield';
 import {Validation} from '../components/validation';
 import {EmailIcon, EditIcon} from '../components/icons';
 
-  /* Update Profile */
-  const onDoneButtonPress = (navigation): void => {
-    navigation && navigation.goBack();
-  };
+
 
   /* Logout */
   const onLogoutButtonPress = (): void => {
@@ -25,11 +22,14 @@ import {EmailIcon, EditIcon} from '../components/icons';
     })
   }
 
-  /* Change Phone */
+  /* Change Phone Button Press */
   const onChangePhoneButtonPress = (props): void => {
     props.navigate('ChangePhone') 
   }
-
+  /* Change Email Button Press*/
+  const onChangeEmailButtonPress = (props): void => {
+    props.navigate('ChangeEmail')
+  }
   const renderPhotoButton = (): React.ReactElement => (
     <Button
       style={styles.photoButton}
@@ -48,6 +48,27 @@ import {EmailIcon, EditIcon} from '../components/icons';
       'showSpinner': false
     };
   }
+
+    /* Update Profile */
+   onDoneButtonPress = (): void => {
+
+      const firstName = this.state.user.firstname;
+      const lastName = this.state.user.lastname;
+           
+      this.setState({showSpinner: true});
+      firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
+      .update({
+        firstname: firstName,
+        lastname: lastName
+      }).then(r => {
+        console.log(r);
+      }).finally(() => {
+        this.setState({showSpinner: false})
+      }).catch(err => {
+        Alert.alert("Bir sorun oldu. Tekrar deneyin.")
+        this.setState({showSpinner: false})
+      })
+    };
 
   // Get user detail
   componentDidMount() {
@@ -73,11 +94,11 @@ import {EmailIcon, EditIcon} from '../components/icons';
           />
           <View style={styles.nameSection}>
             <ProfileSetting
-              style={styles.setting}
+              style={styles.padding}
               value={this.state.user.firstname}
             />
             <ProfileSetting
-              style={styles.setting}
+              style={styles.padding}
               value={this.state.user.lastname}
             />
           </View>
@@ -101,7 +122,6 @@ import {EmailIcon, EditIcon} from '../components/icons';
           placeholder={'Soyadınız'}
           autoCapitalize={'words'}
           onChangeText={value => this.setState({'lastname': value})}/>
-
           <View  style={styles.containerInputButton}>
             <View style={{'flex': 0.8}}>
                 <TextField
@@ -118,7 +138,6 @@ import {EmailIcon, EditIcon} from '../components/icons';
               <Button size="medium" appearance='ghost' status='basic' style={{marginTop:20, height:43}}  accessoryLeft={EditIcon}  onPress={() => onChangePhoneButtonPress(this.props.navigation)}></Button>
             </View>
           </View>
-
           <View  style={styles.containerInputButton}>
             <View style={{'flex': 0.8}}>
                 <TextField
@@ -132,14 +151,18 @@ import {EmailIcon, EditIcon} from '../components/icons';
                 onChangeText={value => this.setState({'email': value})}/>
             </View>
             <View  style={{flex:0.2}}>
-              <Button size="medium" appearance='ghost' status='basic' style={{marginTop:20, height:43}}  accessoryLeft={EditIcon} onPress={() => Alert.alert("EMAIL DEGİSTİRME EKRANI")}></Button>
+              <Button size="medium" appearance='ghost' status='basic' style={{marginTop:20, height:43}}  accessoryLeft={EditIcon} onPress={() => onChangeEmailButtonPress(this.props.navigation)}></Button>
             </View>
           </View>
+          <Divider></Divider>
+        </View>
+        <SpinnerLoader visible={this.state.showSpinner} />
+      </ScrollView>
 
-        <Divider></Divider>
+      <View style={styles.padding}>
         <Button
           style={styles.doneButton}
-          onPress={onDoneButtonPress}>
+          onPress={this.onDoneButtonPress}>
           TAMAM
         </Button>
         <Button
@@ -148,8 +171,6 @@ import {EmailIcon, EditIcon} from '../components/icons';
           OTURUMU KAPAT
         </Button>
         </View>
-        <SpinnerLoader visible={this.state.showSpinner} />
-      </ScrollView>
       </KeyboardView>
     );
   }
@@ -186,29 +207,15 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: 16,
   },
-  emailButton: {
-    textAlign:'left',
-    alignContent: 'flex-start',
-    flex:1,
-    paddingLeft:0,
-    margin:0
-  },
   nameSection: {
     flex: 1,
     marginHorizontal: 8,
   },
-  description: {
-    padding: 24,
-    backgroundColor: '#ffffff',
-  },
   doneButton: {
     marginTop: 24,
   },
-  setting: {
+  padding: {
     padding: 16,
   },
-  emailSetting: {
-    marginTop: 24,
-  }
 })
 

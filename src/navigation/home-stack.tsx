@@ -6,14 +6,21 @@ import Home from '../screen/home'
 import {User} from '../screen/user';
 import UserDetail from '../screen/user-detail'
 import ChangePhone from '../screen/change-phone';
+import ChangeEmail from '../screen/change-email';
 import {Button, Icon} from '@ui-kitten/components';
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {MenuIcon, LeftBackButton, LogoIcon} from '../components/icons';
 import {EventOrganizationDetail} from '../screen/event-organization';
 import ActionBarImage from '../components/actionbar-image';
-const BottomTab = createBottomTabNavigator();
+import { TabBar } from 'react-native-tab-view'
 
-/* Home Screen Stack Options */
+
+const BottomTab = createBottomTabNavigator(
+
+);
+
+
+/* Home Screen Stack */
 const HomeStack = createStackNavigator();
 const HomeStackScreen = ({navigation}) => (
   <HomeStack.Navigator screenOptions={{
@@ -31,7 +38,7 @@ const HomeStackScreen = ({navigation}) => (
 )
 
 
-/* User Detail Screen Stack Options */
+/* User Detail Screen Stack */
 const UserDetailStack = createStackNavigator();
 const UserDetailStackScreen = ({navigation}) => (
   <UserDetailStack.Navigator screenOptions={{
@@ -49,7 +56,7 @@ const UserDetailStackScreen = ({navigation}) => (
 )
 
 
-/* Profile Screen Stack Options */
+/* Profile Screen Stack */
 const UserStack = createStackNavigator();
 const UserStackScreen = ({navigation}) => (
   <UserStack.Navigator screenOptions={{
@@ -60,14 +67,14 @@ const UserStackScreen = ({navigation}) => (
     headerPressColorAndroid: '#666',
     headerLeft: () => (
       <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={MenuIcon} onPress={() => navigation.toggleDrawer()}></Button>
-    ),
+    )
   }}>
   <UserStack.Screen name='User' component={User}></UserStack.Screen>
   </UserStack.Navigator>
 )
 
 
-/* Event Detail Screen Stack Options */
+/* Event Detail Screen Stack */
 const EventOrganizationDetailStack = createStackNavigator();
 const EventOrganizationStackScreen = ({navigation}) => (
   <EventOrganizationDetailStack.Navigator screenOptions={{
@@ -87,7 +94,8 @@ const EventOrganizationStackScreen = ({navigation}) => (
 
 
 
-/* Change Password Screen Stack Options */
+
+/* Change Password Screen Stack */
 const ChangePhoneStack = createStackNavigator();
 
 const ChangePhoneStackScreen = ({navigation}) => (
@@ -100,21 +108,47 @@ const ChangePhoneStackScreen = ({navigation}) => (
     headerLeft: () => (
       <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
     ),
+    
     headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
-    <ChangePhoneStack.Screen name='ChangePhone' component={ChangePhone}></ChangePhoneStack.Screen>
+    <ChangePhoneStack.Screen name='ChangePhone' options={(navigation) => ({
+      tabBarVisible: false
+    })} component={ChangePhone}></ChangePhoneStack.Screen>
   </ChangePhoneStack.Navigator>
 )
 
+
+/* Change Email Screen Stack */
+const ChangeEmailStack = createStackNavigator();
+const changeEmailStackScreen = ({navigation}) => (
+  <ChangeEmailStack.Navigator screenOptions={{
+    headerShown: true,
+    headerTitle: null,
+    headerTransparent: false,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    animationEnabled: true,
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>      
+    ),
+    headerBackImage: () => <Icon name='arrow-forward-outline'></Icon>
+  }}>
+    <ChangeEmailStack.Screen name='ChangeEmail' component={ChangeEmail}></ChangeEmailStack.Screen>
+  </ChangeEmailStack.Navigator>
+)
+
 export const HomeNavigateStacks = (): React.ReactElement => (
+
+  
   <NavigationContainer>
     <BottomTab.Navigator
     tabBar={props => <HomeBottomNavigation {...props} />}>
-      <BottomTab.Screen name='Home' component={HomeStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name='Home'  component={HomeStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='EventOrganizationDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='UserDetail' component={UserDetailStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name='ChangePhone'  component={ChangePhoneStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen  name='ChangeEmail' component={changeEmailStackScreen}></BottomTab.Screen>
     </BottomTab.Navigator>
   </NavigationContainer>
   );
