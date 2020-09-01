@@ -39,7 +39,6 @@ export const App = (): React.ReactElement => {
       </AppearanceProvider>
     </React.Fragment>
   );
-  console.disableYellowBox = true;
 };
 const Splash = ({ loading }): React.ReactElement => (
   <SplashImage

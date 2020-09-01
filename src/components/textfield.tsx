@@ -66,13 +66,13 @@ export const TextField = (props): React.ReactElement => {
         <View>
         <Input
         editable={props.editable}
+        placeholder={props.placeholder}
         autoCapitalize={props.autoCapitalize}
         style={props.formInput}
         keyboardType={props.keyboardType}
         label={props.label}
         onChangeText={props.onChangeText}
         onBlur={() => run_validate(props.val)}
-        placeholder={props.placeholder}
         value={props.value}
         secureTextEntry={props.secureTextEntry}
         disabled={props.disabled}

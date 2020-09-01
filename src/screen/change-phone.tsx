@@ -20,10 +20,12 @@ const onChangePhoneButtonPress = (): void => {
 export default class ChangePhone extends React.Component {
 
     componentDidMount() {
+      this.setState({'showSpinner': true})
       firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
       .then(snapshot => {
-        this.setState({'phone': snapshot.get(new firebase.firestore.FieldPath('phone'))})
-      })
+        this.setState({'phone': snapshot.get(new firebase.firestore.FieldPath('phone'))});
+        this.setState({'showSpinner': false})
+      }).catch(err => this.setState({'showSpinner': false}))
     }
     constructor(props) {
         super(props)
@@ -53,11 +55,11 @@ export default class ChangePhone extends React.Component {
               label={"GSM"}
               validate={'gsm'}
               val={this.state.phone}
-              value={this.state.phone}
-              placeholder={'GSM No'}
+              onChangeText={value => this.setState({'phone': value})}
+              placeholder={this.state.phone}
               autoCapitalize={'words'}
-              keyboardType={'numeric'}
-              onChangeText={value => this.setState({'phone': value})}/>     
+              value={this.state.phone}
+              keyboardType={'numeric'}/>     
             </View>
             <SpinnerLoader visible={this.state.showSpinner} />
           </ScrollView>

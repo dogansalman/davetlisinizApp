@@ -44,22 +44,22 @@ import {EmailIcon, EditIcon} from '../components/icons';
   constructor(props) {
     super(props);
     this.state = {
-      'user' : '',
+      'firstname' : '',
+      'lastname' : '',
+      'phone': '',
+      'email': '',
+      'photo': '',
       'showSpinner': false
     };
   }
 
     /* Update Profile */
-   onDoneButtonPress = (): void => {
-
-      const firstName = this.state.user.firstname;
-      const lastName = this.state.user.lastname;
-           
+   onDoneButtonPress = (): void => {           
       this.setState({showSpinner: true});
       firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
       .update({
-        firstname: firstName,
-        lastname: lastName
+        firstname:  this.state.firstname,
+        lastname:  this.state.lastname
       }).then(r => {
         console.log(r);
       }).finally(() => {
@@ -72,10 +72,23 @@ import {EmailIcon, EditIcon} from '../components/icons';
 
   // Get user detail
   componentDidMount() {
-    firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
-    .then(snapshot => {
-      this.setState({"user": snapshot.data()})
-    })
+    console.ignoredYellowBox = ['Setting a timer'];
+
+    this.setState({'showSpinner': true})
+    this._isMounted = true;
+    if(this._isMounted)
+      firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
+      .then(snapshot => {
+        this.setState({"firstname": snapshot.data().firstname})
+        this.setState({"lastname": snapshot.data().lastname})
+        this.setState({"phone": snapshot.data().phone})
+        this.setState({"email": snapshot.data().email})
+        this.setState({"photo": snapshot.data().photo});
+        this.setState({'showSpinner': false})
+      })
+  }
+  componentWillUnmount() {
+    this._isMounted = false;
   }
 
   render() {
@@ -89,17 +102,17 @@ import {EmailIcon, EditIcon} from '../components/icons';
           level='1'>
           <ProfileAvatar
             style={styles.photo}
-            source={this.state.user.photo}
+            source={{uri: this.state.photo}}
             editButton={renderPhotoButton}
           />
           <View style={styles.nameSection}>
             <ProfileSetting
               style={styles.padding}
-              value={this.state.user.firstname}
+              value={this.state.firstname}
             />
             <ProfileSetting
               style={styles.padding}
-              value={this.state.user.lastname}
+              value={this.state.lastname}
             />
           </View>
         </Layout>
@@ -108,28 +121,29 @@ import {EmailIcon, EditIcon} from '../components/icons';
         <TextField
           label={"AD"}
           validate={'required'}
-          val={this.state.user.firstname}
-          value={this.state.user.firstname}
-          placeholder={'Adınız'}
+          val={this.state.firstname}
+          onChangeText={value => this.setState({'firstname': value})}
+          value={this.state.firstname}
+          placeholder={this.state.firstname}
           autoCapitalize={'words'}
-          onChangeText={value => this.setState({'firstname': value})}/>
+          />
 
           <TextField
           label={"SOYAD"}
           validate={'required'}
-          val={this.state.user.lastname}
-          value={this.state.user.lastname}
-          placeholder={'Soyadınız'}
-          autoCapitalize={'words'}
-          onChangeText={value => this.setState({'lastname': value})}/>
+          val={this.state.lastname}
+          onChangeText={value => this.setState({'lastname': value})}
+          value={this.state.lastname}
+          placeholder={this.state.lastname}
+          autoCapitalize={'words'}/>
           <View  style={styles.containerInputButton}>
             <View style={{'flex': 0.8}}>
                 <TextField
                 label={'GSM'}
                 validate={'gsm'}
                 placeholder='0555000000'
-                val={this.state.user.phone}
-                value={this.state.user.phone}
+                val={this.state.phone}
+                value={this.state.phone}
                 keyboardType={'numeric'}
                 disabled={true}
                 onChangeText={value => this.setState({'gsm': value})}/>
@@ -144,8 +158,8 @@ import {EmailIcon, EditIcon} from '../components/icons';
                 label={'E-Posta'}
                 validate={'email'}
                 placeholder='0555000000'
-                val={this.state.user.email}
-                value={this.state.user.email}
+                val={this.state.email}
+                value={this.state.email}
                 keyboardType={'email-address'}
                 disabled={true}
                 onChangeText={value => this.setState({'email': value})}/>

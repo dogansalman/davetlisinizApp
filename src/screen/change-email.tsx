@@ -16,12 +16,14 @@ const onChangeEmailButtonPress = (): void => {
     Alert.alert("Bir sorun oldu ! Tekrar deneyin.")
   })
 }
-export default class ChangePhone extends React.Component {
+export default class ChangeEmail extends React.Component {
 
     componentDidMount() {
+      this.setState({'showSpinner': true})
       firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
       .then(snapshot => {
         this.setState({'email': snapshot.get(new firebase.firestore.FieldPath('email'))})
+        this.setState({'showSpinner': false})
       })
     }
     constructor(props) {
@@ -52,7 +54,7 @@ export default class ChangePhone extends React.Component {
               validate={'email'}
               val={this.state.email}
               value={this.state.email}
-              placeholder={'GSM No'}
+              placeholder={this.state.email}
               autoCapitalize={'words'}
               keyboardType={'email-address'}
               onChangeText={value => this.setState({'email': value})}/>
