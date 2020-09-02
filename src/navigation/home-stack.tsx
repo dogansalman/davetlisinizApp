@@ -13,7 +13,7 @@ import {MenuIcon, LeftBackButton, LogoIcon} from '../components/icons';
 import {EventOrganizationDetail} from '../screen/event-organization';
 import ActionBarImage from '../components/actionbar-image';
 import { TabBar } from 'react-native-tab-view'
-
+import PhoneAuthScreen from '../screen/phone'
 
 const BottomTab = createBottomTabNavigator(
 
@@ -137,6 +137,26 @@ const changeEmailStackScreen = ({navigation}) => (
   </ChangeEmailStack.Navigator>
 )
 
+/* Change PHONE FIREBASE AUTH Screen Stack */
+const PhoneStack = createStackNavigator();
+const PhoneStackScreen = ({navigation}) => (
+  <PhoneStack.Navigator screenOptions={{
+    headerShown: true,
+    headerTitle: null,
+    headerTransparent: false,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    animationEnabled: true,
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>      
+    ),
+    headerBackImage: () => <Icon name='arrow-forward-outline'></Icon>
+  }}>
+    <PhoneStack.Screen name='ChangeEmail' component={PhoneAuthScreen}></PhoneStack.Screen>
+  </PhoneStack.Navigator>
+)
+
+
 export const HomeNavigateStacks = (): React.ReactElement => (
 
   
@@ -147,8 +167,9 @@ export const HomeNavigateStacks = (): React.ReactElement => (
       <BottomTab.Screen name='EventOrganizationDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='ChangePhone'  component={ChangePhoneStackScreen}></BottomTab.Screen>
+      {/* <BottomTab.Screen name='ChangePhone'  component={ChangePhoneStackScreen}></BottomTab.Screen> */}
       <BottomTab.Screen  name='ChangeEmail' component={changeEmailStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen  name='ChangePhone' component={PhoneStackScreen}></BottomTab.Screen>
     </BottomTab.Navigator>
   </NavigationContainer>
   );
