@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Text, View, TextInput, Button, StyleSheet, TouchableOpacity, Platform } from "react-native";
+import { Alert, Text, View, TextInput, Button, StyleSheet, TouchableOpacity, Platform } from "react-native";
 import { FirebaseRecaptchaVerifierModal } from "expo-firebase-recaptcha";
 import * as firebase from "firebase";
 
@@ -55,11 +55,13 @@ export default function ChangePhone() {
               recaptchaVerifier.current
             );
             setVerificationId(verificationId);
-            showMessage({
-              text: "Verification code has been sent to your phone.",
-            });
+            Alert.alert("Verification code has been sent to your phone.")
+            // showMessage({
+            //   text: "Verification code has been sent to your phone.",
+            // });
           } catch (err) {
-            showMessage({ text: `Error: ${err.message}`, color: "red" });
+            Alert.alert(`Error: ${err.message}`)
+            //showMessage({ text: `Error: ${err.message}`, color: "red" });
           }
         }}
       />
@@ -80,8 +82,10 @@ export default function ChangePhone() {
               verificationCode
             );
             await firebase.auth().signInWithCredential(credential);
-            showMessage({ text: "Phone authentication successful 👍" });
+            Alert.alert("Phone authentication successful 👍")
+            //showMessage({ text: "Phone authentication successful 👍" });
           } catch (err) {
+            Alert.alert(`Error: ${err.message}`)
             showMessage({ text: `Error: ${err.message}`, color: "red" });
           }
         }}

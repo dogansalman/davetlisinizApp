@@ -11,9 +11,7 @@ export const SpinnerLoader = (props) => {
           visible={props.visible}
           backdropStyle={styles.backdrop}
           >
-          <Card disabled={true}>
-              <Spinner size='large' style={styles.spinner}></Spinner>
-          </Card>
+         <Spinner size='giant' style={styles.spinner}></Spinner>
         </Modal>
       </View>
     );
@@ -26,12 +24,15 @@ export const SpinnerLoader = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex:1,
-    alignContent: 'center'
+    alignContent: 'center',
+    backgroundColor: '#ffffff'
   },
+  
   spinner: {
-    alignContent:'center'
+    alignContent:'center',
   },
   backdrop: {
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
   }
+
 });

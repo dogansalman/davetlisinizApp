@@ -47,9 +47,10 @@ export function Validation(fields_validation) {
     return new Promise((resolve, reject) => {
         fields_validation.forEach(f => {
             const r = validate.single(Object.values(f)[0],validation_rules[ String(Object.keys(f))]);
-            if(r) reject(r[0]);          
+            if(r){
+              reject(r[0])
+            } 
         })
         resolve();
-    
     })
   }

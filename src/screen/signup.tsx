@@ -45,9 +45,56 @@ export default class Signup extends React.Component  {
     }
   }
 
+  /* SingUp */
+  SingUp =(): any => {
+    firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password)
+    .then((response) => {
+      const uid = response.user.uid
+      const userDetail = {
+        id:uid,
+        email: this.state.email,
+        firstname: this.state.firstname,
+        lastname: this.state.lastname,
+        phone: this.state.gsm,
+        created_at: Date.now(),
+        last_login: Date.now(),
+        photo: null
+      };
+
+      const usersRef = firebase.firestore().collection('users')
+      usersRef.doc(uid).set(userDetail).then(() => {
+        this.setState({showSpinner: false})
+      })
+    }).catch((error) => {
+      this.setState({showSpinner: false})
+      alert("Ups! Bir şeyler ters gitti :(")
+    }) 
+  }
+
+  /* E-mail address valid */
+  validateEmail = (): any => {
+    return new Promise((resolve, reject) => {
+      firebase.firestore().collection('users')
+      .where('email', '==', this.state.email)
+      .get().then(doc => {
+        if(!doc.empty) reject("E-posta adresi kullanılmaktadır.");
+        resolve();
+      }).catch(err => reject(err))
+    })
+  }
+  /* Phone valid */
+  validatePhone = (): any => {
+    return new Promise((resolve, reject) => {
+      firebase.firestore().collection('users')
+      .where('phone', '==', this.state.gsm)
+      .get().then(doc => {
+        if(!doc.empty) reject("Telefon numarası kullanılmaktadır.");
+        resolve();
+      }).catch(err => reject(err))
+    })
+  }
+  
   onSignUpButtonPress = (): void => {
-
-
     /* Validation */
     if(this.state.password != this.state.password_reply) {
       Alert.alert("", "Şifre tekrarı hatalı.", [{text:'Tamam'}]);
@@ -60,36 +107,14 @@ export default class Signup extends React.Component  {
       {password: this.state.password_reply},
       {gsm: this.state.gsm}
     ])
-    .then(r => {
-      // Show Spinner
-      this.setState({showSpinner: true})
-
-      firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password)
-      .then((response) => {
-        const uid = response.user.uid
-        const userDetail = {
-          id:uid,
-          email: this.state.email,
-          firstname: this.state.firstname,
-          lastname: this.state.lastname,
-          phone: this.state.gsm,
-          created_at: Date.now(),
-          last_login: Date.now(),
-          photo: null
-        };
-
-        const usersRef = firebase.firestore().collection('users')
-        usersRef.doc(uid).set(userDetail).then(() => {
-          this.setState({showSpinner: false})
-        })
-      }).catch((error) => {
-        this.setState({showSpinner: false})
-        alert("Ups! Bir şeyler ters gitti :(")
-      }) 
-    })
+    .then(() =>  this.setState({showSpinner: true}))
+    .then(() =>  this.validateEmail())
+    .then(() =>  this.validatePhone())
+    .then(() =>  this.SingUp())
     .catch(err => {
+      this.setState({showSpinner: false})
       Alert.alert("", err, [{text: "Tamam"}]);
-    })  
+    }).finally(() =>   this.setState({showSpinner: false}))
   };
  
   render() {
