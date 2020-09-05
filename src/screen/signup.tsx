@@ -19,17 +19,16 @@ import {KeyboardView} from '../components/keyboard-view';
 import * as firebase from 'firebase'
 import {SpinnerLoader} from '../components/spinnerloader';
 import {Validation} from '../components/validation';
+import UserModel from '../model/model-user';
 
-
+// User MOdel
+const userModel = new UserModel();
 
 const onSignInButtonPress = (navigation): void => {
   navigation && navigation.navigate('Login');
 };
 
-
-
 export default class Signup extends React.Component  {
-
 
   constructor(props) {
     super(props);
@@ -46,7 +45,7 @@ export default class Signup extends React.Component  {
   }
 
   /* SingUp */
-  SingUp =(): any => {
+  SingUp = (): any => {
     firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password)
     .then((response) => {
       const uid = response.user.uid
@@ -71,34 +70,12 @@ export default class Signup extends React.Component  {
     }) 
   }
 
-  /* E-mail address valid */
-  validateEmail = (): any => {
-    return new Promise((resolve, reject) => {
-      firebase.firestore().collection('users')
-      .where('email', '==', this.state.email)
-      .get().then(doc => {
-        if(!doc.empty) reject("E-posta adresi kullanılmaktadır.");
-        resolve();
-      }).catch(err => reject(err))
-    })
-  }
-  /* Phone valid */
-  validatePhone = (): any => {
-    return new Promise((resolve, reject) => {
-      firebase.firestore().collection('users')
-      .where('phone', '==', this.state.gsm)
-      .get().then(doc => {
-        if(!doc.empty) reject("Telefon numarası kullanılmaktadır.");
-        resolve();
-      }).catch(err => reject(err))
-    })
-  }
-  
   onSignUpButtonPress = (): void => {
     /* Validation */
     if(this.state.password != this.state.password_reply) {
       Alert.alert("", "Şifre tekrarı hatalı.", [{text:'Tamam'}]);
     }
+
     Validation([
       {required: this.state.firstname},
       {required: this.state.lastname},
@@ -108,11 +85,12 @@ export default class Signup extends React.Component  {
       {gsm: this.state.gsm}
     ])
     .then(() =>  this.setState({showSpinner: true}))
-    .then(() =>  this.validateEmail())
-    .then(() =>  this.validatePhone())
+    .then(() =>  userModel.validateEmail(this.state.email))
+    .then(() =>  userModel.validatePhone(this.state.gsm))
     .then(() =>  this.SingUp())
     .catch(err => {
       this.setState({showSpinner: false})
+      alert(err);
       Alert.alert("", err, [{text: "Tamam"}]);
     }).finally(() =>   this.setState({showSpinner: false}))
   };

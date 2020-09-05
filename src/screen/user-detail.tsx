@@ -12,8 +12,6 @@ import {EditIcon} from '../components/icons';
 import {Validation} from '../components/validation';
 import ModelUser from '../model/model-user';
 
-
-
   /* Logout */
   const onLogoutButtonPress = (): void => {
     firebase.auth().signOut().then(r => {
@@ -36,10 +34,8 @@ import ModelUser from '../model/model-user';
       accessoryLeft={CameraIcon}
     />
   );
-
-  // Model User
+  // User model
   const modelUser = new ModelUser();
-
 
   export default class UserDetail extends React.Component  {
       constructor(props) {
@@ -55,31 +51,23 @@ import ModelUser from '../model/model-user';
 
       }
 
-
       /* Update Profile */
     onDoneButtonPress = (): void => {    
-      modelUser.validateEmail(this.state.email)
-      // .then(() => modelUser.updateProfile(this.state.firstname, this.state.lastname, this.state.email))
-      // .then(() =>  this.setState({showSpinner: false}))
-      .catch((err) => {
-          Alert.alert(err)
-          this.setState({showSpinner: false})
-      })
-      
-      this.setState({showSpinner: true})
-      // firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
-      // .update({
-      //   firstname:  this.state.firstname,
-      //   lastname:  this.state.lastname,
-      //   email: this.state.email
-      // }).then(r => {
-      //   console.log(r);
-      // }).finally(() => {
-      //   this.setState({showSpinner: false})
-      // }).catch(err => {
-      //   Alert.alert("Bir sorun oldu. Tekrar deneyin.")
-      //   this.setState({showSpinner: false})
-      // })
+
+      Validation([
+        {required: this.state.firstname},
+        {required: this.state.lastname},
+        {email: this.state.email}
+      ])
+      .then(() =>  this.setState({showSpinner: true}))
+      .then(() =>  modelUser.validateEmail(this.state.email))
+      .then(() =>  modelUser.updateProfile(this.state.firstname, this.state.lastname, this.state.email))
+      .catch(err => {
+        this.setState({showSpinner: false})
+        alert(err)
+        Alert.alert("", err, [{text: "Tamam"}]);
+      }).finally(() =>   this.setState({showSpinner: false}))
+
     };
 
     // Get user detail
