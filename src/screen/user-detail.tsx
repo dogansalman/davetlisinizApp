@@ -8,8 +8,9 @@ import * as firebase from 'firebase';
 import {KeyboardView} from '../components/keyboard-view';
 import {SpinnerLoader} from '../components/spinnerloader';
 import {TextField} from '../components/textfield';
+import {EditIcon} from '../components/icons';
 import {Validation} from '../components/validation';
-import {EmailIcon, EditIcon} from '../components/icons';
+import ModelUser from '../model/model-user';
 
 
 
@@ -26,10 +27,7 @@ import {EmailIcon, EditIcon} from '../components/icons';
   const onChangePhoneButtonPress = (props): void => {
     props.navigate('ChangePhone') 
   }
-  /* Change Email Button Press*/
-  const onChangeEmailButtonPress = (props): void => {
-    props.navigate('ChangeEmail')
-  }
+
   const renderPhotoButton = (): React.ReactElement => (
     <Button
       style={styles.photoButton}
@@ -39,155 +37,164 @@ import {EmailIcon, EditIcon} from '../components/icons';
     />
   );
 
+  // Model User
+  const modelUser = new ModelUser();
+
+
   export default class UserDetail extends React.Component  {
+      constructor(props) {
+        super(props);
+        this.state = {
+          'firstname' : '',
+          'lastname' : '',
+          'phone': '',
+          'email': '',
+          'photo': '',
+          'showSpinner': false
+        };
 
-  constructor(props) {
-    super(props);
-    this.state = {
-      'firstname' : '',
-      'lastname' : '',
-      'phone': '',
-      'email': '',
-      'photo': '',
-      'showSpinner': false
-    };
-  }
+      }
 
-    /* Update Profile */
-   onDoneButtonPress = (): void => {           
-      this.setState({showSpinner: true});
-      firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
-      .update({
-        firstname:  this.state.firstname,
-        lastname:  this.state.lastname
-      }).then(r => {
-        console.log(r);
-      }).finally(() => {
-        this.setState({showSpinner: false})
-      }).catch(err => {
-        Alert.alert("Bir sorun oldu. Tekrar deneyin.")
-        this.setState({showSpinner: false})
+
+      /* Update Profile */
+    onDoneButtonPress = (): void => {    
+      modelUser.validateEmail(this.state.email)
+      // .then(() => modelUser.updateProfile(this.state.firstname, this.state.lastname, this.state.email))
+      // .then(() =>  this.setState({showSpinner: false}))
+      .catch((err) => {
+          Alert.alert(err)
+          this.setState({showSpinner: false})
       })
+      
+      this.setState({showSpinner: true})
+      // firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
+      // .update({
+      //   firstname:  this.state.firstname,
+      //   lastname:  this.state.lastname,
+      //   email: this.state.email
+      // }).then(r => {
+      //   console.log(r);
+      // }).finally(() => {
+      //   this.setState({showSpinner: false})
+      // }).catch(err => {
+      //   Alert.alert("Bir sorun oldu. Tekrar deneyin.")
+      //   this.setState({showSpinner: false})
+      // })
     };
 
-  // Get user detail
-  componentDidMount() {
-    console.ignoredYellowBox = ['Setting a timer'];
+    // Get user detail
+    componentDidMount() {
+      console.ignoredYellowBox = ['Setting a timer'];
 
-    this.setState({'showSpinner': true})
-    this._isMounted = true;
-    if(this._isMounted)
-      firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
-      .then(snapshot => {
-        this.setState({"firstname": snapshot.data().firstname})
-        this.setState({"lastname": snapshot.data().lastname})
-        this.setState({"phone": snapshot.data().phone})
-        this.setState({"email": snapshot.data().email})
-        this.setState({"photo": snapshot.data().photo});
-        this.setState({'showSpinner': false})
-      })
-  }
-  componentWillUnmount() {
-    this._isMounted = false;
-  }
+      this.setState({'showSpinner': true})
+      this._isMounted = true;
+      if(this._isMounted)
+        firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
+        .then(snapshot => {
+          this.setState({"firstname": snapshot.data().firstname})
+          this.setState({"lastname": snapshot.data().lastname})
+          this.setState({"phone": snapshot.data().phone})
+          this.setState({"email": snapshot.data().email})
+          this.setState({"photo": snapshot.data().photo});
+          this.setState({'showSpinner': false})
+        })
+    }
+    componentWillUnmount() {
+      this._isMounted = false;
+    }
 
-  render() {
-    return (
-      <KeyboardView style={styles.container}>
-      <ScrollView
-        style={styles.container}
-        contentContainerStyle={styles.contentContainer}>
-        <Layout
-          style={styles.photoSection}
-          level='1'>
-          <ProfileAvatar
-            style={styles.photo}
-            source={{uri: this.state.photo}}
-            editButton={renderPhotoButton}
-          />
-          <View style={styles.nameSection}>
-            <ProfileSetting
-              style={styles.padding}
-              value={this.state.firstname}
+    render() {
+      return (
+        <KeyboardView style={styles.container}>
+        <ScrollView
+          style={styles.container}
+          contentContainerStyle={styles.contentContainer}>
+          <Layout
+            style={styles.photoSection}
+            level='1'>
+            <ProfileAvatar
+              style={styles.photo}
+              source={{uri: this.state.photo}}
+              editButton={renderPhotoButton}
             />
-            <ProfileSetting
-              style={styles.padding}
-              value={this.state.lastname}
-            />
-          </View>
-        </Layout>
-        <View style={[styles.container, styles.formContainer]}>
-
-        <TextField
-          label={"AD"}
-          validate={'required'}
-          val={this.state.firstname}
-          onChangeText={value => this.setState({'firstname': value})}
-          value={this.state.firstname}
-          placeholder={this.state.firstname}
-          autoCapitalize={'words'}
-          />
+            <View style={styles.nameSection}>
+              <ProfileSetting
+                style={styles.padding}
+                value={this.state.firstname}
+              />
+              <ProfileSetting
+                style={styles.padding}
+                value={this.state.lastname}
+              />
+            </View>
+          </Layout>
+          <View style={[styles.container, styles.formContainer]}>
 
           <TextField
-          label={"SOYAD"}
-          validate={'required'}
-          val={this.state.lastname}
-          onChangeText={value => this.setState({'lastname': value})}
-          value={this.state.lastname}
-          placeholder={this.state.lastname}
-          autoCapitalize={'words'}/>
-          <View  style={styles.containerInputButton}>
-            <View style={{'flex': 0.8}}>
-                <TextField
-                label={'GSM'}
-                validate={'gsm'}
-                placeholder='0555000000'
-                val={this.state.phone}
-                value={this.state.phone}
-                keyboardType={'numeric'}
-                disabled={true}
-                onChangeText={value => this.setState({'gsm': value})}/>
-            </View>
-            <View  style={{flex:0.2}}>
-              <Button size="medium" appearance='ghost' status='basic' style={{marginTop:20, height:43}}  accessoryLeft={EditIcon}  onPress={() => onChangePhoneButtonPress(this.props.navigation)}></Button>
-            </View>
-          </View>
-          <View  style={styles.containerInputButton}>
-            <View style={{'flex': 0.8}}>
-                <TextField
-                label={'E-Posta'}
-                validate={'email'}
-                placeholder='0555000000'
-                val={this.state.email}
-                value={this.state.email}
-                keyboardType={'email-address'}
-                disabled={true}
-                onChangeText={value => this.setState({'email': value})}/>
-            </View>
-            <View  style={{flex:0.2}}>
-              <Button size="medium" appearance='ghost' status='basic' style={{marginTop:20, height:43}}  accessoryLeft={EditIcon} onPress={() => onChangeEmailButtonPress(this.props.navigation)}></Button>
-            </View>
-          </View>
-          <Divider></Divider>
-        </View>
-        <SpinnerLoader visible={this.state.showSpinner} />
-      </ScrollView>
+            label={"AD"}
+            validate={'required'}
+            val={this.state.firstname}
+            onChangeText={value => this.setState({'firstname': value})}
+            value={this.state.firstname}
+            placeholder={this.state.firstname}
+            autoCapitalize={'words'}
+            />
 
-      <View style={styles.padding}>
-        <Button
-          style={styles.doneButton}
-          onPress={this.onDoneButtonPress}>
-          TAMAM
-        </Button>
-        <Button
-          style={styles.doneButton}
-          onPress={onLogoutButtonPress}>
-          OTURUMU KAPAT
-        </Button>
-        </View>
-      </KeyboardView>
-    );
-  }
+            <TextField
+            label={"SOYAD"}
+            validate={'required'}
+            val={this.state.lastname}
+            onChangeText={value => this.setState({'lastname': value})}
+            value={this.state.lastname}
+            placeholder={this.state.lastname}
+            autoCapitalize={'words'}/>
+
+            <TextField
+              label={'E-Posta'}
+              validate={'email'}
+              placeholder='0555000000'
+              val={this.state.email}
+              value={this.state.email}
+              keyboardType={'email-address'}
+              onChangeText={value => this.setState({'email': value})}/>
+
+            <View  style={styles.containerInputButton}>
+              <View style={{'flex': 0.8}}>
+                  <TextField
+                  label={'GSM'}
+                  validate={'gsm'}
+                  placeholder='0555000000'
+                  val={this.state.phone}
+                  value={this.state.phone}
+                  keyboardType={'numeric'}
+                  disabled={true}
+                  onChangeText={value => this.setState({'gsm': value})}/>
+              </View>
+              <View  style={{flex:0.2}}>
+                <Button size="medium" appearance='ghost' status='basic' style={{marginTop:20, height:43}}  accessoryLeft={EditIcon}  onPress={() => onChangePhoneButtonPress(this.props.navigation)}></Button>
+              </View>
+            </View>
+
+            <Divider></Divider>
+          </View>
+          <SpinnerLoader visible={this.state.showSpinner} />
+        </ScrollView>
+
+        <View style={styles.padding}>
+          <Button
+            style={styles.doneButton}
+            onPress={this.onDoneButtonPress}>
+            TAMAM
+          </Button>
+          <Button
+            style={styles.doneButton}
+            onPress={onLogoutButtonPress}>
+            OTURUMU KAPAT
+          </Button>
+          </View>
+        </KeyboardView>
+      );
+    }
 };
 
 

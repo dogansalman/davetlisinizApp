@@ -6,7 +6,6 @@ import Home from '../screen/home'
 import {User} from '../screen/user';
 import UserDetail from '../screen/user-detail'
 import ChangePhone from '../screen/change-phone';
-import ChangeEmail from '../screen/change-email';
 import {Button, Icon} from '@ui-kitten/components';
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {MenuIcon, LeftBackButton, LogoIcon} from '../components/icons';
@@ -117,26 +116,6 @@ const ChangePhoneStackScreen = ({navigation}) => (
   </ChangePhoneStack.Navigator>
 )
 
-
-/* Change Email Screen Stack */
-const ChangeEmailStack = createStackNavigator();
-const changeEmailStackScreen = ({navigation}) => (
-  <ChangeEmailStack.Navigator screenOptions={{
-    headerShown: true,
-    headerTitle: null,
-    headerTransparent: false,
-    headerTintColor: '#666',
-    headerPressColorAndroid: '#666',
-    animationEnabled: true,
-    headerLeft: () => (
-      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>      
-    ),
-    headerBackImage: () => <Icon name='arrow-forward-outline'></Icon>
-  }}>
-    <ChangeEmailStack.Screen name='ChangeEmail' component={ChangeEmail}></ChangeEmailStack.Screen>
-  </ChangeEmailStack.Navigator>
-)
-
 /* Change PHONE FIREBASE AUTH Screen Stack */
 const PhoneStack = createStackNavigator();
 const PhoneStackScreen = ({navigation}) => (
@@ -168,7 +147,6 @@ export const HomeNavigateStacks = (): React.ReactElement => (
       <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
       {/* <BottomTab.Screen name='ChangePhone'  component={ChangePhoneStackScreen}></BottomTab.Screen> */}
-      <BottomTab.Screen  name='ChangeEmail' component={changeEmailStackScreen}></BottomTab.Screen>
       <BottomTab.Screen  name='ChangePhone' component={PhoneStackScreen}></BottomTab.Screen>
     </BottomTab.Navigator>
   </NavigationContainer>
