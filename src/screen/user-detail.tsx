@@ -23,7 +23,17 @@ import ModelUser from '../model/model-user';
 
   /* Change Phone Button Press */
   const onChangePhoneButtonPress = (props): void => {
-    props.navigate('ChangePhone') 
+
+    const modelUser = new ModelUser();
+    modelUser.sendOTP().then(r => {
+      console.log(r, "result");
+      Alert.alert("Tamam")
+    }).catch(err => {
+      console.log(err, "err")
+    })
+    
+    //props.navigate('ChangePhone') 
+    //props.navigate('ChangePhone') 
   }
 
   const renderPhotoButton = (): React.ReactElement => (

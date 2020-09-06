@@ -2,6 +2,28 @@ import * as firebase from 'firebase';
 
 export default class ModelUser {
 
+  /* SignUP  */
+
+
+
+  /* Update OTP  */
+
+
+  /* Send OTP Message */
+  sendOTP = (phone, otp_no): any => {
+    const data = {'usercode': '8503467669', 'password': 'MERCKSAP651', 'gsmno':phone,'message': 'Davetlimsiniz dogrulama kodunuz: ' + otp_no , 'msgheader': '8503467669'};
+    return new Promise((resolve, reject) => {
+      fetch(`https://api.netgsm.com.tr/sms/send/get/?usercode=${encodeURIComponent(data.usercode)}&password=${encodeURIComponent(data.password)}&gsmno=${encodeURIComponent(data.gsmno)}&message=${encodeURIComponent(data.message)}&msgheader=${encodeURIComponent(data.msgheader)}`, {
+        method: "GET"
+      })
+      .then((response) => response.json())
+      .then(result => {
+        console.log(result);
+        resolve(result)
+      })
+      .catch(err => reject(err));
+    })
+  }
   /* Email valid */
   validateEmail = (email): any => {
     return new Promise((resolve, reject) => {

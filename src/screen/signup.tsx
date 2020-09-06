@@ -57,13 +57,18 @@ export default class Signup extends React.Component  {
         phone: this.state.gsm,
         created_at: Date.now(),
         last_login: Date.now(),
+        otp_no: Math.floor(Math.random() * 100000),
+        otp_last_validity: firebase.firestore.FieldValue.serverTimestamp(),
         photo: null
       };
+      
 
       const usersRef = firebase.firestore().collection('users')
-      usersRef.doc(uid).set(userDetail).then(() => {
-        this.setState({showSpinner: false})
-      })
+    
+
+      usersRef.doc(uid).set(userDetail)
+      .then(() => userModel.sendOTP(userDetail.phone, userDetail.otp_no)) 
+      .then(() => this.setState({showSpinner: false}))
     }).catch((error) => {
       this.setState({showSpinner: false})
       alert("Ups! Bir şeyler ters gitti :(")
