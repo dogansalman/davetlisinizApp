@@ -20,6 +20,7 @@ import * as firebase from 'firebase'
 import {SpinnerLoader} from '../components/spinnerloader';
 import {Validation} from '../components/validation';
 import UserModel from '../model/model-user';
+import ModelUser from '../model/model-user';
 
 // User MOdel
 const userModel = new UserModel();
@@ -45,40 +46,21 @@ export default class Signup extends React.Component  {
   }
 
   /* SingUp */
-  SingUp = (): any => {
-    firebase.auth().createUserWithEmailAndPassword(this.state.email, this.state.password)
-    .then((response) => {
-      const uid = response.user.uid
-      const userDetail = {
-        id:uid,
-        email: this.state.email,
-        firstname: this.state.firstname,
-        lastname: this.state.lastname,
-        phone: this.state.gsm,
-        created_at: Date.now(),
-        last_login: Date.now(),
-        otp_no: Math.floor(Math.random() * 100000),
-        otp_last_validity: firebase.firestore.FieldValue.serverTimestamp(),
-        photo: null
-      };
-      
-
-      const usersRef = firebase.firestore().collection('users')
-    
-
-      usersRef.doc(uid).set(userDetail)
-      .then(() => userModel.sendOTP(userDetail.phone, userDetail.otp_no)) 
-      .then(() => this.setState({showSpinner: false}))
-    }).catch((error) => {
-      this.setState({showSpinner: false})
-      alert("Ups! Bir şeyler ters gitti :(")
-    }) 
+  SingUp = (navigation): any => {
+    userModel.SingUp(this.state.email, this.state.password, this.state.firstname, this.state.lastname, this.state.gsm)
+   // .then((user) => userModel.sendOTP(user.phone, user.otp_no))
+    .then(() => this.setState({showSpinner: false}))
+    .catch((error) => {      
+      Alert.alert("", "Ups! Bir şeyler ters gitti :(", [{text: "Tamam"}]);
+    })
   }
 
   onSignUpButtonPress = (): void => {
+ 
     /* Validation */
     if(this.state.password != this.state.password_reply) {
       Alert.alert("", "Şifre tekrarı hatalı.", [{text:'Tamam'}]);
+      return;
     }
 
     Validation([
@@ -94,10 +76,10 @@ export default class Signup extends React.Component  {
     .then(() =>  userModel.validatePhone(this.state.gsm))
     .then(() =>  this.SingUp())
     .catch(err => {
-      this.setState({showSpinner: false})
-      alert(err);
       Alert.alert("", err, [{text: "Tamam"}]);
-    }).finally(() =>   this.setState({showSpinner: false}))
+    }).finally(() => {
+        this.setState({showSpinner: false})  
+    })
   };
  
   render() {
@@ -124,7 +106,6 @@ export default class Signup extends React.Component  {
             </Button>
           </View>
         </ImageOverlay>
-        
         <View style={styles.socialAuthContainer}>
           <Text style={styles.socialAuthHintText}>
             Sosyal hesabınız ile oturum açın
@@ -230,13 +211,12 @@ export default class Signup extends React.Component  {
           disabled={!this.state.termsAccepted}
           style={styles.signUpButton}
           size='large'
-          onPress={() => this.onSignUpButtonPress()}>
+          onPress={this.onSignUpButtonPress}>
           KAYIT
         </Button>
       </KeyboardView>
     );
   }
-
 };
 
 /* Styles */

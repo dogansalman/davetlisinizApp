@@ -11,6 +11,7 @@ export default class AuthNavigator extends React.Component {
     this.state = {
       user: null
     };
+    props.navigation.navigate('Verification')
   }
   componentDidMount = () => {   
     // Init firebase
@@ -29,6 +30,7 @@ export default class AuthNavigator extends React.Component {
 
   render() {
     const isLoggedIn = this.state.user;
+    
     return  isLoggedIn ? (
       <HomeNavigateStacks />
     ) : (

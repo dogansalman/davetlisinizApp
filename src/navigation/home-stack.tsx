@@ -13,6 +13,7 @@ import {EventOrganizationDetail} from '../screen/event-organization';
 import ActionBarImage from '../components/actionbar-image';
 import { TabBar } from 'react-native-tab-view'
 import PhoneAuthScreen from '../screen/phone'
+import Verification from '../screen/verification';
 
 const BottomTab = createBottomTabNavigator(
 
@@ -95,13 +96,13 @@ const EventOrganizationStackScreen = ({navigation}) => (
 
 
 /* Change Password Screen Stack */
-const ChangePhoneStack = createStackNavigator();
+const VerificationStack = createStackNavigator();
 
-const ChangePhoneStackScreen = ({navigation}) => (
-  <ChangePhoneStack.Navigator screenOptions={{
-    headerShown: true,
+const VerificationStackScreen = ({navigation}) => (
+  <VerificationStack.Navigator screenOptions={{
+    headerShown: false,
     headerTitle: null,
-    headerTransparent: false,
+    headerTransparent: true,
     headerTintColor: '#666',
     headerPressColorAndroid: '#666',
     headerLeft: () => (
@@ -110,10 +111,8 @@ const ChangePhoneStackScreen = ({navigation}) => (
     
     headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
-    <ChangePhoneStack.Screen name='ChangePhone' options={(navigation) => ({
-      tabBarVisible: false
-    })} component={ChangePhone}></ChangePhoneStack.Screen>
-  </ChangePhoneStack.Navigator>
+    <VerificationStack.Screen name='verification' component={Verification}></VerificationStack.Screen>
+  </VerificationStack.Navigator>
 )
 
 /* Change PHONE FIREBASE AUTH Screen Stack */
@@ -135,10 +134,7 @@ const PhoneStackScreen = ({navigation}) => (
   </PhoneStack.Navigator>
 )
 
-
 export const HomeNavigateStacks = (): React.ReactElement => (
-
-  
   <NavigationContainer>
     <BottomTab.Navigator
     tabBar={props => <HomeBottomNavigation {...props} />}>
@@ -147,7 +143,7 @@ export const HomeNavigateStacks = (): React.ReactElement => (
       <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
       {/* <BottomTab.Screen name='ChangePhone'  component={ChangePhoneStackScreen}></BottomTab.Screen> */}
-      <BottomTab.Screen  name='ChangePhone' component={PhoneStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen  name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
     </BottomTab.Navigator>
   </NavigationContainer>
   );

@@ -1,0 +1,85 @@
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import { Button, Input, Text } from '@ui-kitten/components';
+import { ImageOverlay } from '../components/image-overlay.component';
+import { PhoneIcon } from '../components/icons';
+import { KeyboardAvoidingView } from '../components/keyboard-awarescroll';
+
+export default class extends React.Component {
+
+    constructor(props) {
+        super(props);
+        this.state = {
+            'verification_code': '',
+        }
+    }
+   
+    onVerificationButtonPress = (navigation): void => {
+      navigation && navigation.goBack();
+    };
+  
+    render() {
+        return (
+            <KeyboardAvoidingView>
+              <ImageOverlay
+                style={styles.container}
+                source={require('../assets/images/image-background.png')}>
+                <Text
+                  style={styles.verificationLabel}
+                  category='h2'
+                  status='control'>
+                  Telefon Numaranızı Doğrulayın !
+                </Text>
+                <Text
+                  style={styles.enterCodeLabel}
+                  status='control'>
+                  Lütfen doğrulama kodunuzu giriniz.
+                </Text>
+                <View style={styles.formContainer}>
+                  <Input
+                    status='control'
+                    placeholder='Onay Kodu'
+                    accessoryRight={PhoneIcon}
+                    onChangeText={(value) => this.setState({'verification_code': value})}
+                  />
+                  <Button style={styles.resend} size='tiny' appearance='ghost' status='basic'> Doğrulama kodunu tekrar gönder </Button>
+                </View>
+                <Button
+                  size='giant'
+                  onPress={this.onVerificationButtonPress}>
+                  DOĞRULA
+                </Button>
+              </ImageOverlay>
+            </KeyboardAvoidingView>
+          );
+    }
+  
+  };
+  
+  const styles = StyleSheet.create({
+    container: {
+      flex: 1,
+      paddingHorizontal: 16,
+      paddingVertical: 24,
+    },
+    formContainer: {
+      flex: 1,
+      justifyContent: 'space-between',
+      marginTop: 24,
+    },
+    verificationLabel: {
+      zIndex: 1,
+      alignSelf: 'center',
+      marginTop: 24,
+    },
+    enterCodeLabel: {
+      zIndex: 1,
+      alignSelf: 'center',
+      marginTop: 64,
+    },
+    resend: {
+      color:'white',
+      marginVertical: 20
+    }
+  });
+  
