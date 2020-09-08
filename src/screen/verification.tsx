@@ -4,6 +4,9 @@ import { Button, Input, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PhoneIcon } from '../components/icons';
 import { KeyboardAvoidingView } from '../components/keyboard-awarescroll';
+import {SpinnerLoader} from '../components/spinnerloader';
+import ModelUser from '../model/model-user';
+
 
 export default class extends React.Component {
 
@@ -11,14 +14,34 @@ export default class extends React.Component {
         super(props);
         this.state = {
             'verification_code': '',
+            'showSpinner': false
         }
+       
     }
    
-    onVerificationButtonPress = (navigation): void => {
-      navigation && navigation.goBack();
+
+    onVerificationButtonPress = (props): void => {
+      props.navigation.navigate('Home')
+        // TODO navigation 
+        // OTP validity date check
+
+      // this.setState({showSpinner: true})
+      // const modelUser = new ModelUser();      
+      
+      // modelUser.Verify(this.state.verification_code)
+      // .then(() => {
+      //   props.navigation.navigate('Home')
+        
+      // })
+      // .catch((err) => {
+      //   this.setState({showSpinner: false})
+      //   alert(err);
+      // })
+    
     };
   
     render() {
+      
         return (
             <KeyboardAvoidingView>
               <ImageOverlay
@@ -46,10 +69,11 @@ export default class extends React.Component {
                 </View>
                 <Button
                   size='giant'
-                  onPress={this.onVerificationButtonPress}>
+                  onPress={() => this.onVerificationButtonPress(this.props)}>
                   DOĞRULA
                 </Button>
               </ImageOverlay>
+              <SpinnerLoader visible={this.state.showSpinner} />
             </KeyboardAvoidingView>
           );
     }

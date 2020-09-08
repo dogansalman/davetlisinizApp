@@ -5,18 +5,15 @@ import {HomeBottomNavigation} from './app-tab.navigration'
 import Home from '../screen/home'
 import {User} from '../screen/user';
 import UserDetail from '../screen/user-detail'
-import ChangePhone from '../screen/change-phone';
 import {Button, Icon} from '@ui-kitten/components';
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {MenuIcon, LeftBackButton, LogoIcon} from '../components/icons';
 import {EventOrganizationDetail} from '../screen/event-organization';
 import ActionBarImage from '../components/actionbar-image';
-import { TabBar } from 'react-native-tab-view'
-import PhoneAuthScreen from '../screen/phone'
+import ChangePhone from '../screen/change-phone';
 import Verification from '../screen/verification';
 
 const BottomTab = createBottomTabNavigator(
-
 );
 
 
@@ -93,11 +90,8 @@ const EventOrganizationStackScreen = ({navigation}) => (
 )
 
 
-
-
-/* Change Password Screen Stack */
+/* Verification Screen Stack */
 const VerificationStack = createStackNavigator();
-
 const VerificationStackScreen = ({navigation}) => (
   <VerificationStack.Navigator screenOptions={{
     headerShown: false,
@@ -115,24 +109,25 @@ const VerificationStackScreen = ({navigation}) => (
   </VerificationStack.Navigator>
 )
 
-/* Change PHONE FIREBASE AUTH Screen Stack */
-const PhoneStack = createStackNavigator();
-const PhoneStackScreen = ({navigation}) => (
-  <PhoneStack.Navigator screenOptions={{
+/* Change Email Screen Stack */
+const ChangePhoneStack = createStackNavigator();
+const ChangePhoneStackScreen = ({navigation}) => (
+  <ChangePhoneStack.Navigator screenOptions={{
     headerShown: true,
     headerTitle: null,
-    headerTransparent: false,
+    headerTransparent: true,
     headerTintColor: '#666',
     headerPressColorAndroid: '#666',
-    animationEnabled: true,
     headerLeft: () => (
-      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>      
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
     ),
-    headerBackImage: () => <Icon name='arrow-forward-outline'></Icon>
+    
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
-    <PhoneStack.Screen name='ChangeEmail' component={PhoneAuthScreen}></PhoneStack.Screen>
-  </PhoneStack.Navigator>
+    <ChangePhoneStack.Screen name='ChangePhone' component={ChangePhone}></ChangePhoneStack.Screen>
+  </ChangePhoneStack.Navigator>
 )
+
 
 export const HomeNavigateStacks = (): React.ReactElement => (
   <NavigationContainer>
@@ -142,8 +137,8 @@ export const HomeNavigateStacks = (): React.ReactElement => (
       <BottomTab.Screen name='EventOrganizationDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
-      {/* <BottomTab.Screen name='ChangePhone'  component={ChangePhoneStackScreen}></BottomTab.Screen> */}
-      <BottomTab.Screen  name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
     </BottomTab.Navigator>
   </NavigationContainer>
   );

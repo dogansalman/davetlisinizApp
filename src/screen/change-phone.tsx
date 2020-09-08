@@ -13,6 +13,7 @@ const onChangePhoneButtonPress = (): void => {
     {phone: this.state.phone}
   ])
   .then(r => {
+    
   }).catch(err => {
     Alert.alert("Bir sorun oldu ! Tekrar deneyin.")
   })

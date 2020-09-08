@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, View, StyleSheet, Alert } from 'react-native';
-import { Button, Layout,  Text, Input, Divider, ButtonGroup } from '@ui-kitten/components';
+import { Button, Layout, Divider } from '@ui-kitten/components';
 import { ProfileSetting } from '../components/profile-setting.component';
 import { ProfileAvatar } from '../components/profile-avatar.component';
 import { CameraIcon } from '../components/icons';
@@ -11,6 +11,7 @@ import {TextField} from '../components/textfield';
 import {EditIcon} from '../components/icons';
 import {Validation} from '../components/validation';
 import ModelUser from '../model/model-user';
+
 
   /* Logout */
   const onLogoutButtonPress = (): void => {
@@ -23,7 +24,7 @@ import ModelUser from '../model/model-user';
 
   /* Change Phone Button Press */
   const onChangePhoneButtonPress = (props): void => { 
-    props.navigate('Verification') 
+    props.navigate('ChangePhone') 
   }
 
   const renderPhotoButton = (): React.ReactElement => (

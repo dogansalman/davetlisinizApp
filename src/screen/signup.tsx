@@ -16,11 +16,9 @@ import {
   TwitterIcon,
 } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
-import * as firebase from 'firebase'
 import {SpinnerLoader} from '../components/spinnerloader';
 import {Validation} from '../components/validation';
 import UserModel from '../model/model-user';
-import ModelUser from '../model/model-user';
 
 // User MOdel
 const userModel = new UserModel();
@@ -48,7 +46,7 @@ export default class Signup extends React.Component  {
   /* SingUp */
   SingUp = (navigation): any => {
     userModel.SingUp(this.state.email, this.state.password, this.state.firstname, this.state.lastname, this.state.gsm)
-   // .then((user) => userModel.sendOTP(user.phone, user.otp_no))
+    .then((user) => userModel.sendOTP(user.phone, user.otp_no))
     .then(() => this.setState({showSpinner: false}))
     .catch((error) => {      
       Alert.alert("", "Ups! Bir şeyler ters gitti :(", [{text: "Tamam"}]);

@@ -2,6 +2,40 @@ import * as firebase from 'firebase';
 
 export default class ModelUser {
 
+
+  /* Verifiy OTP */
+  Verify = (code): any => {
+    return new Promise((resolve, reject) => {
+
+      firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
+      .then(snapshot => {
+        if(snapshot.data().otp_no == code) {
+          firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`).update({
+            verificated: true,
+            otp_no: null,
+            otp_last_validity: null
+          })
+          .then(() => resolve(true))
+          .catch(er => reject("Doğrulama hatası!"))
+        } else {
+          reject("Doğrulama kodu yanlış. Lütfen tekrar deneyin.")
+        }
+      }).catch((err) => {
+        reject("Ups ! Hesabınıza erişilemedi. Lütfen tekrar deneyin.")
+      })
+
+
+      // firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
+      // .update({
+      //   firstname:  firstname,
+      //   lastname:  lastname,
+      //   email: email
+      // }).then(() => resolve(true))
+
+    })
+  }
+
+
   /* SignUP  */
   SingUp = (email, password, firstname, lastname, gsm): any => {
     return new Promise((resolve, reject) => {
