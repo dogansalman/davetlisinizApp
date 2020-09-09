@@ -7,7 +7,6 @@ import { KeyboardAvoidingView } from '../components/keyboard-awarescroll';
 import {SpinnerLoader} from '../components/spinnerloader';
 import ModelUser from '../model/model-user';
 
-
 export default class extends React.Component {
 
     constructor(props) {
@@ -16,32 +15,21 @@ export default class extends React.Component {
             'verification_code': '',
             'showSpinner': false
         }
-       
     }
    
-
-    onVerificationButtonPress = (props): void => {
-      props.navigation.navigate('Home')
-        // TODO navigation 
-        // OTP validity date check
-
-      // this.setState({showSpinner: true})
-      // const modelUser = new ModelUser();      
+    onVerificationButtonPress = (): void => {
+       // OTP validity date check
+      this.setState({showSpinner: true})
+      const modelUser = new ModelUser();      
       
-      // modelUser.Verify(this.state.verification_code)
-      // .then(() => {
-      //   props.navigation.navigate('Home')
-        
-      // })
-      // .catch((err) => {
-      //   this.setState({showSpinner: false})
-      //   alert(err);
-      // })
-    
+      modelUser.Verify(this.state.verification_code)
+      .catch((err) => {
+        this.setState({showSpinner: false})
+        alert(err);
+      })
     };
   
     render() {
-      
         return (
             <KeyboardAvoidingView>
               <ImageOverlay
@@ -69,7 +57,7 @@ export default class extends React.Component {
                 </View>
                 <Button
                   size='giant'
-                  onPress={() => this.onVerificationButtonPress(this.props)}>
+                  onPress={(navigation) => this.onVerificationButtonPress(navigation)}>
                   DOĞRULA
                 </Button>
               </ImageOverlay>

@@ -5,6 +5,7 @@ import Verification from '../screen/verification';
 import * as firebase from 'firebase'
 import  * as firebaseConfig from '../../firebase-web-config.json';
 
+
 export default class AuthNavigator extends React.Component {  
  
   constructor(props) {
@@ -14,18 +15,20 @@ export default class AuthNavigator extends React.Component {
       verificated: false
     };
   }
+
   componentDidMount = () => {   
     // Init firebase
     firebase.initializeApp(firebaseConfig);
-    
+   
     // Auth states
     firebase.auth().onAuthStateChanged(currentUser => {
+
       if(currentUser) {
         this.setState({user: currentUser})   
-        firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
-        .then(snapshot => {
-          this.setState({verificated: snapshot.data().verificated})
-        })  
+        
+        // Listen verification
+        firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid)
+        .onSnapshot(snapshot => this.setState({verificated: snapshot.data().verificated}))  
       } else {
         this.setState({user: null})
         this.setState({verificated: false})
@@ -35,6 +38,7 @@ export default class AuthNavigator extends React.Component {
   }
 
   renderStacksConditional = () => {
+        
     const isLoggedIn = this.state.user;
     const isVerified = this.state.verificated;
     if(isLoggedIn && isVerified) {
