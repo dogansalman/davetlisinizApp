@@ -1,11 +1,13 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Button, Input, Text } from '@ui-kitten/components';
+import { Button, Divider, Input, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PhoneIcon } from '../components/icons';
 import { KeyboardAvoidingView } from '../components/keyboard-awarescroll';
 import {SpinnerLoader} from '../components/spinnerloader';
 import ModelUser from '../model/model-user';
+import Toast from 'react-native-toast-message'
+
 
 export default class extends React.Component {
 
@@ -15,19 +17,50 @@ export default class extends React.Component {
             'verification_code': '',
             'showSpinner': false
         }
+        
     }
-   
+    modelUser = new ModelUser();
+
+
     onVerificationButtonPress = (): void => {
        // OTP validity date check
       this.setState({showSpinner: true})
-      const modelUser = new ModelUser();      
+        
       
-      modelUser.Verify(this.state.verification_code)
+      this.modelUser.Verify(this.state.verification_code)
+      .then(() => {
+        Toast.show({
+          type: 'success',
+          position: 'bottom',
+          text1: 'Onaylandı',
+          text2: 'Hesabınız doğrulandı.',
+          visibilityTime: 3000,
+          autoHide: true,
+          topOffset: 40,
+          bottomOffset: 40,
+        })
+      })
       .catch((err) => {
         this.setState({showSpinner: false})
-        alert(err);
+        Toast.show({
+          type: 'error',
+          position: 'bottom',
+          text1: 'Doğrulama kodu hatalı',
+          visibilityTime: 3000,
+          autoHide: true,
+          topOffset: 40,
+          bottomOffset: 40,
+        })
       })
     };
+    onLogOutButtonPress = (): void => {
+     
+    
+      this.setState({showSpinner: true})
+      this.modelUser.LogOut().then(() => {
+        this.setState({showSpinner: false})
+      }).finally(() => this.setState({showSpinner: false}))
+    }
   
     render() {
         return (
@@ -35,6 +68,7 @@ export default class extends React.Component {
               <ImageOverlay
                 style={styles.container}
                 source={require('../assets/images/image-background.png')}>
+               
                 <Text
                   style={styles.verificationLabel}
                   category='h2'
@@ -48,18 +82,26 @@ export default class extends React.Component {
                 </Text>
                 <View style={styles.formContainer}>
                   <Input
+                    size='large'
                     status='control'
+                    keyboardType={'numeric'}
                     placeholder='Onay Kodu'
                     accessoryRight={PhoneIcon}
                     onChangeText={(value) => this.setState({'verification_code': value})}
                   />
-                  <Button style={styles.resend} size='tiny' appearance='ghost' status='basic'> Doğrulama kodunu tekrar gönder </Button>
+                 
                 </View>
                 <Button
                   size='giant'
                   onPress={(navigation) => this.onVerificationButtonPress(navigation)}>
                   DOĞRULA
                 </Button>
+
+                <Button  style={styles.tinyButton} size='tiny' status='basic' appearance='ghost'> Doğrulama kodunu tekrar gönder </Button>
+
+                <Button style={styles.tinyButton} onPress={this.onLogOutButtonPress} size='tiny' appearance='ghost' status='basic'>Oturumu Kapat </Button>
+           
+                
               </ImageOverlay>
               <SpinnerLoader visible={this.state.showSpinner} />
             </KeyboardAvoidingView>
@@ -89,9 +131,10 @@ export default class extends React.Component {
       alignSelf: 'center',
       marginTop: 64,
     },
-    resend: {
-      color:'white',
-      marginVertical: 20
+    tinyButton: {
+      color:'#ffffff',
+      
+      marginVertical: 0
     }
   });
   

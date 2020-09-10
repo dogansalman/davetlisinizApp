@@ -6,11 +6,11 @@ import { EvaIconsPack } from '@ui-kitten/eva-icons';
 import { AppNavigator } from '../navigation/app.navigator';
 import * as eva from '@eva-design/eva';
 import {AppIconsPack} from './app-icon-pack';
-import SafeAreaView from 'react-native-safe-area-view';
-import {StatusBar, View} from 'react-native';
+import {StatusBar, View, Platform} from 'react-native';
 import { SplashImage } from '../components/splash-image.component';
 import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
 import { appTheme} from './app-theme';
+import Toast from 'react-native-toast-message'
 
 // Disable setting timer warn
 import { YellowBox } from 'react-native';
@@ -27,7 +27,6 @@ const loadingTasks: Task[] = [
 
 
 export const App = (): React.ReactElement => {
-  
   return (    
     <React.Fragment>
       <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>
@@ -38,6 +37,8 @@ export const App = (): React.ReactElement => {
             <StatusBar></StatusBar>
           </View>
           <AppNavigator/>
+          <Toast ref={(ref) => Toast.setRef(ref)} />
+          
         </SafeAreaProvider>
       </ApplicationProvider>
       </AppearanceProvider>

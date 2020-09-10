@@ -6,6 +6,13 @@
     "android": {
       "package": "com.davetlisinizapp",
       "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "build": {
+        "babel": {
+          "include": ["static-container"]
+        }
+      }
     }
   },
   "orientation": "portrait",

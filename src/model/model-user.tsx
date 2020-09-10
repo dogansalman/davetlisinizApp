@@ -23,19 +23,13 @@ export default class ModelUser {
       }).catch((err) => {
         reject("Ups ! Hesabınıza erişilemedi. Lütfen tekrar deneyin.")
       })
-
-
-      // firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
-      // .update({
-      //   firstname:  firstname,
-      //   lastname:  lastname,
-      //   email: email
-      // }).then(() => resolve(true))
-
     })
   }
 
-
+  /* LogOut */
+  LogOut = (): any => {
+    return firebase.auth().signOut()
+  }
   /* SignUP  */
   SingUp = (email, password, firstname, lastname, gsm): any => {
     return new Promise((resolve, reject) => {
