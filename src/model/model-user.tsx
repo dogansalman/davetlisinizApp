@@ -9,6 +9,14 @@ export default class ModelUser {
 
       firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
       .then(snapshot => {
+        const current_date = firebase.firestore.Timestamp.now().toDate();
+        const last_verification_date = snapshot.data().otp_last_validity.toDate();
+
+        if(current_date > last_verification_date) {
+          reject("Doğrulama kodu zaman aşımına uğradı.")
+          return;
+        }
+
         if(snapshot.data().otp_no == code) {
           firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`).update({
             verificated: true,
@@ -16,12 +24,17 @@ export default class ModelUser {
             otp_last_validity: null
           })
           .then(() => resolve(true))
-          .catch(er => reject("Doğrulama hatası!"))
+          .catch(er => {
+            reject("Doğrulama hatası!")
+            return;
+          })
         } else {
           reject("Doğrulama kodu yanlış. Lütfen tekrar deneyin.")
+          return;
         }
       }).catch((err) => {
         reject("Ups ! Hesabınıza erişilemedi. Lütfen tekrar deneyin.")
+        return;
       })
     })
   }
@@ -61,6 +74,33 @@ export default class ModelUser {
   }
 
   /* Update OTP  */
+  reSendOTP = (): any => {
+    return new Promise((resolve, reject) => {
+
+      firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
+      .then(snapshot => {
+        const last_validity_date = firebase.firestore.Timestamp.now().toDate();
+        current_date.setMinutes(+4);
+
+        const otp_no = this.GenerateOTP();
+        
+        
+        this.sendOTP(snapshot.data().phone, otp_no).then(() => {
+          firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
+          .update({
+            otp_no: otp_no,
+            verificated: false,
+            otp_last_validity: last_validity_date
+          })
+        })
+      })
+
+      
+    })
+
+  }
+
+
 
   /* Send OTP Message */
   sendOTP = (phone, otp_no): any => {

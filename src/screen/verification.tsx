@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Button, Divider, Input, Text } from '@ui-kitten/components';
+import { StyleSheet, View, TouchableOpacity } from 'react-native';
+import { Button, Input, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PhoneIcon } from '../components/icons';
 import { KeyboardAvoidingView } from '../components/keyboard-awarescroll';
@@ -19,10 +19,22 @@ export default class extends React.Component {
         }
         
     }
+
     modelUser = new ModelUser();
-
-
     onVerificationButtonPress = (): void => {
+
+      if(!this.state.verification_code) {
+        Toast.show({
+          type: 'error',
+          position: 'bottom',
+          text1: 'Doğrulama kodunu giriniz.',
+          visibilityTime: 3000,
+          autoHide: true,
+          topOffset: 40,
+          bottomOffset: 40,
+        });
+        return;
+      }
        // OTP validity date check
       this.setState({showSpinner: true})
         
@@ -45,7 +57,7 @@ export default class extends React.Component {
         Toast.show({
           type: 'error',
           position: 'bottom',
-          text1: 'Doğrulama kodu hatalı',
+          text1: err,
           visibilityTime: 3000,
           autoHide: true,
           topOffset: 40,
@@ -53,9 +65,7 @@ export default class extends React.Component {
         })
       })
     };
-    onLogOutButtonPress = (): void => {
-     
-    
+    onLogOutButtonPress = (): void => {    
       this.setState({showSpinner: true})
       this.modelUser.LogOut().then(() => {
         this.setState({showSpinner: false})
@@ -97,11 +107,14 @@ export default class extends React.Component {
                   DOĞRULA
                 </Button>
 
-                <Button  style={styles.tinyButton} size='tiny' status='basic' appearance='ghost'> Doğrulama kodunu tekrar gönder </Button>
+                <TouchableOpacity style={styles.tinyButtonContainer}  activeOpacity={.8} onPress={null}>
+                  <Text style={styles.tinyButton}>Doğrulama kodunu tekrar gönder</Text>
+                </TouchableOpacity>
 
-                <Button style={styles.tinyButton} onPress={this.onLogOutButtonPress} size='tiny' appearance='ghost' status='basic'>Oturumu Kapat </Button>
-           
-                
+                <TouchableOpacity style={styles.tinyButtonContainer}  activeOpacity={.8} onPress={this.onLogOutButtonPress}>
+                  <Text style={styles.tinyButton}>Oturumu Kapat</Text>
+                </TouchableOpacity>
+
               </ImageOverlay>
               <SpinnerLoader visible={this.state.showSpinner} />
             </KeyboardAvoidingView>
@@ -131,9 +144,14 @@ export default class extends React.Component {
       alignSelf: 'center',
       marginTop: 64,
     },
+    tinyButtonContainer: {
+      alignItems: 'center',
+      marginTop:10,
+      padding:5
+    },
     tinyButton: {
-      color:'#ffffff',
-      
+      color:'#d5d5d5',
+      fontSize: 14,
       marginVertical: 0
     }
   });

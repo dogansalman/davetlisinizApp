@@ -99,6 +99,7 @@ export default class ChangePhone extends React.Component {
       description: {
         flex: 1,
         marginHorizontal: 8,
+        marginTop:30,
         padding: 5,
         backgroundColor: '#ffffff',
       },
