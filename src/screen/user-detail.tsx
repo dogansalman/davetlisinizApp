@@ -36,8 +36,10 @@ import {showToastr} from '../services/toastr';
   );
   // User model
   const userAuth = new UserAuth();
+  let _isMounted = true;
 
   export default class UserDetail extends React.Component  {
+    
       constructor(props) {
         super(props);
         this.state = {
@@ -71,11 +73,14 @@ import {showToastr} from '../services/toastr';
 
     // Get user detail
     componentDidMount() {
+    
       console.ignoredYellowBox = ['Setting a timer'];
-
-      this.setState({'showSpinner': true})
-      this._isMounted = true;
-      if(this._isMounted)
+  
+      
+    
+      if(!_isMounted)
+      {
+        this.setState({'showSpinner': true})
         firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
         .then(snapshot => {
           this.setState({"firstname": snapshot.data().firstname})
@@ -85,9 +90,11 @@ import {showToastr} from '../services/toastr';
           this.setState({"photo": snapshot.data().photo});
           this.setState({'showSpinner': false})
         })
+        //_isMounted = false;
+      }
     }
     componentWillUnmount() {
-      this._isMounted = false;
+      _isMounted = false;
     }
 
     render() {
@@ -135,7 +142,7 @@ import {showToastr} from '../services/toastr';
             value={this.state.lastname}
             placeholder={this.state.lastname}
             autoCapitalize={'words'}/>
-
+         
             <TextField
               label={'E-Posta'}
               validate={'email'}
@@ -143,7 +150,7 @@ import {showToastr} from '../services/toastr';
               val={this.state.email}
               value={this.state.email}
               keyboardType={'email-address'}
-              onChangeText={value => this.setState({'email': value})}/>
+              onChangeText={value => this.setState({'email': value})}/> 
 
             <View  style={styles.containerInputButton}>
               <View style={{'flex': 0.8}}>
