@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View, StyleSheet, Alert } from 'react-native';
+import { ScrollView, View, StyleSheet } from 'react-native';
 import { Button, Layout, Divider } from '@ui-kitten/components';
 import { ProfileSetting } from '../components/profile-setting.component';
 import { ProfileAvatar } from '../components/profile-avatar.component';
@@ -10,15 +10,14 @@ import {SpinnerLoader} from '../components/spinnerloader';
 import {TextField} from '../components/textfield';
 import {EditIcon} from '../components/icons';
 import {Validation} from '../components/validation';
-import ModelUser from '../model/model-user';
-
+import UserAuth from '../services/user-auth';
+import {showToastr} from '../services/toastr';
 
   /* Logout */
   const onLogoutButtonPress = (): void => {
     firebase.auth().signOut().then(r => {
     }).catch(error => {
-      alert("Bir sorun oldu. Oturum kapatılamadı.")
-      console.log(error)
+      showToastr('Oturumunuz kapatılamadı! ', 'error')
     })
   }
 
@@ -36,7 +35,7 @@ import ModelUser from '../model/model-user';
     />
   );
   // User model
-  const modelUser = new ModelUser();
+  const userAuth = new UserAuth();
 
   export default class UserDetail extends React.Component  {
       constructor(props) {
@@ -61,12 +60,11 @@ import ModelUser from '../model/model-user';
         {email: this.state.email}
       ])
       .then(() =>  this.setState({showSpinner: true}))
-      .then(() =>  modelUser.validateEmail(this.state.email))
-      .then(() =>  modelUser.updateProfile(this.state.firstname, this.state.lastname, this.state.email))
+      .then(() =>  userAuth.validateEmail(this.state.email))
+      .then(() =>  userAuth.updateProfile(this.state.firstname, this.state.lastname, this.state.email))
       .catch(err => {
         this.setState({showSpinner: false})
-        alert(err)
-        Alert.alert("", err, [{text: "Tamam"}]);
+        showToastr(err, 'error')
       }).finally(() =>   this.setState({showSpinner: false}))
 
     };

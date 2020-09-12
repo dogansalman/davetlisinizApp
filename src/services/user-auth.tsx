@@ -1,7 +1,6 @@
 import * as firebase from 'firebase';
 
-export default class ModelUser {
-
+export default class userAuth {
 
   /* Verifiy OTP */
   Verify = (code): any => {
@@ -73,33 +72,50 @@ export default class ModelUser {
     return Math.floor(Math.random() * 100000);
   }
 
+  /* Change Phone Number */
+  changePhone = (phone): any => {
+    return new Promise((resolve, reject) => {
+      this.validatePhone(phone).then(() => {
+      firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
+      .update({'phone': phone })
+      .then(() => this.reSendOTP())
+      .then(() => resolve(true))
+      .catch(err => reject(err)) 
+      }).catch(err => {
+        reject(err);
+        return;
+      })
+
+    })
+    
+  }
+
   /* Update OTP  */
   reSendOTP = (): any => {
     return new Promise((resolve, reject) => {
-
       firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
       .then(snapshot => {
         const last_validity_date = firebase.firestore.Timestamp.now().toDate();
-        current_date.setMinutes(+4);
-
+        last_validity_date.setMinutes(last_validity_date.getMinutes() + 4);
+        
         const otp_no = this.GenerateOTP();
-        
-        
+     
         this.sendOTP(snapshot.data().phone, otp_no).then(() => {
           firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
           .update({
             otp_no: otp_no,
             verificated: false,
             otp_last_validity: last_validity_date
+          }).catch(() => {
+            reject("Bilgileriniz güncellenemedi.");
+            return;
           })
+        }).then(() => resolve(true)).catch(err => {
+          reject(err);
         })
       })
-
-      
     })
-
   }
-
 
 
   /* Send OTP Message */
@@ -111,8 +127,7 @@ export default class ModelUser {
       })
       .then((response) => resolve(response))
       .catch(err => {
-        console.log(err, "CATCH")
-        reject(err)
+        reject("Doğrulama kodu iletilemedi!")
       });
     })
   }
@@ -135,8 +150,12 @@ export default class ModelUser {
         firebase.firestore().collection('users')
         .where('phone', '==', gsm)
         .get().then(doc => {
-          if(!doc.empty) reject("Telefon numarası kullanılmaktadır.");
-          resolve(true);
+          if(!doc.empty){
+            reject("Telefon numarası kullanılmaktadır.");
+          } else {
+            resolve(true);
+          }
+          
         }).catch(err => reject(err))
       })
     }
@@ -151,7 +170,5 @@ export default class ModelUser {
         email: email
       }).then(() => resolve(true))
     })
- 
-
   }
 }

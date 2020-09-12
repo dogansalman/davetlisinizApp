@@ -1,11 +1,12 @@
 import React from 'react';
-import {StyleSheet, View, Image, Alert } from 'react-native';
+import {StyleSheet, View, Image } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
 import {ImageOverlay} from '../components/image-overlay.component';
 import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
 import * as firebase from 'firebase';
 import {SpinnerLoader} from '../components/spinnerloader';
+import {showToastr} from '../services/toastr';
 
 const onSignUpButtonPress = (props): void => {
   props.navigate('Signup')
@@ -32,22 +33,22 @@ export default class Login extends React.Component {
       this.setState({"showSpiner": false})
       switch(err.code) {
         case 'auth/network-request-failed':
-          Alert.alert("", "İsteğiniz zaman aşımına uğradı.", [{text:'Tamam'}]);
+          showToastr('İsteğiniz zaman aşımına uğradı', 'error')
           break;
         case 'auth/too-many-requests':
-          Alert.alert("", "Çok fazla giriş isteği gerçekleşti.", [{text:'Tamam'}]);
+          showToastr('Giriş denemesi limiti aşıldı', 'info')
           break;
         case 'auth/invalid-email':
-          Alert.alert("", "Geçersiz e-posta adresi.", [{text:'Tamam'}]);
+          showToastr('Geçersiz e-posta adresi', 'info')
           break;
         case 'auth/wrong-password':
-          Alert.alert("", "E-posta veya şifre bilgisi geçersiz", [{text:'Tamam'}]);
+          showToastr('E-posta veya şifre bilgisi geçersiz', 'info')
           break;
         case 'auth/user-not-found':
-          Alert.alert("", "E-posta veya şifre bilgisi geçersiz", [{text:'Tamam'}]);
+          showToastr('E-posta veya şifre bilgisi geçersiz', 'info')
           break;
         default:
-          Alert.alert("", err.message, [{text:'Tamam'}]);
+          showToastr(err.message, 'error')
       }
     }).finally(() =>  this.setState({"showSpinner": false}))
 };
@@ -99,8 +100,7 @@ export default class Login extends React.Component {
           </View>
 
           <Button
-            status='control'
-            size='large'
+            size='medium'
             onPress={() => this.onSignInButtonPress()}>
             OTURUM AÇ
           </Button>

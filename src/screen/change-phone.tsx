@@ -6,20 +6,13 @@ import {KeyboardView} from '../components/keyboard-view';
 import {SpinnerLoader} from '../components/spinnerloader';
 import {TextField} from '../components/textfield';
 import {Validation} from '../components/validation';
+import {showToastr} from '../services/toastr'
+import UserAuth from '../services/user-auth';
 
-
-const onChangePhoneButtonPress = (): void => {
-  Validation([
-    {phone: this.state.phone}
-  ])
-  .then(r => {
-    
-  }).catch(err => {
-    Alert.alert("Bir sorun oldu ! Tekrar deneyin.")
-  })
-}
 export default class ChangePhone extends React.Component {
 
+
+    userAuth = new UserAuth();
     componentDidMount() {
       this.setState({'showSpinner': true})
       firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
@@ -28,6 +21,26 @@ export default class ChangePhone extends React.Component {
         this.setState({'showSpinner': false})
       }).catch(err => this.setState({'showSpinner': false}))
     }
+
+    onChangePhoneButtonPress = (): void => {
+      Validation([
+        {phone: this.state.phone}
+      ])
+      .then(() => {
+        this.setState({'showSpinner': true})
+        this.userAuth.changePhone(this.state.phone).then(() => {
+          this.setState({'showSpinner': false})
+          showToastr('Numaranız güncellendi', 'success')
+
+        }).catch(err =>  {
+            this.setState({'showSpinner': false})
+            showToastr(err, 'error')
+          })
+      }).catch(err => {
+        showToastr(err, 'error')
+      })
+    }
+
     constructor(props) {
         super(props)
         this.state = {
@@ -57,7 +70,7 @@ export default class ChangePhone extends React.Component {
               validate={'gsm'}
               val={this.state.phone}
               onChangeText={value => this.setState({'phone': value})}
-              placeholder={this.state.phone}
+              placeholder={"5xxxxxxxx"}
               autoCapitalize={'words'}
               value={this.state.phone}
               keyboardType={'numeric'}/>     
@@ -67,7 +80,7 @@ export default class ChangePhone extends React.Component {
           <View style={styles.footerContainer}>
             <Button
                 style={styles.doneButton}
-                onPress={onChangePhoneButtonPress}>
+                onPress={this.onChangePhoneButtonPress}>
                 TAMAM
             </Button>
           </View>

@@ -1,27 +1,17 @@
 import React from 'react';
-import { View, StyleSheet, Alert} from 'react-native';
-import {
-  Button,
-  CheckBox,
-  Divider,
-  Input,
-  Text
-} from '@ui-kitten/components';
+import { View, StyleSheet} from 'react-native';
+import { Button, CheckBox, Divider, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
-import {TextField} from '../components/textfield';
-import {
-  ArrowForwardIconOutline,
-  FacebookIcon,
-  GoogleIcon,
-  TwitterIcon,
-} from '../components/icons';
+import { TextField } from '../components/textfield';
+import {ArrowForwardIconOutline, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
 import {SpinnerLoader} from '../components/spinnerloader';
 import {Validation} from '../components/validation';
-import UserModel from '../model/model-user';
+import UserAuth from '../services/user-auth';
+import {showToastr} from '../services/toastr';
 
-// User MOdel
-const userModel = new UserModel();
+// User Auth Service
+const userAuth = new UserAuth();
 
 const onSignInButtonPress = (navigation): void => {
   navigation && navigation.navigate('Login');
@@ -45,11 +35,11 @@ export default class Signup extends React.Component  {
 
   /* SingUp */
   SingUp = (navigation): any => {
-    userModel.SingUp(this.state.email, this.state.password, this.state.firstname, this.state.lastname, this.state.gsm)
-    .then((user) => userModel.sendOTP(user.phone, user.otp_no))
+    userAuth.SingUp(this.state.email, this.state.password, this.state.firstname, this.state.lastname, this.state.gsm)
+    .then((user) => userAuth.sendOTP(user.phone, user.otp_no))
     .then(() => this.setState({showSpinner: false}))
     .catch((error) => {      
-      Alert.alert("", "Ups! Bir şeyler ters gitti :(", [{text: "Tamam"}]);
+      showToastr('Ups! Bir şeyler ters gitti :(', 'error')
     })
   }
 
@@ -57,7 +47,7 @@ export default class Signup extends React.Component  {
  
     /* Validation */
     if(this.state.password != this.state.password_reply) {
-      Alert.alert("", "Şifre tekrarı hatalı.", [{text:'Tamam'}]);
+      showToastr('Şifre tekrarı hatalı.', 'info')
       return;
     }
 
@@ -70,11 +60,11 @@ export default class Signup extends React.Component  {
       {gsm: this.state.gsm}
     ])
     .then(() =>  this.setState({showSpinner: true}))
-    .then(() =>  userModel.validateEmail(this.state.email))
-    .then(() =>  userModel.validatePhone(this.state.gsm))
+    .then(() =>  userAuth.validateEmail(this.state.email))
+    .then(() =>  userAuth.validatePhone(this.state.gsm))
     .then(() =>  this.SingUp())
     .catch(err => {
-      Alert.alert("", err, [{text: "Tamam"}]);
+      showToastr(err, 'error')
     }).finally(() => {
         this.setState({showSpinner: false})  
     })

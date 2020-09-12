@@ -5,9 +5,8 @@ import { ImageOverlay } from '../components/image-overlay.component';
 import { PhoneIcon } from '../components/icons';
 import { KeyboardAvoidingView } from '../components/keyboard-awarescroll';
 import {SpinnerLoader} from '../components/spinnerloader';
-import ModelUser from '../model/model-user';
-import Toast from 'react-native-toast-message'
-
+import UserAuth from '../services/user-auth';
+import {showToastr} from '../services/toastr'
 
 export default class extends React.Component {
 
@@ -17,59 +16,52 @@ export default class extends React.Component {
             'verification_code': '',
             'showSpinner': false
         }
-        
     }
 
-    modelUser = new ModelUser();
+    userAuth = new UserAuth();
+
     onVerificationButtonPress = (): void => {
 
       if(!this.state.verification_code) {
-        Toast.show({
-          type: 'error',
-          position: 'bottom',
-          text1: 'Doğrulama kodunu giriniz.',
-          visibilityTime: 3000,
-          autoHide: true,
-          topOffset: 40,
-          bottomOffset: 40,
-        });
+        showToastr('Doğrulama kodunu giriniz.', 'error')
         return;
       }
        // OTP validity date check
       this.setState({showSpinner: true})
         
       
-      this.modelUser.Verify(this.state.verification_code)
+      this.userAuth.Verify(this.state.verification_code)
       .then(() => {
-        Toast.show({
-          type: 'success',
-          position: 'bottom',
-          text1: 'Onaylandı',
-          text2: 'Hesabınız doğrulandı.',
-          visibilityTime: 3000,
-          autoHide: true,
-          topOffset: 40,
-          bottomOffset: 40,
-        })
+        showToastr('Hesabınız doğrulandı.', 'success')
       })
       .catch((err) => {
         this.setState({showSpinner: false})
-        Toast.show({
-          type: 'error',
-          position: 'bottom',
-          text1: err,
-          visibilityTime: 3000,
-          autoHide: true,
-          topOffset: 40,
-          bottomOffset: 40,
-        })
+        showToastr(err, 'error')
       })
     };
+
     onLogOutButtonPress = (): void => {    
       this.setState({showSpinner: true})
-      this.modelUser.LogOut().then(() => {
+      this.userAuth.LogOut().then(() => {
         this.setState({showSpinner: false})
       }).finally(() => this.setState({showSpinner: false}))
+    }
+
+    onReSendButtonPress = (): void => {
+     this.setState({"showSpinner": true})
+      this.userAuth.reSendOTP().then(() => {
+        
+        setTimeout(() => {
+          this.setState({"showSpinner": false})
+          showToastr('Doğrulama kodu gönderildi.', 'success')
+        }, 3000)
+      
+      })
+      .catch(err => {
+        this.setState({"showSpinner": false})
+        showToastr(err, 'error')
+      })
+
     }
   
     render() {
@@ -107,7 +99,7 @@ export default class extends React.Component {
                   DOĞRULA
                 </Button>
 
-                <TouchableOpacity style={styles.tinyButtonContainer}  activeOpacity={.8} onPress={null}>
+                <TouchableOpacity style={styles.tinyButtonContainer}  activeOpacity={.8} onPress={this.onReSendButtonPress}>
                   <Text style={styles.tinyButton}>Doğrulama kodunu tekrar gönder</Text>
                 </TouchableOpacity>
 
