@@ -91,7 +91,6 @@ export default class extends React.Component {
                     accessoryRight={PhoneIcon}
                     onChangeText={(value) => this.setState({'verification_code': value})}
                   />
-                 
                 </View>
                 <Button
                   size='giant'

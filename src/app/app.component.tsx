@@ -38,7 +38,6 @@ export const App = (): React.ReactElement => {
           </View>
           <AppNavigator/>
           <Toast ref={(ref) => Toast.setRef(ref)} />
-          
         </SafeAreaProvider>
       </ApplicationProvider>
       </AppearanceProvider>

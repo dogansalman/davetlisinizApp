@@ -78,7 +78,7 @@ import {showToastr} from '../services/toastr';
   
       
     
-      if(!_isMounted)
+      if(_isMounted)
       {
         this.setState({'showSpinner': true})
         firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
@@ -90,7 +90,7 @@ import {showToastr} from '../services/toastr';
           this.setState({"photo": snapshot.data().photo});
           this.setState({'showSpinner': false})
         })
-        //_isMounted = false;
+        
       }
     }
     componentWillUnmount() {

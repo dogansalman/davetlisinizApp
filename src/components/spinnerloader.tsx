@@ -1,14 +1,14 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Spinner, Card, Modal, Text } from '@ui-kitten/components';
+import { Spinner,  Modal } from '@ui-kitten/components';
 
-export const SpinnerLoader = (props) => {
+
+export const SpinnerLoader = (props: any): React.ReactElement => {
   
   if(props.visible) {
     return (
       <View style={styles.container}>
         <Modal
-          visible={props.visible}
           backdropStyle={styles.backdrop}
           >
          <Spinner size='giant' style={styles.spinner}></Spinner>
