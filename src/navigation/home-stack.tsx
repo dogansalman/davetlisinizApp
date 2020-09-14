@@ -7,12 +7,12 @@ import User from '../screen/user';
 import UserDetail from '../screen/user-detail'
 import {Button, Icon} from '@ui-kitten/components';
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import {MenuIcon, LeftBackButton, LogoIcon} from '../components/icons';
+import {MenuIcon, LeftBackButton, LogoIcon, CloseIcon, CloseXIcon} from '../components/icons';
 import {EventOrganizationDetail} from '../screen/event-organization';
 import ActionBarImage from '../components/actionbar-image';
 import ChangePhone from '../screen/change-phone';
 import Verification from '../screen/verification';
-
+import ImageView from '../screen/image-view';
 const BottomTab = createBottomTabNavigator(
 );
 
@@ -109,7 +109,7 @@ const VerificationStackScreen = ({navigation}) => (
   </VerificationStack.Navigator>
 )
 
-/* Change Email Screen Stack */
+/* Change Phone Screen Stack */
 const ChangePhoneStack = createStackNavigator();
 const ChangePhoneStackScreen = ({navigation}) => (
   <ChangePhoneStack.Navigator screenOptions={{
@@ -128,6 +128,25 @@ const ChangePhoneStackScreen = ({navigation}) => (
   </ChangePhoneStack.Navigator>
 )
 
+/* ImageView Screen Stack */
+const ImageViewStack = createStackNavigator();
+const ImageViewStackScreen = ({navigation}) => (
+  <ImageViewStack.Navigator screenOptions={{
+    headerShown: true,
+    headerTitle: null,
+    headerTransparent: true,
+    headerTintColor: '#fff',
+    headerPressColorAndroid: '#fff',
+    headerRight: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={CloseIcon} onPress={() => navigation.goBack()}></Button>
+    ),
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <ImageViewStack.Screen name='ImageView' component={ImageView}></ImageViewStack.Screen>
+  </ImageViewStack.Navigator>
+)
+
+
 
 export const HomeNavigateStacks = (): React.ReactElement => (
   <NavigationContainer>
@@ -139,6 +158,7 @@ export const HomeNavigateStacks = (): React.ReactElement => (
       <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name='ImageView' component={ImageViewStackScreen}></BottomTab.Screen>
     </BottomTab.Navigator>
   </NavigationContainer>
   );

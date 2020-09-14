@@ -29,6 +29,10 @@ export const LeftBackButton = (style: ImageStyle): IconElement => (
   <Icon {...style} name='arrow-back-outline'></Icon>
 )
 
+export const CloseXIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='close-outline'></Icon>
+)
+
 export const CornerLeftIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='corner-up-left-outline'></Icon>
 )

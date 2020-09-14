@@ -1,5 +1,5 @@
 import React from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, StyleSheet, View } from 'react-native';
+import { ImageBackground, ListRenderItemInfo, ScrollView, StyleSheet, View, TouchableOpacity } from 'react-native';
 import {
   Avatar,
   Button,
@@ -11,7 +11,6 @@ import { ProfileSocial } from '../components/profile-social.component';
 import { CategoryList } from '../components/category-list.component';
 import { PersonIcon, PlusOutLineIcon, PinIcon } from '../components/icons';
 import { Post, Profile } from '../model/data-profile';
-
 const profile: Profile = Profile.helenKuper();
 
 const plantPosts: Post[] = [
@@ -86,8 +85,20 @@ const styles = StyleSheet.create(
       marginHorizontal: 8,
       overflow: 'hidden',
     },
+    tinyButtonContainer: {
+      alignItems: 'center',
+      marginTop:10,
+      padding:5
+    },
+    tinyButton: {
+      color:'#d5d5d5',
+      fontSize: 14,
+      marginVertical: 0
+    }
   }
 );
+
+
 
 
 export default class extends React.Component {
@@ -102,10 +113,14 @@ export default class extends React.Component {
    }
 
   renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => (
-    <ImageBackground
+    <TouchableOpacity style={styles.tinyButtonContainer}  activeOpacity={.8} onPress={() => this.OpenImageView(this.props, info)}>
+      <ImageBackground
       style={styles.postItem}
       source={info.item.photo}
     />
+  </TouchableOpacity>
+
+  
   );
 
   
@@ -113,6 +128,10 @@ export default class extends React.Component {
     this.props.navigation && this.props.navigation.navigate('UserDetail');
   };
 
+  OpenImageView = (props, imgSrc) => {
+    console.log(imgSrc)
+    this.props.navigation && this.props.navigation.navigate('ImageView', {});
+  }
 
 
   render() {
@@ -145,7 +164,8 @@ export default class extends React.Component {
             <View style={styles.profileButtonsContainer}>
               <Button
                 style={styles.profileButton}
-                accessoryLeft={PlusOutLineIcon}>
+                accessoryLeft={PlusOutLineIcon}
+                >
                 DAVET OLUŞTUR
               </Button>
               <Button
@@ -190,6 +210,7 @@ export default class extends React.Component {
             data={[...stylePosts, ...stylePosts]}
             renderItem={this.renderPostItem}
           />
-        </ScrollView>
+   
+    </ScrollView>
   )}
 };

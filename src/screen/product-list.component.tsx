@@ -1,5 +1,5 @@
-import React from 'react';
-import { Dimensions, ImageBackground, ListRenderItemInfo, View, StyleSheet } from 'react-native';
+import React, { ReactElement, useState} from 'react';
+import { Dimensions, ImageBackground, ListRenderItemInfo, View, StyleSheet , Modal} from 'react-native';
 import { Button, Card, List, StyleService, Text,Divider, Layout, useStyleSheet } from '@ui-kitten/components';
 
 import { Training } from '../model/data';
@@ -13,17 +13,13 @@ const data: Training[] = [
 ];
 
 export const ProductListScreen = ({ navigation, route }): React.ReactElement => {
-
-
-
-
-
+ 
   const displayEvents: Training[] = data.filter(product => product.category === route.name);
 
   const OnPressEventOrganizationCard = (): void => {
     navigation && navigation.navigate("EventOrganizationDetail");
   }
-
+  
   const renderItemHeader = (info: ListRenderItemInfo<Training>): React.ReactElement => (
     <ImageOverlay
       style={styles.itemHeader}
@@ -56,7 +52,6 @@ export const ProductListScreen = ({ navigation, route }): React.ReactElement => 
     </View>
   );
 
-
   const renderItem = (info: ListRenderItemInfo<Training>): React.ReactElement => (
     <Card onPress={OnPressEventOrganizationCard}
           style={styles.item}
@@ -80,11 +75,7 @@ export const ProductListScreen = ({ navigation, route }): React.ReactElement => 
           renderItem={renderItem}
         ></List>
       </ScrollView>
-
     </View>
-
-
-
   );
 };
 
