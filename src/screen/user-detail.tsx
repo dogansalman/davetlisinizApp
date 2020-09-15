@@ -55,7 +55,7 @@ import {showToastr} from '../services/toastr';
 
       /* Update Profile */
     onDoneButtonPress = (): void => {    
-
+      this.setState({showSpinner: true})
       Validation([
         {required: this.state.firstname},
         {required: this.state.lastname},
@@ -64,20 +64,20 @@ import {showToastr} from '../services/toastr';
       .then(() =>  this.setState({showSpinner: true}))
       .then(() =>  userAuth.validateEmail(this.state.email))
       .then(() =>  userAuth.updateProfile(this.state.firstname, this.state.lastname, this.state.email))
+      .then(() => {
+        this.setState({showSpinner: false})
+        showToastr('Bilgileriniz güncellendi.', 'success');
+      })
       .catch(err => {
         this.setState({showSpinner: false})
         showToastr(err, 'error')
-      }).finally(() =>   this.setState({showSpinner: false}))
+      })
 
     };
 
     // Get user detail
-    componentDidMount() {
-    
+    componentDidMount() {  
       console.ignoredYellowBox = ['Setting a timer'];
-  
-      
-    
       if(_isMounted)
       {
         this.setState({'showSpinner': true})
@@ -100,6 +100,7 @@ import {showToastr} from '../services/toastr';
     render() {
       return (
         <KeyboardView style={styles.container}>
+            <SpinnerLoader visible={this.state.showSpinner} />
         <ScrollView
           style={styles.container}
           contentContainerStyle={styles.contentContainer}>
@@ -146,7 +147,7 @@ import {showToastr} from '../services/toastr';
             <TextField
               label={'E-Posta'}
               validate={'email'}
-              placeholder='0555000000'
+              placeholder='E-posta'
               val={this.state.email}
               value={this.state.email}
               keyboardType={'email-address'}
@@ -171,7 +172,7 @@ import {showToastr} from '../services/toastr';
 
             <Divider></Divider>
           </View>
-          <SpinnerLoader visible={this.state.showSpinner} />
+        
         </ScrollView>
 
         <View style={styles.padding}>

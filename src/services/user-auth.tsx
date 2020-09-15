@@ -135,12 +135,17 @@ export default class userAuth {
   /* Email valid */
   validateEmail = (email): any => {
     return new Promise((resolve, reject) => {
-      firebase.firestore().collection('users')
-      .where('email', '==', email)
-      .get().then(doc => {
-        if(!doc.empty) reject("E-posta adresi kullanılmaktadır.");
+      if(firebase.auth().currentUser.email == email) {
         resolve(true);
-      }).catch(err => reject(err))
+      } else {
+        firebase.firestore().collection('users')
+        .where('email', '==', email)
+        .get().then(doc => {
+          if(!doc.empty) reject("E-posta adresi kullanılmaktadır.");
+          resolve(true);
+        }).catch(err => reject(err))
+      }
+      resolve(true)
     })
   }
 
@@ -163,12 +168,24 @@ export default class userAuth {
   /* Update User Profile  */
   updateProfile = (firstname, lastname, email): any => {
     return new Promise((resolve, reject) => {
-      firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
-      .update({
+      let profile_data = {
         firstname:  firstname,
         lastname:  lastname,
-        email: email
-      }).then(() => resolve(true))
+      }
+      // If email changed 
+      if(firebase.auth().currentUser.email != email) {
+        Object.assign(profile_data, {
+          email: email
+        })
+      }
+      firebase.auth().currentUser.updateEmail(email)
+      .then(() => {
+        firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
+        .update(profile_data).then(() => resolve(true))
+      }).catch((err) => {
+        reject('Bilgileriniz güncellenemedi. Tekrar deneyin.')
+      })
+      
     })
   }
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Spinner,  Modal } from '@ui-kitten/components';
+import { Spinner, Modal } from '@ui-kitten/components';
 
 
 export const SpinnerLoader = (props: any): React.ReactElement => {
@@ -8,11 +8,9 @@ export const SpinnerLoader = (props: any): React.ReactElement => {
   if(props.visible) {
     return (
       <View style={styles.container}>
-        <Modal
-          backdropStyle={styles.backdrop}
-          >
-         <Spinner size='giant' style={styles.spinner}></Spinner>
-        </Modal>
+          <Modal visible={true} backdropStyle={styles.backdrop}>
+            <Spinner size='giant' style={styles.spinner}></Spinner>
+          </Modal>
       </View>
     );
   } else {
