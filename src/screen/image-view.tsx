@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, Image, Dimensions, Animated, Modal } from 'react-native';
+import { StyleSheet, View, Image, Dimensions, Animated, Modal, ScrollView, Text } from 'react-native';
 import { TapGestureHandler, RotationGestureHandler, PinchGestureHandler, State} from 'react-native-gesture-handler';
 
 
@@ -12,7 +12,9 @@ const nPinchEvent = Animated.event([{ nativeEvent: { scale: scale } }], {
 });
 
 const onPinchStateChange = (event) => {
+ 
     if (event.nativeEvent.oldState === State.ACTIVE) {
+      console.log("ACTIVE")
     Animated.spring(scale, {
         toValue: 1,
         useNativeDriver: true,
@@ -21,36 +23,70 @@ const onPinchStateChange = (event) => {
     }
 };
 
+const images = [
+'https://i.insider.com/5e2762f7ab49fd1ed25a9dc4?width=1100&format=jpeg&auto=webp',
+'https://hips.hearstapps.com/hmg-prod.s3.amazonaws.com/images/melissamarshall-johnnydevon169-1574195943.jpeg?crop=1.00xw:0.503xh;0,0.480xh&resize=640:*',
+'https://images.pexels.com/photos/2147459/pexels-photo-2147459.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260',
+'https://images.pexels.com/photos/2147459/pexels-photo-2147459.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260'
+
+]
+
+
+
+
+
 export default class ChangePhone extends React.Component {
+
+  renderImageText = (props): React.ReactElement => {
+    if(this.state.showText)
+      return (
+        <View style={styles.txt}>
+        <Text style={{color:'#fff'}}> {props.txt}</Text>
+      </View>
+      )
+  }
 
     constructor(props) {
         super(props)
         this.state = {
           'showSpinner': false,
+          'showText': true
         };
     }
     render() {
         return (
-          <View style={styles.container}>
-          <PinchGestureHandler
-            onGestureEvent={nPinchEvent}
-            onHandlerStateChange={onPinchStateChange}
-          >
-            <Animated.Image
-              source={{
-                uri:
-                  'https://images.pexels.com/photos/2147459/pexels-photo-2147459.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260',
-              }}
-              style={[
-                styles.image,
-                {
-                  transform: [{ scale: scale }],
-                },
-              ]}
-              resizeMode="contain"
-            />
-          </PinchGestureHandler>
-       </View>
+         
+            <ScrollView scrollEnabled={false} pagingEnabled horizontal>
+            {
+              images.map((image, index) => (
+                <View style={styles.container}>
+                    <PinchGestureHandler
+                    key={index}
+                    onGestureEvent={nPinchEvent}
+                    onHandlerStateChange={onPinchStateChange}> 
+                 
+                    <Animated.Image
+                      key={index}
+                      source={{ uri:image}}
+                      style={[
+                        styles.image,
+                        {
+                          transform: [{ scale: scale }],
+                        },
+                      ]}
+                      resizeMode="cover"
+                    />
+                    </PinchGestureHandler>  
+                    <this.renderImageText txt={'Düğünümüz çok güzeldi harika bir kare'}/> 
+                </View>
+              ))
+            }
+         
+            </ScrollView>
+            
+         
+         
+         
         );
       }
     };
@@ -66,6 +102,9 @@ export default class ChangePhone extends React.Component {
         image: {
           width: screen.width,
           height: screen.width,
+        },
+        txt: {
+          marginTop:20
         }
       }
     );
