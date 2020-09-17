@@ -4,13 +4,7 @@ import { TapGestureHandler, RotationGestureHandler, PinchGestureHandler, State} 
 
 
 const screen = Dimensions.get('window');
-
 const scale = new Animated.Value(1);
-
-const nPinchEvent = Animated.event([{ nativeEvent: { scale: scale } }], {
-    useNativeDriver: true,
-});
-
 
 let images = [
   'https://i.insider.com/5e2762f7ab49fd1ed25a9dc4?width=1100&format=jpeg&auto=webp',
@@ -18,13 +12,22 @@ let images = [
   'https://images.pexels.com/photos/2147459/pexels-photo-2147459.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260',
   'https://images.pexels.com/photos/2147459/pexels-photo-2147459.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260'
   ]
-let activeImage = ['https://i.insider.com/5e2762f7ab49fd1ed25a9dc4?width=1100&format=jpeg&auto=webp'];
-
 export default class ImageView extends React.Component {
 
-  onPinchStateChange = (event, index) => {
-    console.log(event)
+nPinchEvent = Animated.event([{ nativeEvent: { scale: scale } }], {
+    useNativeDriver: true,
+});
+
+handleScroll = (event)  => {
+  this.setState({'showText': true})
+}
+
+onPinchStateChange = (event, index) => {
+      if(event.nativeEvent.scale != 1)  this.setState({'showText': false})
+
       if (event.nativeEvent.oldState === State.ACTIVE) {
+        console.log("ACTIVE")
+        this.setState({'showText': true})
         Animated.spring(scale, {
             toValue: 1,
             useNativeDriver: true,
@@ -34,12 +37,13 @@ export default class ImageView extends React.Component {
   };
 
   renderImageText = (props): React.ReactElement => {
-    if(this.state.showText)
+  
       return (
         <View style={styles.txt}>
-        <Text style={{color:'#fff'}}> {props.txt}</Text>
-      </View>
-      )
+          <Text style={{color:'#fff'}}> {this.state.showText && props.txt}</Text>       
+        </View>
+      ) 
+    
   }
 
     constructor(props) {
@@ -51,36 +55,42 @@ export default class ImageView extends React.Component {
     }
     render() {
         return (
-         
-            <ScrollView scrollEnabled={true} pagingEnabled={true} horizontal>
+          
+          
+            <ScrollView  onMomentumScrollEnd={this.handleScroll} scrollEnabled={true}  directionalLockEnabled automaticallyAdjustContentInsets={false} alwaysBounceVertical={false} pagingEnabled={true} scrollsToTop={false}  maximumZoomScale={1}
+            minimumZoomScale={1}
+            bouncesZoom={true} horizontal>
             {
               images.map((image, index) => (
-                <View key={index +1} style={styles.container}>
-                <PinchGestureHandler
-                key={index}
-                onGestureEvent={nPinchEvent}
-                onHandlerStateChange={(event) => this.onPinchStateChange(event, index)}> 
-                <Animated.Image
-                  key={index}
-                  source={{ uri:image}}
-                  style={[
-                    styles.image,
-                    {
-                      transform: [{ scale: scale }],
-                    },
-                  ]}
-                  resizeMode="cover"
-                />
-             </PinchGestureHandler>  
-             </View>
-           
+                <Animated.View style={styles.container} >
+                  <ScrollView onMomentumScrollEnd={this.handleScroll} contentContainerStyle={{flexGrow: 1, justifyContent:'center', alignItems:'center' }}>
+                    
+                    <PinchGestureHandler
+                    key={index}
+                    onGestureEvent={this.nPinchEvent}
+                    onHandlerStateChange={(event) => this.onPinchStateChange(event, index)}>
+                    <Animated.Image
+                      source={{
+                        uri: image
+                      }}
+                      style={[
+                        styles.image,
+                        {
+                          transform: [{ scale: scale }],
+                        },
+                      ]}
+                      resizeMode="cover"
+                    />
+                  </PinchGestureHandler>  
+                  <this.renderImageText txt={'Lorem ipsum sit amet dolor set'}></this.renderImageText>
+                  </ScrollView>
+                </Animated.View>
+               
               ))
+             
             }
-         
-            </ScrollView>
-            
-         
-         
+          </ScrollView>
+          
          
         );
       }
@@ -90,8 +100,8 @@ const styles = StyleSheet.create(
       {
         container: {
           flex: 1,
+          alignItems: "center",
           backgroundColor: '#000',
-          alignItems: 'center',
           justifyContent: 'center',
         },
         image: {
