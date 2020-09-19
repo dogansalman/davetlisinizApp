@@ -2,7 +2,6 @@ import React from 'react';
 import { StyleSheet, View, Image, Dimensions, Animated, Modal, ScrollView, Text } from 'react-native';
 import { TapGestureHandler, RotationGestureHandler, PinchGestureHandler, State} from 'react-native-gesture-handler';
 
-
 const screen = Dimensions.get('window');
 const scale = new Animated.Value(1);
 
@@ -46,11 +45,24 @@ onPinchStateChange = (event, index) => {
     
   }
 
+  nPinchEvent = Animated.event([{ nativeEvent: { scale: scale } }], {
+      useNativeDriver: true,
+  });
+
+  onPinchStateChange = (event) => {
+      if (event.nativeEvent.oldState === State.ACTIVE) {
+        Animated.spring(scale, {
+            toValue: 1,
+            useNativeDriver: true,
+            bounciness: 1,
+        }).start();
+      }
+  };
+
     constructor(props) {
         super(props)
         this.state = {
-          'showSpinner': false,
-          'showText': true
+          'showSpinner': false
         };
     }
     render() {
