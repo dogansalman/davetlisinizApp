@@ -4,7 +4,7 @@ import { Spinner, Modal } from '@ui-kitten/components';
 
 
 export const SpinnerLoader = (props: any): React.ReactElement => {
-  
+      
   if(props.visible) {
     return (
       <View style={styles.container}>
@@ -16,12 +16,10 @@ export const SpinnerLoader = (props: any): React.ReactElement => {
   } else {
     return null;
   }
-
 };
 
 const styles = StyleSheet.create({
   container: {
-    flex:1,
     alignContent: 'center',
     backgroundColor: '#ffffff'
   },

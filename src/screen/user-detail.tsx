@@ -37,8 +37,10 @@ import {showToastr} from '../services/toastr';
   // User model
   const userAuth = new UserAuth();
   let _isMounted = true;
+  
 
   export default class UserDetail extends React.Component  {
+    
     
       constructor(props) {
         super(props);
@@ -51,10 +53,12 @@ import {showToastr} from '../services/toastr';
           'showSpinner': false
         };
 
+      
       }
 
       /* Update Profile */
     onDoneButtonPress = (): void => {    
+
       this.setState({showSpinner: true})
       Validation([
         {required: this.state.firstname},
@@ -100,7 +104,7 @@ import {showToastr} from '../services/toastr';
     render() {
       return (
         <KeyboardView style={styles.container}>
-            <SpinnerLoader visible={this.state.showSpinner} />
+        <SpinnerLoader visible={this.state.showSpinner} />
         <ScrollView
           style={styles.container}
           contentContainerStyle={styles.contentContainer}>

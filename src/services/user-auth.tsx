@@ -135,7 +135,7 @@ export default class userAuth {
   /* Email valid */
   validateEmail = (email): any => {
     return new Promise((resolve, reject) => {
-      if(firebase.auth().currentUser.email == email) {
+      if(firebase.auth().currentUser && firebase.auth().currentUser.email == email) {
         resolve(true);
       } else {
         firebase.firestore().collection('users')

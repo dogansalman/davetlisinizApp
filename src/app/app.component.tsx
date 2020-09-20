@@ -1,4 +1,4 @@
-import React from 'react';
+import React,  {useState} from 'react';
 import { AppearanceProvider } from 'react-native-appearance';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
@@ -6,7 +6,7 @@ import { EvaIconsPack } from '@ui-kitten/eva-icons';
 import { AppNavigator } from '../navigation/app.navigator';
 import * as eva from '@eva-design/eva';
 import {AppIconsPack} from './app-icon-pack';
-import {StatusBar, View, Platform} from 'react-native';
+import {StatusBar} from 'react-native';
 import { SplashImage } from '../components/splash-image.component';
 import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
 import { appTheme} from './app-theme';
@@ -25,19 +25,20 @@ const loadingTasks: Task[] = [
   })
 ];
 
-
 export const App = (): React.ReactElement => {
+
+  const user = { name: 'Tania', loggedIn: true }
+
+
   return (    
     <React.Fragment>
       <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>
       <AppearanceProvider>
       <ApplicationProvider {...eva} theme={{...eva.light, ...appTheme}}>
         <SafeAreaProvider>
-          <View>
             <StatusBar></StatusBar>
-          </View>
-          <AppNavigator/>
-          <Toast ref={(ref) => Toast.setRef(ref)} />
+            <AppNavigator/>
+            <Toast ref={(ref) => Toast.setRef(ref)} />
         </SafeAreaProvider>
       </ApplicationProvider>
       </AppearanceProvider>
