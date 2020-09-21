@@ -1,11 +1,16 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Spinner, Modal } from '@ui-kitten/components';
+import UserContext from '../components/context';
 
 
-export const SpinnerLoader = (props: any): React.ReactElement => {
-      
-  if(props.visible) {
+
+export const SpinnerLoader = (): React.ReactElement => {
+  const visible = useContext(UserContext);
+
+  console.log(visible, "porps visible in spinnerloader")
+
+  if(visible.visible) {
     return (
       <View style={styles.container}>
           <Modal visible={true} backdropStyle={styles.backdrop}>

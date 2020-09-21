@@ -7,10 +7,14 @@ import { KeyboardAvoidingView } from '../components/keyboard-awarescroll';
 import {SpinnerLoader} from '../components/spinnerloader';
 import UserAuth from '../services/user-auth';
 import {showToastr} from '../services/toastr'
+import UserContext from '../components/context';
 
 export default class extends React.Component {
 
+    static contextType = UserContext
+
     constructor(props) {
+      
         super(props);
         this.state = {
             'verification_code': '',
@@ -65,12 +69,24 @@ export default class extends React.Component {
     }
   
     render() {
+      const { visible, setVisible } = this.context
         return (
             <KeyboardAvoidingView>
               <ImageOverlay
                 style={styles.container}
                 source={require('../assets/images/image-background.png')}>
                
+               <Button
+                  onPress={() => {
+                    const spinnerState = { visible: true }
+                    setVisible(spinnerState)
+      
+                    console.log(spinnerState)
+                  }}
+                >
+                  Update User
+                </Button>
+                
                 <Text
                   style={styles.verificationLabel}
                   category='h2'

@@ -1,4 +1,4 @@
-import React,  {useState} from 'react';
+import React,  {useState, useContext} from 'react';
 import { AppearanceProvider } from 'react-native-appearance';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
@@ -10,7 +10,10 @@ import {StatusBar} from 'react-native';
 import { SplashImage } from '../components/splash-image.component';
 import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
 import { appTheme} from './app-theme';
-import Toast from 'react-native-toast-message'
+import Toast from 'react-native-toast-message';
+import { UserProvider } from '../components/context';
+
+import {SpinnerLoader} from '../components/spinnerloader';
 
 // Disable setting timer warn
 import { YellowBox } from 'react-native';
@@ -26,10 +29,6 @@ const loadingTasks: Task[] = [
 ];
 
 export const App = (): React.ReactElement => {
-
-  const user = { name: 'Tania', loggedIn: true }
-
-
   return (    
     <React.Fragment>
       <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>
@@ -37,7 +36,10 @@ export const App = (): React.ReactElement => {
       <ApplicationProvider {...eva} theme={{...eva.light, ...appTheme}}>
         <SafeAreaProvider>
             <StatusBar></StatusBar>
-            <AppNavigator/>
+            <UserProvider>   
+              <AppNavigator/>
+              <SpinnerLoader></SpinnerLoader>
+            </UserProvider>
             <Toast ref={(ref) => Toast.setRef(ref)} />
         </SafeAreaProvider>
       </ApplicationProvider>
