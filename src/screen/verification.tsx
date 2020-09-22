@@ -7,14 +7,14 @@ import { KeyboardAvoidingView } from '../components/keyboard-awarescroll';
 import {SpinnerLoader} from '../components/spinnerloader';
 import UserAuth from '../services/user-auth';
 import {showToastr} from '../services/toastr'
-import UserContext from '../components/context';
+import LoaderContext from '../components/loader-context';
 
 export default class extends React.Component {
 
-    static contextType = UserContext
+    static contextType = LoaderContext
 
     constructor(props) {
-      
+
         super(props);
         this.state = {
             'verification_code': '',
@@ -80,8 +80,7 @@ export default class extends React.Component {
                   onPress={() => {
                     const spinnerState = { visible: true }
                     setVisible(spinnerState)
-      
-                    console.log(spinnerState)
+                    //console.log(spinnerState)
                   }}
                 >
                   Update User

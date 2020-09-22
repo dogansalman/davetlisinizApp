@@ -1,13 +1,13 @@
 import React, {useContext} from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Spinner, Modal } from '@ui-kitten/components';
-import UserContext from '../components/context';
-
+import LoaderContext from './loader-context';
 
 
 export const SpinnerLoader = (): React.ReactElement => {
-  const visible = useContext(UserContext);
-
+  
+  const visible = useContext(LoaderContext);
+  
   console.log(visible, "porps visible in spinnerloader")
 
   if(visible.visible) {

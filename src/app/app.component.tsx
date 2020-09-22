@@ -11,8 +11,7 @@ import { SplashImage } from '../components/splash-image.component';
 import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
 import { appTheme} from './app-theme';
 import Toast from 'react-native-toast-message';
-import { UserProvider } from '../components/context';
-
+import { LoaderProvider } from '../components/loader-context';
 import {SpinnerLoader} from '../components/spinnerloader';
 
 // Disable setting timer warn
@@ -36,10 +35,10 @@ export const App = (): React.ReactElement => {
       <ApplicationProvider {...eva} theme={{...eva.light, ...appTheme}}>
         <SafeAreaProvider>
             <StatusBar></StatusBar>
-            <UserProvider>   
+            <LoaderProvider>   
               <AppNavigator/>
               <SpinnerLoader></SpinnerLoader>
-            </UserProvider>
+            </LoaderProvider>
             <Toast ref={(ref) => Toast.setRef(ref)} />
         </SafeAreaProvider>
       </ApplicationProvider>

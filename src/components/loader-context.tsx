@@ -1,7 +1,7 @@
 import React, { Component } from 'react'
-const UserContext = React.createContext({})
+const LoaderContext = React.createContext({})
 
-class UserProvider extends Component {
+class LoaderProvider extends Component {
     // Context state
     state = {
       visible: false,
@@ -18,13 +18,13 @@ class UserProvider extends Component {
       const { setVisible } = this
   
       return (
-        <UserContext.Provider value={{visible,setVisible}}>
+        <LoaderContext.Provider value={{visible,setVisible}}>
             {children}
-        </UserContext.Provider>
+        </LoaderContext.Provider>
       )
     }
   }
 
-  export default UserContext
+  export default LoaderContext
   
-  export { UserProvider }
+  export { LoaderProvider }
