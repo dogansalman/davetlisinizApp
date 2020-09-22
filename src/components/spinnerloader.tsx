@@ -1,26 +1,29 @@
-import React, {useContext} from 'react';
+import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Spinner, Modal } from '@ui-kitten/components';
 import LoaderContext from './loader-context';
 
 
-export const SpinnerLoader = (): React.ReactElement => {
-  
-  const visible = useContext(LoaderContext);
-  
-  console.log(visible, "porps visible in spinnerloader")
 
-  if(visible.visible) {
-    return (
-      <View style={styles.container}>
-          <Modal visible={true} backdropStyle={styles.backdrop}>
-            <Spinner size='giant' style={styles.spinner}></Spinner>
-          </Modal>
-      </View>
-    );
-  } else {
-    return null;
+export default class SpinnerLoader extends React.Component {
+  static contextType = LoaderContext
+  
+  render() {
+    const { visible, setVisible } = this.context
+    if(visible.visible) {
+      return(
+        <View style={styles.container}>
+            <Modal visible={true} backdropStyle={styles.backdrop}>
+              <Spinner size='giant' style={styles.spinner}></Spinner>
+            </Modal>
+        </View>
+      )
+    } else {
+      return null;
+    }
+ 
   }
+
 };
 
 const styles = StyleSheet.create({
@@ -37,3 +40,5 @@ const styles = StyleSheet.create({
   }
 
 });
+
+

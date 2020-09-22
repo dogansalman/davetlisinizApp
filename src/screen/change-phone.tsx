@@ -3,7 +3,7 @@ import { ScrollView, View, StyleSheet, Alert } from 'react-native';
 import { Button, Layout,  Divider, Text, Icon } from '@ui-kitten/components';
 import * as firebase from 'firebase';
 import {KeyboardView} from '../components/keyboard-view';
-import {SpinnerLoader} from '../components/spinnerloader';
+import SpinnerLoader from '../components/spinnerloader';
 import {TextField} from '../components/textfield';
 import {Validation} from '../components/validation';
 import {showToastr} from '../services/toastr'
@@ -75,7 +75,7 @@ export default class ChangePhone extends React.Component {
               value={this.state.phone}
               keyboardType={'numeric'}/>     
             </View>
-            <SpinnerLoader visible={this.state.showSpinner} />
+            <SpinnerLoader visible={this.state.showSpinner}></SpinnerLoader>
           </ScrollView>
           <View style={styles.footerContainer}>
             <Button

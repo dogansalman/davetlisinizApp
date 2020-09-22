@@ -1,4 +1,4 @@
-import React,  {useState, useContext} from 'react';
+import React from 'react';
 import { AppearanceProvider } from 'react-native-appearance';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
@@ -12,7 +12,7 @@ import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
 import { appTheme} from './app-theme';
 import Toast from 'react-native-toast-message';
 import { LoaderProvider } from '../components/loader-context';
-import {SpinnerLoader} from '../components/spinnerloader';
+import SpinnerLoader from '../components/spinnerloader';
 
 // Disable setting timer warn
 import { YellowBox } from 'react-native';

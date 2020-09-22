@@ -2,6 +2,7 @@ import React, { Component } from 'react'
 const LoaderContext = React.createContext({})
 
 class LoaderProvider extends Component {
+
     // Context state
     state = {
       visible: false,

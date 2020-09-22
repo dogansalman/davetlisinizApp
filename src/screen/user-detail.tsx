@@ -6,7 +6,7 @@ import { ProfileAvatar } from '../components/profile-avatar.component';
 import { CameraIcon } from '../components/icons';
 import * as firebase from 'firebase';
 import {KeyboardView} from '../components/keyboard-view';
-import {SpinnerLoader} from '../components/spinnerloader';
+import SpinnerLoader from '../components/spinnerloader';
 import {TextField} from '../components/textfield';
 import {EditIcon} from '../components/icons';
 import {Validation} from '../components/validation';

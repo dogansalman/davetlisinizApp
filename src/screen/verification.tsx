@@ -4,14 +4,14 @@ import { Button, Input, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PhoneIcon } from '../components/icons';
 import { KeyboardAvoidingView } from '../components/keyboard-awarescroll';
-import {SpinnerLoader} from '../components/spinnerloader';
+import SpinnerLoader from '../components/spinnerloader';
 import UserAuth from '../services/user-auth';
 import {showToastr} from '../services/toastr'
 import LoaderContext from '../components/loader-context';
 
 export default class extends React.Component {
 
-    static contextType = LoaderContext
+   static contextType = LoaderContext
 
     constructor(props) {
 
@@ -67,22 +67,21 @@ export default class extends React.Component {
       })
 
     }
+
+    onTestBtn = (): void => {
+      const spinnerState = { visible: true }
+      this.context.setVisible(spinnerState)
+    }
   
     render() {
-      const { visible, setVisible } = this.context
+      //const { visible, setVisible } = this.context
         return (
             <KeyboardAvoidingView>
               <ImageOverlay
                 style={styles.container}
                 source={require('../assets/images/image-background.png')}>
                
-               <Button
-                  onPress={() => {
-                    const spinnerState = { visible: true }
-                    setVisible(spinnerState)
-                    //console.log(spinnerState)
-                  }}
-                >
+               <Button onPress={this.onTestBtn}>
                   Update User
                 </Button>
                 

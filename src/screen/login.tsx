@@ -5,7 +5,7 @@ import {ImageOverlay} from '../components/image-overlay.component';
 import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
 import * as firebase from 'firebase';
-import {SpinnerLoader} from '../components/spinnerloader';
+import SpinnerLoader from '../components/spinnerloader';
 import {showToastr} from '../services/toastr';
 
 const onSignUpButtonPress = (props): void => {
@@ -131,7 +131,8 @@ export default class Login extends React.Component {
               />
             </View>
           </View>
-          <SpinnerLoader  visible={this.state.showSpinner} />
+          <SpinnerLoader visible={this.state.showSpinner}></SpinnerLoader>
+          
         </ImageOverlay>
        
   </KeyboardView>

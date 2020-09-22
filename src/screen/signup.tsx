@@ -5,7 +5,7 @@ import { ImageOverlay } from '../components/image-overlay.component';
 import { TextField } from '../components/textfield';
 import {ArrowForwardIconOutline, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
-import {SpinnerLoader} from '../components/spinnerloader';
+import SpinnerLoader from '../components/spinnerloader';
 import {Validation} from '../components/validation';
 import UserAuth from '../services/user-auth';
 import {showToastr} from '../services/toastr';
