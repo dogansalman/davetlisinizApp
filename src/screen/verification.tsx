@@ -4,7 +4,6 @@ import { Button, Input, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PhoneIcon } from '../components/icons';
 import { KeyboardAvoidingView } from '../components/keyboard-awarescroll';
-import SpinnerLoader from '../components/spinnerloader';
 import UserAuth from '../services/user-auth';
 import {showToastr} from '../services/toastr'
 import LoaderContext from '../components/loader-context';
@@ -17,8 +16,7 @@ export default class extends React.Component {
 
         super(props);
         this.state = {
-            'verification_code': '',
-            'showSpinner': false
+            'verification_code': ''
         }
     }
 
@@ -31,60 +29,51 @@ export default class extends React.Component {
         return;
       }
        // OTP validity date check
-      this.setState({showSpinner: true})
+       this.context.setVisible({visible: true})
         
       
       this.userAuth.Verify(this.state.verification_code)
       .then(() => {
         showToastr('Hesabınız doğrulandı.', 'success')
+        this.context.setVisible({visible: false})
       })
       .catch((err) => {
-        this.setState({showSpinner: false})
+        this.context.setVisible({visible: false})
         showToastr(err, 'error')
       })
     };
 
     onLogOutButtonPress = (): void => {    
-      this.setState({showSpinner: true})
+      this.context.setVisible({visible: true})
       this.userAuth.LogOut().then(() => {
-        this.setState({showSpinner: false})
-      }).finally(() => this.setState({showSpinner: false}))
+        this.context.setVisible({visible: false})
+      }).finally(() => this.context.setVisible({visible: false}))
     }
 
     onReSendButtonPress = (): void => {
-     this.setState({"showSpinner": true})
+      this.context.setVisible({visible: true})
       this.userAuth.reSendOTP().then(() => {
         
         setTimeout(() => {
-          this.setState({"showSpinner": false})
+          this.context.setVisible({visible: false})
           showToastr('Doğrulama kodu gönderildi.', 'success')
         }, 3000)
       
       })
       .catch(err => {
-        this.setState({"showSpinner": false})
+        this.context.setVisible({visible: false})
         showToastr(err, 'error')
       })
 
     }
 
-    onTestBtn = (): void => {
-      const spinnerState = { visible: true }
-      this.context.setVisible(spinnerState)
-    }
   
     render() {
-      //const { visible, setVisible } = this.context
         return (
             <KeyboardAvoidingView>
               <ImageOverlay
                 style={styles.container}
-                source={require('../assets/images/image-background.png')}>
-               
-               <Button onPress={this.onTestBtn}>
-                  Update User
-                </Button>
-                
+                source={require('../assets/images/image-background.png')}>                
                 <Text
                   style={styles.verificationLabel}
                   category='h2'
@@ -121,7 +110,7 @@ export default class extends React.Component {
                 </TouchableOpacity>
 
               </ImageOverlay>
-              <SpinnerLoader visible={this.state.showSpinner} />
+              
             </KeyboardAvoidingView>
           );
     }
