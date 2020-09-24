@@ -6,7 +6,7 @@ import { ProfileAvatar } from '../components/profile-avatar.component';
 import { CameraIcon } from '../components/icons';
 import * as firebase from 'firebase';
 import {KeyboardView} from '../components/keyboard-view';
-import SpinnerLoader from '../components/spinnerloader';
+import LoaderContext from '../components/loader-context';
 import {TextField} from '../components/textfield';
 import {EditIcon} from '../components/icons';
 import {Validation} from '../components/validation';
@@ -41,7 +41,7 @@ import {showToastr} from '../services/toastr';
 
   export default class UserDetail extends React.Component  {
     
-    
+      static contextType = LoaderContext
       constructor(props) {
         super(props);
         this.state = {
@@ -49,8 +49,7 @@ import {showToastr} from '../services/toastr';
           'lastname' : '',
           'phone': '',
           'email': '',
-          'photo': '',
-          'showSpinner': false
+          'photo': ''
         };
 
       
@@ -59,21 +58,20 @@ import {showToastr} from '../services/toastr';
       /* Update Profile */
     onDoneButtonPress = (): void => {    
 
-      this.setState({showSpinner: true})
+      this.context.setVisible({visible: true})
       Validation([
         {required: this.state.firstname},
         {required: this.state.lastname},
         {email: this.state.email}
       ])
-      .then(() =>  this.setState({showSpinner: true}))
       .then(() =>  userAuth.validateEmail(this.state.email))
       .then(() =>  userAuth.updateProfile(this.state.firstname, this.state.lastname, this.state.email))
       .then(() => {
-        this.setState({showSpinner: false})
+        this.context.setVisible({visible: false})
         showToastr('Bilgileriniz güncellendi.', 'success');
       })
       .catch(err => {
-        this.setState({showSpinner: false})
+        this.context.setVisible({visible: false})
         showToastr(err, 'error')
       })
 
@@ -84,7 +82,7 @@ import {showToastr} from '../services/toastr';
       console.ignoredYellowBox = ['Setting a timer'];
       if(_isMounted)
       {
-        this.setState({'showSpinner': true})
+        this.context.setVisible({visible: true})
         firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
         .then(snapshot => {
           this.setState({"firstname": snapshot.data().firstname})
@@ -92,7 +90,7 @@ import {showToastr} from '../services/toastr';
           this.setState({"phone": snapshot.data().phone})
           this.setState({"email": snapshot.data().email})
           this.setState({"photo": snapshot.data().photo});
-          this.setState({'showSpinner': false})
+          this.context.setVisible({visible: false})
         })
         
       }
@@ -104,7 +102,6 @@ import {showToastr} from '../services/toastr';
     render() {
       return (
         <KeyboardView style={styles.container}>
-        <SpinnerLoader visible={this.state.showSpinner} />
         <ScrollView
           style={styles.container}
           contentContainerStyle={styles.contentContainer}>

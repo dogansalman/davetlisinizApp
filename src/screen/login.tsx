@@ -5,26 +5,25 @@ import {ImageOverlay} from '../components/image-overlay.component';
 import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
 import {KeyboardView} from '../components/keyboard-view';
 import * as firebase from 'firebase';
-import SpinnerLoader from '../components/spinnerloader';
 import {showToastr} from '../services/toastr';
+import LoaderContext from '../components/loader-context';
 
 const onSignUpButtonPress = (props): void => {
   props.navigate('Signup')
 };
 
 export default class Login extends React.Component {
-
+  static contextType = LoaderContext
   constructor(props) {
     super(props)
     this.state = {
       'email': '',
-      'password': '',
-      'showSpinner': false
+      'password': ''
     }
   }
   
   onSignInButtonPress = (): void => {
-    this.setState({"showSpinner": true})
+    this.context.setVisible({visible: true})
     firebase.auth().
     signInWithEmailAndPassword(this.state.email, this.state.password)
     .then(u => {
@@ -50,7 +49,7 @@ export default class Login extends React.Component {
         default:
           showToastr(err.message, 'error')
       }
-    }).finally(() =>  this.setState({"showSpinner": false}))
+    }).finally(() => this.context.setVisible({visible: false}))
 };
 
   render() {
@@ -131,7 +130,7 @@ export default class Login extends React.Component {
               />
             </View>
           </View>
-          <SpinnerLoader visible={this.state.showSpinner}></SpinnerLoader>
+          
           
         </ImageOverlay>
        
