@@ -1,8 +1,9 @@
-import React from 'react';
+import React, {useContext} from 'react';
 import { Training } from '../model/data';
 import { Tab,TabBar} from '@ui-kitten/components';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { ProductListScreen } from './product-list.component';
+import LoaderContext from '../components/loader-context';
 
 const data: Training[] = [
   Training.basketball(),
@@ -11,7 +12,6 @@ const data: Training[] = [
 ];
 
 const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
-
   const onTabSelect = (index: number): void => {
     navigation.navigate(state.routeNames[index]);
   };
@@ -35,6 +35,13 @@ const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
 const TopTabs = createMaterialTopTabNavigator();
 
 export default class Home extends React.Component  {
+  static contextType = LoaderContext;
+
+  // Hide spinner loader
+  componentDidMount() {
+    this.context.setVisible({visible: false})
+  }
+
   render() {
   return (
     <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>

@@ -1,12 +1,12 @@
 import React from 'react';
 import { StyleSheet, View, TouchableOpacity } from 'react-native';
 import { Button, Input, Text } from '@ui-kitten/components';
-import { ImageOverlay } from '../components/image-overlay.component';
-import { PhoneIcon } from '../components/icons';
-import { KeyboardAvoidingView } from '../components/keyboard-awarescroll';
-import UserAuth from '../services/user-auth';
-import {showToastr} from '../services/toastr'
-import LoaderContext from '../components/loader-context';
+import { ImageOverlay } from '../../components/image-overlay.component';
+import { PhoneIcon } from '../../components/icons';
+import { KeyboardAvoidingView } from '../../components/keyboard-awarescroll';
+import UserAuth from '../../services/user-auth';
+import {showToastr} from '../../services/toastr'
+import LoaderContext from '../../components/loader-context';
 
 export default class extends React.Component {
 
@@ -20,6 +20,10 @@ export default class extends React.Component {
         }
     }
 
+    // Hide Loader
+    componentDidMount() {
+      this.context.setVisible({visible: false})
+    }
     userAuth = new UserAuth();
 
     onVerificationButtonPress = (): void => {
@@ -73,7 +77,7 @@ export default class extends React.Component {
             <KeyboardAvoidingView>
               <ImageOverlay
                 style={styles.container}
-                source={require('../assets/images/image-background.png')}>                
+                source={require('../../assets/images/image-background.png')}>                
                 <Text
                   style={styles.verificationLabel}
                   category='h2'

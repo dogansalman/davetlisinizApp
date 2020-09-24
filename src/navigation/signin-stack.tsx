@@ -1,8 +1,8 @@
 import * as React from 'react'
 import {NavigationContainer} from '@react-navigation/native'
 import {createStackNavigator} from '@react-navigation/stack'
-import Login from '../screen/login'
-import Signup from '../screen/signup';
+import Login from '../screen/auth-user/login'
+import Signup from '../screen/auth-user/signup';
 import {Icon} from '@ui-kitten/components';
 
 

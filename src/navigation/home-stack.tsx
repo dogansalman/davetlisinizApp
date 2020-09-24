@@ -3,15 +3,15 @@ import { NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import {HomeBottomNavigation} from './app-tab.navigration'
 import Home from '../screen/home'
-import User from '../screen/user';
-import UserDetail from '../screen/user-detail'
+import User from '../screen/auth-user/user';
+import UserDetail from '../screen/auth-user/user-detail'
 import {Button, Icon} from '@ui-kitten/components';
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {MenuIcon, LeftBackButton, LogoIcon, CloseIcon, CloseXIcon} from '../components/icons';
-import {EventOrganizationDetail} from '../screen/event-organization';
+import {EventOrganizationDetail} from '../screen/events/event-organization';
 import ActionBarImage from '../components/actionbar-image';
-import ChangePhone from '../screen/change-phone';
-import Verification from '../screen/verification';
+import ChangePhone from '../screen/auth-user/change-phone';
+import Verification from '../screen/auth-user/verification';
 import ImageView from '../screen/image-view';
 const BottomTab = createBottomTabNavigator(
 );

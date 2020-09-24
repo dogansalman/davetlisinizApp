@@ -1,12 +1,12 @@
 import React from 'react';
 import {StyleSheet, View, Image } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
-import {ImageOverlay} from '../components/image-overlay.component';
-import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
-import {KeyboardView} from '../components/keyboard-view';
+import {ImageOverlay} from '../../components/image-overlay.component';
+import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../../components/icons';
+import {KeyboardView} from '../../components/keyboard-view';
 import * as firebase from 'firebase';
-import {showToastr} from '../services/toastr';
-import LoaderContext from '../components/loader-context';
+import {showToastr} from '../../services/toastr';
+import LoaderContext from '../../components/loader-context';
 
 const onSignUpButtonPress = (props): void => {
   props.navigate('Signup')
@@ -22,6 +22,14 @@ export default class Login extends React.Component {
     }
   }
   
+  componentDidMount() {
+
+    setTimeout(() => {
+      this.context.setVisible({visible: false})    
+      //console.log("1000")
+    }, (1000));
+
+  }
   onSignInButtonPress = (): void => {
     this.context.setVisible({visible: true})
     firebase.auth().
@@ -57,7 +65,7 @@ export default class Login extends React.Component {
       <KeyboardView>
         <ImageOverlay
           style={styles.container}
-          source={require('../assets/images/image-background.png')}>
+          source={require('../../assets/images/image-background.png')}>
           <View style={styles.signInContainer}>
             <Text
               style={styles.signInLabel}
@@ -79,7 +87,7 @@ export default class Login extends React.Component {
           <View style={styles.formContainer}>
   
             <View style={styles.logoContainer}>
-              <Image style={styles.logo} source={require('../assets/images/logo.png')}></Image>
+              <Image style={styles.logo} source={require('../../assets/images/logo.png')}></Image>
             </View>
   
             <Input

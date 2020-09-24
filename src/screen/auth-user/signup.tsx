@@ -1,14 +1,14 @@
 import React from 'react';
 import { View, StyleSheet} from 'react-native';
 import { Button, CheckBox, Divider, Text } from '@ui-kitten/components';
-import { ImageOverlay } from '../components/image-overlay.component';
-import { TextField } from '../components/textfield';
-import {ArrowForwardIconOutline, FacebookIcon, GoogleIcon, TwitterIcon } from '../components/icons';
-import {KeyboardView} from '../components/keyboard-view';
-import LoaderContext from '../components/loader-context';
-import {Validation} from '../components/validation';
-import UserAuth from '../services/user-auth';
-import {showToastr} from '../services/toastr';
+import { ImageOverlay } from '../../components/image-overlay.component';
+import { TextField } from '../../components/textfield';
+import {ArrowForwardIconOutline, FacebookIcon, GoogleIcon, TwitterIcon } from '../../components/icons';
+import {KeyboardView} from '../../components/keyboard-view';
+import LoaderContext from '../../components/loader-context';
+import {Validation} from '../../components/validation';
+import UserAuth from '../../services/user-auth';
+import {showToastr} from '../../services/toastr';
 
 // User Auth Service
 const userAuth = new UserAuth();
@@ -95,7 +95,7 @@ export default class Signup extends React.Component  {
       <KeyboardView style={styles.container}>
         <ImageOverlay
           style={styles.headerContainer}
-          source={require('../assets/images/image-background.png')}>
+          source={require('../../assets/images/image-background.png')}>
           <View style={styles.signUpContainer}>
             <Text
               style={styles.signInLabel}

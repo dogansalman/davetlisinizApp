@@ -7,10 +7,10 @@ import {
   Layout,
   Text,
 } from '@ui-kitten/components';
-import { ProfileSocial } from '../components/profile-social.component';
-import { CategoryList } from '../components/category-list.component';
-import { PersonIcon, PlusOutLineIcon, PinIcon } from '../components/icons';
-import { Post, Profile } from '../model/data-profile';
+import { ProfileSocial } from '../../components/profile-social.component';
+import { CategoryList } from '../../components/category-list.component';
+import { PersonIcon, PlusOutLineIcon, PinIcon } from '../../components/icons';
+import { Post, Profile } from '../../model/data-profile';
 const profile: Profile = Profile.helenKuper();
 
 const plantPosts: Post[] = [

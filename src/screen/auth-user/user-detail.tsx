@@ -1,17 +1,17 @@
 import React from 'react';
 import { ScrollView, View, StyleSheet } from 'react-native';
 import { Button, Layout, Divider } from '@ui-kitten/components';
-import { ProfileSetting } from '../components/profile-setting.component';
-import { ProfileAvatar } from '../components/profile-avatar.component';
-import { CameraIcon } from '../components/icons';
+import { ProfileSetting } from '../../components/profile-setting.component';
+import { ProfileAvatar } from '../../components/profile-avatar.component';
+import { CameraIcon } from '../../components/icons';
 import * as firebase from 'firebase';
-import {KeyboardView} from '../components/keyboard-view';
-import LoaderContext from '../components/loader-context';
-import {TextField} from '../components/textfield';
-import {EditIcon} from '../components/icons';
-import {Validation} from '../components/validation';
-import UserAuth from '../services/user-auth';
-import {showToastr} from '../services/toastr';
+import {KeyboardView} from '../../components/keyboard-view';
+import LoaderContext from '../../components/loader-context';
+import {TextField} from '../../components/textfield';
+import {EditIcon} from '../../components/icons';
+import {Validation} from '../../components/validation';
+import UserAuth from '../../services/user-auth';
+import {showToastr} from '../../services/toastr';
 
   /* Logout */
   const onLogoutButtonPress = (): void => {

@@ -2,12 +2,12 @@ import React from 'react';
 import { ScrollView, View, StyleSheet, Alert } from 'react-native';
 import { Button, Layout,  Divider, Text, Icon } from '@ui-kitten/components';
 import * as firebase from 'firebase';
-import {KeyboardView} from '../components/keyboard-view';
-import LoaderContext from '../components/loader-context';
-import {TextField} from '../components/textfield';
-import {Validation} from '../components/validation';
-import {showToastr} from '../services/toastr'
-import UserAuth from '../services/user-auth';
+import {KeyboardView} from '../../components/keyboard-view';
+import LoaderContext from '../../components/loader-context';
+import {TextField} from '../../components/textfield';
+import {Validation} from '../../components/validation';
+import {showToastr} from '../../services/toastr'
+import UserAuth from '../../services/user-auth';
 
 export default class ChangePhone extends React.Component {
     static contextType = LoaderContext
