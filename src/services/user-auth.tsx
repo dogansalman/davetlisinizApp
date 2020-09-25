@@ -90,6 +90,11 @@ export default class userAuth {
     
   }
 
+  /* Change Password */
+  changePass = (current_password, newPass): any => {
+    return  firebase.auth().currentUser.updatePassword(newPass)
+  }
+
   /* Update OTP  */
   reSendOTP = (): any => {
     return new Promise((resolve, reject) => {

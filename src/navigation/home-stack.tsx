@@ -7,10 +7,12 @@ import User from '../screen/auth-user/user';
 import UserDetail from '../screen/auth-user/user-detail'
 import {Button, Icon} from '@ui-kitten/components';
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import {MenuIcon, LeftBackButton, LogoIcon, CloseIcon, CloseXIcon} from '../components/icons';
+import {MenuIcon, LeftBackButton, LogoIcon, CloseIcon, CloseXIcon, PersonIcon, SettingForkIcon} from '../components/icons';
 import {EventOrganizationDetail} from '../screen/events/event-organization';
 import ActionBarImage from '../components/actionbar-image';
 import ChangePhone from '../screen/auth-user/change-phone';
+import ChangePass from '../screen/auth-user/change-pass';
+import Settings from '../screen/auth-user/setting';
 import Verification from '../screen/auth-user/verification';
 import ImageView from '../screen/image-view';
 const BottomTab = createBottomTabNavigator(
@@ -47,6 +49,9 @@ const UserDetailStackScreen = ({navigation}) => (
     headerLeft: () => (
       <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
     ),
+    headerRight: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryRight={SettingForkIcon} onPress={() => navigation.navigate('Settings')}></Button>
+    )
   }}>
     <UserDetailStack.Screen name='UserDetail' component={UserDetail}></UserDetailStack.Screen>
   </UserDetailStack.Navigator>
@@ -128,6 +133,50 @@ const ChangePhoneStackScreen = ({navigation}) => (
   </ChangePhoneStack.Navigator>
 )
 
+
+/* Change Password Screen Stack */
+const ChangePassStack = createStackNavigator();
+const ChangePassStackScreen = ({navigation}) => (
+  <ChangePassStack.Navigator screenOptions={{
+    headerShown: true,
+    headerTitle: null,
+    headerTransparent: true,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+    ),
+    
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <ChangePassStack.Screen name='ChangePass' component={ChangePass}></ChangePassStack.Screen>
+  </ChangePassStack.Navigator>
+)
+
+
+/* Change Password Screen Stack */
+const SettingStack = createStackNavigator();
+const SettingStackScreen = ({navigation}) => (
+  <SettingStack.Navigator screenOptions={{
+    headerShown: true,
+    headerTitle: null,
+    headerTransparent: true,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+    ),
+    
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <SettingStack.Screen name='Settings' component={Settings}></SettingStack.Screen>
+  </SettingStack.Navigator>
+)
+
+
+
+
+
 /* ImageView Screen Stack */
 const ImageViewStack = createStackNavigator();
 const ImageViewStackScreen = ({navigation}) => (
@@ -159,6 +208,8 @@ export const HomeNavigateStacks = (): React.ReactElement => (
       <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='ImageView' component={ImageViewStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name='ChangePass' component={ChangePassStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name='Settings' component={SettingStackScreen}></BottomTab.Screen>
     </BottomTab.Navigator>
   </NavigationContainer>
   );

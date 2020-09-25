@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View, StyleSheet } from 'react-native';
+import { ScrollView, View, StyleSheet, TouchableOpacity, Text } from 'react-native';
 import { Button, Layout, Divider } from '@ui-kitten/components';
 import { ProfileSetting } from '../../components/profile-setting.component';
 import { ProfileAvatar } from '../../components/profile-avatar.component';
@@ -19,6 +19,10 @@ import {showToastr} from '../../services/toastr';
     }).catch(error => {
       showToastr('Oturumunuz kapatılamadı! ', 'error')
     })
+  }
+
+  const onChangePassButtonPress = (props): void => { 
+    props.navigate('ChangePass') 
   }
 
   /* Change Phone Button Press */
@@ -85,6 +89,7 @@ import {showToastr} from '../../services/toastr';
         this.context.setVisible({visible: true})
         firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
         .then(snapshot => {
+          console.log("user detail")
           this.setState({"firstname": snapshot.data().firstname})
           this.setState({"lastname": snapshot.data().lastname})
           this.setState({"phone": snapshot.data().phone})
@@ -171,6 +176,10 @@ import {showToastr} from '../../services/toastr';
               </View>
             </View>
 
+            <Button  appearance='ghost' status='basic' onPress={() => onChangePassButtonPress(this.props.navigation)}>
+              ŞİFRE DEĞİŞTİR
+            </Button>
+
             <Divider></Divider>
           </View>
         
@@ -234,5 +243,15 @@ const styles = StyleSheet.create({
   padding: {
     padding: 16,
   },
+  tinyButtonContainer: {
+    alignItems: 'center',
+    marginTop:10,
+    padding:5
+  },
+  tinyButton: {
+    color:'#d5d5d5',
+    fontSize: 14,
+    marginVertical: 0
+  }
 })
 

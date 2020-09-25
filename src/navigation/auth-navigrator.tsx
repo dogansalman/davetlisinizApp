@@ -39,10 +39,10 @@ export default class AuthNavigator extends React.Component {
           this.setState({'authListener': true});
         })
       } else {
-        
         this.setState({user: null})
         this.setState({verificated: false})
         this.forceUpdate();
+        this.setState({'authListener': true});
       }
     })
   }
@@ -50,7 +50,7 @@ export default class AuthNavigator extends React.Component {
   renderStacksConditional = () => {
     const isLoggedIn = this.state.user;
     const isVerified = this.state.verificated;
-
+    
     if(this.state.authListener) {
       if(isLoggedIn && isVerified) {
         return (<HomeNavigateStacks />)
@@ -59,11 +59,14 @@ export default class AuthNavigator extends React.Component {
           return (<Verification />)
         } 
       } 
+      if(!isLoggedIn) {
+        return (<SignInStack />)
+      } 
     } else {
-      return (<SignInStack />)
+      return null
     }
     //SplashScreen TODO
-    return (<SignInStack />)
+    return null
     
   }
 

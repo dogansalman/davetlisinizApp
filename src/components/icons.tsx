@@ -66,8 +66,9 @@ export const SettingIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='checkmark-outline'></Icon>
 )
 
-export const BookmarkIcon = (style: ImageStyle): IconElement => (
-  <Icon {...style} name='settings-outline  '/>
+
+export const SettingForkIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='settings-outline'/>
 );
 
 export const BookmarkOutlineIcon = (style: ImageStyle): IconElement => (
