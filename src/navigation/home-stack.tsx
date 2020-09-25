@@ -119,7 +119,7 @@ const ChangePhoneStack = createStackNavigator();
 const ChangePhoneStackScreen = ({navigation}) => (
   <ChangePhoneStack.Navigator screenOptions={{
     headerShown: true,
-    headerTitle: null,
+    headerTitle: 'Gsm Numaranısı Değiştir',
     headerTransparent: true,
     headerTintColor: '#666',
     headerPressColorAndroid: '#666',
@@ -139,7 +139,7 @@ const ChangePassStack = createStackNavigator();
 const ChangePassStackScreen = ({navigation}) => (
   <ChangePassStack.Navigator screenOptions={{
     headerShown: true,
-    headerTitle: null,
+    headerTitle: 'Şifre Değiştir',
     headerTransparent: true,
     headerTintColor: '#666',
     headerPressColorAndroid: '#666',
@@ -172,9 +172,6 @@ const SettingStackScreen = ({navigation}) => (
     <SettingStack.Screen name='Settings' component={Settings}></SettingStack.Screen>
   </SettingStack.Navigator>
 )
-
-
-
 
 
 /* ImageView Screen Stack */

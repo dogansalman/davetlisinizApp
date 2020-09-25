@@ -8,27 +8,9 @@ import * as firebase from 'firebase';
 import {KeyboardView} from '../../components/keyboard-view';
 import LoaderContext from '../../components/loader-context';
 import {TextField} from '../../components/textfield';
-import {EditIcon} from '../../components/icons';
 import {Validation} from '../../components/validation';
 import UserAuth from '../../services/user-auth';
 import {showToastr} from '../../services/toastr';
-
-  /* Logout */
-  const onLogoutButtonPress = (): void => {
-    firebase.auth().signOut().then(r => {
-    }).catch(error => {
-      showToastr('Oturumunuz kapatılamadı! ', 'error')
-    })
-  }
-
-  const onChangePassButtonPress = (props): void => { 
-    props.navigate('ChangePass') 
-  }
-
-  /* Change Phone Button Press */
-  const onChangePhoneButtonPress = (props): void => { 
-    props.navigate('ChangePhone') 
-  }
 
   const renderPhotoButton = (): React.ReactElement => (
     <Button
@@ -42,7 +24,6 @@ import {showToastr} from '../../services/toastr';
   const userAuth = new UserAuth();
   let _isMounted = true;
   
-
   export default class UserDetail extends React.Component  {
     
       static contextType = LoaderContext
@@ -55,8 +36,6 @@ import {showToastr} from '../../services/toastr';
           'email': '',
           'photo': ''
         };
-
-      
       }
 
       /* Update Profile */
@@ -157,32 +136,10 @@ import {showToastr} from '../../services/toastr';
               val={this.state.email}
               value={this.state.email}
               keyboardType={'email-address'}
-              onChangeText={value => this.setState({'email': value})}/> 
-
-            <View  style={styles.containerInputButton}>
-              <View style={{'flex': 0.8}}>
-                  <TextField
-                  label={'GSM'}
-                  validate={'gsm'}
-                  placeholder='0555000000'
-                  val={this.state.phone}
-                  value={this.state.phone}
-                  keyboardType={'numeric'}
-                  disabled={true}
-                  onChangeText={value => this.setState({'gsm': value})}/>
-              </View>
-              <View  style={{flex:0.2}}>
-                <Button size="medium" appearance='ghost' status='basic' style={{marginTop:20, height:43}}  accessoryLeft={EditIcon}  onPress={() => onChangePhoneButtonPress(this.props.navigation)}></Button>
-              </View>
-            </View>
-
-            <Button  appearance='ghost' status='basic' onPress={() => onChangePassButtonPress(this.props.navigation)}>
-              ŞİFRE DEĞİŞTİR
-            </Button>
-
+              onChangeText={value => this.setState({'email': value})}/>
             <Divider></Divider>
           </View>
-        
+
         </ScrollView>
 
         <View style={styles.padding}>
@@ -190,11 +147,6 @@ import {showToastr} from '../../services/toastr';
             style={styles.doneButton}
             onPress={this.onDoneButtonPress}>
             TAMAM
-          </Button>
-          <Button
-            style={styles.doneButton}
-            onPress={onLogoutButtonPress}>
-            OTURUMU KAPAT
           </Button>
           </View>
         </KeyboardView>

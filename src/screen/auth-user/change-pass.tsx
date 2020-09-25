@@ -58,15 +58,16 @@ export default class ChangePass extends React.Component {
           <ScrollView
             style={styles.container}
             contentContainerStyle={styles.contentContainer}>
+            <Layout style={styles.layoutSectionHeader}>
+              <Divider></Divider>
+            </Layout>
+            
             <Layout
               style={styles.layoutSection}
               level='1'>
-              <View style={styles.description}>              
-                <Text category="h5">Şifre Değiştir !</Text>
-                <Text category="s1"> </Text>
-              </View>
+              <Divider></Divider>
             </Layout>
-            <Divider style={{marginTop:40}}></Divider>
+  
             <View style={[styles.formContainer]}>
     
               <TextField
@@ -115,6 +116,11 @@ export default class ChangePass extends React.Component {
         flex: 1,
         backgroundColor: '#ffffff',
       },
+      layoutSectionHeader: {
+        flex: 1,
+        backgroundColor: "#ffffff",
+        marginTop: 60,
+      },
       contentContainer: {
         paddingBottom: 24,
       },
@@ -122,16 +128,16 @@ export default class ChangePass extends React.Component {
         flexDirection: 'row',
         alignItems: 'center',
         paddingHorizontal: 16,
-        marginTop:30
+        marginTop:10
       },
       formContainer: {
-        marginTop: 48,
+        marginTop: 25,
         paddingHorizontal: 16,
       },
       description: {
         flex: 1,
         marginHorizontal: 8,
-        marginTop:30,
+        marginTop:10,
         padding: 5,
         backgroundColor: '#ffffff',
       },

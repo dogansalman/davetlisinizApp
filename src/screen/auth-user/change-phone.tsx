@@ -56,14 +56,16 @@ export default class ChangePhone extends React.Component {
             <Layout
               style={styles.layoutSection}
               level='1'>
-              <View style={styles.description}>              
-                <Text category="h5">Unutmayın !</Text>
-                <Text category="s1">GSM numaranızı değiştirdiğinizde gönderilen onay kodu ile gsm numarasının size ait olduğunu onaylamanız gerekmektedir. </Text>
-              </View>
+                
             </Layout>
-            <Divider style={{marginTop:40}}></Divider>
+            <View style={styles.alternativeContainer}>
+                  <Text style={styles.text} appearance='alternative'>
+                    GSM numaranızı değiştirdiğinizde gönderilen onay kodu ile gsm numarasının size ait olduğunu onaylamanız gerekmektedir.
+                  </Text>
+            </View>
+
             <View style={[styles.formContainer]}>
-    
+            <Divider style={{marginTop:20, marginBottom:20}}></Divider>
             <TextField
               label={"GSM"}
               validate={'gsm'}
@@ -104,7 +106,8 @@ export default class ChangePhone extends React.Component {
         marginTop:30
       },
       formContainer: {
-        marginTop: 48,
+        marginTop: 0,
+        marginBottom:10,
         paddingHorizontal: 16,
       },
       description: {
@@ -120,5 +123,18 @@ export default class ChangePhone extends React.Component {
       footerContainer: {
         padding:16,
         backgroundColor:'white'
+      },
+      text: {
+        margin: 2,
+        color: '#666'
+      },
+      alternativeContainer: {
+        borderRadius: 4,
+        marginVertical: 2,
+        backgroundColor: 'rgb(252 252 252)',
+        paddingTop:30,
+        padding:10,
+        height:120,
+        marginTop:50
       }
     })

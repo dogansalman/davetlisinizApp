@@ -1,68 +1,79 @@
-import React from 'react';
-import { ScrollView, View, StyleSheet } from 'react-native';
-import { Button, Layout,  Divider, Text, Toggle  } from '@ui-kitten/components';
-import * as firebase from 'firebase';
-import {KeyboardView} from '../../components/keyboard-view';
-import LoaderContext from '../../components/loader-context';
-import {TextField} from '../../components/textfield';
-import {Validation} from '../../components/validation';
+import React from "react";
+import { ScrollView,  StyleSheet } from "react-native";
+import { Layout, Divider, Toggle } from "@ui-kitten/components";
+import LoaderContext from "../../components/loader-context";
+import UserAuth from "../../services/user-auth";
+import { Setting } from "../../components/settings-section.component";
+import * as firebase from 'firebase'
 import {showToastr} from '../../services/toastr'
-import UserAuth from '../../services/user-auth';
-import { Setting } from '../../components/settings-section.component';
+
+  /* Logout */
+  const onLogoutButtonPress = (): void => {
+    firebase.auth().signOut().then(r => {
+    }).catch(error => {
+      showToastr('Oturumunuz kapatılamadı! ', 'error')
+    })
+  }
 
 export default class Settings extends React.Component {
-    static contextType = LoaderContext
+  static contextType = LoaderContext;
 
-    userAuth = new UserAuth();
-    componentDidMount() {
-      //this.context.setVisible({visible: false})
-    }
+  userAuth = new UserAuth();
+  componentDidMount() {
+    //this.context.setVisible({visible: false})
+  }
+  
 
-    constructor(props) {
-        super(props)
-        this.state = {
-          'password': '',
-        };
-    }
-    render() {
-        return (
-          <Layout style={styles.container}>
-          <Setting
-            style={styles.setting}
-            hint='Edit Profile'
-          />
-          <Setting
-            style={styles.setting}
-            hint='Change Password'
-          />
-          <Setting
-            style={[styles.setting, styles.section]}
-            hint='Notification'
-          />
-          <Setting
-            style={styles.setting}
-            hint='Privacy'
-          />
-          <Setting
-            style={[styles.setting, styles.section]}
-            hint='Sound Enabled'
-            >    <Toggle/>
-          </Setting>
-        </Layout>
-        );
-      }
+  constructor(props) {
+    super(props);
+    this.state = {
+      password: "",
     };
-    
-    
-    /* Styles */
- const styles = StyleSheet.create({
+  }
+  render() {
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
+        <Layout style={styles.layoutSectionHeader}>
+          <Divider></Divider>
+        </Layout>
+
+        <Layout style={styles.layoutSection}>
+          <Setting style={styles.setting} hint="Şifre Değiştir" onPress={() => this.props.navigation.navigate('ChangePass')} />
+          <Setting style={[styles.setting, styles.section]} hint="Gsm Numarasını Değiştir" onPress={() => this.props.navigation.navigate('ChangePhone')}/>
+          <Setting style={styles.setting} hint="Gizlilik ve Kullanım Koşulları" />
+          <Setting style={[styles.setting, styles.section]}hint="Bildirimleri Aç">
+            <Toggle />
+          </Setting>
+          <Setting style={styles.setting} hint="Oturumu Kapat" onPress={onLogoutButtonPress} />
+        </Layout>
+      </ScrollView>
+    );
+  }
+}
+/* Styles */
+const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "#ffffff",
   },
   setting: {
     padding: 16,
   },
   section: {
     paddingTop: 32,
+  },
+  contentContainer: {
+    paddingBottom: 24,
+  },
+  layoutSection: {
+    flex: 1,
+    backgroundColor: "#ffffff",
+    paddingHorizontal: 26,
+    marginTop: 10,
+  },
+  layoutSectionHeader: {
+    flex: 1,
+    backgroundColor: "#ffffff",
+    marginTop: 60,
   },
 });
