@@ -1,7 +1,7 @@
 import React from 'react'
 import {HomeNavigateStacks} from './home-stack'
 import SignInStack from './signin-stack'
-import Verification from '../screen/auth-user/verification';
+import {VerificationWithStack} from '../navigation/home-stack'
 import * as firebase from 'firebase'
 import  * as firebaseConfig from '../../firebase-web-config.json';
 import LoaderContext from '../components/loader-context';
@@ -9,7 +9,7 @@ import LoaderContext from '../components/loader-context';
 export default class AuthNavigator extends React.Component {  
 
   static contextType = LoaderContext;
-  
+
   constructor(props) {
     
     super(props);
@@ -18,6 +18,7 @@ export default class AuthNavigator extends React.Component {
       verificated: false,
       authListener: false
     };
+    
   }
 
   componentDidMount = () => {
@@ -31,7 +32,6 @@ export default class AuthNavigator extends React.Component {
 
       if(currentUser) {
         this.setState({user: currentUser})   
-        // this.setState(state => ({...state, visibleSpinner: true}))
         // Listen verification
         firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid)
         .onSnapshot(snapshot => {
@@ -50,13 +50,12 @@ export default class AuthNavigator extends React.Component {
   renderStacksConditional = () => {
     const isLoggedIn = this.state.user;
     const isVerified = this.state.verificated;
-    
     if(this.state.authListener) {
       if(isLoggedIn && isVerified) {
         return (<HomeNavigateStacks />)
       }  else {
         if(isLoggedIn && !isVerified) {
-          return (<Verification />)
+          return (<VerificationWithStack  />)
         } 
       } 
       if(!isLoggedIn) {

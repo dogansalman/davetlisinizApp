@@ -12,13 +12,6 @@ import UserAuth from "../../services/user-auth";
 import { showToastr } from "../../services/toastr";
 import LoaderContext from "../../components/loader-context";
 
-
-const onChangePhoneButtonPress = (navigation): void => {
-  console.log(navigation)
-  navigation && navigation.navigate('ChangePhone');
-};
-
-
 export default class extends React.Component {
   static contextType = LoaderContext;
 
@@ -122,7 +115,7 @@ export default class extends React.Component {
           <TouchableOpacity
             style={styles.tinyButtonContainer}
             activeOpacity={0.8}
-            onPress={() => onChangePhoneButtonPress(this.props.navigation)}
+            onPress={() => this.props.navigation.navigate('ChangePhone')}
           >
             <Text style={styles.tinyButton}>Gsm Numarasını Değiştir</Text>
           </TouchableOpacity>

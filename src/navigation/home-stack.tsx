@@ -212,3 +212,13 @@ export const HomeNavigateStacks = (): React.ReactElement => (
   );
   
 
+
+  const VerificationStacks = createStackNavigator()
+  export const VerificationWithStack = (): React.ReactElement => (
+      <NavigationContainer>
+        <VerificationStacks.Navigator headerMode="none">
+          <VerificationStacks.Screen name="Verification" component={VerificationStackScreen} />
+          <VerificationStacks.Screen name="ChangePhone" component={ChangePhoneStackScreen} />
+        </VerificationStacks.Navigator>
+      </NavigationContainer>
+  )
