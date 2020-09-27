@@ -70,6 +70,7 @@ export const TextField = (props): React.ReactElement => {
         autoCapitalize={props.autoCapitalize}
         style={props.formInput}
         keyboardType={props.keyboardType}
+        secureTextEntry={props.secureTextEntry}
         label={props.label}
         onChangeText={props.onChangeText}
         onBlur={() => run_validate(props.val)}
