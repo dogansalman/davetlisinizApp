@@ -5,7 +5,12 @@
     "description": "",
     "android": {
       "package": "com.davetlisinizapp",
-      "googleServicesFile": "./google-services.json"
+      "googleServicesFile": "./google-services.json",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyCkIx4yvBRoZzEVDTpVfn1GYm6xLnSvjV8"
+        }
+      }
     },
     "web": {
       "build": {
@@ -39,6 +44,4 @@
     "appId": "1:729248088839:web:d40c5dfa6fecb2205b7ba2",
     "measurementId": "G-3Y88M36F01"
   }
-  
-  
 }

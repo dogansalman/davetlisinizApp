@@ -14,6 +14,8 @@ import ChangePhone from '../screen/auth-user/change-phone';
 import ChangePass from '../screen/auth-user/change-pass';
 import Settings from '../screen/auth-user/setting';
 import Verification from '../screen/auth-user/verification';
+
+
 import ImageView from '../screen/image-view';
 const BottomTab = createBottomTabNavigator(
 );
@@ -191,6 +193,7 @@ const ImageViewStackScreen = ({navigation}) => (
     <ImageViewStack.Screen name='ImageView' component={ImageView}></ImageViewStack.Screen>
   </ImageViewStack.Navigator>
 )
+
 
 
 
