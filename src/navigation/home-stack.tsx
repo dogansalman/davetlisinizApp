@@ -2,24 +2,26 @@ import * as React from 'react'
 import { NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import {HomeBottomNavigation} from './app-tab.navigration'
+import {Button, Icon} from '@ui-kitten/components';
+import ActionBarImage from '../components/actionbar-image';
+import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import {MenuIcon, LeftBackButton, CloseIcon, SettingForkIcon} from '../components/icons';
+
+/* Screens */
 import Home from '../screen/home'
 import User from '../screen/auth-user/user';
 import UserDetail from '../screen/auth-user/user-detail'
-import {Button, Icon} from '@ui-kitten/components';
-import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import {MenuIcon, LeftBackButton, LogoIcon, CloseIcon, CloseXIcon, PersonIcon, SettingForkIcon} from '../components/icons';
-import {EventOrganizationDetail} from '../screen/events/event-organization';
-import ActionBarImage from '../components/actionbar-image';
+import {EventDetail} from '../screen/events/event-detail';
 import ChangePhone from '../screen/auth-user/change-phone';
 import ChangePass from '../screen/auth-user/change-pass';
 import Settings from '../screen/auth-user/setting';
 import Verification from '../screen/auth-user/verification';
-
-
+import Maps from '../screen/events/maps';
+import CreateEvent from '../screen/events/create-event';
 import ImageView from '../screen/image-view';
-const BottomTab = createBottomTabNavigator(
-);
 
+
+const BottomTab = createBottomTabNavigator();
 
 /* Home Screen Stack */
 const HomeStack = createStackNavigator();
@@ -79,9 +81,9 @@ const UserStackScreen = ({navigation}) => (
 
 
 /* Event Detail Screen Stack */
-const EventOrganizationDetailStack = createStackNavigator();
+const EventDetailStack = createStackNavigator();
 const EventOrganizationStackScreen = ({navigation}) => (
-  <EventOrganizationDetailStack.Navigator screenOptions={{
+  <EventDetailStack.Navigator screenOptions={{
     headerShown: false,
     headerTitle: null,
     headerTransparent: false,
@@ -92,8 +94,8 @@ const EventOrganizationStackScreen = ({navigation}) => (
     ),
     headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
-    <EventOrganizationDetailStack.Screen name='EventOrganization' component={EventOrganizationDetail}></EventOrganizationDetailStack.Screen>
-  </EventOrganizationDetailStack.Navigator>
+    <EventDetailStack.Screen name='EventOrganization' component={EventDetail}></EventDetailStack.Screen>
+  </EventDetailStack.Navigator>
 )
 
 
@@ -156,7 +158,27 @@ const ChangePassStackScreen = ({navigation}) => (
 )
 
 
-/* Change Password Screen Stack */
+/* Create Event Screen Stack */
+const CreateEventStack = createStackNavigator();
+const CreateEventStackScreen = ({navigation}) => (
+  <CreateEventStack.Navigator screenOptions={{
+    headerShown: false,
+    headerTitle: null,
+    headerTransparent: true,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+    ),
+    
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <CreateEventStack.Screen name='CreateEvent' component={CreateEvent}></CreateEventStack.Screen>
+  </CreateEventStack.Navigator>
+)
+
+
+/* Setting Screen Stack */
 const SettingStack = createStackNavigator();
 const SettingStackScreen = ({navigation}) => (
   <SettingStack.Navigator screenOptions={{
@@ -195,14 +217,31 @@ const ImageViewStackScreen = ({navigation}) => (
 )
 
 
-
+/* Map Screen Stack */
+const MapStack = createStackNavigator();
+const MapStackScreen = ({navigation}) => (
+  <MapStack.Navigator screenOptions={{
+    headerShown: false,
+    headerTitle: null,
+    headerTransparent: true,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+    ),
+    
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <MapStack.Screen name='Map' component={Maps}></MapStack.Screen>
+  </MapStack.Navigator>
+)
 
 export const HomeNavigateStacks = (): React.ReactElement => (
   <NavigationContainer>
     <BottomTab.Navigator
     tabBar={props => <HomeBottomNavigation {...props} />}>
       <BottomTab.Screen name='Home'  component={HomeStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='EventOrganizationDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
@@ -210,12 +249,12 @@ export const HomeNavigateStacks = (): React.ReactElement => (
       <BottomTab.Screen name='ImageView' component={ImageViewStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='ChangePass' component={ChangePassStackScreen}></BottomTab.Screen>
       <BottomTab.Screen name='Settings' component={SettingStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name="Map" component={MapStackScreen}></BottomTab.Screen>
+      <BottomTab.Screen name="CreateEvent" component={CreateEventStackScreen}></BottomTab.Screen>
     </BottomTab.Navigator>
   </NavigationContainer>
   );
   
-
-
   const VerificationStacks = createStackNavigator()
   export const VerificationWithStack = (): React.ReactElement => (
       <NavigationContainer>

@@ -115,7 +115,7 @@ export default class ChangePhone extends React.Component {
         marginHorizontal: 8,
         marginTop:30,
         padding: 5,
-        backgroundColor: '#ffffff',
+        backgroundColor: '#fff',
       },
       doneButton: {
         marginTop: 24,
@@ -131,10 +131,12 @@ export default class ChangePhone extends React.Component {
       alternativeContainer: {
         borderRadius: 4,
         marginVertical: 2,
-        backgroundColor: 'rgb(252 252 252)',
+        backgroundColor: '#fff',
         paddingTop:30,
         padding:10,
         height:120,
         marginTop:50
       }
     })
+
+    

@@ -13,50 +13,35 @@ let images = [
   ]
 export default class ImageView extends React.Component {
 
-nPinchEvent = Animated.event([{ nativeEvent: { scale: scale } }], {
-    useNativeDriver: true,
-});
 
-handleScroll = (event)  => {
-  this.setState({'showText': true})
-}
-
-onPinchStateChange = (event, index) => {
-      if(event.nativeEvent.scale != 1)  this.setState({'showText': false})
-
-      if (event.nativeEvent.oldState === State.ACTIVE) {
-        console.log("ACTIVE")
-        this.setState({'showText': true})
-        Animated.spring(scale, {
-            toValue: 1,
-            useNativeDriver: true,
-            bounciness: 1,
-        }).start();
-      }
-  };
+  handleScroll = (event)  => {
+    this.setState({'showText': true})
+  }
 
   renderImageText = (props): React.ReactElement => {
-  
-      return (
-        <View style={styles.txt}>
-          <Text style={{color:'#fff'}}> {this.state.showText && props.txt}</Text>       
-        </View>
-      ) 
-    
+    return (
+      <View style={styles.txt}>
+        <Text style={{color:'#fff'}}> {this.state.showText && props.txt}</Text>       
+      </View>
+    ) 
   }
 
   nPinchEvent = Animated.event([{ nativeEvent: { scale: scale } }], {
-      useNativeDriver: true,
+    useNativeDriver: true,
   });
 
   onPinchStateChange = (event) => {
-      if (event.nativeEvent.oldState === State.ACTIVE) {
-        Animated.spring(scale, {
-            toValue: 1,
-            useNativeDriver: true,
-            bounciness: 1,
-        }).start();
-      }
+    if(event.nativeEvent.scale != 1)  this.setState({'showText': false})
+
+    if (event.nativeEvent.oldState === State.ACTIVE) {
+      console.log("ACTIVE")
+      this.setState({'showText': true})
+      Animated.spring(scale, {
+          toValue: 1,
+          useNativeDriver: true,
+          bounciness: 1,
+      }).start();
+    }
   };
 
     constructor(props) {
@@ -82,6 +67,7 @@ onPinchStateChange = (event, index) => {
                     onGestureEvent={this.nPinchEvent}
                     onHandlerStateChange={(event) => this.onPinchStateChange(event, index)}>
                     <Animated.Image
+                      key={index +1}
                       source={{
                         uri: image
                       }}
@@ -94,7 +80,7 @@ onPinchStateChange = (event, index) => {
                       resizeMode="cover"
                     />
                   </PinchGestureHandler>  
-                  <this.renderImageText txt={'Lorem ipsum sit amet dolor set'}></this.renderImageText>
+                  <this.renderImageText key={index +2} txt={'Lorem ipsum sit amet dolor set'}></this.renderImageText>
                   </ScrollView>
                 </Animated.View>
                

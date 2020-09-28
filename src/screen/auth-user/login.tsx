@@ -9,7 +9,7 @@ import {showToastr} from '../../services/toastr';
 import LoaderContext from '../../components/loader-context';
 
 const onSignUpButtonPress = (props): void => {
-  props.navigate('Map')
+  props.navigate('Signup')
 };
 
 export default class Login extends React.Component {

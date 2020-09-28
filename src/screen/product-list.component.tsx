@@ -17,7 +17,7 @@ export const ProductListScreen = ({ navigation, route }): React.ReactElement => 
   const displayEvents: Training[] = data.filter(product => product.category === route.name);
 
   const OnPressEventOrganizationCard = (): void => {
-    navigation && navigation.navigate("EventOrganizationDetail");
+    navigation && navigation.navigate("EventDetail");
   }
   
   const renderItemHeader = (info: ListRenderItemInfo<Training>): React.ReactElement => (

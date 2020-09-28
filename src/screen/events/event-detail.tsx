@@ -35,7 +35,7 @@ const posts: Post[] = [
   Post.plant1(),
 ];
 
-export const EventOrganizationDetail = ({ navigation }): React.ReactElement => {
+export const EventDetail = ({ navigation }): React.ReactElement => {
 
   const styles = useStyleSheet(themedStyle);
 
@@ -44,7 +44,7 @@ export const EventOrganizationDetail = ({ navigation }): React.ReactElement => {
   };
 
   const onMessageButtonPress = (): void => {
-    //navigation && navigation.navigate('Chat1');
+    navigation && navigation.navigate('Map');
   };
 
   const renderFriendItem = (info: ListRenderItemInfo<Profile>): React.ReactElement => (

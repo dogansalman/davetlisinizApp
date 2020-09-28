@@ -124,6 +124,11 @@ export default class extends React.Component {
   );
 
   
+  onCreateEventButtonPress = (): void => {
+    this.props.navigation && this.props.navigation.navigate('CreateEvent');
+  };
+
+
   onUserDetailButtonPress = (): void => {
     this.props.navigation && this.props.navigation.navigate('UserDetail');
   };
@@ -165,6 +170,7 @@ export default class extends React.Component {
               <Button
                 style={styles.profileButton}
                 accessoryLeft={PlusOutLineIcon}
+                onPress={this.onCreateEventButtonPress}
                 >
                 DAVET OLUŞTUR
               </Button>

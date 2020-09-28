@@ -9,8 +9,9 @@ import {KeyboardView} from '../../components/keyboard-view';
 import LoaderContext from '../../components/loader-context';
 import {TextField} from '../../components/textfield';
 import {Validation} from '../../components/validation';
-import UserAuth from '../../services/user-auth';
 import {showToastr} from '../../services/toastr';
+import UserAuth from '../../services/user-auth';
+
 
   const renderPhotoButton = (): React.ReactElement => (
     <Button

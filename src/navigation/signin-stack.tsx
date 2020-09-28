@@ -4,7 +4,7 @@ import {createStackNavigator} from '@react-navigation/stack'
 import Login from '../screen/auth-user/login'
 import Signup from '../screen/auth-user/signup';
 import {Icon} from '@ui-kitten/components';
-import Maps from '../screen/events/maps';
+
 
 const Stack = createStackNavigator()
 
@@ -32,24 +32,7 @@ const SignUpStackScreen = ({navigation}) => (
   </SignUpStack.Navigator>
 )
 
-/* Map Screen Stack */
-const MapStack = createStackNavigator();
-const MapStackScreen = ({navigation}) => (
-  <MapStack.Navigator screenOptions={{
-    headerShown: false,
-    headerTitle: null,
-    headerTransparent: true,
-    headerTintColor: '#666',
-    headerPressColorAndroid: '#666',
-    headerLeft: () => (
-      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
-    ),
-    
-    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
-  }}>
-    <MapStack.Screen name='ChangePhone' component={Maps}></MapStack.Screen>
-  </MapStack.Navigator>
-)
+
 
 export default function SignOutStack() {
   return (
@@ -57,7 +40,6 @@ export default function SignOutStack() {
       <Stack.Navigator headerMode="none">
         <Stack.Screen name="Login" component={LoginStackScreen} />
         <Stack.Screen name="Signup" component={SignUpStackScreen} />
-        <Stack.Screen name='Map' component={MapStackScreen}></Stack.Screen>
       </Stack.Navigator>
     </NavigationContainer>
   )
