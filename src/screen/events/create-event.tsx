@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View, StyleSheet, TouchableOpacity, Text, SafeAreaView, Dimensions} from 'react-native';
+import { ScrollView, View, StyleSheet, TouchableOpacity, Text, SafeAreaView, Dimensions, Animated} from 'react-native';
 import { Button, Layout, Divider, AutocompleteItem, Autocomplete } from '@ui-kitten/components';
 import LoaderContext from '../../components/loader-context';
 import {TextField} from '../../components/textfield';
@@ -17,11 +17,12 @@ const renderOption = (item, index) => (
     />
 );
 const deviceWidth = Dimensions.get('window').width;
-const deviceHeight = Dimensions.get('window').height - 10;
+const deviceHeight = Dimensions.get('window').height;
+
+
 export default class CreateEvent extends React.Component {
 
     static contextType = LoaderContext;
-
     constructor(props) {
        super(props)
       // this.context.setVisible({ visible: true });
@@ -29,8 +30,10 @@ export default class CreateEvent extends React.Component {
         'value': '',
         'data': EventTypes
        }
-     
     }
+    
+    scrollViewRef = React.createRef();
+    
 
     onChangeText = (query) => {
         this.setState({'value': query})
@@ -45,18 +48,18 @@ export default class CreateEvent extends React.Component {
         this.context.setVisible({ visible: false });
         
     }
+    onScrollNext = (index) => {
+      this.scrollViewRef.current.getNode().scrollTo({x: index * deviceWidth, animated: true})
+    }
+
 
     render() {
         return(
         <View style={styles.container}>
-        <ScrollView horizontal={true} pagingEnabled={true} showsHorizontalScrollIndicator={true} persistentScrollbar={true} indicatorStyle={'black'}>
+        <Animated.ScrollView horizontal={true} pagingEnabled={true} showsHorizontalScrollIndicator={false} persistentScrollbar={true} ref={this.scrollViewRef} indicatorStyle={'black'}>
           <View style={styles.firstView}>
-            
-
+              <Layout>
                   <Text style={styles.headerText}>Yeni Organizasyon</Text>
-
-                 
-
                     <Autocomplete
                         placeholder='Organizasyon ?'
                         value={this.state.value}
@@ -72,8 +75,11 @@ export default class CreateEvent extends React.Component {
                       val={null}
                       keyboardType={'email-address'}
                       onChangeText={value => this.setState({'email': value})}/>
-                       <Divider style={styles.divider}></Divider>
+              </Layout>
+              
+                <Button appearance='ghost' onPress = {() => this.onScrollNext(1)} status='basic'> ILERI </Button>
                 
+                  
           </View>
 
           <View style={styles.secondView}>
@@ -87,7 +93,7 @@ export default class CreateEvent extends React.Component {
           <View style={styles.forthView}>
             <Text style={styles.headerText}>Forth View</Text>
           </View>
-        </ScrollView>
+        </Animated.ScrollView>
       </View>
         )
     }
