@@ -162,11 +162,11 @@ const ChangePassStackScreen = ({navigation}) => (
 const CreateEventStack = createStackNavigator();
 const CreateEventStackScreen = ({navigation}) => (
   <CreateEventStack.Navigator screenOptions={{
-    headerShown: false,
-    headerTitle: null,
+    headerShown: true,
+    headerTitle: 'Yeni Organizasyon',
     headerTransparent: true,
     headerTintColor: '#666',
-    headerPressColorAndroid: '#666',
+    headerPressColorAndroid: '#fff',
     headerLeft: () => (
       <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
     ),
