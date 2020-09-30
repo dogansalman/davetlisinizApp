@@ -58,7 +58,7 @@ export default class CreateEvent extends React.Component {
         <View style={styles.container}>
         <Animated.ScrollView horizontal={true} pagingEnabled={true} showsHorizontalScrollIndicator={false} persistentScrollbar={true} ref={this.scrollViewRef} indicatorStyle={'black'}>
           <View style={styles.firstView}>
-              <Layout>
+              <View style={{flex:1}}>
                   <Text style={styles.headerText}>Yeni Organizasyon</Text>
                     <Autocomplete
                         placeholder='Organizasyon ?'
@@ -75,11 +75,10 @@ export default class CreateEvent extends React.Component {
                       val={null}
                       keyboardType={'email-address'}
                       onChangeText={value => this.setState({'email': value})}/>
-              </Layout>
-              
+              </View>
+              <View>
                 <Button appearance='ghost' onPress = {() => this.onScrollNext(1)} status='basic'> ILERI </Button>
-                
-                  
+              </View>
           </View>
 
           <View style={styles.secondView}>
