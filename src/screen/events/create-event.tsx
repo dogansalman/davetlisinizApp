@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
   typeContainerRow: {
     
     flexDirection: "row",
-    justifyContent: 'flex-start'
+    justifyContent: 'center'
   },
   typeColumn: {
     flex: 0.5, 
@@ -177,6 +177,6 @@ const styles = StyleSheet.create({
     textAlignVertical: "center", textAlign: 'center'
   },
   typeCard: {
-    alignContent:'center', width:120, height:120
+    alignContent:'center', height:120
   }
 });
