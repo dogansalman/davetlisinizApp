@@ -76,72 +76,60 @@ export default class CreateEvent extends React.Component {
           horizontal={true}
           pagingEnabled={true}
           showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{backgroundColor:'#fff'}}
           persistentScrollbar={true}
           ref={this.scrollViewRef}
           indicatorStyle={"black"}
         >
-          <View style={styles.firstView}>
-            <View style={{ flex: 1 }}>
-              
-
-              <View style={{ flex: 1, flexDirection: "row" }}>
-                  <View style={{ flex: 0.5, flexDirection: "column", margin:5, alignContent:'space-between'}}>
-                    <Card status='basic'>
+          <View style={styles.viewInScroll}>
+              <View style={styles.typeContainerRow}>
+                  <View style={styles.typeColumn}>
+                    <Card status='basic' style={styles.typeCard}>
                       <FacebookIcon></FacebookIcon>
-                      <Text>Basic</Text>
+                      <Text style={styles.typeText}>Basic</Text>
                     </Card>
                   </View>
-                  <View style={{ flex: 0.5, flexDirection: "column", margin:5, alignContent:'space-between'}}>
-                    <Card status='basic'>
+                  <View style={styles.typeColumn}>
+                  <Card status='basic' style={styles.typeCard}>
                       <FacebookIcon></FacebookIcon>
-                      <Text>Basic</Text>
+                      <Text style={styles.typeText}>Basic</Text>
                     </Card>
                   </View>
-
                 </View>
-
-
-                <View style={{ flex: 1, flexDirection: "row" }}>
-                  <View style={{ flex: 0.5, flexDirection: "column", margin:5, alignContent:'space-between'}}>
-                    <Card status='basic'>
+              <View style={styles.typeContainerRow}>
+                <View style={styles.typeColumn}>
+                  <Card status='basic' style={styles.typeCard}>
                       <FacebookIcon></FacebookIcon>
-                      <Text>Basic</Text>
+                      <Text style={styles.typeText}>Basic</Text>
                     </Card>
                   </View>
-                  <View style={{ flex: 0.5, flexDirection: "column", margin:5, alignContent:'space-between'}}>
-                    <Card status='basic'>
+                  <View style={styles.typeColumn}>
+                  <Card status='basic' style={styles.typeCard}>
                       <FacebookIcon></FacebookIcon>
-                      <Text>Basic</Text>
+                      <Text style={styles.typeText}>Basic</Text>
                     </Card>
                   </View>
-
                 </View>
-
-              </View>
-
-            <View>
-              <Button
-                appearance="ghost"
-                onPress={() => this.onScrollNext(1)}
-                status="basic"
-              >
-                İLERİ
-              </Button>
-            </View>
           </View>
-
-          <View style={styles.secondView}>
-            <Text style={styles.headerText}>Second View</Text>
+          <View style={styles.viewInScroll}>
+            <Text>Second View</Text>
           </View>
-
-          <View style={styles.thirdView}>
+          <View style={styles.viewInScroll}>
             <Text style={styles.headerText}>Third View</Text>
           </View>
-
-          <View style={styles.forthView}>
+          <View style={styles.viewInScroll}>
             <Text style={styles.headerText}>Forth View</Text>
           </View>
         </Animated.ScrollView>
+
+        <View>
+          <Button
+            appearance="ghost"
+            onPress={() => this.onScrollNext(1)}
+            status="basic" > İLERİ
+          </Button>
+        </View>
+
       </View>
     );
   }
@@ -149,32 +137,6 @@ export default class CreateEvent extends React.Component {
 
 /* Styles */
 const styles = StyleSheet.create({
-
-  cardContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingTop: 40,
-    backgroundColor: '#ecf0f1',
-  },
-  paragraph: {
-    margin: 24,
-    fontSize: 18,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    color: '#34495e',
-  },
-
-  tinyButtonContainer: {
-    alignItems: "center",
-    marginTop: 10,
-    padding: 5,
-  },
-  tinyButton: {
-    color: "#d5d5d5",
-    fontSize: 14,
-    marginVertical: 0,
-  },
   eventTypeContainer: {
     flexDirection: "row",
   },
@@ -184,7 +146,6 @@ const styles = StyleSheet.create({
     width: deviceWidth,
     alignItems: "stretch",
     backgroundColor: "#fff",
-    marginTop:60
   },
   headerText: {
     fontSize: 30,
@@ -193,47 +154,29 @@ const styles = StyleSheet.create({
     color: "#666",
     fontWeight: "bold",
   },
-  firstView: {
+  viewInScroll: {
     width: deviceWidth,
     height: deviceHeight,
     backgroundColor: "#fff",
     padding: 16,
     justifyContent: "flex-start",
   },
-  secondView: {
-    width: deviceWidth,
-    height: deviceHeight,
-    backgroundColor: "#9C27B0",
-    justifyContent: "center",
-    alignItems: "center",
+  typeContainerRow: {
+    
     flexDirection: "row",
+    justifyContent: 'flex-start'
   },
-  thirdView: {
-    width: deviceWidth,
-    backgroundColor: "#3F51B5",
-    height: deviceHeight,
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "row",
+  typeColumn: {
+    flex: 0.5, 
+    flexDirection: "column",
+    margin:5, 
+    justifyContent:'flex-start', 
+    alignContent:'flex-start'
   },
-  forthView: {
-    width: deviceWidth,
-    height: deviceHeight,
-    backgroundColor: "#009688",
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "row",
+  typeText: {
+    textAlignVertical: "center", textAlign: 'center'
   },
-  formContainer: {
-    marginTop: 48,
-    paddingHorizontal: 16,
-    width: deviceWidth,
-    backgroundColor: "#F44336",
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "row",
-  },
-  divider: {
-    marginTop: 30,
-  },
+  typeCard: {
+    alignContent:'center', width:120, height:120
+  }
 });

@@ -163,15 +163,13 @@ const CreateEventStack = createStackNavigator();
 const CreateEventStackScreen = ({navigation}) => (
   <CreateEventStack.Navigator screenOptions={{
     headerShown: true,
-    headerTitle: 'Yeni Organizasyon',
-    headerTransparent: true,
+    headerTitle: 'Yeni Davet Oluştur',
+    headerTransparent: false,
     headerTintColor: '#666',
-    headerPressColorAndroid: '#fff',
+    headerPressColorAndroid: '#666',
     headerLeft: () => (
       <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
-    ),
-    
-    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+    )
   }}>
     <CreateEventStack.Screen name='CreateEvent' component={CreateEvent}></CreateEventStack.Screen>
   </CreateEventStack.Navigator>
