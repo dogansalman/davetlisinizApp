@@ -3,38 +3,27 @@ import {
   ScrollView,
   View,
   StyleSheet,
-  TouchableOpacity,
   Text,
-  SafeAreaView,
   Dimensions,
   Animated,
 } from "react-native";
 import {
   Button,
-  Layout,
-  Divider,
   AutocompleteItem,
-  Autocomplete,
   Card
 } from "@ui-kitten/components";
 
 
-
+import DateTimePicker from '@react-native-community/datetimepicker';
 import LoaderContext from "../../components/loader-context";
 import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { KeyboardView } from "../../components/keyboard-view";
 import { EventTypes } from "../../model/event-types";
-import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../../components/icons';
+import {FacebookIcon } from '../../components/icons';
 
 
-const filter = (item, query) =>
-  item.name.toLowerCase().includes(query.toLowerCase());
-
-const renderOption = (item, index) => (
-  <AutocompleteItem key={index} title={item.name} />
-);
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 
@@ -112,6 +101,16 @@ export default class CreateEvent extends React.Component {
                 </View>
           </View>
           <View style={styles.viewInScroll}>
+
+              <DateTimePicker
+                testID="dateTimePicker"
+                value={null}
+                mode={'date'}
+                is24Hour={true}
+                display="default"
+              />
+
+
             <TextField
               label={"BAŞLIK"}
               validate={'required'}
