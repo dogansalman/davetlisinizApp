@@ -12,7 +12,6 @@
   "dependencies": {
     "@eva-design/eva": "2.0.0",
     "@eva-design/material": "^2.0.0",
-    "@react-native-community/datetimepicker": "^3.0.3",
     "@react-native-community/masked-view": "^0.1.5",
     "@react-navigation/bottom-tabs": "^5.7.2",
     "@react-navigation/drawer": "^5.8.6",
@@ -41,7 +40,8 @@
     "react-native-toast-message": "^1.3.3",
     "react-native-toast-notification": "^1.1.2",
     "react-native-webview": "9.4.0",
-    "validate.js": "^0.13.1"
+    "validate.js": "^0.13.1",
+    "@react-native-community/datetimepicker": "2.4.0"
   },
   "devDependencies": {
     "@babel/core": "^7.6.2",

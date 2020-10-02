@@ -6,13 +6,13 @@ import {
   Text,
   Dimensions,
   Animated,
+  Platform,
+  TouchableOpacity
 } from "react-native";
 import {
   Button,
-  AutocompleteItem,
   Card
 } from "@ui-kitten/components";
-
 
 import DateTimePicker from '@react-native-community/datetimepicker';
 import LoaderContext from "../../components/loader-context";
@@ -24,26 +24,99 @@ import { EventTypes } from "../../model/event-types";
 import {FacebookIcon } from '../../components/icons';
 
 
+
+
+const renderPhotoButton = (): React.ReactElement => (
+  <Button
+    style={styles.photoButton}
+    size='small'
+    status='basic'
+    accessoryLeft={CameraIcon}
+  />
+);
+
+
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 
 export default class CreateEvent extends React.Component {
+
   static contextType = LoaderContext;
+
   constructor(props) {
     super(props);
     // this.context.setVisible({ visible: true });
     this.state = {
-      value: "",
+      value: '',
+      mode: 'date',
+      date: new Date(),
+      start_time: '',
+      end_time: '',
+      showDateDialog: false,
       data: EventTypes,
+      key: '',
+      date_value: ''
     };
   }
 
+
   scrollViewRef = React.createRef();
 
-  onChangeText = (query) => {
-    this.setState({ value: query });
-    this.setState({ data: EventTypes.filter((item) => filter(item, query)) });
+  onChange = (event, selectedDate) => {
+  
+    this.setState({'showDateDialog': Platform.OS === 'ios'})
+    
+    
+    if(this.state.key == 'start_time') {
+
+      const currentDate = selectedDate || this.state.start_time;
+      this.setState({'start_time': currentDate })
+    }
+    if(this.state.key == 'end_time') {
+      const currentDate = selectedDate || this.state.end_time;
+      this.setState({'end_time':  currentDate.toISOString().split('T')[0]})
+    }
+    if(this.state.key == 'date') {
+
+      const currentDate = selectedDate || this.state.date;
+      console.log(selectedDate, 'step1')
+      if(currentDate) this.setState({'date': currentDate.toISOString().split('T')[0]})
+    }
+
   };
+  
+  showMode = (currentMode) => {
+    this.setState({'showDateDialog': true})
+    this.setState({'mode':currentMode})
+  };
+  
+   showDatepicker = (key) => {
+     console.log(key, "step4")
+    this.showMode('date');
+    this.setState({'key':key})
+    console.log(this.state.date, "step5")
+    this.setState({'date_value': this.state.date})
+  };
+  
+  showTimepicker = (key) => {
+    this.showMode('time');
+    this.setState({'key':key})
+  };
+
+  onGetDate = () => {
+    console.log(this.state.key, 'step3')
+    if(this.state.key == 'start_time' ) {
+      return new Date(this.state.start_time);
+    }
+    if(this.state.key == 'end_time' ) {
+      return new Date(this.state.end_time);
+    }
+    if(this.state.key == 'date' ) {
+      console.log(this.state.date, "step2");
+      return this.state.date;
+    }
+    return null
+  }
 
   onSelect = (index) => {
     this.setState({ value: EventTypes[index].name });
@@ -102,19 +175,9 @@ export default class CreateEvent extends React.Component {
           </View>
           <View style={styles.viewInScroll}>
 
-              <DateTimePicker
-                testID="dateTimePicker"
-                value={null}
-                mode={'date'}
-                is24Hour={true}
-                display="default"
-              />
-
-
             <TextField
               label={"BAŞLIK"}
               validate={'required'}
-              //onChangeText={value => this.setState({'lastname': value})}
               placeholder={'Başlık'}
               autoCapitalize={'words'}/>
 
@@ -123,10 +186,52 @@ export default class CreateEvent extends React.Component {
               multiline={true}
               textStyle={{ minHeight: 64 }}
               validate={'required'}
-              //onChangeText={value => this.setState({'lastname': value})}
               placeholder={'Organizasyon detayındaki görünmesini istediğiniz açıklama metni'}
               autoCapitalize={'words'}/>
 
+              <TouchableOpacity onPress={() => this.showDatepicker('date')}  activeOpacity={1}>
+                <TextField
+                  label={"Organizasyon Tarihi"}
+                  validate={'required'}
+                  placeholder={'../../....'}
+                  value={this.state.date}
+                  disabled={true}
+                  autoCapitalize={'words'} />
+              </TouchableOpacity>
+         
+              <TouchableOpacity onPress={() => this.showTimepicker('start_time')} activeOpacity={1}>
+                <TextField
+                  label={"Başlangıç Saati"}
+                  validate={'required'}
+                  placeholder={'../../....'}
+                  value={this.state.start_time}
+                  disabled={true}
+                  autoCapitalize={'words'} />
+              </TouchableOpacity>
+
+              <TouchableOpacity onPress={() => this.showTimepicker('end_time')} activeOpacity={1}>
+                <TextField
+                  label={"Bitiş Saati"}
+                  validate={'required'}
+                  placeholder={'../../....'}
+                  disabled={true}
+                  value={this.state.end_time}
+                  autoCapitalize={'words'} />
+              </TouchableOpacity>
+              
+
+              {this.state.showDateDialog && (
+                <DateTimePicker
+                  testID="dateTimePicker"
+                  value={new Date(this.state.date_value)}
+                  mode={this.state.mode}
+                  is24Hour={true}
+                  display='spinner'
+                  onChange={this.onChange}
+                />
+              )}
+
+              
           </View>
           <View style={styles.viewInScroll}>
             <Text style={styles.headerText}>Third View</Text>
