@@ -112,7 +112,22 @@ export default class CreateEvent extends React.Component {
                 </View>
           </View>
           <View style={styles.viewInScroll}>
-            <Text>Second View</Text>
+            <TextField
+              label={"BAŞLIK"}
+              validate={'required'}
+              //onChangeText={value => this.setState({'lastname': value})}
+              placeholder={'Başlık'}
+              autoCapitalize={'words'}/>
+
+              <TextField
+              label={"AÇIKLAMA"}
+              multiline={true}
+              textStyle={{ minHeight: 64 }}
+              validate={'required'}
+              //onChangeText={value => this.setState({'lastname': value})}
+              placeholder={'Organizasyon detayındaki görünmesini istediğiniz açıklama metni'}
+              autoCapitalize={'words'}/>
+
           </View>
           <View style={styles.viewInScroll}>
             <Text style={styles.headerText}>Third View</Text>
@@ -126,7 +141,7 @@ export default class CreateEvent extends React.Component {
           <Button
             appearance="ghost"
             onPress={() => this.onScrollNext(1)}
-            status="basic" > İLERİ
+            status="basic"> İLERİ
           </Button>
         </View>
 
