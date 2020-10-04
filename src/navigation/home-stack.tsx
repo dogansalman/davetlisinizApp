@@ -162,8 +162,8 @@ const ChangePassStackScreen = ({navigation}) => (
 const CreateEventStack = createStackNavigator();
 const CreateEventStackScreen = ({navigation}) => (
   <CreateEventStack.Navigator screenOptions={{
-    headerShown: true,
-    headerTitle: 'Yeni Davet Oluştur',
+    headerShown: false,
+    headerTitle: '',
     headerTransparent: false,
     headerTintColor: '#666',
     headerPressColorAndroid: '#666',

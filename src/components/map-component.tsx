@@ -4,17 +4,28 @@ import { StyleSheet, View, Dimensions } from 'react-native';
 import {LeftBackButton} from '../components/icons';
 import {Button} from '@ui-kitten/components';
 
+
+
+
+const BackButton = (props): React.ReactElement => {
+    return (
+        props.showBackBtn === true &&  <Button style={styles.positionInBottom}
+        appearance='ghost'
+        size='giant'
+        status='control'
+        accessoryLeft={LeftBackButton}
+      />
+    )
+}
+
+
 export const Gmap = (props): React.ReactElement => {
   const markers = props.markers;
-
     return ( 
       <View style={styles.container}>
-        <Button style={styles.positionInBottom}
-                appearance='ghost'
-                size='giant'
-                status='control'
-                accessoryLeft={LeftBackButton}
-          />
+
+          <BackButton showBackBtn={props.showBackBtn}></BackButton>
+       
           <MapView style={styles.mapStyle}>
           {markers.map((marker, index) => (
             <Marker key={index}
