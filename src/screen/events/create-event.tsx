@@ -250,7 +250,7 @@ export default class CreateEvent extends React.Component {
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
           <Text style={styles.headerText}>KONUM</Text>
-            <Gmap markers={[{latitude: 41.155812, longitude: 27.813732}]}></Gmap>
+            <Gmap></Gmap>
           </View>
           <View style={styles.viewInScroll}>
             <Text style={styles.headerText}>Forth View</Text>

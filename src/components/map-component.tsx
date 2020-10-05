@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import MapView, {Marker} from 'react-native-maps';
 import { StyleSheet, View, Dimensions } from 'react-native';
 import {LeftBackButton} from '../components/icons';
@@ -18,20 +18,44 @@ const BackButton = (props): React.ReactElement => {
     )
 }
 
+let mapRef = React.createRef();
+
+
+
+
 
 export const Gmap = (props): React.ReactElement => {
-  const markers = props.markers;
+  const [marker, setMarker] = useState({
+    latitude: 39.030310,
+    longitude:  33.676938,
+    latitudeDelta: 7,
+    longitudeDelta: 7,
+  });
+  
+  const addMarker = (e) => {
+    setMarker(e.nativeEvent.coordinate);
+  }
+  
     return ( 
       <View style={styles.container}>
 
           <BackButton showBackBtn={props.showBackBtn}></BackButton>
        
-          <MapView style={styles.mapStyle}>
-          {markers.map((marker, index) => (
-            <Marker key={index}
-              coordinate={marker}
-            />
-          ))}
+          <MapView style={styles.mapStyle}
+            ref={(ref) => { mapRef = ref }}
+            onPress={(e) => addMarker(e)}
+            initialRegion={{
+              latitude: 39.030310,
+              longitude:  33.676938,
+              latitudeDelta: 7,
+              longitudeDelta: 7,
+            }}
+          >
+         
+         <Marker draggable={true} coordinate={marker}/>  
+         
+          
+            
       
           </MapView>
       </View>

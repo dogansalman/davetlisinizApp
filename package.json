@@ -41,7 +41,8 @@
     "react-native-toast-notification": "^1.1.2",
     "react-native-webview": "9.4.0",
     "validate.js": "^0.13.1",
-    "@react-native-community/datetimepicker": "2.4.0"
+    "@react-native-community/datetimepicker": "2.4.0",
+    "lottie-react-native": "~2.6.1"
   },
   "devDependencies": {
     "@babel/core": "^7.6.2",
