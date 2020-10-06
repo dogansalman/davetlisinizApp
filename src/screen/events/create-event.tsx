@@ -21,20 +21,8 @@ import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { KeyboardView } from "../../components/keyboard-view";
 import { EventTypes } from "../../model/event-types";
-import {FacebookIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
+import {WeddingIcon, WeddingIconWhite ,BirthdayIcon, BirthdayIconSvg,  BirthdayIconWhite, JobIcon, JobIconWhite,LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
 import {Gmap} from '../../components/map-component';
-
-
-
-
-const renderPhotoButton = (): React.ReactElement => (
-  <Button
-    style={styles.photoButton}
-    size='small'
-    status='basic'
-    accessoryLeft={CameraIcon}
-  />
-);
 
 
 const deviceWidth = Dimensions.get("window").width;
@@ -48,16 +36,15 @@ export default class CreateEvent extends React.Component {
     super(props);
     // this.context.setVisible({ visible: true });
     this.state = {
-      value: '',
+      selectedType: '',
       mode: 'date',
       date: new Date(),
       start_time: new Date(),
       end_time:  new Date(),
       showDateDialog: false,
-      data: EventTypes,
       key: '',
       date_value: new Date(),
-      viewIndex: 0
+      viewIndex: 0,
     };
   }
   /* ScrollView'ın referans ederek başka bir event içinde slide yapabilmeyi sağlayan referans değişkenidir */
@@ -109,8 +96,11 @@ export default class CreateEvent extends React.Component {
   };
   
   onSelect = (index) => {
-    this.setState({ value: EventTypes[index].name });
+    this.setState({ selectedType: EventTypes[index].name });
+    console.log(this.state.selectedType)
   };
+
+
 
   componentDidMount() {
     this.context.setVisible({ visible: false });
@@ -121,7 +111,6 @@ export default class CreateEvent extends React.Component {
     const changedIndex = is_back ? this.state.viewIndex - index : this.state.viewIndex + index
     console.log(changedIndex);
     if(changedIndex < 0  || changedIndex >= 4) {
-     console.log('ifde') 
       return;
     }
     this.setState({'viewIndex': changedIndex})
@@ -131,15 +120,9 @@ export default class CreateEvent extends React.Component {
   };
 
   _onMomentumScrollEnd = ({ nativeEvent }: any) => {
-    // the current offset, {x: number, y: number} 
-    const position = nativeEvent.contentOffset; 
     // page index 
     const index = Math.round(nativeEvent.contentOffset.x / deviceWidth);
-    console.log(index);
     this.setState({'viewIndex': index});
-    if (index !== this.state.viewIndex) {
-      // onPageDidChanged
-    }
   }
   render() {
     return (
@@ -161,28 +144,33 @@ export default class CreateEvent extends React.Component {
           <Text style={styles.headerText}>ORGANİZASYON TÜRÜ</Text>
               <View style={styles.typeContainerRow}>
                   <View style={styles.typeColumn}>
-                    <Card status='basic' style={styles.typeCard}>
-                      <FacebookIcon></FacebookIcon>
-                      <Text style={styles.typeText}>Basic</Text>
+                    <Card onPress={() => this.onSelect(0)} status='basic' style={this.state.selectedType == EventTypes[0].name ? styles.typeCardActive : styles.typeCard}>
+
+                    {this.state.selectedType != EventTypes[0].name ? <WeddingIcon alignSelf='center' width={50} height={50}></WeddingIcon> : <WeddingIconWhite alignSelf='center' width={50} height={50}></WeddingIconWhite>}
+                      
+                                            
+                      <Text style={styles.typeText}>DÜĞÜN</Text>
                     </Card>
                   </View>
                   <View style={styles.typeColumn}>
-                  <Card status='basic' style={styles.typeCard}>
-                      <FacebookIcon></FacebookIcon>
-                      <Text style={styles.typeText}>Basic</Text>
+                  <Card  status='basic' onPress={() => this.onSelect(3)} status='basic' style={this.state.selectedType == EventTypes[3].name ? styles.typeCardActive : styles.typeCard}>
+
+                    <BirthdayIconSvg styles={styles.test} alignSelf='center' ></BirthdayIconSvg>
+
+                    {/* <BirthdayIcon alignSelf='center' width={50} height={50} ></BirthdayIcon> */}
+                      <Text style={styles.typeText}>DOĞUM GÜNÜ</Text>
                     </Card>
                   </View>
                 </View>
               <View style={styles.typeContainerRow}>
                 <View style={styles.typeColumn}>
-                  <Card status='basic' style={styles.typeCard}>
-                      <FacebookIcon></FacebookIcon>
-                      <Text style={styles.typeText}>Basic</Text>
+                  <Card status='basic'  onPress={() => this.onSelect(2)} status='basic' style={this.state.selectedType == EventTypes[2].name ? styles.typeCardActive : styles.typeCard}>
+                  <JobIcon alignSelf='center' width={50} height={50} ></JobIcon>
+                      <Text style={styles.typeText}>AÇILIŞ</Text>
                     </Card>
                   </View>
                   <View style={styles.typeColumn}>
                   <Card status='basic' style={styles.typeCard}>
-                      <FacebookIcon></FacebookIcon>
                       <Text style={styles.typeText}>Basic</Text>
                     </Card>
                   </View>
@@ -190,7 +178,8 @@ export default class CreateEvent extends React.Component {
           </View>
           {/* Birincil Bilgiler */}
           <View style={styles.viewInScroll}>
-          <Text style={styles.headerText}>DETAYLAR</Text>
+          <Text style={styles.headerText}>DETAYLAR</Text>          
+
             <TextField
               label={"BAŞLIK"}
               validate={'required'}
@@ -273,7 +262,6 @@ export default class CreateEvent extends React.Component {
             status="basic"> Devam
           </Button>
         </View>
-
       </View>
     );
   }
@@ -301,6 +289,7 @@ const styles = StyleSheet.create({
     borderBottomWidth:2,
     borderBottomStartRadius:2,
     fontWeight: "bold",
+    marginBottom:40
   },
   viewInScroll: {
     width: deviceWidth,
@@ -310,7 +299,6 @@ const styles = StyleSheet.create({
     justifyContent: "flex-start",
   },
   typeContainerRow: {
-    
     flexDirection: "row",
     justifyContent: 'center'
   },
@@ -322,9 +310,24 @@ const styles = StyleSheet.create({
     alignContent:'flex-start'
   },
   typeText: {
-    textAlignVertical: "center", textAlign: 'center'
+    textAlignVertical: "center", textAlign: 'center', marginTop:5
   },
   typeCard: {
-    alignContent:'center', height:120
+    alignContent:'center', 
+    height:120,
+    borderTopWidth:0
+  },
+  typeCardActive: {
+    alignContent:'center',
+    backgroundColor:'#ee5253',
+    height:120,
+    borderTopWidth:0
+  },
+  test: {
+    alignContent:'center',
+    width:50,
+    height:50,
+    color:'#666',
+    backgroundColor: '#666'
   }
 });

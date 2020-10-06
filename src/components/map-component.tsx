@@ -20,10 +20,6 @@ const BackButton = (props): React.ReactElement => {
 
 let mapRef = React.createRef();
 
-
-
-
-
 export const Gmap = (props): React.ReactElement => {
   const [marker, setMarker] = useState({
     latitude: 39.030310,

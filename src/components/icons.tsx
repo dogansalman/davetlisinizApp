@@ -6,9 +6,42 @@ export const ArrowIosBackIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='arrow-ios-back'/>
 );
 
-export const WeddingIcon = (style: ImageStyle): IconElement => (
-  <Icon {...style} pack='app' name='wedding-icon'/>
+// export const WeddingIcon = (style: ImageStyle): IconElement => (
+//   <Icon {...style} pack='app' name='wedding-icon'/>
+// );
+
+
+export const BirthdayIconSvg = (style: ImageStyle): IconElement => (
+  <Icon {...style} pack='app' name='birthday-invitation-svg'/>
 );
+
+
+export const WeddingIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} pack='app' name='wedding-invitation'/>
+);
+
+export const BirthdayIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} pack='app' name='birthday-invitation'/>
+);
+
+export const JobIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} pack='app' name='job-invitation'/>
+);
+
+
+export const WeddingIconWhite = (style: ImageStyle): IconElement => (
+  <Icon {...style} pack='app' name='wedding-invitation-white'/>
+);
+
+export const BirthdayIconWhite = (style: ImageStyle): IconElement => (
+  <Icon {...style} pack='app' name='birthday-invitation-white'/>
+);
+
+export const JobIconWhite = (style: ImageStyle): IconElement => (
+  <Icon {...style} pack='app' name='job-invitation-white'/>
+);
+
+
 
 export const LogoIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} pack='app' name='logo-icon'/>
