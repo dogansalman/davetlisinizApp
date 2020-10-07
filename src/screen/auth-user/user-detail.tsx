@@ -76,6 +76,7 @@ import UserAuth from '../../services/user-auth';
           this.setState({"email": snapshot.data().email})
           this.setState({"photo": snapshot.data().photo});
           this.context.setVisible({visible: false})
+          console.log(snapshot.data())
         })
         
       }
@@ -95,7 +96,7 @@ import UserAuth from '../../services/user-auth';
             level='1'>
             <ProfileAvatar
               style={styles.photo}
-              source={{uri: this.state.photo}}
+              source={{uri: 'http://www.eharmony.co.uk/dating-advice/wp-content/uploads/2011/04/profilephotos-960x640.jpg'}}
               editButton={renderPhotoButton}
             />
             <View style={styles.nameSection}>

@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
       width: 50,
       height: 50,
       top: 20,
-      right: Dimensions.get('window').width - 70,
+      right: Dimensions.get('window').width -70,
       zIndex: 100,
   }
 });

@@ -11,7 +11,8 @@ import {
 } from "react-native";
 import {
   Button,
-  Card
+  Card,
+  Layout
 } from "@ui-kitten/components";
 
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -21,7 +22,7 @@ import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { KeyboardView } from "../../components/keyboard-view";
 import { EventTypes } from "../../model/event-types";
-import {BirthDaySvgIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
+import {BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
 import {Gmap} from '../../components/map-component';
 
 
@@ -45,6 +46,7 @@ export default class CreateEvent extends React.Component {
       key: '',
       date_value: new Date(),
       viewIndex: 0,
+      viewIndexHeader:['ORGANİZASYON TÜRÜ', 'DETAYLAR', 'KONUM', 'ÖNİZLEME']
     };
   }
   /* ScrollView'ın referans ederek başka bir event içinde slide yapabilmeyi sağlayan referans değişkenidir */
@@ -100,7 +102,7 @@ export default class CreateEvent extends React.Component {
     console.log(this.state.selectedType)
   };
 
-
+  
 
   componentDidMount() {
     this.context.setVisible({ visible: false });
@@ -109,7 +111,8 @@ export default class CreateEvent extends React.Component {
   onScrollChange = (index, is_back = false) => {
 
     const changedIndex = is_back ? this.state.viewIndex - index : this.state.viewIndex + index
-    console.log(changedIndex);
+    
+
     if(changedIndex < 0  || changedIndex >= 4) {
       return;
     }
@@ -128,55 +131,65 @@ export default class CreateEvent extends React.Component {
     return (
   
       <View style={styles.container}>
-        
+          {/* En Alt Butonlar */}
+          <View style={{flexDirection:'row', justifyContent:'space-between'}}>
+          <Button
+            appearance="ghost"
+            accessoryLeft={LeftBackButton}
+            onPress={() => this.onScrollChange(1, true)}
+            status="basic">
+              
+          </Button>
+          <Text style={{alignSelf:'center'}}>{this.state.viewIndexHeader[this.state.viewIndex]}</Text>
+          <Button
+            appearance="ghost"
+            accessoryRight={ArrowForwardIconOutline}
+            onPress={() => this.onScrollChange(1)}
+            status="basic"> 
+          </Button>
+        </View>
         <Animated.ScrollView
           horizontal={true}
           pagingEnabled={true}
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{backgroundColor:'#fff'}}
+          contentContainerStyle={{}}
           persistentScrollbar={true}
           onMomentumScrollEnd={this._onMomentumScrollEnd}
           ref={this.scrollViewRef}
           indicatorStyle={"black"}
         >
           <View style={styles.viewInScroll}>
-          
-          <Text style={styles.headerText}>ORGANİZASYON TÜRÜ</Text>
               <View style={styles.typeContainerRow}>
                   <View style={styles.typeColumn}>
-                    <Card onPress={() => this.onSelect(0)} status='basic' style={this.state.selectedType == EventTypes[0].name ? styles.typeCardActive : styles.typeCard}>
-
-                    {this.state.selectedType != EventTypes[0].name ?  <BirthDaySvgIcon fill={'#fff'} width={50} height={50}></BirthDaySvgIcon> :  <BirthDaySvgIcon fill={'#fff'} width={50} height={50}></BirthDaySvgIcon>}
-                      
-                                            
-                      <Text style={styles.typeText}>DÜĞÜN</Text>
+                    <Card onPress={() => this.onSelect(0)}  status='basic' style={this.state.selectedType == EventTypes[0].name ? styles.typeCardActive : styles.typeCard}>
+                    <WeddingSvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[0].name ? '#666' : '#fff'} width={50} height={50}></WeddingSvgIcon>
+                      <Text style={this.state.selectedType != EventTypes[0].name ? styles.typeText: styles.typeTextActive}>DÜĞÜN</Text>
                     </Card>
                   </View>
                   <View style={styles.typeColumn}>
                     <Card  status='basic' onPress={() => this.onSelect(3)} status='basic' style={this.state.selectedType == EventTypes[3].name ? styles.typeCardActive : styles.typeCard}>
-                        <BirthDaySvgIcon fill={'#fff'} width={50} height={50}></BirthDaySvgIcon>
-                        <Text style={styles.typeText}>DOĞUM GÜNÜ</Text>
+                      <BirthDaySvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[3].name ? '#666' : '#fff'} width={50} height={50}></BirthDaySvgIcon>
+                      <Text style={this.state.selectedType != EventTypes[3].name ? styles.typeText: styles.typeTextActive}>DOĞUM GÜNÜ</Text>
                     </Card>
                   </View>
                 </View>
               <View style={styles.typeContainerRow}>
                 <View style={styles.typeColumn}>
                   <Card status='basic'  onPress={() => this.onSelect(2)} status='basic' style={this.state.selectedType == EventTypes[2].name ? styles.typeCardActive : styles.typeCard}>
-                  <JobIcon alignSelf='center' width={50} height={50} ></JobIcon>
-                      <Text style={styles.typeText}>AÇILIŞ</Text>
+                      <JobInvitationSvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[2].name ? '#666' : '#fff'} width={50} height={50}></JobInvitationSvgIcon>
+                      <Text style={this.state.selectedType != EventTypes[2].name ? styles.typeText: styles.typeTextActive}>AÇILIŞ</Text>
                     </Card>
                   </View>
                   <View style={styles.typeColumn}>
-                  <Card status='basic' style={styles.typeCard}>
-                      <Text style={styles.typeText}>Basic</Text>
+                  <Card status='basic'  onPress={() => this.onSelect(1)} status='basic' style={this.state.selectedType == EventTypes[1].name ? styles.typeCardActive : styles.typeCard}>
+                      <EngagementSvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[1].name ? '#666' : '#fff'} width={50} height={50}></EngagementSvgIcon>
+                      <Text style={this.state.selectedType != EventTypes[1].name ? styles.typeText: styles.typeTextActive}>NİŞAN</Text>
                     </Card>
                   </View>
                 </View>
           </View>
           {/* Birincil Bilgiler */}
           <View style={styles.viewInScroll}>
-          <Text style={styles.headerText}>DETAYLAR</Text>          
-
             <TextField
               label={"BAŞLIK"}
               validate={'required'}
@@ -186,7 +199,8 @@ export default class CreateEvent extends React.Component {
               <TextField
               label={"AÇIKLAMA"}
               multiline={true}
-              textStyle={{ minHeight: 64 }}
+              textStyle={{ minHeight: 120 }}
+              style={{paddingTop: 0, paddingBottom: 0,  textAlignVertical: "top", alignItem:'top' }}
               validate={'required'}
               placeholder={'Organizasyon detayındaki görünmesini istediğiniz açıklama metni'}
               autoCapitalize={'words'}/>
@@ -235,30 +249,15 @@ export default class CreateEvent extends React.Component {
           </View>
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
-          <Text style={styles.headerText}>KONUM</Text>
+         
             <Gmap></Gmap>
           </View>
           <View style={styles.viewInScroll}>
-            <Text style={styles.headerText}>Forth View</Text>
+            <Text style={styles.headerText}>ÖNİZLEME</Text>
           </View>
         </Animated.ScrollView>
 
-        {/* En Alt Butonlar */}
-        <View style={{flexDirection:'row', justifyContent:'space-between'}}>
-          <Button
-            appearance="ghost"
-            accessoryLeft={LeftBackButton}
-            onPress={() => this.onScrollChange(1, true)}
-            status="basic">
-              Geri
-          </Button>
-          <Button
-            appearance="ghost"
-            accessoryRight={ArrowForwardIconOutline}
-            onPress={() => this.onScrollChange(1)}
-            status="basic"> Devam
-          </Button>
-        </View>
+  
       </View>
     );
   }
@@ -277,21 +276,17 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
   },
   headerText: {
-    fontSize: 24,
+    fontSize: 16,
     textAlign: "center",
     margin: 0,
     padding: 5,
     color: "#666",
-    borderBottomColor:'#e74c3c',
-    borderBottomWidth:2,
-    borderBottomStartRadius:2,
-    fontWeight: "bold",
-    marginBottom:40
+    marginBottom:20
   },
   viewInScroll: {
     width: deviceWidth,
     height: deviceHeight,
-    backgroundColor: "#fff",
+    //backgroundColor: "#fff",
     padding: 16,
     justifyContent: "flex-start",
   },
@@ -307,24 +302,27 @@ const styles = StyleSheet.create({
     alignContent:'flex-start'
   },
   typeText: {
-    textAlignVertical: "center", textAlign: 'center', marginTop:5
+    textAlignVertical: "center",
+    textAlign: 'center',
+    marginTop:5
+  },
+  typeTextActive: {
+    textAlignVertical: "center",
+    textAlign: 'center',
+    marginTop:5,
+    color:'#fff'
   },
   typeCard: {
     alignContent:'center', 
     height:120,
-    borderTopWidth:0
+    borderTopWidth:0,
   },
   typeCardActive: {
     alignContent:'center',
+   
     backgroundColor:'#ee5253',
     height:120,
+    color:'#fff',
     borderTopWidth:0
-  },
-  test: {
-    alignContent:'center',
-    width:50,
-    height:50,
-    color:'#666',
-    backgroundColor: '#666'
   }
 });
