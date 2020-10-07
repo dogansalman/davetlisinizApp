@@ -4,9 +4,6 @@ import { StyleSheet, View, Dimensions } from 'react-native';
 import {LeftBackButton} from '../components/icons';
 import {Button} from '@ui-kitten/components';
 
-
-
-
 const BackButton = (props): React.ReactElement => {
     return (
         props.showBackBtn === true &&  <Button style={styles.positionInBottom}
@@ -49,10 +46,7 @@ export const Gmap = (props): React.ReactElement => {
           >
          
          <Marker draggable={true} coordinate={marker}/>  
-         
-          
-            
-      
+
           </MapView>
       </View>
     )

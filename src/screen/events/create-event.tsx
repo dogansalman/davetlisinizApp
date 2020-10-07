@@ -21,7 +21,7 @@ import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { KeyboardView } from "../../components/keyboard-view";
 import { EventTypes } from "../../model/event-types";
-import {WeddingIcon, WeddingIconWhite ,BirthdayIcon, BirthdayIconSvg,  BirthdayIconWhite, JobIcon, JobIconWhite,LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
+import {BirthDaySvgIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
 import {Gmap} from '../../components/map-component';
 
 
@@ -146,19 +146,16 @@ export default class CreateEvent extends React.Component {
                   <View style={styles.typeColumn}>
                     <Card onPress={() => this.onSelect(0)} status='basic' style={this.state.selectedType == EventTypes[0].name ? styles.typeCardActive : styles.typeCard}>
 
-                    {this.state.selectedType != EventTypes[0].name ? <WeddingIcon alignSelf='center' width={50} height={50}></WeddingIcon> : <WeddingIconWhite alignSelf='center' width={50} height={50}></WeddingIconWhite>}
+                    {this.state.selectedType != EventTypes[0].name ?  <BirthDaySvgIcon fill={'#fff'} width={50} height={50}></BirthDaySvgIcon> :  <BirthDaySvgIcon fill={'#fff'} width={50} height={50}></BirthDaySvgIcon>}
                       
                                             
                       <Text style={styles.typeText}>DÜĞÜN</Text>
                     </Card>
                   </View>
                   <View style={styles.typeColumn}>
-                  <Card  status='basic' onPress={() => this.onSelect(3)} status='basic' style={this.state.selectedType == EventTypes[3].name ? styles.typeCardActive : styles.typeCard}>
-
-                    <BirthdayIconSvg styles={styles.test} alignSelf='center' ></BirthdayIconSvg>
-
-                    {/* <BirthdayIcon alignSelf='center' width={50} height={50} ></BirthdayIcon> */}
-                      <Text style={styles.typeText}>DOĞUM GÜNÜ</Text>
+                    <Card  status='basic' onPress={() => this.onSelect(3)} status='basic' style={this.state.selectedType == EventTypes[3].name ? styles.typeCardActive : styles.typeCard}>
+                        <BirthDaySvgIcon fill={'#fff'} width={50} height={50}></BirthDaySvgIcon>
+                        <Text style={styles.typeText}>DOĞUM GÜNÜ</Text>
                     </Card>
                   </View>
                 </View>
