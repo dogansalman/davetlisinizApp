@@ -87,11 +87,11 @@ const styles = StyleSheet.create(
     },
     tinyButtonContainer: {
       alignItems: 'center',
-      marginTop:10,
-      padding:5
+      marginTop: 10,
+      padding: 5
     },
     tinyButton: {
-      color:'#d5d5d5',
+      color: '#d5d5d5',
       fontSize: 14,
       marginVertical: 0
     }
@@ -99,31 +99,28 @@ const styles = StyleSheet.create(
 );
 
 
-
-
 export default class extends React.Component {
 
   constructor(props) {
     super(props);
-   }
+  }
 
-   abortController = new AbortController();
-   componentWillUnmount() {
+  abortController = new AbortController();
+  componentWillUnmount() {
     this.abortController.abort();
-   }
+  }
 
   renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => (
-    <TouchableOpacity style={styles.tinyButtonContainer}  activeOpacity={.8} onPress={() => this.OpenImageView(this.props, info)}>
+    <TouchableOpacity style={styles.tinyButtonContainer} activeOpacity={.8} onPress={() => this.OpenImageView(this.props, info)}>
       <ImageBackground
-      style={styles.postItem}
-      source={info.item.photo}
-    />
-  </TouchableOpacity>
+        style={styles.postItem}
+        source={info.item.photo}
+      />
+    </TouchableOpacity>
 
-  
+
   );
 
-  
   onCreateEventButtonPress = (): void => {
     this.props.navigation && this.props.navigation.navigate('CreateEvent');
   };
@@ -142,81 +139,82 @@ export default class extends React.Component {
   render() {
     return (
       <ScrollView style={styles.contentContainer}>
-          <Layout
-            style={styles.header}
-            level='1'>
-            <View style={styles.profileContainer}>
-              <View style={styles.profileDetailsContainer}>
-                <Text category='h4'>
-                  {profile.fullName}
+        <Layout
+          style={styles.header}
+          level='1'>
+          <View style={styles.profileContainer}>
+            <View style={styles.profileDetailsContainer}>
+              <Text category='h4'>
+                {profile.fullName}
+              </Text>
+              <View style={styles.profileLocationContainer}>
+                <PinIcon />
+                <Text
+                  style={styles.profileLocation}
+                  appearance='hint'
+                  category='s1'>
+                  {profile.location}
                 </Text>
-                <View style={styles.profileLocationContainer}>
-                  <PinIcon/>
-                  <Text
-                    style={styles.profileLocation}
-                    appearance='hint'
-                    category='s1'>
-                    {profile.location}
-                  </Text>
-                </View>
               </View>
-              <Avatar
-                style={styles.profileAvatar}
-                size='large'
-                source={profile.photo}
-              />
             </View>
-            <View style={styles.profileButtonsContainer}>
-              <Button
-                style={styles.profileButton}
-                accessoryLeft={PlusOutLineIcon}
-                onPress={this.onCreateEventButtonPress}
-                >
-                DAVET OLUŞTUR
+            <Avatar
+              style={styles.profileAvatar}
+              size='large'
+              source={profile.photo}
+            />
+          </View>
+          <View style={styles.profileButtonsContainer}>
+            <Button
+              style={styles.profileButton}
+              accessoryLeft={PlusOutLineIcon}
+              onPress={this.onCreateEventButtonPress}
+            >
+              DAVET OLUŞTUR
               </Button>
-              <Button
-                appearance='outline'
-                style={styles.profileButton}
-                accessoryLeft={PersonIcon}
-                onPress={this.onUserDetailButtonPress}>
-                HESABIM
+            <Button
+              appearance='outline'
+              style={styles.profileButton}
+              accessoryLeft={PersonIcon}
+              onPress={this.onUserDetailButtonPress}>
+              HESABIM
               </Button>
-            </View>
-            <Divider style={styles.profileSocialsDivider}/>
-            <View style={styles.profileSocialsContainer}>
-              <ProfileSocial
-                hint='Fotoğraf'
-                value={`${profile.followers}`}
-              />
-              <ProfileSocial
-                hint='Davet'
-                value={`${profile.following}`}
-              />
-              <ProfileSocial
-                hint='Davetiye'
-                value={`${profile.posts}`}
-              />
-            </View>
-          </Layout>
-          <CategoryList
-            contentContainerStyle={styles.postsList}
-            hint='@Kerem & Aslı Düğünü'
-            data={[...plantPosts, ...plantPosts]}
-            renderItem={this.renderPostItem}
-          />
-          <CategoryList
-            contentContainerStyle={styles.postsList}
-            hint='@Ayşe & Ali Düğünü'
-            data={[...travelPosts, ...travelPosts]}
-            renderItem={this.renderPostItem}
-          />
-          <CategoryList
-            contentContainerStyle={styles.postsList}
-            hint='@Fatma & Mustafa Düğünü'
-            data={[...stylePosts, ...stylePosts]}
-            renderItem={this.renderPostItem}
-          />
-   
-    </ScrollView>
-  )}
+          </View>
+          <Divider style={styles.profileSocialsDivider} />
+          <View style={styles.profileSocialsContainer}>
+            <ProfileSocial
+              hint='Fotoğraf'
+              value={`${profile.followers}`}
+            />
+            <ProfileSocial
+              hint='Davet'
+              value={`${profile.following}`}
+            />
+            <ProfileSocial
+              hint='Davetiye'
+              value={`${profile.posts}`}
+            />
+          </View>
+        </Layout>
+        <CategoryList
+          contentContainerStyle={styles.postsList}
+          hint='@Kerem & Aslı Düğünü'
+          data={[...plantPosts, ...plantPosts]}
+          renderItem={this.renderPostItem}
+        />
+        <CategoryList
+          contentContainerStyle={styles.postsList}
+          hint='@Ayşe & Ali Düğünü'
+          data={[...travelPosts, ...travelPosts]}
+          renderItem={this.renderPostItem}
+        />
+        <CategoryList
+          contentContainerStyle={styles.postsList}
+          hint='@Fatma & Mustafa Düğünü'
+          data={[...stylePosts, ...stylePosts]}
+          renderItem={this.renderPostItem}
+        />
+
+      </ScrollView>
+    )
+  }
 };

@@ -5,89 +5,87 @@ import { ProfileSetting } from '../../components/profile-setting.component';
 import { ProfileAvatar } from '../../components/profile-avatar.component';
 import { CameraIcon } from '../../components/icons';
 import * as firebase from 'firebase';
-import {KeyboardView} from '../../components/keyboard-view';
+import { KeyboardView } from '../../components/keyboard-view';
 import LoaderContext from '../../components/loader-context';
-import {TextField} from '../../components/textfield';
-import {Validation} from '../../components/validation';
-import {showToastr} from '../../services/toastr';
+import { TextField } from '../../components/textfield';
+import { Validation } from '../../components/validation';
+import { showToastr } from '../../services/toastr';
 import UserAuth from '../../services/user-auth';
 
 
-  const renderPhotoButton = (): React.ReactElement => (
-    <Button
-      style={styles.photoButton}
-      size='small'
-      status='basic'
-      accessoryLeft={CameraIcon}
-    />
-  );
-  // User model
-  const userAuth = new UserAuth();
-  let _isMounted = true;
-  
-  export default class UserDetail extends React.Component  {
-    
-      static contextType = LoaderContext
-      constructor(props) {
-        super(props);
-        this.state = {
-          'firstname' : '',
-          'lastname' : '',
-          'phone': '',
-          'email': '',
-          'photo': ''
-        };
-      }
+const renderPhotoButton = (): React.ReactElement => (
+  <Button
+    style={styles.photoButton}
+    size='small'
+    status='basic'
+    accessoryLeft={CameraIcon}
+  />
+);
+// User model
+const userAuth = new UserAuth();
+let _isMounted = true;
 
-      /* Update Profile */
-    onDoneButtonPress = (): void => {    
+export default class UserDetail extends React.Component {
 
-      this.context.setVisible({visible: true})
-      Validation([
-        {required: this.state.firstname},
-        {required: this.state.lastname},
-        {email: this.state.email}
-      ])
-      .then(() =>  userAuth.validateEmail(this.state.email))
-      .then(() =>  userAuth.updateProfile(this.state.firstname, this.state.lastname, this.state.email))
+  static contextType = LoaderContext
+  constructor(props) {
+    super(props);
+    this.state = {
+      'firstname': '',
+      'lastname': '',
+      'phone': '',
+      'email': '',
+      'photo': ''
+    };
+  }
+
+  /* Update Profile */
+  onDoneButtonPress = (): void => {
+
+    this.context.setVisible({ visible: true })
+    Validation([
+      { required: this.state.firstname },
+      { required: this.state.lastname },
+      { email: this.state.email }
+    ])
+      .then(() => userAuth.validateEmail(this.state.email))
+      .then(() => userAuth.updateProfile(this.state.firstname, this.state.lastname, this.state.email))
       .then(() => {
-        this.context.setVisible({visible: false})
+        this.context.setVisible({ visible: false })
         showToastr('Bilgileriniz güncellendi.', 'success');
       })
       .catch(err => {
-        this.context.setVisible({visible: false})
+        this.context.setVisible({ visible: false })
         showToastr(err, 'error')
       })
 
-    };
+  };
 
-    // Get user detail
-    componentDidMount() {  
-      console.ignoredYellowBox = ['Setting a timer'];
-      if(_isMounted)
-      {
-        this.context.setVisible({visible: true})
-        firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
+  // Get user detail
+  componentDidMount() {
+    console.ignoredYellowBox = ['Setting a timer'];
+    if (_isMounted) {
+      this.context.setVisible({ visible: true })
+      firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
         .then(snapshot => {
-          console.log("user detail")
-          this.setState({"firstname": snapshot.data().firstname})
-          this.setState({"lastname": snapshot.data().lastname})
-          this.setState({"phone": snapshot.data().phone})
-          this.setState({"email": snapshot.data().email})
-          this.setState({"photo": snapshot.data().photo});
-          this.context.setVisible({visible: false})
-          console.log(snapshot.data())
+          this.setState({ "firstname": snapshot.data().firstname })
+          this.setState({ "lastname": snapshot.data().lastname })
+          this.setState({ "phone": snapshot.data().phone })
+          this.setState({ "email": snapshot.data().email })
+          this.setState({ "photo": snapshot.data().photo });
+          this.context.setVisible({ visible: false })
         })
-        
-      }
-    }
-    componentWillUnmount() {
-      _isMounted = false;
-    }
 
-    render() {
-      return (
-        <KeyboardView style={styles.container}>
+    }
+  }
+
+  componentWillUnmount() {
+    _isMounted = false;
+  }
+
+  render() {
+    return (
+      <KeyboardView style={styles.container}>
         <ScrollView
           style={styles.container}
           contentContainerStyle={styles.contentContainer}>
@@ -96,7 +94,7 @@ import UserAuth from '../../services/user-auth';
             level='1'>
             <ProfileAvatar
               style={styles.photo}
-              source={{uri: 'http://www.eharmony.co.uk/dating-advice/wp-content/uploads/2011/04/profilephotos-960x640.jpg'}}
+              source={{ uri: 'http://www.eharmony.co.uk/dating-advice/wp-content/uploads/2011/04/profilephotos-960x640.jpg' }}
               editButton={renderPhotoButton}
             />
             <View style={styles.nameSection}>
@@ -112,25 +110,25 @@ import UserAuth from '../../services/user-auth';
           </Layout>
           <View style={[styles.container, styles.formContainer]}>
 
-          <TextField
-            label={"AD"}
-            validate={'required'}
-            val={this.state.firstname}
-            onChangeText={value => this.setState({'firstname': value})}
-            value={this.state.firstname}
-            placeholder={this.state.firstname}
-            autoCapitalize={'words'}
+            <TextField
+              label={"AD"}
+              validate={'required'}
+              val={this.state.firstname}
+              onChangeText={value => this.setState({ 'firstname': value })}
+              value={this.state.firstname}
+              placeholder={this.state.firstname}
+              autoCapitalize={'words'}
             />
 
             <TextField
-            label={"SOYAD"}
-            validate={'required'}
-            val={this.state.lastname}
-            onChangeText={value => this.setState({'lastname': value})}
-            value={this.state.lastname}
-            placeholder={this.state.lastname}
-            autoCapitalize={'words'}/>
-         
+              label={"SOYAD"}
+              validate={'required'}
+              val={this.state.lastname}
+              onChangeText={value => this.setState({ 'lastname': value })}
+              value={this.state.lastname}
+              placeholder={this.state.lastname}
+              autoCapitalize={'words'} />
+
             <TextField
               label={'E-Posta'}
               validate={'email'}
@@ -138,7 +136,7 @@ import UserAuth from '../../services/user-auth';
               val={this.state.email}
               value={this.state.email}
               keyboardType={'email-address'}
-              onChangeText={value => this.setState({'email': value})}/>
+              onChangeText={value => this.setState({ 'email': value })} />
             <Divider></Divider>
           </View>
 
@@ -149,11 +147,11 @@ import UserAuth from '../../services/user-auth';
             style={styles.doneButton}
             onPress={this.onDoneButtonPress}>
             TAMAM
-          </Button>
-          </View>
-        </KeyboardView>
-      );
-    }
+            </Button>
+        </View>
+      </KeyboardView>
+    );
+  }
 };
 
 
@@ -199,11 +197,11 @@ const styles = StyleSheet.create({
   },
   tinyButtonContainer: {
     alignItems: 'center',
-    marginTop:10,
-    padding:5
+    marginTop: 10,
+    padding: 5
   },
   tinyButton: {
-    color:'#d5d5d5',
+    color: '#d5d5d5',
     fontSize: 14,
     marginVertical: 0
   }
