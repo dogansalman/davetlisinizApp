@@ -112,6 +112,11 @@ export default class CreateEvent extends React.Component {
 
     const changedIndex = is_back ? this.state.viewIndex - index : this.state.viewIndex + index
     
+    console.log(changedIndex);
+
+    
+
+    if(changedIndex < 0 ) this.props.navigation.goBack();
 
     if(changedIndex < 0  || changedIndex >= 4) {
       return;

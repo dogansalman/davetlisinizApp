@@ -7,16 +7,11 @@ import {KeyboardView} from '../../components/keyboard-view';
 import * as firebase from 'firebase';
 import {showToastr} from '../../services/toastr';
 import LoaderContext from '../../components/loader-context';
-import {BirthDaySvgIcon} from '../../components/icons';
-
-
-
 
 
 const onSignUpButtonPress = (props): void => {
   props.navigate('Signup')
 };
-
 
 export default class Login extends React.Component {
 
@@ -71,8 +66,6 @@ export default class Login extends React.Component {
           style={styles.container}
           source={require('../../assets/images/image-background.png')}>
           <View style={styles.signInContainer}>
-
-          <BirthDaySvgIcon fill={'#fff'} width={50} height={50} ></BirthDaySvgIcon>
             <Text
               style={styles.signInLabel}
               status='control'
