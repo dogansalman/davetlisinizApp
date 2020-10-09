@@ -11,6 +11,8 @@ import { ProfileSocial } from '../../components/profile-social.component';
 import { CategoryList } from '../../components/category-list.component';
 import { PersonIcon, PlusOutLineIcon, PinIcon } from '../../components/icons';
 import { Post, Profile } from '../../model/data-profile';
+import LoaderContext from '../../components/loader-context';
+
 const profile: Profile = Profile.helenKuper();
 
 const plantPosts: Post[] = [
@@ -98,12 +100,32 @@ const styles = StyleSheet.create(
   }
 );
 
-
 export default class extends React.Component {
 
+  static contextType = LoaderContext;
+ 
   constructor(props) {
     super(props);
+    props.navigation.addListener('navigation', this.componentDidLoad())
+    //props.navigation.addListener('focus', this.componentDidLoad())
   }
+
+  componentDidLoad() {
+      //this.context.setVisible({visible: true})
+     // this.context && this.context.setVisible({visible: false})
+  }
+    // Hide spinner loader
+
+    componentDidMount() {
+      this.context.setVisible({visible: false})
+     
+    }
+
+    componentWillMount() {
+      this.context.setVisible({visible: true})
+    }
+    
+
 
   abortController = new AbortController();
   componentWillUnmount() {

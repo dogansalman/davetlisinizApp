@@ -6,7 +6,7 @@ import {Button, Icon} from '@ui-kitten/components';
 import ActionBarImage from '../components/actionbar-image';
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {MenuIcon, LeftBackButton, CloseIcon, SettingForkIcon} from '../components/icons';
-
+import LoaderContext from "../components/loader-context";
 /* Screens */
 import Home from '../screen/home'
 import User from '../screen/auth-user/user';
@@ -57,7 +57,17 @@ const UserDetailStackScreen = ({navigation}) => (
       <Button appearance='ghost'  status='basic'  size='giant' accessoryRight={SettingForkIcon} onPress={() => navigation.navigate('Settings')}></Button>
     )
   }}>
-    <UserDetailStack.Screen name='UserDetail' component={UserDetail}></UserDetailStack.Screen>
+    <UserDetailStack.Screen name='UserDetail'  listeners={({ navigation, route }) => ({
+      tabPress: e => {
+        console.log("presss")
+        // Prevent default action
+        //e.preventDefault();
+        
+        // Do something with the `navigation` object
+        //navigation.navigate('AnotherPlace');
+      },
+    })}
+    component={UserDetail}></UserDetailStack.Screen>
   </UserDetailStack.Navigator>
 )
 
@@ -188,10 +198,9 @@ const SettingStackScreen = ({navigation}) => (
     headerLeft: () => (
       <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
     ),
-    
     headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
-    <SettingStack.Screen name='Settings' component={Settings}></SettingStack.Screen>
+  <SettingStack.Screen name='Settings' component={Settings}></SettingStack.Screen>
   </SettingStack.Navigator>
 )
 
@@ -234,24 +243,32 @@ const MapStackScreen = ({navigation}) => (
   </MapStack.Navigator>
 )
 
-export const HomeNavigateStacks = (): React.ReactElement => (
-  <NavigationContainer>
-    <BottomTab.Navigator
-    tabBar={props => <HomeBottomNavigation {...props} />}>
-      <BottomTab.Screen name='Home'  component={HomeStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='ImageView' component={ImageViewStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='ChangePass' component={ChangePassStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name='Settings' component={SettingStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name="Map" component={MapStackScreen}></BottomTab.Screen>
-      <BottomTab.Screen name="CreateEvent" component={CreateEventStackScreen}></BottomTab.Screen>
-    </BottomTab.Navigator>
-  </NavigationContainer>
-  );
+export default class HomeNavigateStacks extends React.Component {
+
+  static contextType = LoaderContext;
+  
+  render() {
+    return (
+      <NavigationContainer>
+      <BottomTab.Navigator 
+      tabBar={props => <HomeBottomNavigation {...props} />}>
+        <BottomTab.Screen name='Home'  component={HomeStackScreen}></BottomTab.Screen>
+        <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
+        <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
+        <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
+        <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
+        <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
+        <BottomTab.Screen name='ImageView' component={ImageViewStackScreen}></BottomTab.Screen>
+        <BottomTab.Screen name='ChangePass' component={ChangePassStackScreen}></BottomTab.Screen>
+        <BottomTab.Screen name='Settings' component={SettingStackScreen}></BottomTab.Screen>
+        <BottomTab.Screen name="Map" component={MapStackScreen}></BottomTab.Screen>
+        <BottomTab.Screen name="CreateEvent" component={CreateEventStackScreen}></BottomTab.Screen>
+      </BottomTab.Navigator>
+    </NavigationContainer>
+    )
+  }
+}
+
   
   const VerificationStacks = createStackNavigator()
   export const VerificationWithStack = (): React.ReactElement => (
@@ -266,13 +283,13 @@ export const HomeNavigateStacks = (): React.ReactElement => (
 
 
 
-  /* Conditional Routing için kullanılabilir. Navigation listenerları aşağıdaki gibidir.  */
+  // /* Conditional Routing için kullanılabilir. Navigation listenerları aşağıdaki gibidir.  */
   // <BottomTab.Screen name="CreateEvent"    listeners={({ navigation, route }) => ({
   //   tabPress: e => {
-  //     // Prevent default action
-  //     //e.preventDefault();
+  //     Prevent default action
+  //     e.preventDefault();
 
-  //     // Do something with the `navigation` object
-  //     //navigation.navigate('AnotherPlace');
+  //     Do something with the `navigation` object
+  //     navigation.navigate('AnotherPlace');
   //   },
   // })} component={CreateEventStackScreen}></BottomTab.Screen>
