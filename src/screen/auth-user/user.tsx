@@ -131,7 +131,6 @@ export default class extends React.Component {
   };
 
   OpenImageView = (props, imgSrc) => {
-    console.log(imgSrc)
     this.props.navigation && this.props.navigation.navigate('ImageView', {});
   }
 

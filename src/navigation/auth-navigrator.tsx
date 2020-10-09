@@ -22,6 +22,7 @@ export default class AuthNavigator extends React.Component {
   }
 
   componentDidMount = () => {
+    console.ignoredYellowBox = ['Setting a timer'];
     this.context.setVisible({visible: true})
 
     // Init firebase

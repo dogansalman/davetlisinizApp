@@ -12,7 +12,7 @@ import { Validation } from '../../components/validation';
 import { showToastr } from '../../services/toastr';
 import UserAuth from '../../services/user-auth';
 
-
+ 
 const renderPhotoButton = (): React.ReactElement => (
   <Button
     style={styles.photoButton}
@@ -63,7 +63,6 @@ export default class UserDetail extends React.Component {
 
   // Get user detail
   componentDidMount() {
-    console.ignoredYellowBox = ['Setting a timer'];
     if (_isMounted) {
       this.context.setVisible({ visible: true })
       firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()

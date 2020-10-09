@@ -34,7 +34,6 @@ export default class ImageView extends React.Component {
     if(event.nativeEvent.scale != 1)  this.setState({'showText': false})
 
     if (event.nativeEvent.oldState === State.ACTIVE) {
-      console.log("ACTIVE")
       this.setState({'showText': true})
       Animated.spring(scale, {
           toValue: 1,

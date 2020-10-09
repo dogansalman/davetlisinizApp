@@ -30,7 +30,7 @@ const deviceHeight = Dimensions.get("window").height;
 
 export default class CreateEvent extends React.Component {
 
-  static contextType = LoaderContext;
+    static contextType = LoaderContext;
 
   constructor(props) {
     super(props);
@@ -47,9 +47,9 @@ export default class CreateEvent extends React.Component {
       viewIndexHeader: ['ORGANİZASYON TÜRÜ', 'DETAYLAR', 'KONUM', 'ÖNİZLEME']
     };
 
-
   }
 
+  
   /* ScrollView'ın referans ederek başka bir event içinde slide yapabilmeyi sağlayan referans değişkenidir */
   scrollViewRef = React.createRef();
 
@@ -104,21 +104,11 @@ export default class CreateEvent extends React.Component {
 
   onSelect = (index) => {
     this.setState({ selectedType: EventTypes[index].name });
-    console.log(this.state.selectedType)
   };
-
-
-  componentDidMount() {
-    this.context.setVisible({ visible: false });
-  }
-
+ 
   onScrollChange = (index, is_back = false) => {
 
     const changedIndex = is_back ? this.state.viewIndex - index : this.state.viewIndex + index
-
-    console.log(changedIndex);
-
-
 
     if (changedIndex < 0) this.props.navigation.goBack();
 
@@ -126,9 +116,7 @@ export default class CreateEvent extends React.Component {
       return;
     }
     this.setState({ 'viewIndex': changedIndex })
-    this.scrollViewRef.current
-      .getNode()
-      .scrollTo({ x: changedIndex * deviceWidth, animated: true });
+    this.scrollViewRef.current.scrollTo({ x: changedIndex * deviceWidth, animated: true });
   };
 
   _onMomentumScrollEnd = ({ nativeEvent }: any) => {

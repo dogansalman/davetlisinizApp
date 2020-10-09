@@ -262,3 +262,17 @@ export const HomeNavigateStacks = (): React.ReactElement => (
         </VerificationStacks.Navigator>
       </NavigationContainer>
   )
+
+
+
+
+  /* Conditional Routing için kullanılabilir. Navigation listenerları aşağıdaki gibidir.  */
+  // <BottomTab.Screen name="CreateEvent"    listeners={({ navigation, route }) => ({
+  //   tabPress: e => {
+  //     // Prevent default action
+  //     //e.preventDefault();
+
+  //     // Do something with the `navigation` object
+  //     //navigation.navigate('AnotherPlace');
+  //   },
+  // })} component={CreateEventStackScreen}></BottomTab.Screen>
