@@ -1,8 +1,7 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, Dimensions } from 'react-native';
 import { Spinner, Modal } from '@ui-kitten/components';
 import LoaderContext from './loader-context';
-
 
 
 export default class SpinnerLoader extends React.Component {
@@ -28,8 +27,11 @@ export default class SpinnerLoader extends React.Component {
 
 const styles = StyleSheet.create({
   container: {
+    flex:1,
     alignContent: 'center',
-    backgroundColor: '#ffffff'
+    backgroundColor: '#ffffff',
+    width:  Dimensions.get("window").width,
+    height:  Dimensions.get("window").height
   },
   
   spinner: {

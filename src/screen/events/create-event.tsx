@@ -30,26 +30,31 @@ const deviceHeight = Dimensions.get("window").height;
 
 export default class CreateEvent extends React.Component {
 
-    static contextType = LoaderContext;
+  static contextType = LoaderContext;
 
-  constructor(props) {
+  constructor(props, context) {
     super(props);
+    context.setVisible({'visible': true})
     this.state = {
       selectedType: '',
       mode: 'date',
-      date: new Date(),
-      start_time: new Date(),
-      end_time: new Date(),
       showDateDialog: false,
       key: '',
       date_value: new Date(),
       viewIndex: 0,
-      viewIndexHeader: ['ORGANİZASYON TÜRÜ', 'DETAYLAR', 'KONUM', 'ÖNİZLEME']
+      viewIndexHeader: ['ORGANİZASYON TÜRÜ', 'DETAYLAR', 'KONUM', 'ÖNİZLEME'],
+      title: '',
+      description: '',
+      date: new Date(),
+      start_time: new Date(),
+      end_time: new Date(),
     };
-
   }
 
-  
+  componentDidMount(){
+    this.context.setVisible({'visible': false})
+  }
+
   /* ScrollView'ın referans ederek başka bir event içinde slide yapabilmeyi sağlayan referans değişkenidir */
   scrollViewRef = React.createRef();
 
@@ -99,7 +104,27 @@ export default class CreateEvent extends React.Component {
     this.setState({ 'date_value': new Date(this.state[key]) })
     this.setState({ 'key': key })
     this.showMode('time');
+  };
 
+  /* Kaydet  */
+  onDoneButtonPress = (): void => {
+
+    this.context.setVisible({ visible: true })
+    Validation([
+      { required: this.state.title },
+      { required: this.state.description },
+      { required: this.state.date },
+      { required: this.state.start_time },
+      { required: this.state.end_time}
+    ])
+    .then(() => {
+      this.context.setVisible({ visible: false })
+      showToastr('Bilgileriniz güncellendi.', 'success');
+    })
+    .catch(err => {
+      this.context.setVisible({ visible: false })
+      showToastr(err, 'error')
+    })
   };
 
   onSelect = (index) => {
@@ -124,11 +149,11 @@ export default class CreateEvent extends React.Component {
     const index = Math.round(nativeEvent.contentOffset.x / deviceWidth);
     this.setState({ 'viewIndex': index });
   }
+
   render() {
     return (
-
       <View style={styles.container}>
-        {/* En Alt Butonlar */}
+        {/* Üst Buttonlar */}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Button
             appearance="ghost"
@@ -155,6 +180,7 @@ export default class CreateEvent extends React.Component {
           ref={this.scrollViewRef}
           indicatorStyle={"black"}
         >
+           {/* Kategori */}
           <View style={styles.viewInScroll}>
             <View style={styles.typeContainerRow}>
               <View style={styles.typeColumn}>
@@ -191,6 +217,8 @@ export default class CreateEvent extends React.Component {
               label={"BAŞLIK"}
               validate={'required'}
               placeholder={'Başlık'}
+              val={this.state.title}
+              onChangeText={value => this.setState({ 'title': value })} 
               autoCapitalize={'words'} />
 
             <TextField
@@ -199,7 +227,9 @@ export default class CreateEvent extends React.Component {
               textStyle={{ minHeight: 120 }}
               style={{ paddingTop: 0, paddingBottom: 0, textAlignVertical: "top", alignItem: 'top' }}
               validate={'required'}
+              val={this.state.description}
               placeholder={'Organizasyon detayındaki görünmesini istediğiniz açıklama metni'}
+              onChangeText={value => this.setState({ 'description': value })} 
               autoCapitalize={'words'} />
 
             <TouchableOpacity onPress={() => this.showDatepicker('date')} activeOpacity={1}>
@@ -207,8 +237,10 @@ export default class CreateEvent extends React.Component {
                 label={"Organizasyon Tarihi"}
                 validate={'required'}
                 placeholder={'../../....'}
+                val={this.state.date}
                 value={this.formatDate(this.state.date)}
                 disabled={true}
+                onChangeText={value => this.setState({ 'date': value })} 
                 autoCapitalize={'words'} />
             </TouchableOpacity>
 
@@ -217,7 +249,9 @@ export default class CreateEvent extends React.Component {
                 label={"Başlangıç Saati"}
                 validate={'required'}
                 placeholder={'../../....'}
+                val={this.state.start_time}
                 value={this.formatDate(this.state.start_time, false)}
+                onChangeText={value => this.setState({ 'start_time': value })} 
                 disabled={true}
                 autoCapitalize={'words'} />
             </TouchableOpacity>
@@ -228,7 +262,9 @@ export default class CreateEvent extends React.Component {
                 validate={'required'}
                 placeholder={'../../....'}
                 disabled={true}
+                val={this.state.end_time}
                 value={this.formatDate(this.state.end_time, false)}
+                onChangeText={value => this.setState({ 'end_time': value })} 
                 autoCapitalize={'words'} />
             </TouchableOpacity>
 
@@ -246,15 +282,18 @@ export default class CreateEvent extends React.Component {
           </View>
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
-
             <Gmap></Gmap>
           </View>
+           {/* Önizleme */}
           <View style={styles.viewInScroll}>
-            <Text style={styles.headerText}>ÖNİZLEME</Text>
+            <View style={{flex:8}}>
+              <Text style={styles.headerText}>ÖNİZLEME</Text>
+            </View>
+            <View style={{flex:1}}>
+              <Button onPress={this.onDoneButtonPress}>TAMAM</Button>
+            </View>
           </View>
         </Animated.ScrollView>
-
-
       </View>
     );
   }
@@ -283,7 +322,6 @@ const styles = StyleSheet.create({
   viewInScroll: {
     width: deviceWidth,
     height: deviceHeight,
-    //backgroundColor: "#fff",
     padding: 16,
     justifyContent: "flex-start",
   },

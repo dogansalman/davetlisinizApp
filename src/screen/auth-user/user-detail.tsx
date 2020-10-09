@@ -28,8 +28,9 @@ let _isMounted = true;
 export default class UserDetail extends React.Component {
 
   static contextType = LoaderContext
-  constructor(props) {
+  constructor(props, context) {
     super(props);
+    context.setVisible({ visible: true })
     this.state = {
       'firstname': '',
       'lastname': '',
@@ -64,7 +65,6 @@ export default class UserDetail extends React.Component {
   // Get user detail
   componentDidMount() {
     if (_isMounted) {
-      this.context.setVisible({ visible: true })
       firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
         .then(snapshot => {
           this.setState({ "firstname": snapshot.data().firstname })
@@ -74,7 +74,6 @@ export default class UserDetail extends React.Component {
           this.setState({ "photo": snapshot.data().photo });
           this.context.setVisible({ visible: false })
         })
-
     }
   }
 
