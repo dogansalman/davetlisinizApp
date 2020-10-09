@@ -57,17 +57,7 @@ const UserDetailStackScreen = ({navigation}) => (
       <Button appearance='ghost'  status='basic'  size='giant' accessoryRight={SettingForkIcon} onPress={() => navigation.navigate('Settings')}></Button>
     )
   }}>
-    <UserDetailStack.Screen name='UserDetail'  listeners={({ navigation, route }) => ({
-      tabPress: e => {
-        console.log("presss")
-        // Prevent default action
-        //e.preventDefault();
-        
-        // Do something with the `navigation` object
-        //navigation.navigate('AnotherPlace');
-      },
-    })}
-    component={UserDetail}></UserDetailStack.Screen>
+    <UserDetailStack.Screen name='UserDetail' component={UserDetail}></UserDetailStack.Screen>
   </UserDetailStack.Navigator>
 )
 

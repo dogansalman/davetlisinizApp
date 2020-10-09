@@ -106,26 +106,7 @@ export default class extends React.Component {
  
   constructor(props) {
     super(props);
-    props.navigation.addListener('navigation', this.componentDidLoad())
-    //props.navigation.addListener('focus', this.componentDidLoad())
   }
-
-  componentDidLoad() {
-      //this.context.setVisible({visible: true})
-     // this.context && this.context.setVisible({visible: false})
-  }
-    // Hide spinner loader
-
-    componentDidMount() {
-      this.context.setVisible({visible: false})
-     
-    }
-
-    componentWillMount() {
-      this.context.setVisible({visible: true})
-    }
-    
-
 
   abortController = new AbortController();
   componentWillUnmount() {
@@ -139,8 +120,6 @@ export default class extends React.Component {
         source={info.item.photo}
       />
     </TouchableOpacity>
-
-
   );
 
   onCreateEventButtonPress = (): void => {
