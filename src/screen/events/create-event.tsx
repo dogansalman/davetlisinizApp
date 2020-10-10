@@ -24,6 +24,7 @@ import { KeyboardView } from "../../components/keyboard-view";
 import { EventTypes } from "../../model/event-types";
 import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
 import Gmap, {getMarker} from '../../components/map-component';
+import LocationSeachInput from '../../components/location-search.component';
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
@@ -285,6 +286,7 @@ export default class CreateEvent extends React.Component {
           </View>
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
+            <LocationSeachInput></LocationSeachInput>
             <Gmap props={this.props}></Gmap>
           </View>
            {/* Önizleme */}
