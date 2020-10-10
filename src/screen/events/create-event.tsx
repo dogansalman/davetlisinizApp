@@ -23,7 +23,7 @@ import { showToastr } from "../../services/toastr";
 import { KeyboardView } from "../../components/keyboard-view";
 import { EventTypes } from "../../model/event-types";
 import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
-import { Gmap } from '../../components/map-component';
+import Gmap, {getMarker} from '../../components/map-component';
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
@@ -109,6 +109,9 @@ export default class CreateEvent extends React.Component {
   /* Kaydet  */
   onDoneButtonPress = (): void => {
 
+
+    console.log(getMarker());
+    return
     this.context.setVisible({ visible: true })
     Validation([
       { required: this.state.title },
@@ -282,7 +285,7 @@ export default class CreateEvent extends React.Component {
           </View>
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
-            <Gmap></Gmap>
+            <Gmap props={this.props}></Gmap>
           </View>
            {/* Önizleme */}
           <View style={styles.viewInScroll}>
