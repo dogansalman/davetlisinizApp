@@ -164,7 +164,6 @@ export default class CreateEvent extends React.Component {
             accessoryLeft={LeftBackButton}
             onPress={() => this.onScrollChange(1, true)}
             status="basic">
-
           </Button>
           <Text style={{ alignSelf: 'center' }}>{this.state.viewIndexHeader[this.state.viewIndex]}</Text>
           <Button
@@ -286,7 +285,10 @@ export default class CreateEvent extends React.Component {
           </View>
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
-            <LocationSeachInput></LocationSeachInput>
+            <ScrollView>
+              <LocationSeachInput></LocationSeachInput>
+            </ScrollView>
+            
             <Gmap props={this.props}></Gmap>
           </View>
            {/* Önizleme */}

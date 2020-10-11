@@ -11,14 +11,20 @@ export default class LocationSeachInput extends React.Component {
     return(
       <GooglePlacesAutocomplete
         placeholder='Search'
-        onPress={(data, details = null) => {
-          // 'details' is provided when fetchDetails = true
-          console.log(data, details);
+        minLength={2} // minimum length of text to search
+        listViewDisplayed={true}    // true/false/undefined
+        fetchDetails={true}
+        onPress={(data, details = null) => { // 'details' is provided when fetchDetails = true
+            console.log(details.geometry.location);
         }}
         query={{
-          key: 'AIzaSyCkIx4yvBRoZzEVDTpVfn1GYm6xLnSvjV8',
-          language: 'tr',
+            key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
+            language: 'tr',
+            components: 'country:tr',
         }}
+        nearbyPlacesAPI='GooglePlacesSearch'
+        debounce={300}
+        currentLocation={false}
       />
 
     )
