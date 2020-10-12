@@ -16,6 +16,7 @@ export default class LocationSeachInput extends React.Component {
         fetchDetails={true}
         onPress={(data, details = null) => { // 'details' is provided when fetchDetails = true
             console.log(details.geometry.location);
+            console.log("asdasdasdasd");
         }}
         query={{
             key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
@@ -25,6 +26,10 @@ export default class LocationSeachInput extends React.Component {
         nearbyPlacesAPI='GooglePlacesSearch'
         debounce={300}
         currentLocation={false}
+        disableScroll={false}
+        isRowScrollable={true}
+        enablePoweredByContainer={false}
+        styles={{}}
       />
 
     )

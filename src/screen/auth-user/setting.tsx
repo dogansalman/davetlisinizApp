@@ -6,7 +6,7 @@ import UserAuth from "../../services/user-auth";
 import { Setting } from "../../components/settings-section.component";
 import * as firebase from 'firebase'
 import {showToastr} from '../../services/toastr'
-import LocationSeachInput from '../../components/location-search.component';
+
   /* Logout */
   const onLogoutButtonPress = (): void => {
     firebase.auth().signOut().then(r => {
@@ -20,7 +20,7 @@ export default class Settings extends React.Component {
 
   userAuth = new UserAuth();
   componentDidMount() {
-    //this.context.setVisible({visible: false})
+    this.context.setVisible({visible: false})
   }
   
 
@@ -32,25 +32,22 @@ export default class Settings extends React.Component {
   }
   render() {
     return (
-      <View>
-           <LocationSeachInput></LocationSeachInput>
-      </View>
-      // <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
+      <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
         
-      //   <Layout style={styles.layoutSectionHeader}>
-      //     <Divider></Divider>
-      //   </Layout>
+        <Layout style={styles.layoutSectionHeader}>
+          <Divider></Divider>
+        </Layout>
 
-      //   <Layout style={styles.layoutSection}>
-      //     <Setting style={styles.setting} hint="Şifre Değiştir" onPress={() => this.props.navigation.navigate('ChangePass')} />
-      //     <Setting style={[styles.setting, styles.section]} hint="Gsm Numarasını Değiştir" onPress={() => this.props.navigation.navigate('ChangePhone')}/>
-      //     <Setting style={styles.setting} hint="Gizlilik ve Kullanım Koşulları" />
-      //     <Setting style={[styles.setting, styles.section]}hint="Bildirimleri Aç">
-      //       <Toggle />
-      //     </Setting>
-      //     <Setting style={styles.setting} hint="Oturumu Kapat" onPress={onLogoutButtonPress} />
-      //   </Layout>
-      // </ScrollView>
+        <Layout style={styles.layoutSection}>
+          <Setting style={styles.setting} hint="Şifre Değiştir" onPress={() => this.props.navigation.navigate('ChangePass')} />
+          <Setting style={[styles.setting, styles.section]} hint="Gsm Numarasını Değiştir" onPress={() => this.props.navigation.navigate('ChangePhone')}/>
+          <Setting style={styles.setting} hint="Gizlilik ve Kullanım Koşulları" />
+          <Setting style={[styles.setting, styles.section]}hint="Bildirimleri Aç">
+            <Toggle />
+          </Setting>
+          <Setting style={styles.setting} hint="Oturumu Kapat" onPress={onLogoutButtonPress} />
+        </Layout>
+      </ScrollView>
     );
   }
 }

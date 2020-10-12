@@ -49,6 +49,7 @@ export default class CreateEvent extends React.Component {
       date: new Date(),
       start_time: new Date(),
       end_time: new Date(),
+      onFocusPlaces: false
     };
   }
 
@@ -285,11 +286,15 @@ export default class CreateEvent extends React.Component {
           </View>
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
-            <ScrollView>
+           
+
+
+            <ScrollView style={this.state.onFocusPlaces && styles.fullScreenPlaces}>
               <LocationSeachInput></LocationSeachInput>
             </ScrollView>
             
             <Gmap props={this.props}></Gmap>
+            
           </View>
            {/* Önizleme */}
           <View style={styles.viewInScroll}>
@@ -366,5 +371,15 @@ const styles = StyleSheet.create({
     height: 120,
     color: '#fff',
     borderTopWidth: 0
+  },
+  fullScreenPlaces: {
+    flex:1,
+    height: deviceHeight,
+    position:'absolute',
+    left:0,
+    right:0,
+    zIndex:10,
+    marginTop:0,
+    backgroundColor:'#fff'
   }
 });
