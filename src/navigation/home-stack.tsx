@@ -19,7 +19,7 @@ import Verification from '../screen/auth-user/verification';
 import Maps from '../screen/events/maps';
 import CreateEvent from '../screen/events/create-event';
 import ImageView from '../screen/image-view';
-
+import PlacesAutoComplete from '../screen/places';
 
 const BottomTab = createBottomTabNavigator();
 
@@ -233,6 +233,25 @@ const MapStackScreen = ({navigation}) => (
   </MapStack.Navigator>
 )
 
+  /* Google Places */
+  const GooglePlaces = createStackNavigator();
+  const GooglePlacesScreen = ({navigation}) => (
+    <GooglePlaces.Navigator screenOptions={{
+      headerShown: false,
+      headerTitle: null,
+      headerTransparent: true,
+      headerTintColor: '#666',
+      headerPressColorAndroid: '#666',
+      headerLeft: () => (
+        <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+      ),
+      
+      headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+    }}>
+      <GooglePlaces.Screen name='Places' component={PlacesAutoComplete}></GooglePlaces.Screen>
+    </GooglePlaces.Navigator>
+  )
+
 export default class HomeNavigateStacks extends React.Component {
 
   static contextType = LoaderContext;
@@ -253,6 +272,7 @@ export default class HomeNavigateStacks extends React.Component {
         <BottomTab.Screen name='Settings' component={SettingStackScreen}></BottomTab.Screen>
         <BottomTab.Screen name="Map" component={MapStackScreen}></BottomTab.Screen>
         <BottomTab.Screen name="CreateEvent" component={CreateEventStackScreen}></BottomTab.Screen>
+        <BottomTab.Screen name="Places" component={GooglePlacesScreen}></BottomTab.Screen>
       </BottomTab.Navigator>
     </NavigationContainer>
     )

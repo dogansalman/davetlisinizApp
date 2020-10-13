@@ -3,7 +3,6 @@ import {
   ScrollView,
   View,
   StyleSheet,
-  Text,
   Dimensions,
   Animated,
   Platform,
@@ -12,7 +11,9 @@ import {
 import {
   Button,
   Card,
-  Layout
+  Layout,
+  Text,
+  Input
 } from "@ui-kitten/components";
 
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -24,7 +25,6 @@ import { KeyboardView } from "../../components/keyboard-view";
 import { EventTypes } from "../../model/event-types";
 import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
 import Gmap, {getMarker} from '../../components/map-component';
-import LocationSeachInput from '../../components/location-search.component';
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
@@ -287,12 +287,14 @@ export default class CreateEvent extends React.Component {
           </View>
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
-             <LocationSeachInput visible={true}></LocationSeachInput>
-            
-            <View style={{flex:0.8}}>
-              <Gmap props={this.props}></Gmap>
+            <View style={{flex:0.2}}>
+            <TouchableOpacity  activeOpacity={.8} onPress={() =>  this.props.navigation.navigate('Places') }>
+                <Text>Arama</Text>
+             </TouchableOpacity>
             </View>
-       
+              <View style={{flex:0.8}}>
+              <Gmap props={this.props}></Gmap>
+              </View>
           </View>
            {/* Önizleme */}
           <View style={styles.viewInScroll}>
