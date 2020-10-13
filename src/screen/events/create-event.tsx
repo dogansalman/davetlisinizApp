@@ -49,7 +49,6 @@ export default class CreateEvent extends React.Component {
       date: new Date(),
       start_time: new Date(),
       end_time: new Date(),
-      onFocusPlaces: false
     };
   }
 
@@ -165,6 +164,7 @@ export default class CreateEvent extends React.Component {
             accessoryLeft={LeftBackButton}
             onPress={() => this.onScrollChange(1, true)}
             status="basic">
+
           </Button>
           <Text style={{ alignSelf: 'center' }}>{this.state.viewIndexHeader[this.state.viewIndex]}</Text>
           <Button
@@ -175,6 +175,7 @@ export default class CreateEvent extends React.Component {
           </Button>
         </View>
         <Animated.ScrollView
+          keyboardShouldPersistTaps='always'
           horizontal={true}
           pagingEnabled={true}
           showsHorizontalScrollIndicator={false}
@@ -286,15 +287,12 @@ export default class CreateEvent extends React.Component {
           </View>
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
-           
-
-
-            <ScrollView style={this.state.onFocusPlaces && styles.fullScreenPlaces}>
-              <LocationSeachInput></LocationSeachInput>
-            </ScrollView>
+             <LocationSeachInput visible={true}></LocationSeachInput>
             
-            <Gmap props={this.props}></Gmap>
-            
+            <View style={{flex:0.8}}>
+              <Gmap props={this.props}></Gmap>
+            </View>
+       
           </View>
            {/* Önizleme */}
           <View style={styles.viewInScroll}>
@@ -371,15 +369,5 @@ const styles = StyleSheet.create({
     height: 120,
     color: '#fff',
     borderTopWidth: 0
-  },
-  fullScreenPlaces: {
-    flex:1,
-    height: deviceHeight,
-    position:'absolute',
-    left:0,
-    right:0,
-    zIndex:10,
-    marginTop:0,
-    backgroundColor:'#fff'
   }
 });
