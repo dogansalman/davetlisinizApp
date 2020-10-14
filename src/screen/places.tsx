@@ -1,7 +1,7 @@
 import React from 'react'
-import { Dimensions, StyleSheet, View} from 'react-native';
+import { Dimensions, StyleSheet, View, Text} from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
-
+import {Divider} from '@ui-kitten/components'
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 
@@ -13,20 +13,15 @@ export default class PlacesAutoComplete extends React.Component {
 
   render() {
     return (
-    <View style={{
-        height: deviceHeight,
-        width: deviceWidth,
-        flex:1,
-        backgroundColor:'#fff'
-    }}>
 
-<GooglePlacesAutocomplete
+      <View style={{backgroundColor:'#fff', paddingTop:50, flex:1}}>
+      <Divider></Divider>
+      <GooglePlacesAutocomplete
         placeholder='Search'
         minLength={2} // minimum length of text to search
-        autoFocus={false}
+        autoFocus={true}
         returnKeyType={'search'} // Can be left out for default return key https://facebook.github.io/react-native/docs/textinput.html#returnkeytype
         keyboardAppearance={'light'} // Can be left out for default keyboardAppearance https://facebook.github.io/react-native/docs/textinput.html#keyboardappearance
-        listViewDisplayed='auto'    // true/false/undefined
         fetchDetails={true}
         renderDescription={row => row.description} // custom description render
         onPress={(data, details = null) => {
@@ -45,10 +40,7 @@ export default class PlacesAutoComplete extends React.Component {
 
         styles={{
           textInputContainer: {
-              height: deviceHeight,
-              width: deviceWidth,
-              flex:1,
-              backgroundColor:'#fff'
+              backgroundColor:'#fff',
           },
           row: {
           },
@@ -81,11 +73,10 @@ export default class PlacesAutoComplete extends React.Component {
         //predefinedPlaces={[homePlace, workPlace]}
 
         debounce={200} // debounce the requests in ms. Set to 0 to remove debounce. By default 0ms.
-      //renderLeftButton={()  => <Image source={require('path/custom/left-icon')} />}
-      //renderRightButton={() => <Text>Custom text after the input</Text>}
-
       />
     </View>
+
+
      
     )
   }

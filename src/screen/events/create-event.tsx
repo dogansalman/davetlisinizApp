@@ -6,7 +6,8 @@ import {
   Dimensions,
   Animated,
   Platform,
-  TouchableOpacity
+  TouchableOpacity,
+  
 } from "react-native";
 import {
   Button,
@@ -23,7 +24,7 @@ import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { KeyboardView } from "../../components/keyboard-view";
 import { EventTypes } from "../../model/event-types";
-import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
+import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon,SearchIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
 import Gmap, {getMarker} from '../../components/map-component';
 
 const deviceWidth = Dimensions.get("window").width;
@@ -164,9 +165,16 @@ export default class CreateEvent extends React.Component {
             accessoryLeft={LeftBackButton}
             onPress={() => this.onScrollChange(1, true)}
             status="basic">
-
           </Button>
-          <Text style={{ alignSelf: 'center' }}>{this.state.viewIndexHeader[this.state.viewIndex]}</Text>
+            {this.state.viewIndex != 2 && <Text style={{ alignSelf: 'center' }}> {this.state.viewIndexHeader[this.state.viewIndex]}</Text>}
+            {this.state.viewIndex == 2 &&         <Button
+            appearance="ghost"
+            accessoryRight={SearchIcon}
+            onPress={() =>  this.props.navigation.navigate('Places') }
+            status="basic">ARAMA
+          </Button>}
+ 
+     
           <Button
             appearance="ghost"
             accessoryRight={ArrowForwardIconOutline}
@@ -287,12 +295,7 @@ export default class CreateEvent extends React.Component {
           </View>
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
-            <View style={{flex:0.2}}>
-            <TouchableOpacity  activeOpacity={.8} onPress={() =>  this.props.navigation.navigate('Places') }>
-                <Text>Arama</Text>
-             </TouchableOpacity>
-            </View>
-              <View style={{flex:0.8}}>
+              <View style={{flex:1}}>
               <Gmap props={this.props}></Gmap>
               </View>
           </View>

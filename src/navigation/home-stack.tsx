@@ -237,8 +237,8 @@ const MapStackScreen = ({navigation}) => (
   const GooglePlaces = createStackNavigator();
   const GooglePlacesScreen = ({navigation}) => (
     <GooglePlaces.Navigator screenOptions={{
-      headerShown: false,
-      headerTitle: null,
+      headerShown: true,
+      headerTitle: 'Konum Arayın',
       headerTransparent: true,
       headerTintColor: '#666',
       headerPressColorAndroid: '#666',
