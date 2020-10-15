@@ -159,19 +159,19 @@ export default class CreateEvent extends React.Component {
     return (
       <View style={styles.container}>
         {/* Üst Buttonlar */}
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent:'center' }}>
           <Button
             appearance="ghost"
             accessoryLeft={LeftBackButton}
             onPress={() => this.onScrollChange(1, true)}
             status="basic">
           </Button>
-            {this.state.viewIndex != 2 && <Text style={{ alignSelf: 'center' }}> {this.state.viewIndexHeader[this.state.viewIndex]}</Text>}
-            {this.state.viewIndex == 2 &&         <Button
+          <Text style={[styles.headerText, this.state.viewIndex == 2 && styles.headerTextCenter]}> {this.state.viewIndexHeader[this.state.viewIndex]}</Text>
+            {this.state.viewIndex == 2 && <Button style={{marginLeft:'auto'}}
             appearance="ghost"
             accessoryRight={SearchIcon}
             onPress={() =>  this.props.navigation.navigate('Places') }
-            status="basic">ARAMA
+            status="basic">
           </Button>}
  
      
@@ -330,9 +330,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     textAlign: "center",
     margin: 0,
-    padding: 5,
     color: "#666",
-    marginBottom: 20
+    alignSelf:'center'
+  },
+  headerTextCenter: {
+    marginLeft:'auto',
+    
   },
   viewInScroll: {
     width: deviceWidth,

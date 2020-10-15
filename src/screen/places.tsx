@@ -17,7 +17,7 @@ export default class PlacesAutoComplete extends React.Component {
       <View style={{backgroundColor:'#fff', paddingTop:50, flex:1}}>
       <Divider></Divider>
       <GooglePlacesAutocomplete
-        placeholder='Search'
+        placeholder='Konum Arayın (Örnek: İstanbul)'
         minLength={2} // minimum length of text to search
         autoFocus={true}
         returnKeyType={'search'} // Can be left out for default return key https://facebook.github.io/react-native/docs/textinput.html#returnkeytype
@@ -28,6 +28,7 @@ export default class PlacesAutoComplete extends React.Component {
           console.log(data, details);
           // if(this.props.onLocationPicked)     this.props.onLocationPicked(details)
         }}
+        enablePoweredByContainer={false}
 
         getDefaultValue={() => ''}
 
@@ -35,7 +36,8 @@ export default class PlacesAutoComplete extends React.Component {
           // available options: https://developers.google.com/places/web-service/autocomplete
           key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
           language: 'tr', // language of the results
-          types: '(cities)' // default: 'geocode'
+          types: '(cities)', // default: 'geocode'
+          components: 'country:tr',
         }}
 
         styles={{
@@ -43,6 +45,7 @@ export default class PlacesAutoComplete extends React.Component {
               backgroundColor:'#fff',
           },
           row: {
+            width: deviceWidth
           },
           description: {
             fontWeight: 'bold'
