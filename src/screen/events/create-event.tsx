@@ -50,6 +50,7 @@ export default class CreateEvent extends React.Component {
       date: new Date(),
       start_time: new Date(),
       end_time: new Date(),
+      latlng: ''
     };
   }
 
@@ -108,6 +109,13 @@ export default class CreateEvent extends React.Component {
     this.showMode('time');
   };
 
+  setLatLng = (latltn) => {
+    this.setState({latlng: latltn});
+  }
+  onPressPlaces = () => {
+    this.props.navigation.navigate("Places", {screen: "Places", params: {latlng: this.state.latlng, setLatLng: this.setLatLng} })
+  }
+
   /* Kaydet  */
   onDoneButtonPress = (): void => {
 
@@ -135,9 +143,12 @@ export default class CreateEvent extends React.Component {
   onSelect = (index) => {
     this.setState({ selectedType: EventTypes[index].name });
   };
+
+
+
  
   onScrollChange = (index, is_back = false) => {
-
+    console.log(this.state.latlng)
     const changedIndex = is_back ? this.state.viewIndex - index : this.state.viewIndex + index
 
     if (changedIndex < 0) this.props.navigation.goBack();
@@ -170,7 +181,7 @@ export default class CreateEvent extends React.Component {
             {this.state.viewIndex == 2 && <Button style={{marginLeft:'auto'}}
             appearance="ghost"
             accessoryRight={SearchIcon}
-            onPress={() =>  this.props.navigation.navigate('Places') }
+            onPress={this.onPressPlaces}
             status="basic">
           </Button>}
  

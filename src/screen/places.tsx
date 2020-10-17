@@ -2,17 +2,25 @@ import React from 'react'
 import { Dimensions, StyleSheet, View, Text } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { Divider } from '@ui-kitten/components'
+
+
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 
 
 let places = null;
+
+
 export default class PlacesAutoComplete extends React.Component {
 
   constructor(props) {
     super(props)
   }
 
+
+  componentDidMount() {
+ 
+  }
   render() {
     return (
 
@@ -34,7 +42,9 @@ export default class PlacesAutoComplete extends React.Component {
             }
 
 
-            console.log(JSON.stringify(details.geometry.location));
+            const { route } = this.props;
+            route.params.setLatLng(JSON.stringify(details.geometry.location))
+           
 
             this.props.navigation.goBack();
             // if(this.props.onLocationPicked)     this.props.onLocationPicked(details)
