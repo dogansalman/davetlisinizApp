@@ -16,7 +16,7 @@ import {
   Text,
   Input
 } from "@ui-kitten/components";
-
+import MapView, {Marker} from 'react-native-maps';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import LoaderContext from "../../components/loader-context";
 import { TextField } from "../../components/textfield";
@@ -25,7 +25,7 @@ import { showToastr } from "../../services/toastr";
 import { KeyboardView } from "../../components/keyboard-view";
 import { EventTypes } from "../../model/event-types";
 import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon,SearchIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
-import Gmap, {getMarker} from '../../components/map-component';
+import Gmap, {getMarker, getMapRef} from '../../components/map-component';
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
@@ -50,7 +50,7 @@ export default class CreateEvent extends React.Component {
       date: new Date(),
       start_time: new Date(),
       end_time: new Date(),
-      latlng: ''
+      latlng: {latitude: 39.030310, longitude:  33.676938, latitudeDelta: 7, longitudeDelta: 7}
     };
   }
 
@@ -109,17 +109,24 @@ export default class CreateEvent extends React.Component {
     this.showMode('time');
   };
 
-  setLatLng = (latltn) => {
-    this.setState({latlng: latltn});
+  /* Koordinat değiştir */
+  setLatLng = (latlng) => {
+    this.setState({latlng: {latitude: latlng.lat, longitude: latlng.lng, latitudeDelta: 10, longitudeDelta: 10}});
+    let region = {
+      latitude: latlng.lat,
+      longitude: latlng.lng,
+      latitudeDelta: 0.0222,
+      longitudeDelta: 0.0221,
+    };
+    getMapRef().animateToRegion(region,1000)
   }
+
   onPressPlaces = () => {
     this.props.navigation.navigate("Places", {screen: "Places", params: {latlng: this.state.latlng, setLatLng: this.setLatLng} })
   }
 
   /* Kaydet  */
   onDoneButtonPress = (): void => {
-
-
     console.log(getMarker());
     return
     this.context.setVisible({ visible: true })
@@ -307,12 +314,27 @@ export default class CreateEvent extends React.Component {
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
               <View style={{flex:1}}>
-              <Gmap props={this.props}></Gmap>
+                <Gmap marker={this.state.latlng} createRef={true} height={Dimensions.get('window').height} props={this.props}></Gmap>
               </View>
           </View>
+
            {/* Önizleme */}
           <View style={styles.viewInScroll}>
-            <View style={{flex:8}}>
+              <View style={{flex:4, height:300}}>
+                <MapView style={[styles.mapStyle, { height:Dimensions.get('window').height / 3}]}
+                    region={{
+                      latitude: this.state.latlng.lat,
+                      longitude: this.state.latlng.lng,
+                      latitudeDelta: 0.0222,
+                      longitudeDelta: 0.0221,
+                    }}
+                  >
+                <Marker draggable={true} coordinate={this.state.latlng}/>
+
+              </MapView>
+              </View>
+            <View style={{flex:5}}>
+              <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
               <Text style={styles.headerText}>ÖNİZLEME</Text>
             </View>
             <View style={{flex:1}}>

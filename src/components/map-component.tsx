@@ -10,25 +10,23 @@ export default class Gmap extends React.Component {
 
   constructor(props) {
     super(props)
-    this.state = {
-      marker: {
-          latitude: 39.030310,
-          longitude:  33.676938,
-          latitudeDelta: 7,
-          longitudeDelta: 7,
-        }
-    }
+  }
+  componentDidMount() {
+    mapRef.fitToSuppliedMarkers(
+      [marker],
+      true, // not animated
+    )
   }
 
   addMarker = (e) => {
     this.setState({marker: e.nativeEvent.coordinate})
-    marker = e.nativeEvent.coordinate
+    marker = e.nativeEvent.coordinate;
   }
 
   render() {
     return (
       <View style={styles.container}>
-          <MapView style={styles.mapStyle}
+          <MapView style={[styles.mapStyle, {height: this.props.height}]}
             ref={(ref) => { mapRef = ref }}
             onPress={(e) => this.addMarker(e)}
             initialRegion={{
@@ -38,15 +36,18 @@ export default class Gmap extends React.Component {
               longitudeDelta: 7,
             }}
           >
-         <Marker draggable={true} coordinate={this.state.marker}/></MapView>
+         <Marker draggable={true} coordinate={this.props.marker}/></MapView>
       </View>
     )
   }
 }
 
-
 export function getMarker() {
   return marker;
+}
+
+export function getMapRef() {
+  return mapRef;
 }
 
 
@@ -59,6 +60,5 @@ const styles = StyleSheet.create({
   },
   mapStyle: {
     width: Dimensions.get('window').width,
-    height: Dimensions.get('window').height,
   }
 });

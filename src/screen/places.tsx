@@ -7,20 +7,14 @@ import { Divider } from '@ui-kitten/components'
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 
-
-let places = null;
-
-
 export default class PlacesAutoComplete extends React.Component {
 
   constructor(props) {
     super(props)
   }
 
+  componentDidMount() { }
 
-  componentDidMount() {
- 
-  }
   render() {
     return (
 
@@ -35,19 +29,11 @@ export default class PlacesAutoComplete extends React.Component {
           fetchDetails={true}
           renderDescription={row => row.description} // custom description render
           onPress={(data, details = null) => {
-            //console.log(data, details);
-            places = {
-              data: data,
-              details: details
-            }
-
 
             const { route } = this.props;
-            route.params.setLatLng(JSON.stringify(details.geometry.location))
-           
-
+            route.params.setLatLng(details.geometry.location)
             this.props.navigation.goBack();
-            // if(this.props.onLocationPicked)     this.props.onLocationPicked(details)
+
           }}
           enablePoweredByContainer={false}
 
