@@ -14,7 +14,8 @@ import {
   Card,
   Layout,
   Text,
-  Input
+  Input,
+  Divider
 } from "@ui-kitten/components";
 import MapView, {Marker} from 'react-native-maps';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -29,6 +30,7 @@ import Gmap, {getMarker, getMapRef} from '../../components/map-component';
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
+let previewMapRef = React.createRef();
 
 export default class CreateEvent extends React.Component {
 
@@ -115,9 +117,16 @@ export default class CreateEvent extends React.Component {
     let region = {
       latitude: latlng.lat,
       longitude: latlng.lng,
-      latitudeDelta: 0.0222,
-      longitudeDelta: 0.0221,
+      latitudeDelta: 0.0043,
+      longitudeDelta: 0.0034,
     };
+    let previewRegion = {
+      latitude: latlng.lat,
+      longitude: latlng.lng,
+      latitudeDelta: 0.0023,
+      longitudeDelta: 0.0014,
+    };
+    previewMapRef.animateToRegion(previewRegion,1000);
     getMapRef().animateToRegion(region,1000)
   }
 
@@ -150,8 +159,6 @@ export default class CreateEvent extends React.Component {
   onSelect = (index) => {
     this.setState({ selectedType: EventTypes[index].name });
   };
-
-
 
  
   onScrollChange = (index, is_back = false) => {
@@ -319,28 +326,45 @@ export default class CreateEvent extends React.Component {
           </View>
 
            {/* Önizleme */}
-          <View style={styles.viewInScroll}>
-              <View style={{flex:4, height:300}}>
-                <MapView style={[styles.mapStyle, { height:Dimensions.get('window').height / 3}]}
-                    region={{
-                      latitude: this.state.latlng.lat,
-                      longitude: this.state.latlng.lng,
-                      latitudeDelta: 0.0222,
-                      longitudeDelta: 0.0221,
-                    }}
-                  >
-                <Marker draggable={true} coordinate={this.state.latlng}/>
-
-              </MapView>
+              <View style={[styles.viewInScroll, {padding:0}]}>
+                <View style={{height:Dimensions.get('window').height / 3.5, justifyContent:'flex-start'}}>
+                <MapView style={{width: Dimensions.get('window').width, height:Dimensions.get('window').height / 3.5}}
+                          pitchEnabled={false}
+                          rotateEnabled={false}
+                          scrollEnabled={false}
+                          zoomEnabled={false}
+                          ref={(ref) => { previewMapRef = ref }}
+                          region={{
+                            latitude: this.state.latlng.lat,
+                            longitude: this.state.latlng.lng,
+                            latitudeDelta: 0.0043,
+                            longitudeDelta: 0.0034,
+                          }}
+                        >
+                      <Marker draggable={true} coordinate={this.state.latlng}/>
+                    </MapView>
+                </View>
+                  <ScrollView style={{flex:.8, marginBottom: 0}}>
+                    <View style={{padding:16}}>
+                      <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
+                      <Text style={styles.headerText}>ÖNİZLEME2</Text>
+                      <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
+                      <Text style={styles.headerText}>ÖNİZLEME3</Text>
+                      <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
+                      <Text style={styles.headerText}>ÖNİZLEME3</Text>
+                      <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
+                      <Text style={styles.headerText}>ÖNİZLEME3</Text>
+                      <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
+                    </View>
+                   
+                  </ScrollView>   
+                  <View style={{flex:.2, bottom:0}}>
+                    <Button onPress={this.onDoneButtonPress}>TAMAM</Button>
+                  </View>
+         
               </View>
-            <View style={{flex:5}}>
-              <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
-              <Text style={styles.headerText}>ÖNİZLEME</Text>
-            </View>
-            <View style={{flex:1}}>
-              <Button onPress={this.onDoneButtonPress}>TAMAM</Button>
-            </View>
-          </View>
+             
+
         </Animated.ScrollView>
       </View>
     );
