@@ -36,7 +36,7 @@ export default class Gmap extends React.Component {
               longitudeDelta: 7,
             }}
           >
-         <Marker draggable={true} coordinate={this.props.marker}/></MapView>
+         <Marker draggable={true} onDragEnd={(e) => this.props.setLatLng(e)} coordinate={this.props.marker}/></MapView>
       </View>
     )
   }

@@ -31,6 +31,7 @@ import Gmap, {getMarker, getMapRef} from '../../components/map-component';
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 let previewMapRef = React.createRef();
+let previewMapMarker = React.createRef();
 
 export default class CreateEvent extends React.Component {
 
@@ -115,14 +116,14 @@ export default class CreateEvent extends React.Component {
   setLatLng = (latlng) => {
     this.setState({latlng: {latitude: latlng.lat, longitude: latlng.lng, latitudeDelta: 10, longitudeDelta: 10}});
     let region = {
-      latitude: latlng.lat,
-      longitude: latlng.lng,
+      latitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
+      longitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
       latitudeDelta: 0.0043,
       longitudeDelta: 0.0034,
     };
     let previewRegion = {
-      latitude: latlng.lat,
-      longitude: latlng.lng,
+      latitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
+      longitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
       latitudeDelta: 0.0023,
       longitudeDelta: 0.0014,
     };
@@ -162,7 +163,6 @@ export default class CreateEvent extends React.Component {
 
  
   onScrollChange = (index, is_back = false) => {
-    console.log(this.state.latlng)
     const changedIndex = is_back ? this.state.viewIndex - index : this.state.viewIndex + index
 
     if (changedIndex < 0) this.props.navigation.goBack();
@@ -321,7 +321,7 @@ export default class CreateEvent extends React.Component {
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
               <View style={{flex:1}}>
-                <Gmap marker={this.state.latlng} createRef={true} height={Dimensions.get('window').height} props={this.props}></Gmap>
+                <Gmap marker={this.state.latlng} setLatLng={this.setLatLng}  height={Dimensions.get('window').height} props={this.props}></Gmap>
               </View>
           </View>
 
@@ -341,8 +341,8 @@ export default class CreateEvent extends React.Component {
                             longitudeDelta: 0.0034,
                           }}
                         >
-                      <Marker draggable={true} coordinate={this.state.latlng}/>
-                    </MapView>
+                      <Marker draggable={false} coordinate={this.state.latlng}/>
+                </MapView>
                 </View>
                   <ScrollView style={{flex:.8, marginBottom: 0}}>
                     <View style={{padding:16}}>
