@@ -114,7 +114,13 @@ export default class CreateEvent extends React.Component {
 
   /* Koordinat değiştir */
   setLatLng = (latlng) => {
-    this.setState({latlng: {latitude: latlng.lat, longitude: latlng.lng, latitudeDelta: 10, longitudeDelta: 10}});
+    this.setState({latlng: {
+      latitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
+      longitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
+      latitudeDelta: 10,
+      longitudeDelta: 10
+    }});
+
     let region = {
       latitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
       longitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
