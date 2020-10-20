@@ -328,6 +328,11 @@ export default class CreateEvent extends React.Component {
             )}
           </View>
          
+          {/* 
+            TODO 
+            Gelin Damat ve Yakınların Eklenmesi için aşağıdaki arayüz kullanılabilir.
+            https://akveo.github.io/react-native-ui-kitten/docs/assets/playground-build/#/ListItemSimpleUsage
+           */}
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
               <View style={{flex:1}}>
