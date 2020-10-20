@@ -100,8 +100,14 @@ export default class userAuth {
     return new Promise((resolve, reject) => {
       firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
       .then(snapshot => {
-        const last_validity_date = firebase.firestore.Timestamp.now().toDate();
-        last_validity_date.setMinutes(last_validity_date.getMinutes() + 4);
+        const serverDateTime = firebase.firestore.Timestamp.now().toDate();
+        const lastValidityDate = new Date(snapshot.data().otp_last_validity.seconds * 1000)
+        if(lastValidityDate > serverDateTime) {
+          reject("Lütfen bir süre bekleyin ve tekrar deneyin.");
+          return;
+        }
+   
+        serverDateTime.setMinutes(serverDateTime.getMinutes() + 4);
         
         const otp_no = this.GenerateOTP();
      
@@ -110,7 +116,7 @@ export default class userAuth {
           .update({
             otp_no: otp_no,
             verificated: false,
-            otp_last_validity: last_validity_date
+            otp_last_validity: serverDateTime
           }).catch(() => {
             reject("Bilgileriniz güncellenemedi.");
             return;

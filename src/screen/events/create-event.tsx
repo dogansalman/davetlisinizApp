@@ -31,7 +31,7 @@ import Gmap, {getMarker, getMapRef} from '../../components/map-component';
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 let previewMapRef = React.createRef();
-let previewMapMarker = React.createRef();
+
 
 export default class CreateEvent extends React.Component {
 
@@ -114,6 +114,8 @@ export default class CreateEvent extends React.Component {
 
   /* Koordinat değiştir */
   setLatLng = (latlng) => {
+    if(!latlng) return;
+  
     this.setState({latlng: {
       latitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
       longitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
@@ -255,6 +257,7 @@ export default class CreateEvent extends React.Component {
               </View>
             </View>
           </View>
+         
           {/* Birincil Bilgiler */}
           <View style={styles.viewInScroll}>
             <TextField
@@ -324,6 +327,7 @@ export default class CreateEvent extends React.Component {
               />
             )}
           </View>
+         
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
               <View style={{flex:1}}>
@@ -331,45 +335,45 @@ export default class CreateEvent extends React.Component {
               </View>
           </View>
 
-           {/* Önizleme */}
-              <View style={[styles.viewInScroll, {padding:0}]}>
-                <View style={{height:Dimensions.get('window').height / 3.5, justifyContent:'flex-start'}}>
-                <MapView style={{width: Dimensions.get('window').width, height:Dimensions.get('window').height / 3.5}}
-                          pitchEnabled={false}
-                          rotateEnabled={false}
-                          scrollEnabled={false}
-                          zoomEnabled={false}
-                          ref={(ref) => { previewMapRef = ref }}
-                          region={{
-                            latitude: this.state.latlng.lat,
-                            longitude: this.state.latlng.lng,
-                            latitudeDelta: 0.0043,
-                            longitudeDelta: 0.0034,
-                          }}
-                        >
-                      <Marker draggable={false} coordinate={this.state.latlng}/>
-                </MapView>
+          {/* Önizleme */}
+          <View style={[styles.viewInScroll, {padding:0}]}>
+            <View style={{height:Dimensions.get('window').height / 3.5, justifyContent:'flex-start'}}>
+            <MapView style={{width: Dimensions.get('window').width, height:Dimensions.get('window').height / 3.5}}
+                      pitchEnabled={false}
+                      rotateEnabled={false}
+                      scrollEnabled={false}
+                      zoomEnabled={false}
+                      ref={(ref) => { previewMapRef = ref }}
+                      initialRegion={{
+                        latitude: 39.030310,
+                        longitude:  33.676938,
+                        latitudeDelta: 7,
+                        longitudeDelta: 7,
+                      }}
+                    >
+                { this.state.latlng  &&   <Marker draggable={false} coordinate={this.state.latlng}/> } 
+            </MapView>
+            </View>
+              <ScrollView style={{flex:.8, marginBottom: 0}}>
+                <View style={{padding:16}}>
+                  <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
+                  <Text style={styles.headerText}>ÖNİZLEME2</Text>
+                  <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
+                  <Text style={styles.headerText}>ÖNİZLEME3</Text>
+                  <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
+                  <Text style={styles.headerText}>ÖNİZLEME3</Text>
+                  <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
+                  <Text style={styles.headerText}>ÖNİZLEME3</Text>
+                  <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
                 </View>
-                  <ScrollView style={{flex:.8, marginBottom: 0}}>
-                    <View style={{padding:16}}>
-                      <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
-                      <Text style={styles.headerText}>ÖNİZLEME2</Text>
-                      <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
-                      <Text style={styles.headerText}>ÖNİZLEME3</Text>
-                      <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
-                      <Text style={styles.headerText}>ÖNİZLEME3</Text>
-                      <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
-                      <Text style={styles.headerText}>ÖNİZLEME3</Text>
-                      <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
-                    </View>
-                   
-                  </ScrollView>   
-                  <View style={{flex:.2, bottom:0}}>
-                    <Button onPress={this.onDoneButtonPress}>TAMAM</Button>
-                  </View>
-         
+                
+              </ScrollView>   
+              <View style={{flex:.2, bottom:0}}>
+                <Button onPress={this.onDoneButtonPress}>TAMAM</Button>
               </View>
-             
+      
+          </View>
+          
 
         </Animated.ScrollView>
       </View>
