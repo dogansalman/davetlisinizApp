@@ -7,16 +7,14 @@ import {
   Animated,
   Platform,
   TouchableOpacity,
-  
+  ListRenderItemInfo
 } from "react-native";
 import {
   Button,
   Card,
-  Layout,
   Text,
-  Input,
-  Divider
 } from "@ui-kitten/components";
+import {PersonInList} from '../../components/create-event-person';
 import MapView, {Marker} from 'react-native-maps';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import LoaderContext from "../../components/loader-context";
@@ -27,11 +25,12 @@ import { KeyboardView } from "../../components/keyboard-view";
 import { EventTypes } from "../../model/event-types";
 import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon,SearchIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
 import Gmap, {getMarker, getMapRef} from '../../components/map-component';
+import {EventPerson} from '../../model/event-person';
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 let previewMapRef = React.createRef();
-
+let eventPersons: EventPerson[] = [];
 
 export default class CreateEvent extends React.Component {
 
@@ -59,6 +58,11 @@ export default class CreateEvent extends React.Component {
 
   componentDidMount(){
     this.context.setVisible({'visible': false})
+    // TODO state'e taşınacak.
+    let a = new EventPerson("dogan", "salman", "", "");
+    let b = new EventPerson("selin", "salman", "", "");
+    eventPersons.push(a)
+    eventPersons.push(b)
   }
 
   /* ScrollView'ın referans ederek başka bir event içinde slide yapabilmeyi sağlayan referans değişkenidir */
@@ -326,13 +330,18 @@ export default class CreateEvent extends React.Component {
                 onChange={this.onChangePickerValue}
               />
             )}
-          </View>
-         
+
           {/* 
             TODO 
             Gelin Damat ve Yakınların Eklenmesi için aşağıdaki arayüz kullanılabilir.
             https://akveo.github.io/react-native-ui-kitten/docs/assets/playground-build/#/ListItemSimpleUsage
+            Modal ile yeni bir Person oluşturulacak.
            */}
+           <Text style={styles.headerText}>Gelin, Damat veya Yakınımı Ekle</Text>
+            <PersonInList eventPersons={eventPersons}></PersonInList>
+          </View>
+         
+        
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
               <View style={{flex:1}}>
