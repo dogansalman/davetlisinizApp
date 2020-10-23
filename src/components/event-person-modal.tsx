@@ -1,6 +1,6 @@
 import React from 'react';
-import {View, ScrollView, Text, StyleSheet, TouchableHighlight, Dimensions, BackHandler, Alert} from 'react-native'
-import {Modal, Button, Autocomplete} from '@ui-kitten/components';
+import {View, ScrollView, StyleSheet, TouchableHighlight, Dimensions, BackHandler, Alert} from 'react-native'
+import {Modal, Button, Text} from '@ui-kitten/components';
 import {TextField} from '../components/textfield'
 import {KeyboardView} from '../components/keyboard-view';
 import {CloseXIcon} from '../components/icons'
@@ -11,21 +11,26 @@ let  backHandler;
 export default class EventPersonModal extends React.Component {
   setPersonModalShow = (visible) => {
     this.setState({ showModal: visible });
+    backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      this.backAction
+    );
   }
-  backAction = (navigation) => {
-    Alert.alert("Hold on!", "Are you sure you want to go back?", [
+  backAction = () => {
+    Alert.alert("Onay", "İşlem iptal edilecek emin misiniz ?", [
       {
-        text: "Cancel",
+        text: "Hayır",
         onPress: () => null,
         style: "cancel"
       },
-      { text: "YES", onPress: () => this.setPersonModalShow(false) }
+      { text: "Tamam", onPress: () => {this.setPersonModalShow(false); backHandler.remove();} }
     ]);
     return true;
   };
 
   constructor(props) {
     super(props)
+
     this.state = {
       showModal: false
     }
@@ -43,15 +48,13 @@ export default class EventPersonModal extends React.Component {
   }
   render() {
     return (
+      
       <KeyboardView>
           <ScrollView>
-    
-            
               <Modal
                 visible={this.state.showModal}
                 backdropStyle={{ backgroundColor: 'rgba(0, 0, 0, 0.5)'}}
                 onBackdropPress={() => {
-                  console.log("Modal has been closed.");
                   this.setPersonModalShow(false)
                 }}
               >
@@ -63,7 +66,7 @@ export default class EventPersonModal extends React.Component {
                       <Button
                         appearance="ghost"
                         accessoryRight={CloseXIcon}
-                        onPress={() => this.setPersonModalShow(false)}
+                        onPress={() => this.backAction()}
                         status="basic">
                       </Button>
                     </View>
@@ -97,12 +100,14 @@ export default class EventPersonModal extends React.Component {
                   </View>
                 </View>
               </Modal>
+              <View style={styles.centeredView}>
+
+                <Button onPress={() => { this.setPersonModalShow(true)}}>
+                  Yeni Ekle 
+                </Button>
+              </View>
           </ScrollView>
-        <View style={styles.centeredView}>
-          <Button onPress={() => { this.setPersonModalShow(true)}}>
-            Show Modal
-          </Button>
-        </View>
+
       </KeyboardView>
     )
   }
@@ -114,7 +119,7 @@ const styles = StyleSheet.create(
       flex: 1,
       justifyContent: "flex-start",
       alignItems: "stretch",
-      marginTop: 22
+      marginTop: 0
     },
     modalView: {
       margin: 10,

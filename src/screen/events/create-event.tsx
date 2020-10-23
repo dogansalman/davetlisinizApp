@@ -13,6 +13,7 @@ import {
 import {
   Button,
   Card,
+  Divider,
   Text,
 } from "@ui-kitten/components";
 import {PersonInList} from '../../components/event-person-list';
@@ -340,7 +341,16 @@ export default class CreateEvent extends React.Component {
             https://akveo.github.io/react-native-ui-kitten/docs/assets/playground-build/#/ListItemSimpleUsage
             Modal ile yeni bir Person oluşturulacak.
            */}
-           <Text style={styles.headerText}>Gelin, Damat veya Yakınımı Ekle</Text>
+            <View style={{padding:10}}>
+              <Text style={styles.typeText} category='h5'>Yeni Kişi Ekle</Text>
+              <Text category='p2'> 
+               Gelin, Damat ve yakınlarını davetinize ekleyebilirsiniz. Eklediğiniz kişiler, katılımcılarınız tarafından görüntülenebilir.
+              </Text>
+              <Divider style={styles.DividerStyle}></Divider>
+            </View>
+          
+         
+            
             <PersonInList eventPersons={eventPersons}></PersonInList>
             <EventPersonModal></EventPersonModal>
 
@@ -461,10 +471,14 @@ const styles = StyleSheet.create({
   },
   typeCardActive: {
     alignContent: 'center',
-
     backgroundColor: '#ee5253',
     height: 120,
     color: '#fff',
     borderTopWidth: 0
+  },
+  DividerStyle: {
+    marginTop:20,
+    marginBottom:20
   }
+
 });
