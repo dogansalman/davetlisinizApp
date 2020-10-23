@@ -7,6 +7,7 @@ import {
   Animated,
   Platform,
   TouchableOpacity,
+  TouchableHighlight,
   ListRenderItemInfo
 } from "react-native";
 import {
@@ -14,23 +15,25 @@ import {
   Card,
   Text,
 } from "@ui-kitten/components";
-import {PersonInList} from '../../components/create-event-person';
+import {PersonInList} from '../../components/event-person-list';
 import MapView, {Marker} from 'react-native-maps';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import LoaderContext from "../../components/loader-context";
 import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
-import { KeyboardView } from "../../components/keyboard-view";
 import { EventTypes } from "../../model/event-types";
 import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon,SearchIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
 import Gmap, {getMarker, getMapRef} from '../../components/map-component';
 import {EventPerson} from '../../model/event-person';
+import EventPersonModal from '../../components/event-person-modal';
+
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 let previewMapRef = React.createRef();
 let eventPersons: EventPerson[] = [];
+
 
 export default class CreateEvent extends React.Component {
 
@@ -49,6 +52,7 @@ export default class CreateEvent extends React.Component {
       viewIndexHeader: ['ORGANİZASYON TÜRÜ', 'DETAYLAR', 'KONUM', 'ÖNİZLEME'],
       title: '',
       description: '',
+      personModalShow: false,
       date: new Date(),
       start_time: new Date(),
       end_time: new Date(),
@@ -172,7 +176,6 @@ export default class CreateEvent extends React.Component {
   onSelect = (index) => {
     this.setState({ selectedType: EventTypes[index].name });
   };
-
  
   onScrollChange = (index, is_back = false) => {
     const changedIndex = is_back ? this.state.viewIndex - index : this.state.viewIndex + index
@@ -339,8 +342,13 @@ export default class CreateEvent extends React.Component {
            */}
            <Text style={styles.headerText}>Gelin, Damat veya Yakınımı Ekle</Text>
             <PersonInList eventPersons={eventPersons}></PersonInList>
+            <EventPersonModal></EventPersonModal>
+
           </View>
+
+ 
          
+
         
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>

@@ -1,0 +1,167 @@
+import React from 'react';
+import {View, ScrollView, Text, StyleSheet, TouchableHighlight, Dimensions, BackHandler, Alert} from 'react-native'
+import {Modal, Button, Autocomplete} from '@ui-kitten/components';
+import {TextField} from '../components/textfield'
+import {KeyboardView} from '../components/keyboard-view';
+import {CloseXIcon} from '../components/icons'
+
+const deviceHeight = Dimensions.get('window').height;
+const deviceWidth = Dimensions.get('window').width;
+let  backHandler;
+export default class EventPersonModal extends React.Component {
+  setPersonModalShow = (visible) => {
+    this.setState({ showModal: visible });
+  }
+  backAction = (navigation) => {
+    Alert.alert("Hold on!", "Are you sure you want to go back?", [
+      {
+        text: "Cancel",
+        onPress: () => null,
+        style: "cancel"
+      },
+      { text: "YES", onPress: () => this.setPersonModalShow(false) }
+    ]);
+    return true;
+  };
+
+  constructor(props) {
+    super(props)
+    this.state = {
+      showModal: false
+    }
+  }
+
+  componentDidMount() {
+    backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      this.backAction
+    );
+  }
+
+  componentWillUnmount() {
+    backHandler.remove();
+  }
+  render() {
+    return (
+      <KeyboardView>
+          <ScrollView>
+    
+            
+              <Modal
+                visible={this.state.showModal}
+                backdropStyle={{ backgroundColor: 'rgba(0, 0, 0, 0.5)'}}
+                onBackdropPress={() => {
+                  console.log("Modal has been closed.");
+                  this.setPersonModalShow(false)
+                }}
+              >
+              <View style={styles.centeredView}>
+                  <View style={styles.modalView}>
+                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent:'center' }}>
+                      <Text style={styles.headerText}> DAMAT/GELİN/YAKIN EKLE</Text>
+                  
+                      <Button
+                        appearance="ghost"
+                        accessoryRight={CloseXIcon}
+                        onPress={() => this.setPersonModalShow(false)}
+                        status="basic">
+                      </Button>
+                    </View>
+                    
+                      <TextField
+                      label={"AD"}
+                      validate={'required'}
+                      placeholder={'Ad'}
+                      val={""}
+                      //onChangeText={value => this.setState({ 'title': value })} 
+                      autoCapitalize={'words'} />
+                      <TextField
+                      label={"SOYAD"}
+                      validate={'required'}
+                      placeholder={'Soyad'}
+                      val={""}
+                      //onChangeText={value => this.setState({ 'title': value })} 
+                      autoCapitalize={'words'} />
+                      <TextField
+                      label={"YAKINLIK"}
+                      validate={'required'}
+                      placeholder={'Yakınlık Derecesi örn: Baba, Anne'}
+                      val={""}
+                      //onChangeText={value => this.setState({ 'title': value })} 
+                      autoCapitalize={'words'} />
+                      
+                      <Button style={styles.addPersonBtn} onPress={() => { this.setPersonModalShow(false)}}>
+                      Hide Modal
+                      </Button>
+
+                  </View>
+                </View>
+              </Modal>
+          </ScrollView>
+        <View style={styles.centeredView}>
+          <Button onPress={() => { this.setPersonModalShow(true)}}>
+            Show Modal
+          </Button>
+        </View>
+      </KeyboardView>
+    )
+  }
+}
+
+const styles = StyleSheet.create(
+  {
+    centeredView: {
+      flex: 1,
+      justifyContent: "flex-start",
+      alignItems: "stretch",
+      marginTop: 22
+    },
+    modalView: {
+      margin: 10,
+      backgroundColor: "white",
+      borderRadius: 10,
+      height: deviceHeight,
+      width: deviceWidth,
+      padding: 15,
+      alignItems: "stretch",
+      shadowColor: "#000",
+      shadowOffset: {
+        width: 2,
+        height: 2
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 3.84,
+      elevation: 5
+    },
+    addPersonBtn: {
+      backgroundColor: '#27ae60',
+      shadowOffset: {
+        width: 0,
+        height: 0
+      },
+      shadowOpacity: 0,
+      elevation: 0,
+      borderColor: '#27ae60'
+    },
+   
+    textStyle: {
+      color: "white",
+      fontWeight: "bold",
+      textAlign: "center"
+    },
+    modalText: {
+      marginBottom: 15,
+      textAlign: "center"
+    },
+    headerText: {
+      fontSize: 16,
+      textAlign: "center",
+      alignContent:'center',
+      alignItems:'center',
+      color: "#666",
+      alignSelf:'center',
+      
+    }
+
+  }
+)
