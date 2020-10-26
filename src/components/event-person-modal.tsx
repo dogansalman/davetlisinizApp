@@ -5,9 +5,13 @@ import {TextField} from '../components/textfield'
 import {KeyboardView} from '../components/keyboard-view';
 import {CloseXIcon} from '../components/icons'
 
+
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 let  backHandler;
+//let selectedPerson;
+
+
 export default class EventPersonModal extends React.Component {
   setPersonModalShow = (visible) => {
     this.setState({ showModal: visible });
@@ -30,13 +34,35 @@ export default class EventPersonModal extends React.Component {
 
   constructor(props) {
     super(props)
+    console.log(this.props)
 
     this.state = {
-      showModal: false
+      showModal: this.props.show,
+      persons: this.props.personsList,
+      personIndex: this.props.selectedPersonIndex,
+      selectedPerson: ''
     }
   }
 
   componentDidMount() {
+    
+    setTimeout(() => {
+      this.setState({
+        persons: this.props.personsList,
+        personIndex: this.props.selectedPersonIndex,
+      })
+
+      if(this.state.personIndex > -1) {
+        this.setState({
+          selectedPerson: this.props.personsList[this.props.selectedPersonIndex]
+        })
+      }
+      
+    }, 1000);
+
+
+
+
     backHandler = BackHandler.addEventListener(
       "hardwareBackPress",
       this.backAction
@@ -46,9 +72,9 @@ export default class EventPersonModal extends React.Component {
   componentWillUnmount() {
     backHandler.remove();
   }
+
   render() {
     return (
-      
       <KeyboardView>
           <ScrollView>
               <Modal
@@ -62,35 +88,35 @@ export default class EventPersonModal extends React.Component {
                   <View style={styles.modalView}>
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent:'center' }}>
                       <Text style={styles.headerText}> DAMAT/GELİN/YAKIN EKLE</Text>
-                  
-                      <Button
-                        appearance="ghost"
-                        accessoryRight={CloseXIcon}
-                        onPress={() => this.backAction()}
-                        status="basic">
-                      </Button>
+                        <Button
+                          appearance="ghost"
+                          accessoryRight={CloseXIcon}
+                          onPress={() => this.backAction()}
+                          status="basic">
+                        </Button>
                     </View>
-                    
                       <TextField
                       label={"AD"}
                       validate={'required'}
                       placeholder={'Ad'}
-                      val={""}
-                      //onChangeText={value => this.setState({ 'title': value })} 
+                      //value={this.state.selectedPerson && this.state.selectedPerson.firstName}
+                      //onChangeText={value => this.setState({selectedPerson: {firstName: value} })} 
                       autoCapitalize={'words'} />
+
                       <TextField
                       label={"SOYAD"}
                       validate={'required'}
                       placeholder={'Soyad'}
-                      val={""}
-                      //onChangeText={value => this.setState({ 'title': value })} 
+                      //value={this.state.selectedPerson && this.state.selectedPerson.lastName}
+                      //onChangeText={value => this.setState({selectedPerson: {lastName: value} })} 
                       autoCapitalize={'words'} />
+
                       <TextField
                       label={"YAKINLIK"}
                       validate={'required'}
                       placeholder={'Yakınlık Derecesi örn: Baba, Anne'}
-                      val={""}
-                      //onChangeText={value => this.setState({ 'title': value })} 
+                      //value={this.state.selectedPerson && this.state.selectedPerson.relative}
+                      //onChangeText={value => this.setState({selectedPerson: {relative: value} })} 
                       autoCapitalize={'words'} />
                       
                       <Button style={styles.addPersonBtn} onPress={() => { this.setPersonModalShow(false)}}>
@@ -100,9 +126,8 @@ export default class EventPersonModal extends React.Component {
                   </View>
                 </View>
               </Modal>
-              <View style={styles.centeredView}>
-
-                <Button onPress={() => { this.setPersonModalShow(true)}}>
+              <View style={[styles.centeredView, {marginBottom:5}]}>
+                <Button onPress={() => { this.setPersonModalShow(true); this.setState({personIndex: -1}) }}>
                   Yeni Ekle 
                 </Button>
               </View>

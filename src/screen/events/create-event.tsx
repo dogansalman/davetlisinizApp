@@ -33,7 +33,7 @@ import EventPersonModal from '../../components/event-person-modal';
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 let previewMapRef = React.createRef();
-let eventPersons: EventPerson[] = [];
+//let eventPersons: EventPerson[] = [];
 
 
 export default class CreateEvent extends React.Component {
@@ -57,17 +57,20 @@ export default class CreateEvent extends React.Component {
       date: new Date(),
       start_time: new Date(),
       end_time: new Date(),
-      latlng: {latitude: 39.030310, longitude:  33.676938, latitudeDelta: 7, longitudeDelta: 7}
+      latlng: {latitude: 39.030310, longitude:  33.676938, latitudeDelta: 7, longitudeDelta: 7},
+      eventPersons: [],
+      selectedPersonIdx: -1,
+      showPersonModal: false
     };
   }
 
   componentDidMount(){
     this.context.setVisible({'visible': false})
     // TODO state'e taşınacak.
-    let a = new EventPerson("dogan", "salman", "", "");
-    let b = new EventPerson("selin", "salman", "", "");
-    eventPersons.push(a)
-    eventPersons.push(b)
+    let a = new EventPerson("dogan", "salman", "", "Baba");
+    let b = new EventPerson("selin", "salman", "", "Anne");
+    this.state.eventPersons.push(a)
+    this.state.eventPersons.push(b)
   }
 
   /* ScrollView'ın referans ederek başka bir event içinde slide yapabilmeyi sağlayan referans değişkenidir */
@@ -267,6 +270,7 @@ export default class CreateEvent extends React.Component {
           </View>
          
           {/* Birincil Bilgiler */}
+          <ScrollView>
           <View style={styles.viewInScroll}>
             <TextField
               label={"BAŞLIK"}
@@ -351,14 +355,13 @@ export default class CreateEvent extends React.Component {
           
          
             
-            <PersonInList eventPersons={eventPersons}></PersonInList>
-            <EventPersonModal></EventPersonModal>
+            <PersonInList selectedPersonIndex={this.state.selectedPersonIdx} show={this.state.showPersonModal} eventPersons={this.state.eventPersons}></PersonInList>
+            <EventPersonModal personsList={this.state.eventPersons} selectedPersonIndex={this.state.selectedPersonIdx} show={false} ></EventPersonModal>
 
           </View>
 
- 
-         
-
+          </ScrollView>
+    
         
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
