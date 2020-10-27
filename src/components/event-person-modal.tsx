@@ -34,35 +34,14 @@ export default class EventPersonModal extends React.Component {
 
   constructor(props) {
     super(props)
-    console.log(this.props)
 
     this.state = {
       showModal: this.props.show,
-      persons: this.props.personsList,
-      personIndex: this.props.selectedPersonIndex,
       selectedPerson: ''
     }
   }
 
   componentDidMount() {
-    
-    setTimeout(() => {
-      this.setState({
-        persons: this.props.personsList,
-        personIndex: this.props.selectedPersonIndex,
-      })
-
-      if(this.state.personIndex > -1) {
-        this.setState({
-          selectedPerson: this.props.personsList[this.props.selectedPersonIndex]
-        })
-      }
-      
-    }, 1000);
-
-
-
-
     backHandler = BackHandler.addEventListener(
       "hardwareBackPress",
       this.backAction
@@ -99,7 +78,7 @@ export default class EventPersonModal extends React.Component {
                       label={"AD"}
                       validate={'required'}
                       placeholder={'Ad'}
-                      //value={this.state.selectedPerson && this.state.selectedPerson.firstName}
+                      value={this.state.selectedPerson && this.state.selectedPerson.firstName}
                       //onChangeText={value => this.setState({selectedPerson: {firstName: value} })} 
                       autoCapitalize={'words'} />
 
@@ -107,7 +86,7 @@ export default class EventPersonModal extends React.Component {
                       label={"SOYAD"}
                       validate={'required'}
                       placeholder={'Soyad'}
-                      //value={this.state.selectedPerson && this.state.selectedPerson.lastName}
+                      value={this.state.selectedPerson && this.state.selectedPerson.lastName}
                       //onChangeText={value => this.setState({selectedPerson: {lastName: value} })} 
                       autoCapitalize={'words'} />
 
@@ -115,7 +94,7 @@ export default class EventPersonModal extends React.Component {
                       label={"YAKINLIK"}
                       validate={'required'}
                       placeholder={'Yakınlık Derecesi örn: Baba, Anne'}
-                      //value={this.state.selectedPerson && this.state.selectedPerson.relative}
+                      value={this.state.selectedPerson && this.state.selectedPerson.relative}
                       //onChangeText={value => this.setState({selectedPerson: {relative: value} })} 
                       autoCapitalize={'words'} />
                       
@@ -127,7 +106,7 @@ export default class EventPersonModal extends React.Component {
                 </View>
               </Modal>
               <View style={[styles.centeredView, {marginBottom:5}]}>
-                <Button onPress={() => { this.setPersonModalShow(true); this.setState({personIndex: -1}) }}>
+                <Button onPress={() => { this.setPersonModalShow(true); this.setState({selectedPerson: null}) }}>
                   Yeni Ekle 
                 </Button>
               </View>

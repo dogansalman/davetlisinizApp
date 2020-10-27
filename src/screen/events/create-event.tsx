@@ -33,8 +33,7 @@ import EventPersonModal from '../../components/event-person-modal';
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 let previewMapRef = React.createRef();
-//let eventPersons: EventPerson[] = [];
-
+let personModalRef = React.createRef();
 
 export default class CreateEvent extends React.Component {
 
@@ -53,14 +52,11 @@ export default class CreateEvent extends React.Component {
       viewIndexHeader: ['ORGANİZASYON TÜRÜ', 'DETAYLAR', 'KONUM', 'ÖNİZLEME'],
       title: '',
       description: '',
-      personModalShow: false,
       date: new Date(),
       start_time: new Date(),
       end_time: new Date(),
       latlng: {latitude: 39.030310, longitude:  33.676938, latitudeDelta: 7, longitudeDelta: 7},
       eventPersons: [],
-      selectedPersonIdx: -1,
-      showPersonModal: false
     };
   }
 
@@ -355,8 +351,8 @@ export default class CreateEvent extends React.Component {
           
          
             
-            <PersonInList selectedPersonIndex={this.state.selectedPersonIdx} show={this.state.showPersonModal} eventPersons={this.state.eventPersons}></PersonInList>
-            <EventPersonModal personsList={this.state.eventPersons} selectedPersonIndex={this.state.selectedPersonIdx} show={false} ></EventPersonModal>
+            <PersonInList modalRef={personModalRef} eventPersons={this.state.eventPersons}></PersonInList>
+            <EventPersonModal  ref={(ref) => { personModalRef= ref }}  show={false} ></EventPersonModal>
 
           </View>
 

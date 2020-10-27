@@ -26,7 +26,9 @@ const renderItem2 = (info: ListRenderItemInfo<EventPerson>, props) => {
     accessoryLeft={ItemImage}
     accessoryRight={InstallButton}
     onPress={() => {
-      console.log(props)
+      
+      props.modalRef.setState({selectedPerson: info.item})
+      props.modalRef.setPersonModalShow(true);
     }}
   />
   )
