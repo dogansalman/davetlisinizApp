@@ -4,22 +4,23 @@ import {Modal, Button, Text} from '@ui-kitten/components';
 import {TextField} from '../components/textfield'
 import {KeyboardView} from '../components/keyboard-view';
 import {CloseXIcon} from '../components/icons'
-
+import {EventPerson} from '../model/event-person';
 
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 let  backHandler;
-//let selectedPerson;
 
 
 export default class EventPersonModal extends React.Component {
+
   setPersonModalShow = (visible) => {
     this.setState({ showModal: visible });
     backHandler = BackHandler.addEventListener(
       "hardwareBackPress",
       this.backAction
     );
-  }
+  };
+
   backAction = () => {
     Alert.alert("Onay", "İşlem iptal edilecek emin misiniz ?", [
       {
@@ -32,12 +33,24 @@ export default class EventPersonModal extends React.Component {
     return true;
   };
 
+  addPersonButton = () => {
+    this.setPersonModalShow(false);
+    let p = new EventPerson("Müjdat", "Gezen", "", "Dayı");
+    this.props.addEventPersonPress(p)
+  }
+
+  addNewPerson = () => {
+    this.setPersonModalShow(true);
+    this.setState({'selectedPerson': null})
+  }
+
   constructor(props) {
     super(props)
 
     this.state = {
       showModal: this.props.show,
-      selectedPerson: ''
+      selectedPerson: '',
+      eventPersons: this.props.eventPersons
     }
   }
 
@@ -47,7 +60,7 @@ export default class EventPersonModal extends React.Component {
       this.backAction
     );
   }
-
+  
   componentWillUnmount() {
     backHandler.remove();
   }
@@ -98,18 +111,13 @@ export default class EventPersonModal extends React.Component {
                       //onChangeText={value => this.setState({selectedPerson: {relative: value} })} 
                       autoCapitalize={'words'} />
                       
-                      <Button style={styles.addPersonBtn} onPress={() => { this.setPersonModalShow(false)}}>
-                      Hide Modal
+                      <Button style={styles.addPersonBtn} onPress={this.addPersonButton}>
+                        Ekle
                       </Button>
 
                   </View>
                 </View>
               </Modal>
-              <View style={[styles.centeredView, {marginBottom:5}]}>
-                <Button onPress={() => { this.setPersonModalShow(true); this.setState({selectedPerson: null}) }}>
-                  Yeni Ekle 
-                </Button>
-              </View>
           </ScrollView>
 
       </KeyboardView>

@@ -1,12 +1,15 @@
 import React from 'react';
-import {ListRenderItemInfo} from 'react-native';
+import {ListRenderItemInfo, View, ScrollView} from 'react-native';
 import { Avatar, Button, ListItem, List } from '@ui-kitten/components';
 import {EventPerson} from '../model/event-person';
 
+const removeEventPerson = (props, index) => {
+  props.removeEventPerson(index)
+}
 
-const InstallButton = () => (
-  <Button size='tiny'>
-    INSTALL
+const removeEventPersonButton = (props, index) => (
+  <Button size='tiny' onPress={() => removeEventPerson(props, index)}>
+    SİL
   </Button>
 );
 
@@ -17,43 +20,32 @@ const ItemImage = () => (
   />
 );
 
-const renderItem2 = (info: ListRenderItemInfo<EventPerson>, props) => {
+const renderItem = (info: ListRenderItemInfo<EventPerson>, props, index) => {
 
   return(
     <ListItem
     title={info.item.fullName}
     description=''
     accessoryLeft={ItemImage}
-    accessoryRight={InstallButton}
+    accessoryRight={() => removeEventPersonButton(props, index)}
     onPress={() => {
-      
       props.modalRef.setState({selectedPerson: info.item})
       props.modalRef.setPersonModalShow(true);
     }}
   />
   )
 }
-const renderItem = (info: ListRenderItemInfo<EventPerson>): React.ReactElement => (
-    <ListItem
-      title={info.item.fullName}
-      description=''
-      accessoryLeft={ItemImage}
-      accessoryRight={InstallButton}
-      onPress={() => {
-   
-      }}
-    />
-);
+
 
 export const PersonInList = (props): React.ReactElement => {
-    console.log(props, "propsss")
-
     return (
-      <List
-          data={props.eventPersons.length && props.eventPersons ? props.eventPersons: []}
-          renderItem={(i) => renderItem2(i, props)}
-          extraData={props}
-          >
-      </List>
+      <ScrollView nestedScrollEnabled={true} directionalLockEnabled={true} >
+        <List
+            data={props.eventPersons.length && props.eventPersons ? props.eventPersons: []}
+            renderItem={(i) => renderItem(i, props, i.index)}
+            extraData={props}
+        >
+        </List>
+      </ScrollView>
     )
 }

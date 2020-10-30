@@ -69,6 +69,7 @@ export default class CreateEvent extends React.Component {
     this.state.eventPersons.push(b)
   }
 
+
   /* ScrollView'ın referans ederek başka bir event içinde slide yapabilmeyi sağlayan referans değişkenidir */
   scrollViewRef = React.createRef();
 
@@ -146,6 +147,20 @@ export default class CreateEvent extends React.Component {
     previewMapRef.animateToRegion(previewRegion,1000);
     getMapRef().animateToRegion(region,1000)
   }
+
+  /* Yeni kişi ekle  */
+  addNewEventPerson = (person: EventPerson) => {
+    this.state.eventPersons.push(person)
+    this.setState({'eventPersons': this.state.eventPersons})
+  }
+
+  /* Kişi sil  */
+  removeNewEventPerson = (index) => {
+    let p_ =  this.state.eventPersons;
+    p_.splice(index, 1) 
+    this.setState({'eventPersons': p_ });
+  }
+  
 
   onPressPlaces = () => {
     this.props.navigation.navigate("Places", {screen: "Places", params: {latlng: this.state.latlng, setLatLng: this.setLatLng} })
@@ -267,7 +282,7 @@ export default class CreateEvent extends React.Component {
          
           {/* Birincil Bilgiler */}
           <ScrollView>
-          <View style={styles.viewInScroll}>
+          <View style={[styles.viewInScroll]}>
             <TextField
               label={"BAŞLIK"}
               validate={'required'}
@@ -334,14 +349,7 @@ export default class CreateEvent extends React.Component {
                 onChange={this.onChangePickerValue}
               />
             )}
-
-          {/* 
-            TODO 
-            Gelin Damat ve Yakınların Eklenmesi için aşağıdaki arayüz kullanılabilir.
-            https://akveo.github.io/react-native-ui-kitten/docs/assets/playground-build/#/ListItemSimpleUsage
-            Modal ile yeni bir Person oluşturulacak.
-           */}
-            <View style={{padding:10}}>
+            <View style={{padding:0}}>
               <Text style={styles.typeText} category='h5'>Yeni Kişi Ekle</Text>
               <Text category='p2'> 
                Gelin, Damat ve yakınlarını davetinize ekleyebilirsiniz. Eklediğiniz kişiler, katılımcılarınız tarafından görüntülenebilir.
@@ -349,16 +357,16 @@ export default class CreateEvent extends React.Component {
               <Divider style={styles.DividerStyle}></Divider>
             </View>
           
-         
-            
-            <PersonInList modalRef={personModalRef} eventPersons={this.state.eventPersons}></PersonInList>
-            <EventPersonModal  ref={(ref) => { personModalRef= ref }}  show={false} ></EventPersonModal>
+            <PersonInList modalRef={personModalRef} removeEventPerson={this.removeNewEventPerson} eventPersons={this.state.eventPersons}></PersonInList>
 
+            <EventPersonModal addEventPersonPress={this.addNewEventPerson} eventPersons={this.state.eventPersons} ref={(ref) => { personModalRef= ref }}  show={false} ></EventPersonModal>
+   
           </View>
-
+          <View style={styles.addPersonButton}>
+            <Button onPress={personModalRef.addNewPerson}>Yeni Ekle</Button>
+          </View>
           </ScrollView>
     
-        
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
               <View style={{flex:1}}>
@@ -478,6 +486,10 @@ const styles = StyleSheet.create({
   DividerStyle: {
     marginTop:20,
     marginBottom:20
+  },
+  addPersonButton: {
+    marginTop:20, 
+    padding:16
   }
 
 });
