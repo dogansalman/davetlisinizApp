@@ -11,11 +11,9 @@ export default class SpinnerLoader extends React.Component {
     const { visible, setVisible } = this.context
     if(visible.visible) {
       return(
-        <View style={styles.container}>
             <Modal visible={true} backdropStyle={styles.backdrop}>
               <Spinner size='giant' style={styles.spinner}></Spinner>
             </Modal>
-        </View>
       )
     } else {
       return null;

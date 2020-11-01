@@ -1,5 +1,6 @@
 import React from 'react';
-import {ListRenderItemInfo, View, ScrollView} from 'react-native';
+import {ListRenderItemInfo, View} from 'react-native';
+import {CloseXIcon} from '../components/icons';
 import { Avatar, Button, ListItem, List } from '@ui-kitten/components';
 import {EventPerson} from '../model/event-person';
 
@@ -8,9 +9,7 @@ const removeEventPerson = (props, index) => {
 }
 
 const removeEventPersonButton = (props, index) => (
-  <Button size='tiny' onPress={() => removeEventPerson(props, index)}>
-    SİL
-  </Button>
+  <Button size='small'  accessoryLeft={CloseXIcon} onPress={() => removeEventPerson(props, index)}></Button>
 );
 
 const ItemImage = () => (
@@ -24,8 +23,8 @@ const renderItem = (info: ListRenderItemInfo<EventPerson>, props, index) => {
 
   return(
     <ListItem
-    title={info.item.fullName}
-    description=''
+    title={info.item.fullName && info.item.fullName}
+    description={info.item.relative && info.item.relative}
     accessoryLeft={ItemImage}
     accessoryRight={() => removeEventPersonButton(props, index)}
     onPress={() => {
@@ -36,16 +35,15 @@ const renderItem = (info: ListRenderItemInfo<EventPerson>, props, index) => {
   )
 }
 
-
 export const PersonInList = (props): React.ReactElement => {
     return (
-      <ScrollView nestedScrollEnabled={true} directionalLockEnabled={true} >
+      <View style={{ height: 'auto', flex: 0 }}  >
         <List
             data={props.eventPersons.length && props.eventPersons ? props.eventPersons: []}
             renderItem={(i) => renderItem(i, props, i.index)}
             extraData={props}
         >
         </List>
-      </ScrollView>
+      </View>
     )
 }

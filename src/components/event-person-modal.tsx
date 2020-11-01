@@ -5,7 +5,6 @@ import {TextField} from '../components/textfield'
 import {KeyboardView} from '../components/keyboard-view';
 import {CloseXIcon} from '../components/icons'
 import {EventPerson} from '../model/event-person';
-
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 let  backHandler;
@@ -32,10 +31,17 @@ export default class EventPersonModal extends React.Component {
     ]);
     return true;
   };
+  
+  validateEventPerson = () => {
+    return (!this.state.selectedPerson || !this.state.selectedPerson.firstName || !this.state.selectedPerson.lastName || !this.state.selectedPerson.relative) 
+  }
 
   addPersonButton = () => {
     this.setPersonModalShow(false);
-    let p = new EventPerson("Müjdat", "Gezen", "", "Dayı");
+    /* Validate */
+    if(this.validateEventPerson()) return;
+    
+    let p = new EventPerson(this.state.selectedPerson.firstName, this.state.selectedPerson.lastName, this.state.selectedPerson.photo, this.state.selectedPerson.relative);
     this.props.addEventPersonPress(p)
   }
 
@@ -44,14 +50,14 @@ export default class EventPersonModal extends React.Component {
     this.setState({'selectedPerson': null})
   }
 
+
   constructor(props) {
     super(props)
-
     this.state = {
       showModal: this.props.show,
-      selectedPerson: '',
-      eventPersons: this.props.eventPersons
+      selectedPerson: new EventPerson('','','',''),
     }
+    console.log(this.state.selectedPerson)
   }
 
   componentDidMount() {
@@ -91,30 +97,30 @@ export default class EventPersonModal extends React.Component {
                       label={"AD"}
                       validate={'required'}
                       placeholder={'Ad'}
+                      val={this.state.selectedPerson && this.state.selectedPerson.firstName}
                       value={this.state.selectedPerson && this.state.selectedPerson.firstName}
-                      //onChangeText={value => this.setState({selectedPerson: {firstName: value} })} 
+                      onChangeText={value => this.setState({selectedPerson: {...this.state.selectedPerson, firstName: value }})} 
                       autoCapitalize={'words'} />
 
                       <TextField
                       label={"SOYAD"}
                       validate={'required'}
                       placeholder={'Soyad'}
+                      val={this.state.selectedPerson && this.state.selectedPerson.lastName}
                       value={this.state.selectedPerson && this.state.selectedPerson.lastName}
-                      //onChangeText={value => this.setState({selectedPerson: {lastName: value} })} 
+                      onChangeText={value => this.setState({selectedPerson: {...this.state.selectedPerson, lastName: value }})} 
                       autoCapitalize={'words'} />
 
                       <TextField
                       label={"YAKINLIK"}
                       validate={'required'}
                       placeholder={'Yakınlık Derecesi örn: Baba, Anne'}
+                      val={this.state.selectedPerson && this.state.selectedPerson.relative}
                       value={this.state.selectedPerson && this.state.selectedPerson.relative}
-                      //onChangeText={value => this.setState({selectedPerson: {relative: value} })} 
+                      onChangeText={value => this.setState({selectedPerson: {...this.state.selectedPerson, relative: value }})} 
                       autoCapitalize={'words'} />
                       
-                      <Button style={styles.addPersonBtn} onPress={this.addPersonButton}>
-                        Ekle
-                      </Button>
-
+                      <Button disabled={this.validateEventPerson()} onPress={this.addPersonButton}>TAMAM</Button>
                   </View>
                 </View>
               </Modal>

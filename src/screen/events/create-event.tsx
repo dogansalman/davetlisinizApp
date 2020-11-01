@@ -7,8 +7,6 @@ import {
   Animated,
   Platform,
   TouchableOpacity,
-  TouchableHighlight,
-  ListRenderItemInfo
 } from "react-native";
 import {
   Button,
@@ -16,19 +14,19 @@ import {
   Divider,
   Text,
 } from "@ui-kitten/components";
-import {PersonInList} from '../../components/event-person-list';
-import MapView, {Marker} from 'react-native-maps';
+import { PersonInList } from '../../components/event-person-list';
+import MapView, { Marker } from 'react-native-maps';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import LoaderContext from "../../components/loader-context";
 import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { EventTypes } from "../../model/event-types";
-import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon,SearchIcon, LeftBackButton, ArrowForwardIconOutline } from '../../components/icons';
-import Gmap, {getMarker, getMapRef} from '../../components/map-component';
-import {EventPerson} from '../../model/event-person';
+import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, SearchIcon, LeftBackButton, ArrowForwardIconOutline, PlusOutLineIcon } from '../../components/icons';
+import Gmap, { getMarker, getMapRef } from '../../components/map-component';
+import { EventPerson } from '../../model/event-person';
 import EventPersonModal from '../../components/event-person-modal';
-
+import {ProfileSetting} from '../../components/profile-setting.component';
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
@@ -41,7 +39,7 @@ export default class CreateEvent extends React.Component {
 
   constructor(props, context) {
     super(props);
-    context.setVisible({'visible': true})
+    context.setVisible({ 'visible': true })
     this.state = {
       selectedType: '',
       mode: 'date',
@@ -55,18 +53,13 @@ export default class CreateEvent extends React.Component {
       date: new Date(),
       start_time: new Date(),
       end_time: new Date(),
-      latlng: {latitude: 39.030310, longitude:  33.676938, latitudeDelta: 7, longitudeDelta: 7},
+      latlng: { latitude: 39.030310, longitude: 33.676938, latitudeDelta: 7, longitudeDelta: 7 },
       eventPersons: [],
     };
   }
 
-  componentDidMount(){
-    this.context.setVisible({'visible': false})
-    // TODO state'e taşınacak.
-    let a = new EventPerson("dogan", "salman", "", "Baba");
-    let b = new EventPerson("selin", "salman", "", "Anne");
-    this.state.eventPersons.push(a)
-    this.state.eventPersons.push(b)
+  componentDidMount() {
+    this.context.setVisible({ 'visible': false })
   }
 
 
@@ -123,47 +116,49 @@ export default class CreateEvent extends React.Component {
 
   /* Koordinat değiştir */
   setLatLng = (latlng) => {
-    if(!latlng) return;
-  
-    this.setState({latlng: {
-      latitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
-      longitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
-      latitudeDelta: 10,
-      longitudeDelta: 10
-    }});
+    if (!latlng) return;
+
+    this.setState({
+      latlng: {
+        latitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
+        longitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
+        latitudeDelta: 10,
+        longitudeDelta: 10
+      }
+    });
 
     let region = {
-      latitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
-      longitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
+      latitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
+      longitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
       latitudeDelta: 0.0043,
       longitudeDelta: 0.0034,
     };
     let previewRegion = {
-      latitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
-      longitude:  latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
+      latitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
+      longitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
       latitudeDelta: 0.0023,
       longitudeDelta: 0.0014,
     };
-    previewMapRef.animateToRegion(previewRegion,1000);
-    getMapRef().animateToRegion(region,1000)
+    previewMapRef.animateToRegion(previewRegion, 1000);
+    getMapRef().animateToRegion(region, 1000)
   }
 
   /* Yeni kişi ekle  */
   addNewEventPerson = (person: EventPerson) => {
     this.state.eventPersons.push(person)
-    this.setState({'eventPersons': this.state.eventPersons})
+    this.setState({ 'eventPersons': this.state.eventPersons })
   }
 
   /* Kişi sil  */
   removeNewEventPerson = (index) => {
-    let p_ =  this.state.eventPersons;
-    p_.splice(index, 1) 
-    this.setState({'eventPersons': p_ });
+    let p_ = this.state.eventPersons;
+    p_.splice(index, 1)
+    this.setState({ 'eventPersons': p_ });
   }
-  
+
 
   onPressPlaces = () => {
-    this.props.navigation.navigate("Places", {screen: "Places", params: {latlng: this.state.latlng, setLatLng: this.setLatLng} })
+    this.props.navigation.navigate("Places", { screen: "Places", params: { latlng: this.state.latlng, setLatLng: this.setLatLng } })
   }
 
   /* Kaydet  */
@@ -176,22 +171,22 @@ export default class CreateEvent extends React.Component {
       { required: this.state.description },
       { required: this.state.date },
       { required: this.state.start_time },
-      { required: this.state.end_time}
+      { required: this.state.end_time }
     ])
-    .then(() => {
-      this.context.setVisible({ visible: false })
-      showToastr('Bilgileriniz güncellendi.', 'success');
-    })
-    .catch(err => {
-      this.context.setVisible({ visible: false })
-      showToastr(err, 'error')
-    })
+      .then(() => {
+        this.context.setVisible({ visible: false })
+        showToastr('Bilgileriniz güncellendi.', 'success');
+      })
+      .catch(err => {
+        this.context.setVisible({ visible: false })
+        showToastr(err, 'error')
+      })
   };
 
   onSelect = (index) => {
     this.setState({ selectedType: EventTypes[index].name });
   };
- 
+
   onScrollChange = (index, is_back = false) => {
     const changedIndex = is_back ? this.state.viewIndex - index : this.state.viewIndex + index
 
@@ -214,7 +209,7 @@ export default class CreateEvent extends React.Component {
     return (
       <View style={styles.container}>
         {/* Üst Buttonlar */}
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent:'center' }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
           <Button
             appearance="ghost"
             accessoryLeft={LeftBackButton}
@@ -222,14 +217,14 @@ export default class CreateEvent extends React.Component {
             status="basic">
           </Button>
           <Text style={[styles.headerText, this.state.viewIndex == 2 && styles.headerTextCenter]}> {this.state.viewIndexHeader[this.state.viewIndex]}</Text>
-            {this.state.viewIndex == 2 && <Button style={{marginLeft:'auto'}}
+          {this.state.viewIndex == 2 && <Button style={{ marginLeft: 'auto' }}
             appearance="ghost"
             accessoryRight={SearchIcon}
             onPress={this.onPressPlaces}
             status="basic">
           </Button>}
- 
-     
+
+
           <Button
             appearance="ghost"
             accessoryRight={ArrowForwardIconOutline}
@@ -248,7 +243,7 @@ export default class CreateEvent extends React.Component {
           ref={this.scrollViewRef}
           indicatorStyle={"black"}
         >
-           {/* Kategori */}
+          {/* Kategori */}
           <View style={styles.viewInScroll}>
             <View style={styles.typeContainerRow}>
               <View style={styles.typeColumn}>
@@ -279,140 +274,162 @@ export default class CreateEvent extends React.Component {
               </View>
             </View>
           </View>
-         
+
           {/* Birincil Bilgiler */}
           <ScrollView>
-          <View style={[styles.viewInScroll]}>
-            <TextField
-              label={"BAŞLIK"}
-              validate={'required'}
-              placeholder={'Başlık'}
-              val={this.state.title}
-              onChangeText={value => this.setState({ 'title': value })} 
-              autoCapitalize={'words'} />
-
-            <TextField
-              label={"AÇIKLAMA"}
-              multiline={true}
-              textStyle={{ minHeight: 120 }}
-              style={{ paddingTop: 0, paddingBottom: 0, textAlignVertical: "top", alignItem: 'top' }}
-              validate={'required'}
-              val={this.state.description}
-              placeholder={'Organizasyon detayındaki görünmesini istediğiniz açıklama metni'}
-              onChangeText={value => this.setState({ 'description': value })} 
-              autoCapitalize={'words'} />
-
-            <TouchableOpacity onPress={() => this.showDatepicker('date')} activeOpacity={1}>
+            <View style={[styles.viewInScrollWithoutHeight, { flex: .5 }]}>
               <TextField
-                label={"Organizasyon Tarihi"}
+                label={"BAŞLIK"}
                 validate={'required'}
-                placeholder={'../../....'}
-                val={this.state.date}
-                value={this.formatDate(this.state.date)}
-                disabled={true}
-                onChangeText={value => this.setState({ 'date': value })} 
+                placeholder={'Başlık'}
+                val={this.state.title}
+                onChangeText={value => this.setState({ 'title': value })}
                 autoCapitalize={'words'} />
-            </TouchableOpacity>
 
-            <TouchableOpacity onPress={() => this.showTimepicker('start_time')} activeOpacity={1}>
               <TextField
-                label={"Başlangıç Saati"}
+                label={"AÇIKLAMA"}
+                multiline={true}
+                textStyle={{ minHeight: 120 }}
+                style={{ paddingTop: 0, paddingBottom: 0, textAlignVertical: "top", alignItem: 'top' }}
                 validate={'required'}
-                placeholder={'../../....'}
-                val={this.state.start_time}
-                value={this.formatDate(this.state.start_time, false)}
-                onChangeText={value => this.setState({ 'start_time': value })} 
-                disabled={true}
+                val={this.state.description}
+                placeholder={'Organizasyon detayındaki görünmesini istediğiniz açıklama metni'}
+                onChangeText={value => this.setState({ 'description': value })}
                 autoCapitalize={'words'} />
-            </TouchableOpacity>
 
-            <TouchableOpacity onPress={() => this.showTimepicker('end_time')} activeOpacity={1}>
-              <TextField
-                label={"Bitiş Saati"}
-                validate={'required'}
-                placeholder={'../../....'}
-                disabled={true}
-                val={this.state.end_time}
-                value={this.formatDate(this.state.end_time, false)}
-                onChangeText={value => this.setState({ 'end_time': value })} 
-                autoCapitalize={'words'} />
-            </TouchableOpacity>
+              <TouchableOpacity onPress={() => this.showDatepicker('date')} activeOpacity={1}>
+                <TextField
+                  label={"Organizasyon Tarihi"}
+                  validate={'required'}
+                  placeholder={'../../....'}
+                  val={this.state.date}
+                  value={this.formatDate(this.state.date)}
+                  disabled={true}
+                  onChangeText={value => this.setState({ 'date': value })}
+                  autoCapitalize={'words'} />
+              </TouchableOpacity>
+
+              <TouchableOpacity onPress={() => this.showTimepicker('start_time')} activeOpacity={1}>
+                <TextField
+                  label={"Başlangıç Saati"}
+                  validate={'required'}
+                  placeholder={'../../....'}
+                  val={this.state.start_time}
+                  value={this.formatDate(this.state.start_time, false)}
+                  onChangeText={value => this.setState({ 'start_time': value })}
+                  disabled={true}
+                  autoCapitalize={'words'} />
+              </TouchableOpacity>
+
+              <TouchableOpacity onPress={() => this.showTimepicker('end_time')} activeOpacity={1}>
+                <TextField
+                  label={"Bitiş Saati"}
+                  validate={'required'}
+                  placeholder={'../../....'}
+                  disabled={true}
+                  val={this.state.end_time}
+                  value={this.formatDate(this.state.end_time, false)}
+                  onChangeText={value => this.setState({ 'end_time': value })}
+                  autoCapitalize={'words'} />
+              </TouchableOpacity>
 
 
-            {this.state.showDateDialog && (
-              <DateTimePicker
-                testID="dateTimePicker"
-                value={this.state.date_value}
-                mode={this.state.mode}
-                is24Hour={true}
-                display='spinner'
-                onChange={this.onChangePickerValue}
-              />
-            )}
-            <View style={{padding:0}}>
-              <Text style={styles.typeText} category='h5'>Yeni Kişi Ekle</Text>
-              <Text category='p2'> 
-               Gelin, Damat ve yakınlarını davetinize ekleyebilirsiniz. Eklediğiniz kişiler, katılımcılarınız tarafından görüntülenebilir.
+              {this.state.showDateDialog && (
+                <DateTimePicker
+                  testID="dateTimePicker"
+                  value={this.state.date_value}
+                  mode={this.state.mode}
+                  is24Hour={true}
+                  display='spinner'
+                  onChange={this.onChangePickerValue}
+                />
+              )}
+
+
+              <View style={{ padding: 0 }}>
+                <Divider style={styles.DividerStyle}></Divider>
+                <Text category='p2'>
+                  Gelin, Damat ve yakınlarını davetinize ekleyebilirsiniz. Eklediğiniz kişiler, katılımcılarınız tarafından görüntülenebilir.
               </Text>
-              <Divider style={styles.DividerStyle}></Divider>
-            </View>
-          
-            <PersonInList modalRef={personModalRef} removeEventPerson={this.removeNewEventPerson} eventPersons={this.state.eventPersons}></PersonInList>
+                <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={personModalRef.addNewPerson} appearance='filled' size='small' status='primary'>
+                  Yeni Kişi Ekle
+              </Button>
+              </View>
 
-            <EventPersonModal addEventPersonPress={this.addNewEventPerson} eventPersons={this.state.eventPersons} ref={(ref) => { personModalRef= ref }}  show={false} ></EventPersonModal>
-   
-          </View>
-          <View style={styles.addPersonButton}>
-            <Button onPress={personModalRef.addNewPerson}>Yeni Ekle</Button>
-          </View>
+              <PersonInList modalRef={personModalRef} removeEventPerson={this.removeNewEventPerson} eventPersons={this.state.eventPersons}></PersonInList>
+              
+              <EventPersonModal addEventPersonPress={this.addNewEventPerson} eventPersons={this.state.eventPersons} ref={(ref) => { personModalRef = ref }} show={false} ></EventPersonModal>
+            </View>
           </ScrollView>
-    
+
+
           {/* Konum Seçim Ekranı */}
           <View style={styles.viewInScroll}>
-              <View style={{flex:1}}>
-                <Gmap marker={this.state.latlng} setLatLng={this.setLatLng}  height={Dimensions.get('window').height} props={this.props}></Gmap>
-              </View>
+            <View style={{ flex: 1 }}>
+              <Gmap marker={this.state.latlng} setLatLng={this.setLatLng} height={Dimensions.get('window').height} props={this.props}></Gmap>
+            </View>
           </View>
 
           {/* Önizleme */}
-          <View style={[styles.viewInScroll, {padding:0}]}>
-            <View style={{height:Dimensions.get('window').height / 3.5, justifyContent:'flex-start'}}>
-            <MapView style={{width: Dimensions.get('window').width, height:Dimensions.get('window').height / 3.5}}
-                      pitchEnabled={false}
-                      rotateEnabled={false}
-                      scrollEnabled={false}
-                      zoomEnabled={false}
-                      ref={(ref) => { previewMapRef = ref }}
-                      initialRegion={{
-                        latitude: 39.030310,
-                        longitude:  33.676938,
-                        latitudeDelta: 7,
-                        longitudeDelta: 7,
-                      }}
-                    >
-                { this.state.latlng  &&   <Marker draggable={false} coordinate={this.state.latlng}/> } 
-            </MapView>
+          <View style={[styles.viewInScroll, { padding: 0 }]}>
+            <View style={{ height: Dimensions.get('window').height / 3.5, justifyContent: 'flex-start' }}>
+              <MapView style={{ width: Dimensions.get('window').width, height: Dimensions.get('window').height / 3.5 }}
+                pitchEnabled={false}
+                rotateEnabled={false}
+                scrollEnabled={false}
+                zoomEnabled={false}
+                ref={(ref) => { previewMapRef = ref }}
+                initialRegion={{
+                  latitude: 39.030310,
+                  longitude: 33.676938,
+                  latitudeDelta: 7,
+                  longitudeDelta: 7,
+                }}
+              >
+                {this.state.latlng && <Marker draggable={false} coordinate={this.state.latlng} />}
+              </MapView>
             </View>
-              <ScrollView style={{flex:.8, marginBottom: 0}}>
-                <View style={{padding:16}}>
-                  <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
-                  <Text style={styles.headerText}>ÖNİZLEME2</Text>
-                  <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
-                  <Text style={styles.headerText}>ÖNİZLEME3</Text>
-                  <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
-                  <Text style={styles.headerText}>ÖNİZLEME3</Text>
-                  <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
-                  <Text style={styles.headerText}>ÖNİZLEME3</Text>
-                  <Text>Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set Lorem ipsum sit ameet dolor set  Lorem ipsum sit ameet dolor set </Text>
-                </View>
-                
-              </ScrollView>   
-              <View style={{flex:.2, bottom:0}}>
-                <Button onPress={this.onDoneButtonPress}>TAMAM</Button>
+            <ScrollView style={{ flex: .8, marginBottom: 0 }}>
+              <View style={{ padding: 16}}>
+
+              <Text category="h5">
+                  {this.state.title}
+              </Text>         
+
+             <Text category='p2' style={{marginTop:20}}>{this.state.description}</Text>
+
+              <ProfileSetting
+                hint='Tip'
+                style={{padding:16}}
+                value={this.state.selectedType}
+              />
+
+              <ProfileSetting
+                hint='Tarih'
+                style={{padding:16}}
+                value={this.formatDate(this.state.date)}
+              />
+
+              <ProfileSetting
+                hint='Başlangıç Saati'
+                style={{padding:16}}
+                value={this.formatDate(this.state.start_time, false)}
+              />
+
+              <ProfileSetting
+                hint='Bitiş Saati'
+                style={{padding:16}}
+                value={this.formatDate(this.state.end_time, false)}
+              />
+           
               </View>
-      
+            </ScrollView>
+            <View style={{ flex: .2, bottom: 0 }}>
+              <Button onPress={this.onDoneButtonPress}>TAMAM</Button>
+            </View>
+
           </View>
-          
+
 
         </Animated.ScrollView>
       </View>
@@ -437,11 +454,16 @@ const styles = StyleSheet.create({
     textAlign: "center",
     margin: 0,
     color: "#666",
-    alignSelf:'center'
+    alignSelf: 'center'
   },
   headerTextCenter: {
-    marginLeft:'auto',
-    
+    marginLeft: 'auto',
+
+  },
+  viewInScrollWithoutHeight: {
+    width: deviceWidth,
+    padding: 16,
+    justifyContent: "flex-start",
   },
   viewInScroll: {
     width: deviceWidth,
@@ -484,12 +506,11 @@ const styles = StyleSheet.create({
     borderTopWidth: 0
   },
   DividerStyle: {
-    marginTop:20,
-    marginBottom:20
+    marginTop: 30,
+    marginBottom: 20
   },
   addPersonButton: {
-    marginTop:20, 
-    padding:16
+    marginTop: 15,
   }
 
 });

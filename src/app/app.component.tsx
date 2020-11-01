@@ -36,8 +36,9 @@ export const App = (): React.ReactElement => {
         <SafeAreaProvider>
             <StatusBar></StatusBar>
             <LoaderProvider>   
-              <AppNavigator/>
               <SpinnerLoader></SpinnerLoader>
+              <AppNavigator/>
+          
             </LoaderProvider>
             <Toast ref={(ref) => Toast.setRef(ref)} />
         </SafeAreaProvider>
