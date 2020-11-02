@@ -123,7 +123,6 @@ export default class extends React.Component {
   );
 
   onCreateEventButtonPress = (): void => {
-    this.context.setVisible({visible: true})
     this.props.navigation && this.props.navigation.navigate('CreateEvent');
   };
 

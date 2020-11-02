@@ -47,17 +47,21 @@ export default class EventPersonModal extends React.Component {
 
   addNewPerson = () => {
     this.setPersonModalShow(true);
-    this.setState({'selectedPerson': null})
+    this.setState({'selectedPerson': ''})
   }
 
+  _setFirstName = (value) => {
+    this.props.selectedPerson.firstName = value;
+    console.log(this.props.selectedPerson)
+  }
 
+ 
   constructor(props) {
     super(props)
     this.state = {
       showModal: this.props.show,
-      selectedPerson: new EventPersonModel('','','',''),
+      selectedPerson: this.props.selectedPerson,
     }
-    console.log(this.state.selectedPerson)
   }
 
   componentDidMount() {
@@ -97,9 +101,9 @@ export default class EventPersonModal extends React.Component {
                       label={"AD"}
                       validate={'required'}
                       placeholder={'Ad'}
-                      val={this.state.selectedPerson && this.state.selectedPerson.firstName}
-                      value={this.state.selectedPerson && this.state.selectedPerson.firstName}
-                      onChangeText={value => this.setState({selectedPerson: {...this.state.selectedPerson, firstName: value }})} 
+                      val={this.props.selectedPerson && this.props.selectedPerson.firstName}
+                      value={this.props.selectedPerson && this.props.selectedPerson.firstName}
+                      onChangeText={(value) => this._setFirstName(value)}
                       autoCapitalize={'words'} />
 
                       <TextField
