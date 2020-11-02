@@ -2,12 +2,12 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { Divider, Layout, LayoutProps, Text } from '@ui-kitten/components';
 
-export interface ProfileSettingProps extends LayoutProps {
+export interface InfoLabelProps extends LayoutProps {
   hint?: string;
   value: string;
 }
 
-export const ProfileSetting = (props: ProfileSettingProps): React.ReactElement => {
+export const InfoLabel = (props: InfoLabelProps): React.ReactElement => {
 
   const { style, hint, value, ...layoutProps } = props;
 

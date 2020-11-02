@@ -23,10 +23,10 @@ import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { EventTypes } from "../../model/event-types";
 import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, SearchIcon, LeftBackButton, ArrowForwardIconOutline, PlusOutLineIcon } from '../../components/icons';
-import Gmap, { getMarker, getMapRef } from '../../components/map-component';
-import { EventPerson } from '../../model/event-person';
+import Gmap, { getMapRef } from '../../components/map-component';
+import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from '../../components/event-person-modal';
-import {ProfileSetting} from '../../components/profile-setting.component';
+import { InfoLabel } from '../../components/info-label.component';
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
@@ -48,8 +48,8 @@ export default class CreateEvent extends React.Component {
       date_value: new Date(),
       viewIndex: 0,
       viewIndexHeader: ['ORGANİZASYON TÜRÜ', 'DETAYLAR', 'KONUM', 'ÖNİZLEME'],
-      title: '',
-      description: '',
+      title: 'Selin ve Doğan Düğünümüze Davetlisiniz',
+      description: 'Bu mutlu günümüzde eğer mümkünse sizleri aramızda görmekten mutluluk duyarız.',
       date: new Date(),
       start_time: new Date(),
       end_time: new Date(),
@@ -61,7 +61,6 @@ export default class CreateEvent extends React.Component {
   componentDidMount() {
     this.context.setVisible({ 'visible': false })
   }
-
 
   /* ScrollView'ın referans ederek başka bir event içinde slide yapabilmeyi sağlayan referans değişkenidir */
   scrollViewRef = React.createRef();
@@ -144,7 +143,7 @@ export default class CreateEvent extends React.Component {
   }
 
   /* Yeni kişi ekle  */
-  addNewEventPerson = (person: EventPerson) => {
+  addNewEventPerson = (person: EventPersonModel) => {
     this.state.eventPersons.push(person)
     this.setState({ 'eventPersons': this.state.eventPersons })
   }
@@ -163,23 +162,24 @@ export default class CreateEvent extends React.Component {
 
   /* Kaydet  */
   onDoneButtonPress = (): void => {
-    console.log(getMarker());
-    return
     this.context.setVisible({ visible: true })
+    
     Validation([
       { required: this.state.title },
       { required: this.state.description },
       { required: this.state.date },
       { required: this.state.start_time },
-      { required: this.state.end_time }
-    ])
+      { required: this.state.end_time },
+      { required: this.state.eventPersons }
+      ])
       .then(() => {
-        this.context.setVisible({ visible: false })
-        showToastr('Bilgileriniz güncellendi.', 'success');
+        showToastr('Davetiniz oluşturuldu.', 'success');
       })
       .catch(err => {
-        this.context.setVisible({ visible: false })
         showToastr(err, 'error')
+      }).finally(() => {
+        this.context.setVisible({ visible: false });
+        
       })
   };
 
@@ -352,12 +352,12 @@ export default class CreateEvent extends React.Component {
                   Gelin, Damat ve yakınlarını davetinize ekleyebilirsiniz. Eklediğiniz kişiler, katılımcılarınız tarafından görüntülenebilir.
               </Text>
                 <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={personModalRef.addNewPerson} appearance='filled' size='small' status='primary'>
-                  Yeni Kişi Ekle
+                  Davet Sahibi veya Yakını Ekle
               </Button>
               </View>
 
               <PersonInList modalRef={personModalRef} removeEventPerson={this.removeNewEventPerson} eventPersons={this.state.eventPersons}></PersonInList>
-              
+
               <EventPersonModal addEventPersonPress={this.addNewEventPerson} eventPersons={this.state.eventPersons} ref={(ref) => { personModalRef = ref }} show={false} ></EventPersonModal>
             </View>
           </ScrollView>
@@ -390,38 +390,41 @@ export default class CreateEvent extends React.Component {
               </MapView>
             </View>
             <ScrollView style={{ flex: .8, marginBottom: 0 }}>
-              <View style={{ padding: 16}}>
 
-              <Text category="h5">
+              <View style={{ padding: 16 }}>
+
+                <Text category="h5">
                   {this.state.title}
-              </Text>         
+                </Text>
 
-             <Text category='p2' style={{marginTop:20}}>{this.state.description}</Text>
+                <Text category='p2' style={{ marginTop: 20 }}>{this.state.description}</Text>
 
-              <ProfileSetting
-                hint='Tip'
-                style={{padding:16}}
-                value={this.state.selectedType}
-              />
+                <InfoLabel
+                  hint='Tip'
+                  style={{ padding: 16 }}
+                  value={this.state.selectedType}
+                />
 
-              <ProfileSetting
-                hint='Tarih'
-                style={{padding:16}}
-                value={this.formatDate(this.state.date)}
-              />
+                <InfoLabel
+                  hint='Tarih'
+                  style={{ padding: 16 }}
+                  value={this.formatDate(this.state.date)}
+                />
 
-              <ProfileSetting
-                hint='Başlangıç Saati'
-                style={{padding:16}}
-                value={this.formatDate(this.state.start_time, false)}
-              />
+                <InfoLabel
+                  hint='Başlangıç Saati'
+                  style={{ padding: 16 }}
+                  value={this.formatDate(this.state.start_time, false)}
+                />
 
-              <ProfileSetting
-                hint='Bitiş Saati'
-                style={{padding:16}}
-                value={this.formatDate(this.state.end_time, false)}
-              />
-           
+                <InfoLabel
+                  hint='Bitiş Saati'
+                  style={{ padding: 16 }}
+                  value={this.formatDate(this.state.end_time, false)}
+                />
+                <Text style={{ padding: 16 }} category="h5">DAVET SAHİBİ ve YAKINLARI</Text>
+                {this.state.eventPersons.length == 0 && <Text style={{ padding: 16 }} category="p1">Henüz bir kayıt bulunmamakta.</Text>}
+                <PersonInList disableEdit={true} eventPersons={this.state.eventPersons}></PersonInList>
               </View>
             </ScrollView>
             <View style={{ flex: .2, bottom: 0 }}>

@@ -4,7 +4,7 @@ import {Modal, Button, Text} from '@ui-kitten/components';
 import {TextField} from '../components/textfield'
 import {KeyboardView} from '../components/keyboard-view';
 import {CloseXIcon} from '../components/icons'
-import {EventPerson} from '../model/event-person';
+import {EventPersonModel} from '../model/event-person-model';
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 let  backHandler;
@@ -41,7 +41,7 @@ export default class EventPersonModal extends React.Component {
     /* Validate */
     if(this.validateEventPerson()) return;
     
-    let p = new EventPerson(this.state.selectedPerson.firstName, this.state.selectedPerson.lastName, this.state.selectedPerson.photo, this.state.selectedPerson.relative);
+    let p = new EventPersonModel(this.state.selectedPerson.firstName, this.state.selectedPerson.lastName, this.state.selectedPerson.photo, this.state.selectedPerson.relative);
     this.props.addEventPersonPress(p)
   }
 
@@ -55,7 +55,7 @@ export default class EventPersonModal extends React.Component {
     super(props)
     this.state = {
       showModal: this.props.show,
-      selectedPerson: new EventPerson('','','',''),
+      selectedPerson: new EventPersonModel('','','',''),
     }
     console.log(this.state.selectedPerson)
   }

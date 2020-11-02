@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, View, StyleSheet, TouchableOpacity, Text } from 'react-native';
 import { Button, Layout, Divider } from '@ui-kitten/components';
-import { ProfileSetting } from '../../components/profile-setting.component';
+import { InfoLabel } from '../../components/info-label.component';
 import { ProfileAvatar } from '../../components/profile-avatar.component';
 import { CameraIcon } from '../../components/icons';
 import * as firebase from 'firebase';
@@ -96,11 +96,11 @@ export default class UserDetail extends React.Component {
               editButton={renderPhotoButton}
             />
             <View style={styles.nameSection}>
-              <ProfileSetting
+              <InfoLabel
                 style={styles.padding}
                 value={this.state.firstname}
               />
-              <ProfileSetting
+              <InfoLabel
                 style={styles.padding}
                 value={this.state.lastname}
               />

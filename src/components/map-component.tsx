@@ -42,9 +42,9 @@ export default class Gmap extends React.Component {
   }
 }
 
-export function getMarker() {
-  return marker;
-}
+// export function getMarker() {
+//   return this.marker
+// }
 
 export function getMapRef() {
   return mapRef;

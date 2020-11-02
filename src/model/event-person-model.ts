@@ -1,4 +1,4 @@
-export class EventPerson {
+export class EventPersonModel {
  
     constructor( 
         public firstName: string,

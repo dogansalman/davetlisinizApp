@@ -2,14 +2,15 @@ import React from 'react';
 import {ListRenderItemInfo, View} from 'react-native';
 import {CloseXIcon} from '../components/icons';
 import { Avatar, Button, ListItem, List } from '@ui-kitten/components';
-import {EventPerson} from '../model/event-person';
+import {EventPersonModel} from '../model/event-person-model';
 
 const removeEventPerson = (props, index) => {
   props.removeEventPerson(index)
 }
 
 const removeEventPersonButton = (props, index) => (
-  <Button size='small'  accessoryLeft={CloseXIcon} onPress={() => removeEventPerson(props, index)}></Button>
+  
+  !props.disableEdit && <Button size='small'  accessoryLeft={CloseXIcon} onPress={() => removeEventPerson(props, index)}></Button>
 );
 
 const ItemImage = () => (
@@ -19,7 +20,7 @@ const ItemImage = () => (
   />
 );
 
-const renderItem = (info: ListRenderItemInfo<EventPerson>, props, index) => {
+const renderItem = (info: ListRenderItemInfo<EventPersonModel>, props, index) => {
 
   return(
     <ListItem
@@ -28,6 +29,7 @@ const renderItem = (info: ListRenderItemInfo<EventPerson>, props, index) => {
     accessoryLeft={ItemImage}
     accessoryRight={() => removeEventPersonButton(props, index)}
     onPress={() => {
+      if(props.disableEdit) return;
       props.modalRef.setState({selectedPerson: info.item})
       props.modalRef.setPersonModalShow(true);
     }}
