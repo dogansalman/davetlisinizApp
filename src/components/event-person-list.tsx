@@ -31,6 +31,8 @@ const renderItem = (info: ListRenderItemInfo<EventPersonModel>, props, index) =>
     onPress={() => {
       if(props.disableEdit) return;
       props.modalRef.setState({selectedPerson: info.item})
+      props.modalRef.setState({eventPersons: props.eventPersons})
+      props.modalRef.setState({selectedIndex: index})
       props.modalRef.setPersonModalShow(true);
     }}
   />

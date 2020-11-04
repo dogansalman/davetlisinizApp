@@ -40,14 +40,34 @@ export default class EventPersonModal extends React.Component {
     this.setPersonModalShow(false);
     /* Validate */
     if(this.validateEventPerson()) return;
-    
-    let p = new EventPersonModel(this.state.selectedPerson.firstName, this.state.selectedPerson.lastName, this.state.selectedPerson.photo, this.state.selectedPerson.relative);
-    this.props.addEventPersonPress(p)
+
+    const p =  new EventPersonModel(this.state.selectedPerson.firstName, this.state.selectedPerson.lastName, this.state.selectedPerson.photo, this.state.selectedPerson.relative);
+
+    console.log(this.state.selectedIndex, "index")
+
+    /* Update  */
+    if(this.state.selectedIndex != null) {
+  
+      const l = this.state.eventPersons;
+      l[this.state.selectedIndex] = p;
+      
+      console.log(l, "UPDATE LIST");
+
+      this.setState({eventPersons: l})
+      
+
+    } else {
+      /* Add */
+      this.props.addEventPersonPress(p)
+    }
+
+
   }
 
   addNewPerson = () => {
     this.setPersonModalShow(true);
     this.setState({'selectedPerson': ''})
+    this.setState({'selectedIndex': null})
   }
  
   constructor(props) {
@@ -55,7 +75,10 @@ export default class EventPersonModal extends React.Component {
     this.state = {
       showModal: this.props.show,
       selectedPerson: this.props.selectedPerson,
+      eventPersons: this.props.eventPersons,
+      selectedIndex: this.props.selectedIndex
     }
+
   }
 
   componentDidMount() {
