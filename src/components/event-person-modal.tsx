@@ -1,17 +1,18 @@
 import React from 'react';
-import {View, ScrollView, StyleSheet, TouchableHighlight, Dimensions, BackHandler, Alert} from 'react-native'
+import {View, ScrollView, StyleSheet, Dimensions, BackHandler, Alert} from 'react-native'
 import {Modal, Button, Text} from '@ui-kitten/components';
 import {TextField} from '../components/textfield'
 import {KeyboardView} from '../components/keyboard-view';
 import {CloseXIcon} from '../components/icons'
 import {EventPersonModel} from '../model/event-person-model';
+
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 let  backHandler;
 
-
 export default class EventPersonModal extends React.Component {
 
+  /* Toggle Modal  */
   setPersonModalShow = (visible) => {
     this.setState({ showModal: visible });
     backHandler = BackHandler.addEventListener(
@@ -19,7 +20,8 @@ export default class EventPersonModal extends React.Component {
       this.backAction
     );
   };
-
+  
+  /* Native Back Action Handling */
   backAction = () => {
     Alert.alert("Onay", "İşlem iptal edilecek emin misiniz ?", [
       {
@@ -32,38 +34,28 @@ export default class EventPersonModal extends React.Component {
     return true;
   };
   
+  /* Validation EventPerson */
   validateEventPerson = () => {
     return (!this.state.selectedPerson || !this.state.selectedPerson.firstName || !this.state.selectedPerson.lastName || !this.state.selectedPerson.relative) 
   }
 
-  addPersonButton = () => {
+  /* Done Button Press  */
+  doneButtonPress = () => {
+
     this.setPersonModalShow(false);
+
     /* Validate */
     if(this.validateEventPerson()) return;
 
-    const p =  new EventPersonModel(this.state.selectedPerson.firstName, this.state.selectedPerson.lastName, this.state.selectedPerson.photo, this.state.selectedPerson.relative);
+    const _person =  new EventPersonModel(this.state.selectedPerson.firstName, this.state.selectedPerson.lastName, this.state.selectedPerson.photo, this.state.selectedPerson.relative);
 
-    console.log(this.state.selectedIndex, "index")
-
-    /* Update  */
-    if(this.state.selectedIndex != null) {
-  
-      const l = this.state.eventPersons;
-      l[this.state.selectedIndex] = p;
-      
-      console.log(l, "UPDATE LIST");
-
-      this.setState({eventPersons: l})
-      
-
-    } else {
-      /* Add */
-      this.props.addEventPersonPress(p)
-    }
-
+    /* Update or Add Event Person  */
+    const idx = this.state.selectedIndex;
+    idx ?  this.props.addEventPersonPress(_person) : this.props.updateEventPerson(_person, this.state.selectedIndex)
 
   }
 
+  /* Add New Event Person Press */
   addNewPerson = () => {
     this.setPersonModalShow(true);
     this.setState({'selectedPerson': ''})
@@ -78,7 +70,6 @@ export default class EventPersonModal extends React.Component {
       eventPersons: this.props.eventPersons,
       selectedIndex: this.props.selectedIndex
     }
-
   }
 
   componentDidMount() {
@@ -141,12 +132,11 @@ export default class EventPersonModal extends React.Component {
                       onChangeText={value => this.setState({selectedPerson: {...this.state.selectedPerson, relative: value }})} 
                       autoCapitalize={'words'} />
                       
-                      <Button disabled={this.validateEventPerson()} onPress={this.addPersonButton}>TAMAM</Button>
+                      <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>
                   </View>
                 </View>
               </Modal>
           </ScrollView>
-
       </KeyboardView>
     )
   }

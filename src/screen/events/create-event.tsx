@@ -26,6 +26,7 @@ import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIco
 import Gmap, { getMapRef } from '../../components/map-component';
 import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from '../../components/event-person-modal';
+import {EventModel} from '../../model/event-model'
 import { InfoLabel } from '../../components/info-label.component';
 
 const deviceWidth = Dimensions.get("window").width;
@@ -34,7 +35,8 @@ let previewMapRef = React.createRef();
 let personModalRef = React.createRef();
 
 export default class CreateEvent extends React.Component {
-
+  
+  /* Global Loading Context */
   static contextType = LoaderContext;
 
   constructor(props, context) {
@@ -62,10 +64,10 @@ export default class CreateEvent extends React.Component {
     this.context.setVisible({ 'visible': false })
   }
 
-  /* ScrollView'ın referans ederek başka bir event içinde slide yapabilmeyi sağlayan referans değişkenidir */
+  /* Container ScrollView Ref*/
   scrollViewRef = React.createRef();
 
-  /* Datepicker'dan bir değer seçildiğinde çalışır. */
+  /* On Datepicker Change Value */
   onChangePickerValue = (event, selectedDate) => {
 
     this.setState({ 'showDateDialog': Platform.OS === 'ios' })
@@ -87,7 +89,7 @@ export default class CreateEvent extends React.Component {
 
   };
 
-  /* Organizasyon tarihi, başlangıç ve bitiş saatlerini formatlar. */
+  /* Event Date Format String */
   formatDate = (date, is_date = true) => {
     var day = String(date.getDate()).padStart(2, '0');
     var month = String(date.getMonth()).padStart(2, '0');
@@ -95,6 +97,7 @@ export default class CreateEvent extends React.Component {
     var formattedDate = day + "." + month + "." + year;
     return is_date ? formattedDate : date.toLocaleTimeString("tr").slice(0, 5).split(":").join(":")
   }
+
   /* Datepicker'ın currentMode parametresine bağlı olarak gösterir */
   showMode = (currentMode) => {
     this.setState({ 'showDateDialog': true })
@@ -113,7 +116,7 @@ export default class CreateEvent extends React.Component {
     this.showMode('time');
   };
 
-  /* Koordinat değiştir */
+  /* Change Coordinates*/
   setLatLng = (latlng) => {
     if (!latlng) return;
 
@@ -142,28 +145,35 @@ export default class CreateEvent extends React.Component {
     getMapRef().animateToRegion(region, 1000)
   }
 
-  /* Yeni kişi ekle  */
+  /* Add EventPerson */
   addNewEventPerson = (person: EventPersonModel) => {
     this.state.eventPersons.push(person)
     this.setState({ 'eventPersons': this.state.eventPersons })
   }
 
-  /* Kişi sil  */
+  /* Update EventPerson */
+  updateEventPerson = (person: EventPersonModel, index) => {
+    const _eventPersons = this.state.eventPersons;
+    _eventPersons[index] = person;
+    this.setState({ eventPersons: _eventPersons })
+  }
+
+  /* Delete EventPerson  */
   removeNewEventPerson = (index) => {
     let p_ = this.state.eventPersons;
     p_.splice(index, 1)
     this.setState({ 'eventPersons': p_ });
   }
 
-
+  /* Navigate to Places Screen  */
   onPressPlaces = () => {
     this.props.navigation.navigate("Places", { screen: "Places", params: { latlng: this.state.latlng, setLatLng: this.setLatLng } })
   }
 
-  /* Kaydet  */
+  /* Save Button Press  */
   onDoneButtonPress = (): void => {
     this.context.setVisible({ visible: true })
-    
+
     Validation([
       { required: this.state.title },
       { required: this.state.description },
@@ -171,7 +181,7 @@ export default class CreateEvent extends React.Component {
       { required: this.state.start_time },
       { required: this.state.end_time },
       { required: this.state.eventPersons }
-      ])
+    ])
       .then(() => {
         showToastr('Davetiniz oluşturuldu.', 'success');
       })
@@ -179,14 +189,15 @@ export default class CreateEvent extends React.Component {
         showToastr(err, 'error')
       }).finally(() => {
         this.context.setVisible({ visible: false });
-        
       })
   };
 
-  onSelect = (index) => {
+  /* On Select Event Type */
+  onSelectEventType = (index) => {
     this.setState({ selectedType: EventTypes[index].name });
   };
 
+  /* On ScrollView Change Scroll */
   onScrollChange = (index, is_back = false) => {
     const changedIndex = is_back ? this.state.viewIndex - index : this.state.viewIndex + index
 
@@ -199,8 +210,9 @@ export default class CreateEvent extends React.Component {
     this.scrollViewRef.current.scrollTo({ x: changedIndex * deviceWidth, animated: true });
   };
 
+  /* ScrollView Scrolling End Event */
   _onMomentumScrollEnd = ({ nativeEvent }: any) => {
-    // page index 
+    // Set ScrollView View Index
     const index = Math.round(nativeEvent.contentOffset.x / deviceWidth);
     this.setState({ 'viewIndex': index });
   }
@@ -243,17 +255,17 @@ export default class CreateEvent extends React.Component {
           ref={this.scrollViewRef}
           indicatorStyle={"black"}
         >
-          {/* Kategori */}
+          {/* Categories */}
           <View style={styles.viewInScroll}>
             <View style={styles.typeContainerRow}>
               <View style={styles.typeColumn}>
-                <Card onPress={() => this.onSelect(0)} status='basic' style={this.state.selectedType == EventTypes[0].name ? styles.typeCardActive : styles.typeCard}>
+                <Card onPress={() => this.onSelectEventType(0)} status='basic' style={this.state.selectedType == EventTypes[0].name ? styles.typeCardActive : styles.typeCard}>
                   <WeddingSvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[0].name ? '#666' : '#fff'} width={50} height={50}></WeddingSvgIcon>
                   <Text style={this.state.selectedType != EventTypes[0].name ? styles.typeText : styles.typeTextActive}>DÜĞÜN</Text>
                 </Card>
               </View>
               <View style={styles.typeColumn}>
-                <Card status='basic' onPress={() => this.onSelect(3)} status='basic' style={this.state.selectedType == EventTypes[3].name ? styles.typeCardActive : styles.typeCard}>
+                <Card status='basic' onPress={() => this.onSelectEventType(3)} status='basic' style={this.state.selectedType == EventTypes[3].name ? styles.typeCardActive : styles.typeCard}>
                   <BirthDaySvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[3].name ? '#666' : '#fff'} width={50} height={50}></BirthDaySvgIcon>
                   <Text style={this.state.selectedType != EventTypes[3].name ? styles.typeText : styles.typeTextActive}>DOĞUM GÜNÜ</Text>
                 </Card>
@@ -261,13 +273,13 @@ export default class CreateEvent extends React.Component {
             </View>
             <View style={styles.typeContainerRow}>
               <View style={styles.typeColumn}>
-                <Card status='basic' onPress={() => this.onSelect(2)} status='basic' style={this.state.selectedType == EventTypes[2].name ? styles.typeCardActive : styles.typeCard}>
+                <Card status='basic' onPress={() => this.onSelectEventType(2)} status='basic' style={this.state.selectedType == EventTypes[2].name ? styles.typeCardActive : styles.typeCard}>
                   <JobInvitationSvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[2].name ? '#666' : '#fff'} width={50} height={50}></JobInvitationSvgIcon>
                   <Text style={this.state.selectedType != EventTypes[2].name ? styles.typeText : styles.typeTextActive}>AÇILIŞ</Text>
                 </Card>
               </View>
               <View style={styles.typeColumn}>
-                <Card status='basic' onPress={() => this.onSelect(1)} status='basic' style={this.state.selectedType == EventTypes[1].name ? styles.typeCardActive : styles.typeCard}>
+                <Card status='basic' onPress={() => this.onSelectEventType(1)} status='basic' style={this.state.selectedType == EventTypes[1].name ? styles.typeCardActive : styles.typeCard}>
                   <EngagementSvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[1].name ? '#666' : '#fff'} width={50} height={50}></EngagementSvgIcon>
                   <Text style={this.state.selectedType != EventTypes[1].name ? styles.typeText : styles.typeTextActive}>NİŞAN</Text>
                 </Card>
@@ -275,7 +287,7 @@ export default class CreateEvent extends React.Component {
             </View>
           </View>
 
-          {/* Birincil Bilgiler */}
+          {/* Information */}
           <ScrollView>
             <View style={[styles.viewInScrollWithoutHeight, { flex: .5 }]}>
               <TextField
@@ -358,19 +370,19 @@ export default class CreateEvent extends React.Component {
 
               <PersonInList modalRef={personModalRef} removeEventPerson={this.removeNewEventPerson} eventPersons={this.state.eventPersons}></PersonInList>
 
-              <EventPersonModal addEventPersonPress={this.addNewEventPerson} eventPersons={this.state.eventPersons} ref={(ref) => { personModalRef = ref }} show={false} ></EventPersonModal>
+              <EventPersonModal addEventPersonPress={this.addNewEventPerson} updateEventPerson={this.updateEventPerson} eventPersons={this.state.eventPersons} ref={(ref) => { personModalRef = ref }} show={false} ></EventPersonModal>
             </View>
           </ScrollView>
 
 
-          {/* Konum Seçim Ekranı */}
+          {/* Location */}
           <View style={styles.viewInScroll}>
             <View style={{ flex: 1 }}>
               <Gmap marker={this.state.latlng} setLatLng={this.setLatLng} height={Dimensions.get('window').height} props={this.props}></Gmap>
             </View>
           </View>
 
-          {/* Önizleme */}
+          {/* Preview */}
           <View style={[styles.viewInScroll, { padding: 0 }]}>
             <View style={{ height: Dimensions.get('window').height / 3.5, justifyContent: 'flex-start' }}>
               <MapView style={{ width: Dimensions.get('window').width, height: Dimensions.get('window').height / 3.5 }}
@@ -430,10 +442,7 @@ export default class CreateEvent extends React.Component {
             <View style={{ flex: .2, bottom: 0 }}>
               <Button onPress={this.onDoneButtonPress}>TAMAM</Button>
             </View>
-
           </View>
-
-
         </Animated.ScrollView>
       </View>
     );

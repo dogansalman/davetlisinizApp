@@ -1,6 +1,6 @@
 import * as firebase from 'firebase';
 
-/* Create event */
+/* Create Event */
 const createEvent = () => {
   
 }
