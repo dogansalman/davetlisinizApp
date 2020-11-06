@@ -50,9 +50,10 @@ export default class CreateEvent extends React.Component {
       date_value: new Date(),
       viewIndex: 0,
       viewIndexHeader: ['ORGANİZASYON TÜRÜ', 'DETAYLAR', 'KONUM', 'ÖNİZLEME'],
-      title: 'Selin ve Doğan Düğünümüze Davetlisiniz',
-      description: 'Bu mutlu günümüzde eğer mümkünse sizleri aramızda görmekten mutluluk duyarız.',
-      date: new Date(),
+      eventModel: new EventModel(),
+      //title: 'Selin ve Doğan Düğünümüze Davetlisiniz',
+      //description: 'Bu mutlu günümüzde eğer mümkünse sizleri aramızda görmekten mutluluk duyarız.',
+      //date: new Date(),
       start_time: new Date(),
       end_time: new Date(),
       latlng: { latitude: 39.030310, longitude: 33.676938, latitudeDelta: 7, longitudeDelta: 7 },
@@ -70,6 +71,7 @@ export default class CreateEvent extends React.Component {
   /* On Datepicker Change Value */
   onChangePickerValue = (event, selectedDate) => {
 
+ 
     this.setState({ 'showDateDialog': Platform.OS === 'ios' })
 
     if (!selectedDate) return;
@@ -83,7 +85,9 @@ export default class CreateEvent extends React.Component {
       this.setState({ 'end_time': currentDate })
     }
     if (this.state.key == 'date') {
-      const currentDate = selectedDate || this.state.date;
+      const currentDate = selectedDate || this.state.eventModel.date;
+      console.log(currentDate,"current");
+
       if (currentDate) this.setState({ 'date': currentDate })
     }
 
@@ -105,7 +109,7 @@ export default class CreateEvent extends React.Component {
   };
   /* Tarih modunda datepicker'ı gösterir */
   showDatepicker = (key) => {
-    this.setState({ 'date_value': new Date(this.state.date) })
+    this.setState({ 'date_value': new Date(this.state.eventModel.date) })
     this.setState({ 'key': key })
     this.showMode('date');
   };
@@ -175,9 +179,9 @@ export default class CreateEvent extends React.Component {
     this.context.setVisible({ visible: true })
 
     Validation([
-      { required: this.state.title },
-      { required: this.state.description },
-      { required: this.state.date },
+      { required: this.state.eventModel.title },
+      { required: this.state.eventModel.description },
+      { required: this.state.eventModel.date },
       { required: this.state.start_time },
       { required: this.state.end_time },
       { required: this.state.eventPersons }
@@ -294,8 +298,8 @@ export default class CreateEvent extends React.Component {
                 label={"BAŞLIK"}
                 validate={'required'}
                 placeholder={'Başlık'}
-                val={this.state.title}
-                onChangeText={value => this.setState({ 'title': value })}
+                val={this.state.eventModel.title}
+                onChangeText={value => this.setState({ ...this.state.eventModel, 'title': value })}
                 autoCapitalize={'words'} />
 
               <TextField
@@ -304,9 +308,9 @@ export default class CreateEvent extends React.Component {
                 textStyle={{ minHeight: 120 }}
                 style={{ paddingTop: 0, paddingBottom: 0, textAlignVertical: "top", alignItem: 'top' }}
                 validate={'required'}
-                val={this.state.description}
+                val={this.state.eventModel.description}
                 placeholder={'Organizasyon detayındaki görünmesini istediğiniz açıklama metni'}
-                onChangeText={value => this.setState({ 'description': value })}
+                onChangeText={value => this.setState({ ...this.state.eventModel, 'description': value })}
                 autoCapitalize={'words'} />
 
               <TouchableOpacity onPress={() => this.showDatepicker('date')} activeOpacity={1}>
@@ -314,10 +318,10 @@ export default class CreateEvent extends React.Component {
                   label={"Organizasyon Tarihi"}
                   validate={'required'}
                   placeholder={'../../....'}
-                  val={this.state.date}
-                  value={this.formatDate(this.state.date)}
+                  val={this.state.eventModel.date}
+                  value={this.formatDate(this.state.eventModel.date)}
                   disabled={true}
-                  onChangeText={value => this.setState({ 'date': value })}
+                  onChangeText={value => this.setState({...this.state.eventModel, 'date': new Date(value) })}
                   autoCapitalize={'words'} />
               </TouchableOpacity>
 
@@ -363,9 +367,13 @@ export default class CreateEvent extends React.Component {
                 <Text category='p2'>
                   Gelin, Damat ve yakınlarını davetinize ekleyebilirsiniz. Eklediğiniz kişiler, katılımcılarınız tarafından görüntülenebilir.
               </Text>
+              <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={() => console.log(this.state.eventModel)} appearance='filled' status='primary'>
+                  Davet Sahibi veya Yakını Ekle
+                </Button>
+
                 <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={personModalRef.addNewPerson} appearance='filled' size='small' status='primary'>
                   Davet Sahibi veya Yakını Ekle
-              </Button>
+                </Button>
               </View>
 
               <PersonInList modalRef={personModalRef} removeEventPerson={this.removeNewEventPerson} eventPersons={this.state.eventPersons}></PersonInList>
@@ -406,7 +414,7 @@ export default class CreateEvent extends React.Component {
               <View style={{ padding: 16 }}>
 
                 <Text category="h5">
-                  {this.state.title}
+                  {this.state.eventModel.title}
                 </Text>
 
                 <Text category='p2' style={{ marginTop: 20 }}>{this.state.description}</Text>
@@ -420,7 +428,7 @@ export default class CreateEvent extends React.Component {
                 <InfoLabel
                   hint='Tarih'
                   style={{ padding: 16 }}
-                  value={this.formatDate(this.state.date)}
+                  value={this.formatDate(this.state.eventModel.date)}
                 />
 
                 <InfoLabel

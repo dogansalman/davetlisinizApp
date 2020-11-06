@@ -51,7 +51,7 @@ export default class EventPersonModal extends React.Component {
 
     /* Update or Add Event Person  */
     const idx = this.state.selectedIndex;
-    idx ?  this.props.addEventPersonPress(_person) : this.props.updateEventPerson(_person, this.state.selectedIndex)
+    idx === null ?  this.props.addEventPersonPress(_person) : this.props.updateEventPerson(_person, this.state.selectedIndex)
 
   }
 
@@ -105,6 +105,7 @@ export default class EventPersonModal extends React.Component {
                           status="basic">
                         </Button>
                     </View>
+                     
                       <TextField
                       label={"AD"}
                       validate={'required'}
@@ -133,6 +134,7 @@ export default class EventPersonModal extends React.Component {
                       autoCapitalize={'words'} />
                       
                       <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>
+
                   </View>
                 </View>
               </Modal>
