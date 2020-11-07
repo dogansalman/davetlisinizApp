@@ -51,13 +51,6 @@ export default class CreateEvent extends React.Component {
       viewIndex: 0,
       viewIndexHeader: ['ORGANİZASYON TÜRÜ', 'DETAYLAR', 'KONUM', 'ÖNİZLEME'],
       eventModel: new EventModel(),
-      //title: 'Selin ve Doğan Düğünümüze Davetlisiniz',
-      //description: 'Bu mutlu günümüzde eğer mümkünse sizleri aramızda görmekten mutluluk duyarız.',
-      //date: new Date(),
-      start_time: new Date(),
-      end_time: new Date(),
-      latlng: { latitude: 39.030310, longitude: 33.676938, latitudeDelta: 7, longitudeDelta: 7 },
-      eventPersons: [],
     };
   }
 
@@ -70,25 +63,22 @@ export default class CreateEvent extends React.Component {
 
   /* On Datepicker Change Value */
   onChangePickerValue = (event, selectedDate) => {
-
- 
+    
     this.setState({ 'showDateDialog': Platform.OS === 'ios' })
 
     if (!selectedDate) return;
 
     if (this.state.key == 'start_time') {
-      const currentDate = selectedDate || this.state.start_time;
-      this.setState({ 'start_time': currentDate })
+      const currentDate = selectedDate || this.state.eventModel.start_time;
+      if (currentDate) this.setState({eventModel: {...this.state.eventModel, start_time: currentDate} })
     }
     if (this.state.key == 'end_time') {
-      const currentDate = selectedDate || this.state.end_time;
-      this.setState({ 'end_time': currentDate })
+      const currentDate = selectedDate || this.state.eventModel.end_time;
+      if (currentDate) this.setState({eventModel: {...this.state.eventModel, end_time: currentDate}})
     }
     if (this.state.key == 'date') {
       const currentDate = selectedDate || this.state.eventModel.date;
-      console.log(currentDate,"current");
-
-      if (currentDate) this.setState({ 'date': currentDate })
+      if (currentDate) this.setState({ eventModel: { ...this.state.eventModel, date: currentDate} });
     }
 
   };
@@ -115,7 +105,7 @@ export default class CreateEvent extends React.Component {
   };
   /* Saat modunda datepicker'ı gösterir */
   showTimepicker = (key) => {
-    this.setState({ 'date_value': new Date(this.state[key]) })
+    this.setState({ 'date_value': new Date(this.state.eventModel[key]) })
     this.setState({ 'key': key })
     this.showMode('time');
   };
@@ -124,14 +114,13 @@ export default class CreateEvent extends React.Component {
   setLatLng = (latlng) => {
     if (!latlng) return;
 
-    this.setState({
-      latlng: {
-        latitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
-        longitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
-        latitudeDelta: 10,
-        longitudeDelta: 10
-      }
-    });
+    const _latlng = {
+      latitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
+      longitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
+      latitudeDelta: 10,
+      longitudeDelta: 10
+    }
+    this.setState({ eventModel: {...this.state.eventModel, 'latlng': _latlng}});
 
     let region = {
       latitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
@@ -151,27 +140,29 @@ export default class CreateEvent extends React.Component {
 
   /* Add EventPerson */
   addNewEventPerson = (person: EventPersonModel) => {
-    this.state.eventPersons.push(person)
-    this.setState({ 'eventPersons': this.state.eventPersons })
+    let _eventPersons = this.state.eventModel.eventPersons;
+    _eventPersons.push(person)
+    this.setState({ eventModel: {...this.state.eventModel,  'eventPersons': _eventPersons} })
   }
 
   /* Update EventPerson */
   updateEventPerson = (person: EventPersonModel, index) => {
-    const _eventPersons = this.state.eventPersons;
+    const _eventPersons = this.state.eventModel.eventPersons;
     _eventPersons[index] = person;
-    this.setState({ eventPersons: _eventPersons })
+    this.setState({ eventModel: {...this.state.eventModel,  'eventPersons': _eventPersons} })
+    
   }
 
   /* Delete EventPerson  */
   removeNewEventPerson = (index) => {
-    let p_ = this.state.eventPersons;
-    p_.splice(index, 1)
-    this.setState({ 'eventPersons': p_ });
+    let _eventPersons = this.state.eventModel.eventPersons;
+    _eventPersons.splice(index, 1)
+    this.setState({ eventModel: {...this.state.eventModel,  'eventPersons': _eventPersons} })
   }
 
   /* Navigate to Places Screen  */
   onPressPlaces = () => {
-    this.props.navigation.navigate("Places", { screen: "Places", params: { latlng: this.state.latlng, setLatLng: this.setLatLng } })
+    this.props.navigation.navigate("Places", { screen: "Places", params: { latlng: this.state.eventModel.latlng, setLatLng: this.setLatLng } })
   }
 
   /* Save Button Press  */
@@ -182,9 +173,9 @@ export default class CreateEvent extends React.Component {
       { required: this.state.eventModel.title },
       { required: this.state.eventModel.description },
       { required: this.state.eventModel.date },
-      { required: this.state.start_time },
-      { required: this.state.end_time },
-      { required: this.state.eventPersons }
+      { required: this.state.eventModel.start_time },
+      { required: this.state.eventModel.end_time },
+      { required: this.state.eventModel.eventPersons }
     ])
       .then(() => {
         showToastr('Davetiniz oluşturuldu.', 'success');
@@ -299,7 +290,7 @@ export default class CreateEvent extends React.Component {
                 validate={'required'}
                 placeholder={'Başlık'}
                 val={this.state.eventModel.title}
-                onChangeText={value => this.setState({ ...this.state.eventModel, 'title': value })}
+                onChangeText={value => this.setState({eventModel: { ...this.state.eventModel, 'title': value} })}
                 autoCapitalize={'words'} />
 
               <TextField
@@ -310,7 +301,7 @@ export default class CreateEvent extends React.Component {
                 validate={'required'}
                 val={this.state.eventModel.description}
                 placeholder={'Organizasyon detayındaki görünmesini istediğiniz açıklama metni'}
-                onChangeText={value => this.setState({ ...this.state.eventModel, 'description': value })}
+                onChangeText={value => this.setState({eventModel: { ...this.state.eventModel, 'description': value }})}
                 autoCapitalize={'words'} />
 
               <TouchableOpacity onPress={() => this.showDatepicker('date')} activeOpacity={1}>
@@ -321,7 +312,6 @@ export default class CreateEvent extends React.Component {
                   val={this.state.eventModel.date}
                   value={this.formatDate(this.state.eventModel.date)}
                   disabled={true}
-                  onChangeText={value => this.setState({...this.state.eventModel, 'date': new Date(value) })}
                   autoCapitalize={'words'} />
               </TouchableOpacity>
 
@@ -330,9 +320,8 @@ export default class CreateEvent extends React.Component {
                   label={"Başlangıç Saati"}
                   validate={'required'}
                   placeholder={'../../....'}
-                  val={this.state.start_time}
-                  value={this.formatDate(this.state.start_time, false)}
-                  onChangeText={value => this.setState({ 'start_time': value })}
+                  val={this.state.eventModel.start_time}
+                  value={this.formatDate(this.state.eventModel.start_time, false)}
                   disabled={true}
                   autoCapitalize={'words'} />
               </TouchableOpacity>
@@ -343,9 +332,8 @@ export default class CreateEvent extends React.Component {
                   validate={'required'}
                   placeholder={'../../....'}
                   disabled={true}
-                  val={this.state.end_time}
-                  value={this.formatDate(this.state.end_time, false)}
-                  onChangeText={value => this.setState({ 'end_time': value })}
+                  val={this.state.eventModel.end_time}
+                  value={this.formatDate(this.state.eventModel.end_time, false)}
                   autoCapitalize={'words'} />
               </TouchableOpacity>
 
@@ -361,24 +349,19 @@ export default class CreateEvent extends React.Component {
                 />
               )}
 
-
               <View style={{ padding: 0 }}>
                 <Divider style={styles.DividerStyle}></Divider>
                 <Text category='p2'>
                   Gelin, Damat ve yakınlarını davetinize ekleyebilirsiniz. Eklediğiniz kişiler, katılımcılarınız tarafından görüntülenebilir.
               </Text>
-              <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={() => console.log(this.state.eventModel)} appearance='filled' status='primary'>
-                  Davet Sahibi veya Yakını Ekle
-                </Button>
 
                 <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={personModalRef.addNewPerson} appearance='filled' size='small' status='primary'>
                   Davet Sahibi veya Yakını Ekle
                 </Button>
               </View>
 
-              <PersonInList modalRef={personModalRef} removeEventPerson={this.removeNewEventPerson} eventPersons={this.state.eventPersons}></PersonInList>
-
-              <EventPersonModal addEventPersonPress={this.addNewEventPerson} updateEventPerson={this.updateEventPerson} eventPersons={this.state.eventPersons} ref={(ref) => { personModalRef = ref }} show={false} ></EventPersonModal>
+              <PersonInList modalRef={personModalRef} removeEventPerson={this.removeNewEventPerson} eventPersons={this.state.eventModel.eventPersons}></PersonInList>
+              <EventPersonModal addEventPersonPress={this.addNewEventPerson} updateEventPerson={this.updateEventPerson} eventPersons={this.state.eventModel.eventPersons} ref={(ref) => { personModalRef = ref }} show={false} ></EventPersonModal>
             </View>
           </ScrollView>
 
@@ -386,7 +369,7 @@ export default class CreateEvent extends React.Component {
           {/* Location */}
           <View style={styles.viewInScroll}>
             <View style={{ flex: 1 }}>
-              <Gmap marker={this.state.latlng} setLatLng={this.setLatLng} height={Dimensions.get('window').height} props={this.props}></Gmap>
+              <Gmap marker={this.state.eventModel.latlng} setLatLng={this.setLatLng} height={Dimensions.get('window').height} props={this.props}></Gmap>
             </View>
           </View>
 
@@ -406,7 +389,7 @@ export default class CreateEvent extends React.Component {
                   longitudeDelta: 7,
                 }}
               >
-                {this.state.latlng && <Marker draggable={false} coordinate={this.state.latlng} />}
+                {this.state.eventModel.latlng && <Marker draggable={false} coordinate={this.state.eventModel.latlng} />}
               </MapView>
             </View>
             <ScrollView style={{ flex: .8, marginBottom: 0 }}>
@@ -417,7 +400,7 @@ export default class CreateEvent extends React.Component {
                   {this.state.eventModel.title}
                 </Text>
 
-                <Text category='p2' style={{ marginTop: 20 }}>{this.state.description}</Text>
+                <Text category='p2' style={{ marginTop: 20 }}>{this.state.eventModel.description}</Text>
 
                 <InfoLabel
                   hint='Tip'
@@ -434,17 +417,17 @@ export default class CreateEvent extends React.Component {
                 <InfoLabel
                   hint='Başlangıç Saati'
                   style={{ padding: 16 }}
-                  value={this.formatDate(this.state.start_time, false)}
+                  value={this.formatDate(this.state.eventModel.start_time, false)}
                 />
 
                 <InfoLabel
                   hint='Bitiş Saati'
                   style={{ padding: 16 }}
-                  value={this.formatDate(this.state.end_time, false)}
+                  value={this.formatDate(this.state.eventModel.end_time, false)}
                 />
                 <Text style={{ padding: 16 }} category="h5">DAVET SAHİBİ ve YAKINLARI</Text>
-                {this.state.eventPersons.length == 0 && <Text style={{ padding: 16 }} category="p1">Henüz bir kayıt bulunmamakta.</Text>}
-                <PersonInList disableEdit={true} eventPersons={this.state.eventPersons}></PersonInList>
+                {this.state.eventModel.eventPersons.length == 0 && <Text style={{ padding: 16 }} category="p1">Henüz bir kayıt bulunmamakta.</Text>}
+                <PersonInList disableEdit={true} eventPersons={this.state.eventModel.eventPersons}></PersonInList>
               </View>
             </ScrollView>
             <View style={{ flex: .2, bottom: 0 }}>
