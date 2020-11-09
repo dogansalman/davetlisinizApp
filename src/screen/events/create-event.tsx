@@ -27,18 +27,19 @@ import Gmap, { getMapRef } from '../../components/map-component';
 import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from '../../components/event-person-modal';
 import {EventModel} from '../../model/event-model'
-import { InfoLabel } from '../../components/info-label.component';
+import {InfoLabel} from '../../components/info-label.component';
+import EventService from '../../services/events';
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 let previewMapRef = React.createRef();
 let personModalRef = React.createRef();
-
+const eventsServ = new EventService();
 export default class CreateEvent extends React.Component {
   
   /* Global Loading Context */
   static contextType = LoaderContext;
-
+  
   constructor(props, context) {
     super(props);
     context.setVisible({ 'visible': true })
@@ -178,7 +179,9 @@ export default class CreateEvent extends React.Component {
       { required: this.state.eventModel.eventPersons }
     ])
       .then(() => {
-        showToastr('Davetiniz oluşturuldu.', 'success');
+        eventsServ.createEvent(this.state.eventModel)
+        .then(() => showToastr('Davetiniz oluşturuldu.', 'success'))  
+        
       })
       .catch(err => {
         showToastr(err, 'error')
