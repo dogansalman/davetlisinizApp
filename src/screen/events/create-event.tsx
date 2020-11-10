@@ -44,7 +44,6 @@ export default class CreateEvent extends React.Component {
     super(props);
     context.setVisible({ 'visible': true })
     this.state = {
-      selectedType: '',
       mode: 'date',
       showDateDialog: false,
       key: '',
@@ -192,7 +191,8 @@ export default class CreateEvent extends React.Component {
 
   /* On Select Event Type */
   onSelectEventType = (index) => {
-    this.setState({ selectedType: EventTypes[index].name });
+    //this.setState({ selectedType: EventTypes[index].name });
+    this.setState({eventModel: { ...this.state.eventModel, 'event_type': EventTypes[index].name} })
   };
 
   /* On ScrollView Change Scroll */
@@ -257,29 +257,29 @@ export default class CreateEvent extends React.Component {
           <View style={styles.viewInScroll}>
             <View style={styles.typeContainerRow}>
               <View style={styles.typeColumn}>
-                <Card onPress={() => this.onSelectEventType(0)} status='basic' style={this.state.selectedType == EventTypes[0].name ? styles.typeCardActive : styles.typeCard}>
-                  <WeddingSvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[0].name ? '#666' : '#fff'} width={50} height={50}></WeddingSvgIcon>
-                  <Text style={this.state.selectedType != EventTypes[0].name ? styles.typeText : styles.typeTextActive}>DÜĞÜN</Text>
+                <Card onPress={() => this.onSelectEventType(0)} status='basic' style={this.state.eventModel.event_type == EventTypes[0].name ? styles.typeCardActive : styles.typeCard}>
+                  <WeddingSvgIcon alignSelf={'center'} fill={this.state.eventModel.event_type != EventTypes[0].name ? '#666' : '#fff'} width={50} height={50}></WeddingSvgIcon>
+                  <Text style={this.state.eventModel.event_type != EventTypes[0].name ? styles.typeText : styles.typeTextActive}>DÜĞÜN</Text>
                 </Card>
               </View>
               <View style={styles.typeColumn}>
-                <Card status='basic' onPress={() => this.onSelectEventType(3)} status='basic' style={this.state.selectedType == EventTypes[3].name ? styles.typeCardActive : styles.typeCard}>
-                  <BirthDaySvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[3].name ? '#666' : '#fff'} width={50} height={50}></BirthDaySvgIcon>
-                  <Text style={this.state.selectedType != EventTypes[3].name ? styles.typeText : styles.typeTextActive}>DOĞUM GÜNÜ</Text>
+                <Card status='basic' onPress={() => this.onSelectEventType(3)} status='basic' style={this.state.eventModel.event_type == EventTypes[3].name ? styles.typeCardActive : styles.typeCard}>
+                  <BirthDaySvgIcon alignSelf={'center'} fill={this.state.eventModel.event_type != EventTypes[3].name ? '#666' : '#fff'} width={50} height={50}></BirthDaySvgIcon>
+                  <Text style={this.state.eventModel.event_type != EventTypes[3].name ? styles.typeText : styles.typeTextActive}>DOĞUM GÜNÜ</Text>
                 </Card>
               </View>
             </View>
             <View style={styles.typeContainerRow}>
               <View style={styles.typeColumn}>
-                <Card status='basic' onPress={() => this.onSelectEventType(2)} status='basic' style={this.state.selectedType == EventTypes[2].name ? styles.typeCardActive : styles.typeCard}>
-                  <JobInvitationSvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[2].name ? '#666' : '#fff'} width={50} height={50}></JobInvitationSvgIcon>
-                  <Text style={this.state.selectedType != EventTypes[2].name ? styles.typeText : styles.typeTextActive}>AÇILIŞ</Text>
+                <Card status='basic' onPress={() => this.onSelectEventType(2)} status='basic' style={this.state.eventModel.event_type == EventTypes[2].name ? styles.typeCardActive : styles.typeCard}>
+                  <JobInvitationSvgIcon alignSelf={'center'} fill={this.state.eventModel.event_type != EventTypes[2].name ? '#666' : '#fff'} width={50} height={50}></JobInvitationSvgIcon>
+                  <Text style={this.state.eventModel.event_type != EventTypes[2].name ? styles.typeText : styles.typeTextActive}>AÇILIŞ</Text>
                 </Card>
               </View>
               <View style={styles.typeColumn}>
-                <Card status='basic' onPress={() => this.onSelectEventType(1)} status='basic' style={this.state.selectedType == EventTypes[1].name ? styles.typeCardActive : styles.typeCard}>
-                  <EngagementSvgIcon alignSelf={'center'} fill={this.state.selectedType != EventTypes[1].name ? '#666' : '#fff'} width={50} height={50}></EngagementSvgIcon>
-                  <Text style={this.state.selectedType != EventTypes[1].name ? styles.typeText : styles.typeTextActive}>NİŞAN</Text>
+                <Card status='basic' onPress={() => this.onSelectEventType(1)} status='basic' style={this.state.eventModel.event_type == EventTypes[1].name ? styles.typeCardActive : styles.typeCard}>
+                  <EngagementSvgIcon alignSelf={'center'} fill={this.state.eventModel.event_type != EventTypes[1].name ? '#666' : '#fff'} width={50} height={50}></EngagementSvgIcon>
+                  <Text style={this.state.eventModel.event_type != EventTypes[1].name ? styles.typeText : styles.typeTextActive}>NİŞAN</Text>
                 </Card>
               </View>
             </View>
@@ -408,7 +408,7 @@ export default class CreateEvent extends React.Component {
                 <InfoLabel
                   hint='Tip'
                   style={{ padding: 16 }}
-                  value={this.state.selectedType}
+                  value={this.state.eventModel.event_type}
                 />
 
                 <InfoLabel

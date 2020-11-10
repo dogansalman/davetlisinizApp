@@ -12,6 +12,7 @@ class LatLng {
 export class EventModel {
     constructor(
         public title: string = 'Selin ve Doğan Düğünümüze Davetlisiniz',
+        public event_type: string,
         public description: string = 'Bu mutlu günümüzde eğer mümkünse sizleri aramızda görmekten mutluluk duyarız.',
         public date: Date = new Date(),
         public start_time : Date = new Date(),
