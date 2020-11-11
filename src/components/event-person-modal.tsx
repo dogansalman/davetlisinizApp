@@ -5,7 +5,7 @@ import {TextField} from '../components/textfield'
 import {KeyboardView} from '../components/keyboard-view';
 import {CloseXIcon} from '../components/icons'
 import {EventPersonModel} from '../model/event-person-model';
-
+import ImagePickerButton from '../components/image-picker.component';
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 let  backHandler;
@@ -105,7 +105,7 @@ export default class EventPersonModal extends React.Component {
                           status="basic">
                         </Button>
                     </View>
-                     
+                     <ImagePickerButton></ImagePickerButton>
                       <TextField
                       label={"AD"}
                       validate={'required'}

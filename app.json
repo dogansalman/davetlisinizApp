@@ -40,14 +40,14 @@
   "userInterfaceStyle": "automatic",
   "icon": "./src/assets/images/image-app-icon.png",
   "splash": {
-    "image": "./assets/images/image-splash.png",
+    "image": "./src/assets/images/image-splash.png",
     "resizeMode": "cover",   
-    "ldpi": "./assets/images/image-splash.png",
-    "mdpi": "./assets/images/image-splash.png",
-    "hdpi": "./assets/images/image-splash.png",
-    "xhdpi": "./assets/images/image-splash.png",
-    "xxhdpi": "./assets/images/image-splash.png",
-    "xxxhdpi": "./assets/images/image-splash.png",
+    "ldpi": "./src/assets/images/image-splash.png",
+    "mdpi": "./src/assets/images/image-splash.png",
+    "hdpi": "./src/assets/images/image-splash.png",
+    "xhdpi": "./src/assets/images/image-splash.png",
+    "xxhdpi": "./src/assets/images/image-splash.png",
+    "xxxhdpi": "./src/assets/images/image-splash.png",
     "backgroundColor": "#FEF9B0"
   },
   "expo.web.config.firebase":{
