@@ -87,6 +87,11 @@ export const CameraIcon = (style: ImageStyle): IconElement => (
 );
 
 
+export const CameraOutlineIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='camera-outline'/>
+);
+
+
 export const PersonIcon = (props) => (
   <Icon {...props} name='person-outline'/>
 );

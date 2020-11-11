@@ -1,15 +1,25 @@
 import React from 'react';
-import { Image, StyleSheet, Button, Text, View, Alert, TouchableOpacity, TouchableOpacityProps } from 'react-native';
+import { StyleSheet, Text, View, Alert } from 'react-native';
+import { Button,} from '@ui-kitten/components';
 import * as firebase from 'firebase';
 import * as ImagePicker from 'expo-image-picker';
-import { Avatar } from '@ui-kitten/components';
-
+import {ProfileAvatar} from '../components/profile-avatar.component'
+import {CameraOutlineIcon} from '../components/icons';
 
 export default class ImagePickerButton extends React.Component {
 
   constructor(props) {
     super(props)
   }
+
+  renderPhotoButton = (): React.ReactElement => (
+    <Button
+      style={styles.editAvatarButton}
+      status='basic'
+      accessoryLeft={CameraOutlineIcon}
+      onPress={this.onChooseImagePress}
+    />
+  );
 
   onChooseImagePress = async () => {
     // From camera
@@ -40,9 +50,11 @@ export default class ImagePickerButton extends React.Component {
   render() {
     return(
       <View style={styles.container}>
-        <TouchableOpacity style={styles.tinyButtonContainer} activeOpacity={.8} onPress={this.onChooseImagePress}>
-          <Avatar source={require('../../assets/icon.png')} />
-        </TouchableOpacity>
+          <ProfileAvatar
+            style={styles.photo}
+            source={require('../assets/images/profile-photo.jpg')}
+            editButton={this.renderPhotoButton}
+          />
       </View>
     )
   }
@@ -51,9 +63,21 @@ export default class ImagePickerButton extends React.Component {
 /* Styles */
 const styles = StyleSheet.create({
   container: { alignItems: "center" },
-  tinyButtonContainer: {
-    alignItems: 'center',
-    marginTop: 10,
-    padding: 5
+  avatar: {
+    alignSelf: 'center',
+  },
+  editButton: {
+    position: 'absolute',
+    alignSelf: 'flex-end',
+    bottom: 0,
+  },
+  photo: {
+    aspectRatio: 1.0,
+    height: 155,
+  },
+  editAvatarButton: {
+    aspectRatio: 1.0,
+    height: 48,
+    borderRadius: 24,
   }
 })
