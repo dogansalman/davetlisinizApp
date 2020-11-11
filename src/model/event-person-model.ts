@@ -3,7 +3,7 @@ export class EventPersonModel {
     constructor( 
         public firstName: string,
         public lastName: string,
-        public photo: string,
+        public photo: string = '',
         public relative: string) {
         }
 

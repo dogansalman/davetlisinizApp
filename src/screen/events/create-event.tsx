@@ -179,12 +179,13 @@ export default class CreateEvent extends React.Component {
     ])
       .then(() => {
         eventsServ.createEvent(this.state.eventModel)
-        .then(() => showToastr('Davetiniz oluşturuldu.', 'success'))  
-        
+        .then(() => {
+          this.context.setVisible({ visible: false });
+          showToastr('Davetiniz oluşturuldu.', 'success');
+        })  
       })
       .catch(err => {
-        showToastr(err, 'error')
-      }).finally(() => {
+        showToastr(err, 'error');
         this.context.setVisible({ visible: false });
       })
   };

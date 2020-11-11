@@ -13,8 +13,10 @@ const eventConverter = {
             end_time: event.end_time,
             date: event.date,
             event_type: event.event_type,
-            latlng: Object.assign({}, event.latlng)
+            latlng: Object.assign({}, event.latlng),
+            eventPersons: event.eventPersons.map(i => Object.assign({}, i))
             }
+            
   },
   fromFirestore: function(snapshot, options){
       const data = snapshot.data(options);
@@ -22,10 +24,8 @@ const eventConverter = {
   }
 }
 export default class EventService {
-
   /* Create Event  */
   createEvent = (event: EventModel): any => {
-    console.log("buraya geldi", event)
     return firebase.firestore().collection('events').doc()
     .withConverter(eventConverter)
     .set(event)
