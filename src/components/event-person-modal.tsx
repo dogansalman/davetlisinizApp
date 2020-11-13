@@ -106,7 +106,7 @@ export default class EventPersonModal extends React.Component {
                           status="basic">
                         </Button>
                     </View>
-                     <ImagePickerButton></ImagePickerButton>
+                     <ImagePickerButton eventPerson={this.state.selectedPerson}></ImagePickerButton>
                       <TextField
                       label={"AD"}
                       validate={'required'}
