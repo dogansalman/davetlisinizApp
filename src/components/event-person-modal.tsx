@@ -40,6 +40,11 @@ export default class EventPersonModal extends React.Component {
     return (!this.state.selectedPerson || !this.state.selectedPerson.firstName || !this.state.selectedPerson.lastName || !this.state.selectedPerson.relative) 
   }
 
+  /* Change Profile Photo */
+  setPhoto = (uri) => {
+    this.setState({selectedPerson: {...this.state.selectedPerson, photo: uri }})
+  }
+
   /* Done Button Press  */
   doneButtonPress = () => {
 
@@ -106,7 +111,7 @@ export default class EventPersonModal extends React.Component {
                           status="basic">
                         </Button>
                     </View>
-                     <ImagePickerButton eventPerson={this.state.selectedPerson}></ImagePickerButton>
+                     <ImagePickerButton setPhoto={this.setPhoto} eventPerson={this.state.selectedPerson}></ImagePickerButton>
                       <TextField
                       label={"AD"}
                       validate={'required'}

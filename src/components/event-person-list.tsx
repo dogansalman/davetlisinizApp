@@ -14,11 +14,21 @@ const removeEventPersonButton = (props, index) => (
   !props.disableEdit && <Button size='small'  accessoryLeft={CloseXIcon} onPress={() => removeEventPerson(props, index)}></Button>
 );
 
+/* Get Profile Image  */
+const profileImage = (info) => {
+  if(info.photo) {
+    return {uri: info.photo}
+  }
+  return require('../assets/images/profile-photo.jpg');
+}
+
+
 /* ReactElement EventPerson Image Avatar */
-const ItemImage = () => (
+const ItemImage = (info) => (
+  
   <Avatar
     style={{ tintColor: null }}
-    source={require('../assets/images/header_bg.png')}
+    source={profileImage(info)}
   />
 );
 
@@ -28,7 +38,7 @@ const renderItem = (info: ListRenderItemInfo<EventPersonModel>, props, index) =>
     <ListItem
     title={info.item.fullName && info.item.fullName}
     description={info.item.relative && info.item.relative}
-    accessoryLeft={ItemImage}
+    accessoryLeft={() => ItemImage(info.item)}
     accessoryRight={() => removeEventPersonButton(props, index)}
     onPress={() => {
       if(props.disableEdit) return;

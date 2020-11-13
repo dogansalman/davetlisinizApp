@@ -341,7 +341,6 @@ export default class CreateEvent extends React.Component {
                   autoCapitalize={'words'} />
               </TouchableOpacity>
 
-
               {this.state.showDateDialog && (
                 <DateTimePicker
                   testID="dateTimePicker"
