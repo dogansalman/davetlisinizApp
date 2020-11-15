@@ -26,8 +26,11 @@ const eventConverter = {
 export default class EventService {
   /* Create Event  */
   createEvent = (event: EventModel): any => {
-    return firebase.firestore().collection('events').doc()
-    .withConverter(eventConverter)
-    .set(event)
+    return new Promise((resolve, reject) => {
+      const doc = firebase.firestore().collection('events').doc();
+      doc.withConverter(eventConverter)
+      .set(event).then((r) => resolve(doc.id)).catch((er) => reject(er))
+    })
+    
   }
 }

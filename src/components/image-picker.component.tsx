@@ -45,13 +45,6 @@ export default class ImagePickerButton extends React.Component {
   }
 
 
-  uploadImage = async (uri, imageName) => {
-    const response = await fetch(uri);
-    const blob = await response.blob();
-
-    var ref = firebase.storage().ref().child("images/" + imageName);
-    return ref.put(blob);
-  }
 
   /* Return Profile Image Src */
   profileImage = () => {

@@ -29,12 +29,15 @@ import EventPersonModal from '../../components/event-person-modal';
 import {EventModel} from '../../model/event-model'
 import {InfoLabel} from '../../components/info-label.component';
 import EventService from '../../services/events';
+import {Storage} from '../../services/storage';
+import * as firebase from 'firebase'
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 let previewMapRef = React.createRef();
 let personModalRef = React.createRef();
 const eventsServ = new EventService();
+const storageServ = new Storage();
 export default class CreateEvent extends React.Component {
   
   /* Global Loading Context */
@@ -179,7 +182,44 @@ export default class CreateEvent extends React.Component {
     ])
       .then(() => {
         eventsServ.createEvent(this.state.eventModel)
-        .then(() => {
+        .then((event_id) => {
+        
+          let evtPrs = [];
+          this.state.eventModel.eventPersons.forEach(p => {
+            storageServ.uploadImage(p.photo, event_id)
+            .then(r => {
+              
+              this.state.eventModel.eventPersons
+              
+              r.ref.getDownloadURL().then(url_ => {
+                p.photo = url_
+                console.log(p, "RESULTS")
+                //firebase.firestore().doc(`events/${event_id}`).update('eventPersons', [])
+                firebase.firestore().doc(`events/${event_id}/eventPersons`).update([
+                  {
+                    firstName: p.firstName,
+                    lastName: p.lastName,
+                    photo: p.photo,
+                    relative: p.relative
+                  }
+                ])
+           
+                // var query = firebase.firestore().collection("events");
+                // query.where("eventPersons", 'array-contains', {photo: p.photo});
+                
+                // console.log(query.path, "QUERY ID");
+                // console.log(query);
+                
+                // firebase.firestore().collection('events').doc(event_id).update({
+                //   eventPersons: this.state.eventPersons
+                // })
+              })
+
+            })
+          });
+
+        
+          
           this.context.setVisible({ visible: false });
           showToastr('Davetiniz oluşturuldu.', 'success');
         })  
