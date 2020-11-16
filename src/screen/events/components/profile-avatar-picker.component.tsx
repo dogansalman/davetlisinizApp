@@ -1,13 +1,12 @@
 import React from 'react';
 import { StyleSheet, View} from 'react-native';
 import { Button} from '@ui-kitten/components';
-import * as firebase from 'firebase';
 import * as ImagePicker from 'expo-image-picker';
-import {ProfileAvatar} from '../components/profile-avatar.component'
-import {CameraOutlineIcon} from '../components/icons';
+import {ProfileAvatar} from '../../../components/profile-avatar.component'
+import {CameraOutlineIcon} from '../../../components/icons';
 
 
-export default class ImagePickerButton extends React.Component {
+export default class ProfileAvatarPhotoPicker extends React.Component {
 
   constructor(props) {
     super(props)
@@ -27,31 +26,21 @@ export default class ImagePickerButton extends React.Component {
 
   onChooseImagePress = async () => {
     //let result = await ImagePicker.launchCameraAsync();
+
     // From libary
     let result = await ImagePicker.launchImageLibraryAsync();
-    
     if (!result.cancelled) {
       this.props.setPhoto(result.uri);
       this.setState({eventPerson: {...this.state.eventPerson, photo: result.uri }})
-
-      // this.uploadImage(result.uri, "test-image")
-      //   .then(() => {
-      //     Alert.alert("Success");
-      //   })
-      //   .catch((error) => {
-      //     Alert.alert(error);
-      //   });
     }
   }
-
-
 
   /* Return Profile Image Src */
   profileImage = () => {
     if(this.state.eventPerson.photo) {
       return {uri: this.state.eventPerson.photo}
     }
-    return require('../assets/images/profile-photo.jpg');
+    return require('../../../assets/images/profile-photo.jpg');
   }
 
   render() {

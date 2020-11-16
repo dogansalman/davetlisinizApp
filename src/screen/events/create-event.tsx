@@ -14,7 +14,7 @@ import {
   Divider,
   Text,
 } from "@ui-kitten/components";
-import { PersonInList } from '../../components/event-person-list';
+import { PersonInList } from './components/event-person-list';
 import MapView, { Marker } from 'react-native-maps';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import LoaderContext from "../../components/loader-context";
@@ -25,12 +25,13 @@ import { EventTypes } from "../../model/event-types";
 import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, SearchIcon, LeftBackButton, ArrowForwardIconOutline, PlusOutLineIcon } from '../../components/icons';
 import Gmap, { getMapRef } from '../../components/map-component';
 import { EventPersonModel } from '../../model/event-person-model';
-import EventPersonModal from '../../components/event-person-modal';
+import EventPersonModal from './components/event-person-modal';
 import {EventModel} from '../../model/event-model'
 import {InfoLabel} from '../../components/info-label.component';
 import EventService from '../../services/events';
 import {Storage} from '../../services/storage';
 import * as firebase from 'firebase'
+import EventCoverPhoto from './components/event-cover-photo'
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
@@ -184,42 +185,29 @@ export default class CreateEvent extends React.Component {
         eventsServ.createEvent(this.state.eventModel)
         .then((event_id) => {
         
-          let evtPrs = [];
+          /* Update event person photo Url */
           this.state.eventModel.eventPersons.forEach(p => {
-            storageServ.uploadImage(p.photo, event_id)
+            let ref_ = firebase.firestore().collection('events').doc(event_id);
+            storageServ.uploadImage(p.photo, `${event_id}/person`)
             .then(r => {
-              
-              this.state.eventModel.eventPersons
-              
               r.ref.getDownloadURL().then(url_ => {
-                p.photo = url_
-                console.log(p, "RESULTS")
-                //firebase.firestore().doc(`events/${event_id}`).update('eventPersons', [])
-                firebase.firestore().doc(`events/${event_id}/eventPersons`).update([
-                  {
-                    firstName: p.firstName,
-                    lastName: p.lastName,
-                    photo: p.photo,
-                    relative: p.relative
-                  }
-                ])
-           
-                // var query = firebase.firestore().collection("events");
-                // query.where("eventPersons", 'array-contains', {photo: p.photo});
-                
-                // console.log(query.path, "QUERY ID");
-                // console.log(query);
-                
-                // firebase.firestore().collection('events').doc(event_id).update({
-                //   eventPersons: this.state.eventPersons
-                // })
+                // Delete array firestore
+                ref_.update({
+                  'eventPersons': firebase.firestore.FieldValue.delete()
+                }).then(() => {
+                  // Add eventPerson with full photo url
+                  ref_.update({
+                    'eventPersons': firebase.firestore.FieldValue.arrayUnion(...[{
+                      firstName: p.firstName,
+                      lastName: p.lastName,
+                      photo: url_,
+                      relative: p.relative
+                    }])
+                  })
+                })
               })
-
             })
           });
-
-        
-          
           this.context.setVisible({ visible: false });
           showToastr('Davetiniz oluşturuldu.', 'success');
         })  
@@ -298,13 +286,13 @@ export default class CreateEvent extends React.Component {
           <View style={styles.viewInScroll}>
             <View style={styles.typeContainerRow}>
               <View style={styles.typeColumn}>
-                <Card onPress={() => this.onSelectEventType(0)} status='basic' style={this.state.eventModel.event_type == EventTypes[0].name ? styles.typeCardActive : styles.typeCard}>
+                <Card onPress={() => this.onSelectEventType(0)} status='danger' style={this.state.eventModel.event_type == EventTypes[0].name ? styles.typeCardActive : styles.typeCard}>
                   <WeddingSvgIcon alignSelf={'center'} fill={this.state.eventModel.event_type != EventTypes[0].name ? '#666' : '#fff'} width={50} height={50}></WeddingSvgIcon>
                   <Text style={this.state.eventModel.event_type != EventTypes[0].name ? styles.typeText : styles.typeTextActive}>DÜĞÜN</Text>
                 </Card>
               </View>
               <View style={styles.typeColumn}>
-                <Card status='basic' onPress={() => this.onSelectEventType(3)} status='basic' style={this.state.eventModel.event_type == EventTypes[3].name ? styles.typeCardActive : styles.typeCard}>
+                <Card status='danger' onPress={() => this.onSelectEventType(3)} style={this.state.eventModel.event_type == EventTypes[3].name ? styles.typeCardActive : styles.typeCard}>
                   <BirthDaySvgIcon alignSelf={'center'} fill={this.state.eventModel.event_type != EventTypes[3].name ? '#666' : '#fff'} width={50} height={50}></BirthDaySvgIcon>
                   <Text style={this.state.eventModel.event_type != EventTypes[3].name ? styles.typeText : styles.typeTextActive}>DOĞUM GÜNÜ</Text>
                 </Card>
@@ -312,13 +300,13 @@ export default class CreateEvent extends React.Component {
             </View>
             <View style={styles.typeContainerRow}>
               <View style={styles.typeColumn}>
-                <Card status='basic' onPress={() => this.onSelectEventType(2)} status='basic' style={this.state.eventModel.event_type == EventTypes[2].name ? styles.typeCardActive : styles.typeCard}>
+                <Card status='danger' onPress={() => this.onSelectEventType(2)}  style={this.state.eventModel.event_type == EventTypes[2].name ? styles.typeCardActive : styles.typeCard}>
                   <JobInvitationSvgIcon alignSelf={'center'} fill={this.state.eventModel.event_type != EventTypes[2].name ? '#666' : '#fff'} width={50} height={50}></JobInvitationSvgIcon>
                   <Text style={this.state.eventModel.event_type != EventTypes[2].name ? styles.typeText : styles.typeTextActive}>AÇILIŞ</Text>
                 </Card>
               </View>
               <View style={styles.typeColumn}>
-                <Card status='basic' onPress={() => this.onSelectEventType(1)} status='basic' style={this.state.eventModel.event_type == EventTypes[1].name ? styles.typeCardActive : styles.typeCard}>
+                <Card status='danger' onPress={() => this.onSelectEventType(1)} style={this.state.eventModel.event_type == EventTypes[1].name ? styles.typeCardActive : styles.typeCard}>
                   <EngagementSvgIcon alignSelf={'center'} fill={this.state.eventModel.event_type != EventTypes[1].name ? '#666' : '#fff'} width={50} height={50}></EngagementSvgIcon>
                   <Text style={this.state.eventModel.event_type != EventTypes[1].name ? styles.typeText : styles.typeTextActive}>NİŞAN</Text>
                 </Card>
@@ -329,6 +317,9 @@ export default class CreateEvent extends React.Component {
           {/* Information */}
           <ScrollView>
             <View style={[styles.viewInScrollWithoutHeight, { flex: .5 }]}>
+              
+              <EventCoverPhoto></EventCoverPhoto>
+
               <TextField
                 label={"BAŞLIK"}
                 validate={'required'}
@@ -407,7 +398,6 @@ export default class CreateEvent extends React.Component {
               <EventPersonModal addEventPersonPress={this.addNewEventPerson} updateEventPerson={this.updateEventPerson} eventPersons={this.state.eventModel.eventPersons} ref={(ref) => { personModalRef = ref }} show={false} ></EventPersonModal>
             </View>
           </ScrollView>
-
 
           {/* Location */}
           <View style={styles.viewInScroll}>

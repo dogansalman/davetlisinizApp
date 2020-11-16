@@ -15,6 +15,7 @@ export class EventModel {
         public event_type: string,
         public description: string = 'Bu mutlu günümüzde eğer mümkünse sizleri aramızda görmekten mutluluk duyarız.',
         public date: Date = new Date(),
+        public cover: string,
         public start_time : Date = new Date(),
         public end_time: Date = new Date(),
         public latlng: LatLng = new LatLng(),

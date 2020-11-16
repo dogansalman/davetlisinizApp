@@ -1,11 +1,11 @@
 import React from 'react';
 import {View, ScrollView, StyleSheet, Dimensions, BackHandler, Alert} from 'react-native'
 import {Modal, Button, Text} from '@ui-kitten/components';
-import {TextField} from '../components/textfield'
-import {KeyboardView} from '../components/keyboard-view';
-import {CloseXIcon} from '../components/icons'
-import {EventPersonModel} from '../model/event-person-model';
-import ImagePickerButton from '../components/image-picker.component';
+import {TextField} from '../../../components/textfield'
+import {KeyboardView} from '../../../components/keyboard-view';
+import {CloseXIcon} from '../../../components/icons'
+import {EventPersonModel} from '../../../model/event-person-model';
+import ProfileAvatarPhotoPicker from './profile-avatar-picker.component';
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 let  backHandler;
@@ -111,7 +111,7 @@ export default class EventPersonModal extends React.Component {
                           status="basic">
                         </Button>
                     </View>
-                     <ImagePickerButton setPhoto={this.setPhoto} eventPerson={this.state.selectedPerson}></ImagePickerButton>
+                     <ProfileAvatarPhotoPicker setPhoto={this.setPhoto} eventPerson={this.state.selectedPerson}></ProfileAvatarPhotoPicker>
                       <TextField
                       label={"AD"}
                       validate={'required'}

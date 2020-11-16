@@ -1,8 +1,8 @@
 import React from 'react';
 import {ListRenderItemInfo, View} from 'react-native';
-import {CloseXIcon} from '../components/icons';
+import {CloseXIcon} from '../../../components/icons';
 import { Avatar, Button, ListItem, List } from '@ui-kitten/components';
-import {EventPersonModel} from '../model/event-person-model';
+import {EventPersonModel} from '../../../model/event-person-model';
 
 /* Remove EventPerson From List  */
 const removeEventPerson = (props, index) => {
@@ -19,7 +19,7 @@ const profileImage = (info) => {
   if(info.photo) {
     return {uri: info.photo}
   }
-  return require('../assets/images/profile-photo.jpg');
+  return require('../../../assets/images/profile-photo.jpg');
 }
 
 
