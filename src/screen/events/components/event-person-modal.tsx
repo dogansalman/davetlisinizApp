@@ -9,7 +9,7 @@ import ProfileAvatarPhotoPicker from './profile-avatar-picker.component';
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 let  backHandler;
-
+ 
 export default class EventPersonModal extends React.Component {
 
   /* Toggle Modal  */

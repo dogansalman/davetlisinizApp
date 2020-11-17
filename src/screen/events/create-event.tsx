@@ -244,6 +244,11 @@ export default class CreateEvent extends React.Component {
     this.setState({ 'viewIndex': index });
   }
 
+  /* Change Cover Photo */
+  setCoverPhoto = (uri) => {
+    this.setState({eventModel: {...this.state.eventModel, cover: uri }})
+  }
+
   render() {
     return (
       <View style={styles.container}>
@@ -318,7 +323,7 @@ export default class CreateEvent extends React.Component {
           <ScrollView>
             <View style={[styles.viewInScrollWithoutHeight, { flex: .5 }]}>
               
-              <EventCoverPhoto></EventCoverPhoto>
+              <EventCoverPhoto setCoverPhoto={this.setCoverPhoto} eventModel={this.state.eventModel}></EventCoverPhoto>
 
               <TextField
                 label={"BAŞLIK"}
