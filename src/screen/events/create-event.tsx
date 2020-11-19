@@ -321,9 +321,10 @@ export default class CreateEvent extends React.Component {
 
           {/* Information */}
           <ScrollView>
+            <View>
+            <EventCoverPhoto setCoverPhoto={this.setCoverPhoto} eventModel={this.state.eventModel}></EventCoverPhoto>
+            </View>
             <View style={[styles.viewInScrollWithoutHeight, { flex: .5 }]}>
-              
-              <EventCoverPhoto setCoverPhoto={this.setCoverPhoto} eventModel={this.state.eventModel}></EventCoverPhoto>
 
               <TextField
                 label={"BAŞLIK"}
