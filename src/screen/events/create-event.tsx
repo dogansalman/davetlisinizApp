@@ -39,6 +39,7 @@ let previewMapRef = React.createRef();
 let personModalRef = React.createRef();
 const eventsServ = new EventService();
 const storageServ = new Storage();
+
 export default class CreateEvent extends React.Component {
   
   /* Global Loading Context */
@@ -170,7 +171,7 @@ export default class CreateEvent extends React.Component {
   }
 
   /* Save Button Press  */
-  onDoneButtonPress = (): void => {
+  onDoneButtonPress = (navigation): void => {
     this.context.setVisible({ visible: true })
 
     Validation([
@@ -206,10 +207,14 @@ export default class CreateEvent extends React.Component {
                   })
                 })
               })
+              // Clear state
+              this.clearState();
+              this.context.setVisible({ visible: false });
+              showToastr('Davetiniz oluşturuldu.', 'success');
+              navigation.navigate('Home')
             })
           });
-          this.context.setVisible({ visible: false });
-          showToastr('Davetiniz oluşturuldu.', 'success');
+       
         })  
       })
       .catch(err => {
@@ -249,6 +254,12 @@ export default class CreateEvent extends React.Component {
     this.setState({eventModel: {...this.state.eventModel, cover: uri }})
   }
 
+  /* Clear EventModel State */
+  clearState = () => {
+    this.setState({ eventModel: {...new EventModel()} });
+  };
+
+  
   render() {
     return (
       <View style={styles.container}>
@@ -470,7 +481,7 @@ export default class CreateEvent extends React.Component {
               </View>
             </ScrollView>
             <View style={{ flex: .2, bottom: 0 }}>
-              <Button onPress={this.onDoneButtonPress}>TAMAM</Button>
+              <Button onPress={() => this.onDoneButtonPress(this.props.navigation)}>>TAMAM</Button>
             </View>
           </View>
         </Animated.ScrollView>
