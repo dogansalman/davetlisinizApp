@@ -123,7 +123,7 @@ export default class extends React.Component {
   );
 
   onCreateEventButtonPress = (): void => {
-    this.props.navigation && this.props.navigation.navigate('CreateEvent');
+    this.props.navigation && this.props.navigation.navigate('CreateEvent', {screen: 'CreateEvent', params: {start_scroll: true}});
   };
 
 

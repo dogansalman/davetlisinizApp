@@ -1,9 +1,15 @@
 import React from 'react';
 import MapView, {Marker} from 'react-native-maps';
+import {Button} from '@ui-kitten/components';
 import { StyleSheet, View, Dimensions } from 'react-native';
+import { SearchIcon } from '../components/icons';
 
-
-let marker = null;
+let marker = {
+  latitude: 39.030310,
+  longitude:  33.676938,
+  latitudeDelta: 7,
+  longitudeDelta: 7,
+};
 let mapRef = React.createRef();
 
 export default class Gmap extends React.Component {
@@ -12,10 +18,19 @@ export default class Gmap extends React.Component {
     super(props)
   }
   componentDidMount() {
-    mapRef.fitToSuppliedMarkers(
-      [marker],
-      true, // not animated
-    )
+    
+     this.props.props.navigation.addListener('focus', () => {
+      console.log("test", marker)
+      if(marker) {
+        mapRef.fitToSuppliedMarkers(
+          [marker],
+          true, // not animated
+        )
+      }
+   
+     });
+
+   
   }
 
   addMarker = (e) => {
@@ -26,6 +41,12 @@ export default class Gmap extends React.Component {
   render() {
     return (
       <View style={styles.container}>
+          <Button style={styles.searchCoordButton}
+            appearance="ghost"
+            accessoryRight={SearchIcon}
+            onPress={this.props.onPressPlaces}
+            status="basic">
+          </Button>
           <MapView style={[styles.mapStyle, {height: this.props.height}]}
             ref={(ref) => { mapRef = ref }}
             onPress={(e) => this.addMarker(e)}
@@ -42,10 +63,6 @@ export default class Gmap extends React.Component {
   }
 }
 
-// export function getMarker() {
-//   return this.marker
-// }
-
 export function getMapRef() {
   return mapRef;
 }
@@ -60,5 +77,14 @@ const styles = StyleSheet.create({
   },
   mapStyle: {
     width: Dimensions.get('window').width,
+  },
+  searchCoordButton: {
+    position:'absolute',
+    right:5,
+    zIndex:5,
+    top:0,
+    backgroundColor:'#fff',
+    elevation: (Platform.OS === 'android') ? 50 : 0
+
   }
 });

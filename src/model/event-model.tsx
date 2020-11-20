@@ -19,6 +19,6 @@ export class EventModel {
         public start_time : Date = new Date(),
         public end_time: Date = new Date(),
         public latlng: LatLng = new LatLng(),
-        public eventPersons: EventPersonModel[] = []
+        public eventPersons: EventPersonModel[] = [],
     ) {}
 }

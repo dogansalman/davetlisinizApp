@@ -47,6 +47,7 @@ export default class CreateEvent extends React.Component {
   
   constructor(props, context) {
     super(props);
+
     context.setVisible({ 'visible': true })
     this.state = {
       mode: 'date',
@@ -54,16 +55,20 @@ export default class CreateEvent extends React.Component {
       key: '',
       date_value: new Date(),
       viewIndex: 0,
-      viewIndexHeader: ['ORGANİZASYON TÜRÜ', 'DETAYLAR', 'KONUM', 'ÖNİZLEME'],
-      eventModel: new EventModel(),
+      eventModel: new EventModel()
     };
   }
 
   componentDidMount() {
-
+    
     /* Scroll To First View On Focus */
     this.props.navigation.addListener('focus', () => {
-      this.scrollViewRef.current.scrollTo({ x: 0 * deviceWidth, animated: true });
+      const start_scroll = this.props.route.params.start_scroll;
+
+      if(this.scrollViewRef && start_scroll) {
+        this.scrollViewRef.current.scrollTo({ x: 0, animated: true });
+        this.props.navigation.setParams({'start_scroll': false})
+      }
     });
 
     this.context.setVisible({ 'visible': false })
@@ -128,8 +133,8 @@ export default class CreateEvent extends React.Component {
     const _latlng = {
       latitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
       longitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,
-      latitudeDelta: 10,
-      longitudeDelta: 10
+      latitudeDelta: 7,
+      longitudeDelta: 7
     }
     this.setState({ eventModel: {...this.state.eventModel, 'latlng': _latlng}});
 
@@ -229,13 +234,13 @@ export default class CreateEvent extends React.Component {
                 })
               })
             }
-
-            this.context.setVisible({ visible: false });
-            showToastr('Davetiniz oluşturuldu.', 'success');
-            navigation.navigate('Home');
-            this.clearState()
           })
 
+          this.context.setVisible({ visible: false });
+          showToastr('Davetiniz oluşturuldu.', 'success');
+          this.clearState()
+          navigation.navigate('Home');
+         
           
        
         })  
@@ -293,14 +298,6 @@ export default class CreateEvent extends React.Component {
             onPress={() => this.onScrollChange(1, true)}
             status="basic">
           </Button>
-          <Text style={[styles.headerText, this.state.viewIndex >= 2 && styles.headerTextCenter]}> {this.state.viewIndexHeader[this.state.viewIndex]}</Text>
-
-          {this.state.viewIndex == 2 && <Button style={{ marginLeft: 'auto' }}
-            appearance="ghost"
-            accessoryRight={SearchIcon}
-            onPress={this.onPressPlaces}
-            status="basic">
-          </Button>}
           {
             this.state.viewIndex < 3 && <Button
             appearance="ghost"
@@ -325,6 +322,7 @@ export default class CreateEvent extends React.Component {
         >
           {/* Categories */}
           <View style={styles.viewInScroll}>
+          <Text style={{textAlign:'center', marginBottom:10}} category='h5'>ORGANİZASYON TÜRÜ</Text>
             <View style={styles.typeContainerRow}>
               <View style={styles.typeColumn}>
                 <Card onPress={() => this.onSelectEventType(0)} status='danger' style={this.state.eventModel.event_type == EventTypes[0].name ? styles.typeCardActive : styles.typeCard}>
@@ -444,7 +442,7 @@ export default class CreateEvent extends React.Component {
           {/* Location */}
           <View style={styles.viewInScroll}>
             <View style={{ flex: 1 }}>
-              <Gmap marker={this.state.eventModel.latlng} setLatLng={this.setLatLng} height={Dimensions.get('window').height} props={this.props}></Gmap>
+              <Gmap marker={this.state.eventModel.latlng} onPressPlaces={this.onPressPlaces} setLatLng={this.setLatLng} height={Dimensions.get('window').height} props={this.props}></Gmap>
             </View>
           </View>
 
