@@ -60,6 +60,12 @@ export default class CreateEvent extends React.Component {
   }
 
   componentDidMount() {
+
+    /* Scroll To First View On Focus */
+    this.props.navigation.addListener('focus', () => {
+      this.scrollViewRef.current.scrollTo({ x: 0 * deviceWidth, animated: true });
+    });
+
     this.context.setVisible({ 'visible': false })
   }
 
@@ -185,35 +191,52 @@ export default class CreateEvent extends React.Component {
       .then(() => {
         eventsServ.createEvent(this.state.eventModel)
         .then((event_id) => {
-        
-          /* Update event person photo Url */
-          this.state.eventModel.eventPersons.forEach(p => {
-            let ref_ = firebase.firestore().collection('events').doc(event_id);
-            storageServ.uploadImage(p.photo, `${event_id}/person`)
+          // Create event ref
+          let ref_ = firebase.firestore().collection('events').doc(event_id);
+
+          /* Upload & Update eventModel cover photo */
+          if(this.state.eventModel.cover) {
+            storageServ.uploadImage(this.state.eventModel.cover, `${event_id}/cover`)
             .then(r => {
               r.ref.getDownloadURL().then(url_ => {
-                // Delete array firestore
                 ref_.update({
-                  'eventPersons': firebase.firestore.FieldValue.delete()
-                }).then(() => {
-                  // Add eventPerson with full photo url
+                  'cover': url_
+                });
+              })
+            })
+          }
+          
+          /* Upload & Update event person photo Url */
+          this.state.eventModel.eventPersons.forEach(p => {
+            if(p.photo) {
+              storageServ.uploadImage(p.photo, `${event_id}/person`)
+              .then(r => {
+                r.ref.getDownloadURL().then(url_ => {
+                  // Delete array firestore
                   ref_.update({
-                    'eventPersons': firebase.firestore.FieldValue.arrayUnion(...[{
-                      firstName: p.firstName,
-                      lastName: p.lastName,
-                      photo: url_,
-                      relative: p.relative
-                    }])
+                    'eventPersons': firebase.firestore.FieldValue.delete()
+                  }).then(() => {
+                    // Add eventPerson with full photo url
+                    ref_.update({
+                      'eventPersons': firebase.firestore.FieldValue.arrayUnion(...[{
+                        firstName: p.firstName,
+                        lastName: p.lastName,
+                        photo: url_,
+                        relative: p.relative
+                      }])
+                    })
                   })
                 })
               })
-              // Clear state
-              this.clearState();
-              this.context.setVisible({ visible: false });
-              showToastr('Davetiniz oluşturuldu.', 'success');
-              navigation.navigate('Home')
-            })
-          });
+            }
+
+            this.context.setVisible({ visible: false });
+            showToastr('Davetiniz oluşturuldu.', 'success');
+            navigation.navigate('Home');
+            this.clearState()
+          })
+
+          
        
         })  
       })
@@ -256,10 +279,9 @@ export default class CreateEvent extends React.Component {
 
   /* Clear EventModel State */
   clearState = () => {
-    this.setState({ eventModel: {...new EventModel()} });
+    this.setState({eventModel: new EventModel()});
   };
 
-  
   render() {
     return (
       <View style={styles.container}>
@@ -271,30 +293,33 @@ export default class CreateEvent extends React.Component {
             onPress={() => this.onScrollChange(1, true)}
             status="basic">
           </Button>
-          <Text style={[styles.headerText, this.state.viewIndex == 2 && styles.headerTextCenter]}> {this.state.viewIndexHeader[this.state.viewIndex]}</Text>
+          <Text style={[styles.headerText, this.state.viewIndex >= 2 && styles.headerTextCenter]}> {this.state.viewIndexHeader[this.state.viewIndex]}</Text>
+
           {this.state.viewIndex == 2 && <Button style={{ marginLeft: 'auto' }}
             appearance="ghost"
             accessoryRight={SearchIcon}
             onPress={this.onPressPlaces}
             status="basic">
           </Button>}
-
-
-          <Button
+          {
+            this.state.viewIndex < 3 && <Button
             appearance="ghost"
             accessoryRight={ArrowForwardIconOutline}
             onPress={() => this.onScrollChange(1)}
             status="basic">
           </Button>
+          }
+           
         </View>
+
         <Animated.ScrollView
           keyboardShouldPersistTaps='always'
           horizontal={true}
           pagingEnabled={true}
-          showsHorizontalScrollIndicator={false}
+          showsHorizontalScrollIndicator={true}
           contentContainerStyle={{}}
           persistentScrollbar={true}
-          onMomentumScrollEnd={this._onMomentumScrollEnd}
+          onScroll={this._onMomentumScrollEnd}
           ref={this.scrollViewRef}
           indicatorStyle={"black"}
         >
@@ -481,7 +506,7 @@ export default class CreateEvent extends React.Component {
               </View>
             </ScrollView>
             <View style={{ flex: .2, bottom: 0 }}>
-              <Button onPress={() => this.onDoneButtonPress(this.props.navigation)}>>TAMAM</Button>
+              <Button onPress={() => this.onDoneButtonPress(this.props.navigation)}>TAMAM</Button>
             </View>
           </View>
         </Animated.ScrollView>
@@ -511,7 +536,7 @@ const styles = StyleSheet.create({
   },
   headerTextCenter: {
     marginLeft: 'auto',
-
+    marginRight: 'auto',
   },
   viewInScrollWithoutHeight: {
     width: deviceWidth,

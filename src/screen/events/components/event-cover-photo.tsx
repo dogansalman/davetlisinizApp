@@ -5,7 +5,7 @@ import {Card, Text, Button} from '@ui-kitten/components';
 import {CameraOutlineIcon, TrashIcon} from '../../../components/icons';
 import { ImageOverlay } from '../../../components/image-overlay.component';
 
-const test = (props) => {
+const removeCoverPhoto = (props) => {
     props.setCoverPhoto('')
     props._onChangeCoverState('')
 
@@ -17,7 +17,7 @@ const CoverImage = (props): React.ReactElement => (
         source={{uri: props.url} }>
             <View style={styles.coverButtonsContainer}>
                 <Button
-                    onPress={() => test(props)}
+                    onPress={() => removeCoverPhoto(props)}
                     accessoryLeft={TrashIcon}
                     appearance='ghost'
                     status='control'
