@@ -36,6 +36,7 @@ import EventCoverPhoto from './components/event-cover-photo'
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 let previewMapRef = React.createRef();
+let mapRef = React.createRef();
 let personModalRef = React.createRef();
 const eventsServ = new EventService();
 const storageServ = new Storage();
@@ -275,6 +276,13 @@ export default class CreateEvent extends React.Component {
     // Set ScrollView View Index
     const index = Math.round(nativeEvent.contentOffset.x / deviceWidth);
     this.setState({ 'viewIndex': index });
+    // if(index == 2) {
+    //   //mapRef.fitToMarker()
+    //   // this.mapRef.fitToSuppliedMarkers(
+    //   //   [marker],
+    //   // true, 
+    //   // )
+    // }
   }
 
   /* Change Cover Photo */
@@ -316,7 +324,7 @@ export default class CreateEvent extends React.Component {
           showsHorizontalScrollIndicator={true}
           contentContainerStyle={{}}
           persistentScrollbar={true}
-          onScroll={this._onMomentumScrollEnd}
+          onMomentumScrollEnd={this._onMomentumScrollEnd}
           ref={this.scrollViewRef}
           indicatorStyle={"black"}
         >
@@ -442,7 +450,7 @@ export default class CreateEvent extends React.Component {
           {/* Location */}
           <View style={styles.viewInScroll}>
             <View style={{ flex: 1 }}>
-              <Gmap marker={this.state.eventModel.latlng} onPressPlaces={this.onPressPlaces} setLatLng={this.setLatLng} height={Dimensions.get('window').height} props={this.props}></Gmap>
+              <Gmap ref={(ref) => { mapRef = ref }} marker={this.state.eventModel.latlng} onPressPlaces={this.onPressPlaces} setLatLng={this.setLatLng} height={Dimensions.get('window').height} props={this.props}></Gmap>
             </View>
           </View>
 

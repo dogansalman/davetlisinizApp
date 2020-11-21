@@ -17,28 +17,29 @@ export default class Gmap extends React.Component {
   constructor(props) {
     super(props)
   }
-  componentDidMount() {
-    
-     this.props.props.navigation.addListener('focus', () => {
-      console.log("test", marker)
-      if(marker) {
-        mapRef.fitToSuppliedMarkers(
-          [marker],
-          true, // not animated
-        )
-      }
-   
-     });
 
-   
+  componentDidMount() {
+    // mapRef.fitToSuppliedMarkers(
+    //   [marker],
+    //   true, 
+    // )   
+    //console.log(mapRef.fitToSuppliedMarkers)
+
   }
 
   addMarker = (e) => {
     this.setState({marker: e.nativeEvent.coordinate})
     marker = e.nativeEvent.coordinate;
   }
+  fitToMarker = () => {
+     mapRef.fitToSuppliedMarkers(
+      [this.props.marker],
+      true, 
+    )   
+  }
 
   render() {
+    
     return (
       <View style={styles.container}>
           <Button style={styles.searchCoordButton}
@@ -50,6 +51,7 @@ export default class Gmap extends React.Component {
           <MapView style={[styles.mapStyle, {height: this.props.height}]}
             ref={(ref) => { mapRef = ref }}
             onPress={(e) => this.addMarker(e)}
+            // onLayout={() => mapRef.fitToCoordinates([this.props.marker], { edgePadding: { top: 50, right: 10, bottom: 10, left: 10 }, animated: false })} 
             initialRegion={{
               latitude: 39.030310,
               longitude:  33.676938,
