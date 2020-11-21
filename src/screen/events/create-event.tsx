@@ -23,7 +23,7 @@ import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { EventTypes } from "../../model/event-types";
 import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, SearchIcon, LeftBackButton, ArrowForwardIconOutline, PlusOutLineIcon } from '../../components/icons';
-import Gmap, { getMapRef } from '../../components/map-component';
+import Gmap, { getMapRef, initialLatLng } from '../../components/map-component';
 import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from './components/event-person-modal';
 import {EventModel} from '../../model/event-model'
@@ -36,8 +36,8 @@ import EventCoverPhoto from './components/event-cover-photo'
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
 let previewMapRef = React.createRef();
-let mapRef = React.createRef();
 let personModalRef = React.createRef();
+let coverPhotoRef = React.createRef();
 const eventsServ = new EventService();
 const storageServ = new Storage();
 
@@ -46,6 +46,8 @@ export default class CreateEvent extends React.Component {
   /* Global Loading Context */
   static contextType = LoaderContext;
   
+
+
   constructor(props, context) {
     super(props);
 
@@ -61,20 +63,8 @@ export default class CreateEvent extends React.Component {
   }
 
   componentDidMount() {
-    
-    /* Scroll To First View On Focus */
-    this.props.navigation.addListener('focus', () => {
-      const start_scroll = this.props.route.params.start_scroll;
-
-      if(this.scrollViewRef && start_scroll) {
-        this.scrollViewRef.current.scrollTo({ x: 0, animated: true });
-        this.props.navigation.setParams({'start_scroll': false})
-      }
-    });
-
-    this.context.setVisible({ 'visible': false })
+    this.context.setVisible({visible: false});
   }
-
   /* Container ScrollView Ref*/
   scrollViewRef = React.createRef();
 
@@ -185,13 +175,13 @@ export default class CreateEvent extends React.Component {
   /* Save Button Press  */
   onDoneButtonPress = (navigation): void => {
     this.context.setVisible({ visible: true })
-
     Validation([
       { required: this.state.eventModel.title },
       { required: this.state.eventModel.description },
       { required: this.state.eventModel.date },
       { required: this.state.eventModel.start_time },
       { required: this.state.eventModel.end_time },
+      { required: this.state.eventModel.event_type },
       { required: this.state.eventModel.eventPersons }
     ])
       .then(() => {
@@ -237,12 +227,26 @@ export default class CreateEvent extends React.Component {
             }
           })
 
+          // Hide spinner
           this.context.setVisible({ visible: false });
+
+          // Show message
           showToastr('Davetiniz oluşturuldu.', 'success');
+
+          // Clear states
           this.clearState()
-          navigation.navigate('Home');
-         
+        
+          // Map to fit initial region
+          getMapRef().animateToRegion(initialLatLng, 1000);
           
+          // Scrool to first view
+          this.scrollViewRef.current.scrollTo({ x: 0, animated: true });
+          
+          // Remove cover photo
+          coverPhotoRef._onChangeCoverState('');
+
+          // Route to home
+          navigation.navigate('Home');
        
         })  
       })
@@ -276,13 +280,6 @@ export default class CreateEvent extends React.Component {
     // Set ScrollView View Index
     const index = Math.round(nativeEvent.contentOffset.x / deviceWidth);
     this.setState({ 'viewIndex': index });
-    // if(index == 2) {
-    //   //mapRef.fitToMarker()
-    //   // this.mapRef.fitToSuppliedMarkers(
-    //   //   [marker],
-    //   // true, 
-    //   // )
-    // }
   }
 
   /* Change Cover Photo */
@@ -292,7 +289,9 @@ export default class CreateEvent extends React.Component {
 
   /* Clear EventModel State */
   clearState = () => {
-    this.setState({eventModel: new EventModel()});
+    this.setState({eventModel: {...this.state.eventModel, ...new EventModel() }})
+    //this.setState({...{eventModel: new EventModel()}});
+
   };
 
   render() {
@@ -364,7 +363,7 @@ export default class CreateEvent extends React.Component {
           {/* Information */}
           <ScrollView>
             <View>
-            <EventCoverPhoto setCoverPhoto={this.setCoverPhoto} eventModel={this.state.eventModel}></EventCoverPhoto>
+            <EventCoverPhoto ref={(ref) => coverPhotoRef = ref} setCoverPhoto={this.setCoverPhoto} eventModel={this.state.eventModel}></EventCoverPhoto>
             </View>
             <View style={[styles.viewInScrollWithoutHeight, { flex: .5 }]}>
 
@@ -373,6 +372,7 @@ export default class CreateEvent extends React.Component {
                 validate={'required'}
                 placeholder={'Başlık'}
                 val={this.state.eventModel.title}
+                value={this.state.eventModel.title}
                 onChangeText={value => this.setState({eventModel: { ...this.state.eventModel, 'title': value} })}
                 autoCapitalize={'words'} />
 
@@ -383,6 +383,7 @@ export default class CreateEvent extends React.Component {
                 style={{ paddingTop: 0, paddingBottom: 0, textAlignVertical: "top", alignItem: 'top' }}
                 validate={'required'}
                 val={this.state.eventModel.description}
+                value={this.state.eventModel.description}
                 placeholder={'Organizasyon detayındaki görünmesini istediğiniz açıklama metni'}
                 onChangeText={value => this.setState({eventModel: { ...this.state.eventModel, 'description': value }})}
                 autoCapitalize={'words'} />
@@ -437,7 +438,7 @@ export default class CreateEvent extends React.Component {
                   Gelin, Damat ve yakınlarını davetinize ekleyebilirsiniz. Eklediğiniz kişiler, katılımcılarınız tarafından görüntülenebilir.
               </Text>
 
-                <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={personModalRef.addNewPerson} appearance='filled' size='small' status='primary'>
+                <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={personModalRef?.addNewPerson} appearance='filled' size='small' status='primary'>
                   Davet Sahibi veya Yakını Ekle
                 </Button>
               </View>

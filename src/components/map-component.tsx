@@ -4,12 +4,19 @@ import {Button} from '@ui-kitten/components';
 import { StyleSheet, View, Dimensions } from 'react-native';
 import { SearchIcon } from '../components/icons';
 
-let marker = {
+
+export function getMapRef() {
+  return mapRef;
+}
+
+export const initialLatLng = {
   latitude: 39.030310,
   longitude:  33.676938,
   latitudeDelta: 7,
-  longitudeDelta: 7,
-};
+  longitudeDelta: 7
+}
+
+let marker = Object.assign({}, initialLatLng);
 let mapRef = React.createRef();
 
 export default class Gmap extends React.Component {
@@ -18,24 +25,11 @@ export default class Gmap extends React.Component {
     super(props)
   }
 
-  componentDidMount() {
-    // mapRef.fitToSuppliedMarkers(
-    //   [marker],
-    //   true, 
-    // )   
-    //console.log(mapRef.fitToSuppliedMarkers)
-
-  }
+  componentDidMount() {  }
 
   addMarker = (e) => {
     this.setState({marker: e.nativeEvent.coordinate})
     marker = e.nativeEvent.coordinate;
-  }
-  fitToMarker = () => {
-     mapRef.fitToSuppliedMarkers(
-      [this.props.marker],
-      true, 
-    )   
   }
 
   render() {
@@ -51,13 +45,7 @@ export default class Gmap extends React.Component {
           <MapView style={[styles.mapStyle, {height: this.props.height}]}
             ref={(ref) => { mapRef = ref }}
             onPress={(e) => this.addMarker(e)}
-            // onLayout={() => mapRef.fitToCoordinates([this.props.marker], { edgePadding: { top: 50, right: 10, bottom: 10, left: 10 }, animated: false })} 
-            initialRegion={{
-              latitude: 39.030310,
-              longitude:  33.676938,
-              latitudeDelta: 7,
-              longitudeDelta: 7,
-            }}
+            initialRegion={initialLatLng}
           >
          <Marker draggable={true} onDragEnd={(e) => this.props.setLatLng(e)} coordinate={this.props.marker}/></MapView>
       </View>
@@ -65,9 +53,6 @@ export default class Gmap extends React.Component {
   }
 }
 
-export function getMapRef() {
-  return mapRef;
-}
 
 
 const styles = StyleSheet.create({

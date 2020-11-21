@@ -57,7 +57,7 @@ export default class EventPersonModal extends React.Component {
 
     /* Update or Add Event Person  */
     const idx = this.state.selectedIndex;
-    idx === null ?  this.props.addEventPersonPress(_person) : this.props.updateEventPerson(_person, this.state.selectedIndex)
+    idx === -1 ?  this.props.addEventPersonPress(_person) : this.props.updateEventPerson(_person, this.state.selectedIndex)
 
   }
 
@@ -65,7 +65,7 @@ export default class EventPersonModal extends React.Component {
   addNewPerson = () => {
     this.setPersonModalShow(true);
     this.setState({'selectedPerson': ''})
-    this.setState({'selectedIndex': null})
+    this.setState({'selectedIndex': -1})
   }
  
   constructor(props) {

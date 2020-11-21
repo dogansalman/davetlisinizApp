@@ -1,13 +1,12 @@
 import React from 'react'
-import { Dimensions, StyleSheet, View, Text } from 'react-native';
+import { Dimensions, View } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { Divider } from '@ui-kitten/components'
 
-
 const deviceWidth = Dimensions.get("window").width;
-const deviceHeight = Dimensions.get("window").height;
 
 export default class PlacesAutoComplete extends React.Component {
+  searchText: any;
 
   constructor(props) {
     super(props)
@@ -21,6 +20,7 @@ export default class PlacesAutoComplete extends React.Component {
       <View style={{ backgroundColor: '#fff', paddingTop: 50, flex: 1 }}>
         <Divider></Divider>
         <GooglePlacesAutocomplete
+          ref={(c) => (this.searchText = c)}
           placeholder='Konum Arayın (Örnek: İstanbul)'
           minLength={2} // minimum length of text to search
           autoFocus={true}
@@ -32,6 +32,7 @@ export default class PlacesAutoComplete extends React.Component {
 
             const { route } = this.props;
             route.params.setLatLng(details.geometry.location)
+            this.searchText.setAddressText("");
             this.props.navigation.goBack();
 
           }}
@@ -43,7 +44,7 @@ export default class PlacesAutoComplete extends React.Component {
             // available options: https://developers.google.com/places/web-service/autocomplete
             key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
             language: 'tr', // language of the results
-            types: '(cities)', // default: 'geocode'
+            types: ['administrative_area_level_2', 'administrative_area_level_1', 'cities'], // default: 'geocode'
             components: 'country:tr',
           }}
           
@@ -67,7 +68,7 @@ export default class PlacesAutoComplete extends React.Component {
           }}
 
           currentLocation={true} // Will add a 'Current location' button at the top of the predefined places list
-          currentLocationLabel="Current location"
+          currentLocationLabel="Konumumu Kullan"
           nearbyPlacesAPI='GooglePlacesSearch' // Which API to use: GoogleReverseGeocoding or GooglePlacesSearch
           GoogleReverseGeocodingQuery={{
             // available options for GoogleReverseGeocoding API : https://developers.google.com/maps/documentation/geocoding/intro

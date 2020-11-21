@@ -108,6 +108,10 @@ export default class extends React.Component {
     super(props);
   }
 
+  componentDidMount() {
+    this.context.setVisible({visible: false});
+  }
+
   abortController = new AbortController();
   componentWillUnmount() {
     this.abortController.abort();

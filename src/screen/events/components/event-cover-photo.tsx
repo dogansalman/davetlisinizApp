@@ -8,7 +8,6 @@ import { ImageOverlay } from '../../../components/image-overlay.component';
 const removeCoverPhoto = (props) => {
     props.setCoverPhoto('')
     props._onChangeCoverState('')
-
 }
 const CoverImage = (props): React.ReactElement => (
     <TouchableOpacity onPress={props.onChooseImagePress} activeOpacity={1}>
@@ -51,6 +50,7 @@ export default class EventCoverPhoto extends React.Component {
         }
     }
 
+    
     _onChangeCoverState = (uri) => {
         this.setState({eventModel: {...this.state.eventModel, cover: uri }})
     }
