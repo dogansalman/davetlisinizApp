@@ -14,7 +14,9 @@ export default class EventPersonModal extends React.Component {
 
   /* Toggle Modal  */
   setPersonModalShow = (visible) => {
-    if(!visible) backHandler.remove()
+    if(!visible){
+       backHandler.remove();
+    }
     this.setState({ showModal: visible });
     backHandler = BackHandler.addEventListener(
       "hardwareBackPress",
@@ -75,7 +77,8 @@ export default class EventPersonModal extends React.Component {
       selectedPerson: this.props.selectedPerson,
       eventPersons: this.props.eventPersons,
       selectedIndex: this.props.selectedIndex
-    }
+    };
+
   }
 
   componentDidMount() {

@@ -44,6 +44,9 @@ export default class userAuth {
   }
   /* SignUP  */
   SingUp = (email, password, firstname, lastname, gsm): any => {
+    const last_valid_time = firebase.firestore.Timestamp.now().toDate();
+    last_valid_time.setMinutes(last_valid_time.getMinutes() + 4);
+
     return new Promise((resolve, reject) => {
      return firebase.auth().createUserWithEmailAndPassword(email, password)
       .then((response) => {
@@ -56,7 +59,7 @@ export default class userAuth {
           created_at: firebase.firestore.FieldValue.serverTimestamp(),
           last_login: firebase.firestore.FieldValue.serverTimestamp(),
           otp_no: this.GenerateOTP(),
-          otp_last_validity: firebase.firestore.FieldValue.serverTimestamp(),
+          otp_last_validity: last_valid_time,
           photo: null,
           verificated: false
         };
