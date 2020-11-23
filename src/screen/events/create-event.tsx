@@ -176,8 +176,8 @@ export default class CreateEvent extends React.Component {
   onDoneButtonPress = (navigation): void => {
     this.context.setVisible({ visible: true })
     Validation([
-      { required: this.state.eventModel.title },
-      { required: this.state.eventModel.description },
+      { title: this.state.eventModel.title },
+      { description: this.state.eventModel.description },
       { required: this.state.eventModel.date },
       { required: this.state.eventModel.start_time },
       { required: this.state.eventModel.end_time },

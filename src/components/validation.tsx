@@ -42,6 +42,30 @@ export function Validation(fields_validation) {
             minimum: 6,
             tooShort: '^Sifre en az %{count} karakter olmalıdır.'
           }
+        },
+        title: {
+          presence: {
+              allowEmpty :false,
+              message: '^Boş bırakılmamalıdır.'
+          },
+          length: {
+            minimum: 6,
+            maximum: 140,
+            tooShort: '^ Başlık en az %{count} karakter olmalıdır.',
+            tooLong: '^Başlık fazla %{count} karakter olmalıdır.'
+          }
+        },
+        description: {
+          presence: {
+              allowEmpty :false,
+              message: '^Boş bırakılmamalıdır.'
+          },
+          length: {
+            minimum: 6,
+            maximum: 255,
+            tooShort: '^Açıklama en az %{count} karakter olmalıdır.',
+            tooLong: '^Açıklama en fazla %{count} karakter olmalıdır.'
+          }
         }
     }
     return new Promise((resolve, reject) => {
