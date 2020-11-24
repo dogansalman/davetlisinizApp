@@ -7,8 +7,8 @@ import { AppNavigator } from '../navigation/app.navigator';
 import * as eva from '@eva-design/eva';
 import {AppIconsPack} from './app-icon-pack';
 import {StatusBar} from 'react-native';
-import { SplashImage } from '../components/splash-image.component';
-import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
+// import { SplashImage } from '../components/splash-image.component';
+// import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
 import { appTheme} from './app-theme';
 import Toast from 'react-native-toast-message';
 import { LoaderProvider } from '../components/loader-context';
@@ -18,14 +18,14 @@ import SpinnerLoader from '../components/spinnerloader';
 import { YellowBox } from 'react-native';
 YellowBox.ignoreWarnings(['Setting a timer']);
 
-const loadingTasks: Task[] = [
-  // Should be used it when running Expo.
-  // In Bare RN Project this is configured by react-native.config.js
-  () => LoadFontsTask({
-    'opensans-regular': require('../assets/fonts/opensans-regular.ttf'),
-    'roboto-regular': require('../assets/fonts/roboto-regular.ttf'),
-  })
-];
+// const loadingTasks: Task[] = [
+//   // Should be used it when running Expo.
+//   // In Bare RN Project this is configured by react-native.config.js
+//   () => LoadFontsTask({
+//     'opensans-regular': require('../assets/fonts/opensans-regular.ttf'),
+//     'roboto-regular': require('../assets/fonts/roboto-regular.ttf'),
+//   })
+// ];
 
 export const App = (): React.ReactElement => {
   return (    
@@ -47,17 +47,18 @@ export const App = (): React.ReactElement => {
     </React.Fragment>
   );
 };
-const Splash = ({ loading }): React.ReactElement => (
-  <SplashImage
-    loading={loading}
-    source={require('../assets/images/image-splash.png')}
-  />
-);
 
-export default (): React.ReactElement => (
-  <AppLoading
-    tasks={loadingTasks}
-    placeholder={Splash}>
-    {props => <App {...props}/>}
-  </AppLoading>
-);
+// const Splash = ({ loading }): React.ReactElement => (
+//   <SplashImage
+//     loading={loading}
+//     source={require('../assets/images/image-splash.png')}
+//   />
+// );
+
+// export default (): React.ReactElement => (
+//   <AppLoading
+//     tasks={loadingTasks}
+//     placeholder={Splash}>
+//     {props => <App {...props}/>}
+//   </AppLoading>
+// );
