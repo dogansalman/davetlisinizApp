@@ -8,20 +8,22 @@ import {EventPersonModel} from '../../../model/event-person-model';
 import ProfileAvatarPhotoPicker from './profile-avatar-picker.component';
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
-let  backHandler;
+
  
 export default class EventPersonModal extends React.Component {
+  backHandler: any;
 
   /* Toggle Modal  */
   setPersonModalShow = (visible) => {
     if(!visible){
-       backHandler.remove();
+       this.backHandler.remove();
+    } else {
+      this.backHandler = BackHandler.addEventListener(
+        "hardwareBackPress",
+        this.backAction
+      );
     }
     this.setState({ showModal: visible });
-    backHandler = BackHandler.addEventListener(
-      "hardwareBackPress",
-      this.backAction
-    );
   };
   
   /* Native Back Action Handling */
@@ -32,7 +34,7 @@ export default class EventPersonModal extends React.Component {
         onPress: () => null,
         style: "cancel"
       },
-      { text: "Tamam", onPress: () => {this.setPersonModalShow(false); backHandler.remove();} }
+      { text: "Tamam", onPress: () => {this.setPersonModalShow(false);} }
     ]);
     return true;
   };
@@ -82,14 +84,11 @@ export default class EventPersonModal extends React.Component {
   }
 
   componentDidMount() {
-    backHandler = BackHandler.addEventListener(
-      "hardwareBackPress",
-      this.backAction
-    );
+  
   }
   
   componentWillUnmount() {
-    backHandler.remove();
+    //this.backHandler.remove();
   }
 
   render() {

@@ -37,6 +37,13 @@ const TopTabs = createMaterialTopTabNavigator();
 export default class Home extends React.Component  {
   static contextType = LoaderContext;
 
+  constructor(props) {
+    super(props)
+    props.navigation.addListener('focus', e => { 
+      this.context.setVisible({visible: false});
+    })
+  }
+
   // Hide spinner loader
   componentDidMount() {
     this.context.setVisible({visible: false})

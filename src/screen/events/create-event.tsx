@@ -22,7 +22,7 @@ import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { EventTypes } from "../../model/event-types";
-import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, SearchIcon, LeftBackButton, ArrowForwardIconOutline, PlusOutLineIcon } from '../../components/icons';
+import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, LeftBackButton, ArrowForwardIconOutline, PlusOutLineIcon } from '../../components/icons';
 import Gmap, { getMapRef, initialLatLng } from '../../components/map-component';
 import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from './components/event-person-modal';
@@ -51,7 +51,6 @@ export default class CreateEvent extends React.Component {
   constructor(props, context) {
     super(props);
 
-    context.setVisible({ 'visible': true })
     this.state = {
       mode: 'date',
       showDateDialog: false,
@@ -60,6 +59,10 @@ export default class CreateEvent extends React.Component {
       viewIndex: 0,
       eventModel: new EventModel()
     };
+    // props.navigation.addListener('focus', e => { 
+    //   this.context.setVisible({visible: false});
+    // })
+
   }
 
   componentDidMount() {
@@ -258,8 +261,13 @@ export default class CreateEvent extends React.Component {
 
   /* On Select Event Type */
   onSelectEventType = (index) => {
-    //this.setState({ selectedType: EventTypes[index].name });
     this.setState({eventModel: { ...this.state.eventModel, 'event_type': EventTypes[index].name} })
+
+    setTimeout(() => {
+      this.setState({ 'viewIndex': 1 })
+      this.scrollViewRef.current.scrollTo({ x: 1 * deviceWidth, animated: true });
+    }, 250)
+
   };
 
   /* On ScrollView Change Scroll */

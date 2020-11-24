@@ -106,6 +106,9 @@ export default class extends React.Component {
  
   constructor(props) {
     super(props);
+    props.navigation.addListener('focus', () => {
+      this.context.setVisible({visible: false});
+    })
   }
 
   componentDidMount() {
@@ -171,7 +174,7 @@ export default class extends React.Component {
             <Button
               style={styles.profileButton}
               accessoryLeft={PlusOutLineIcon}
-              onPress={this.onCreateEventButtonPress}
+              onPress={() => this.onCreateEventButtonPress()}
             >
               DAVET OLUŞTUR
               </Button>
@@ -179,7 +182,7 @@ export default class extends React.Component {
               appearance='outline'
               style={styles.profileButton}
               accessoryLeft={PersonIcon}
-              onPress={this.onUserDetailButtonPress}>
+              onPress={() => this.onUserDetailButtonPress()}>
               HESABIM
               </Button>
           </View>

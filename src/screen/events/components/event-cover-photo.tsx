@@ -13,6 +13,7 @@ const CoverImage = (props): React.ReactElement => (
     <TouchableOpacity onPress={props.onChooseImagePress} activeOpacity={1}>
         <ImageOverlay
         style={styles.overlayHeader}
+        resizeMode={'cover'}
         source={{uri: props.url} }>
             <View style={styles.coverButtonsContainer}>
                 <Button
@@ -27,6 +28,7 @@ const CoverImage = (props): React.ReactElement => (
         </ImageOverlay>
     </TouchableOpacity>
 )
+
 
 const CoverImageButton = (props): React.ReactElement  => (
     <View style={styles.container}>
@@ -43,6 +45,7 @@ const CoverImageButton = (props): React.ReactElement  => (
 )
 
 export default class EventCoverPhoto extends React.Component {
+    
     constructor(props) {
         super(props);
         this.state = {
@@ -50,17 +53,16 @@ export default class EventCoverPhoto extends React.Component {
         }
     }
 
-    
     _onChangeCoverState = (uri) => {
         this.setState({eventModel: {...this.state.eventModel, cover: uri }})
     }
+
     onChooseImagePress = async () => {
         // From libary
         let result = await ImagePicker.launchImageLibraryAsync();
         if (!result.cancelled) {
           this.props.setCoverPhoto(result.uri);
           this._onChangeCoverState(result.uri)
-         // this.setState({eventModel: {...this.state.eventModel, cover: result.uri }})
         }
     }
  
@@ -98,9 +100,9 @@ const styles = StyleSheet.create({
         minHeight: 250
       },
     coverButtonsContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+        flex: 1,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
     },
     changeCoverButton: {
         flex: 1,
