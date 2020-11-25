@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, ScrollView, StyleSheet, Dimensions, BackHandler, Alert} from 'react-native'
-import {Modal, Button, Text} from '@ui-kitten/components';
+import {Modal, Button, Text, Toggle } from '@ui-kitten/components';
 import {TextField} from '../../../components/textfield'
 import {KeyboardView} from '../../../components/keyboard-view';
 import {CloseXIcon} from '../../../components/icons'
@@ -71,6 +71,10 @@ export default class EventPersonModal extends React.Component {
     this.setState({'selectedPerson': ''})
     this.setState({'selectedIndex': -1})
   }
+
+  setBankAccount = (hasBankAccount) => {
+    this.setState({'has_bank_account':  hasBankAccount})
+  } 
  
   constructor(props) {
     super(props)
@@ -78,7 +82,8 @@ export default class EventPersonModal extends React.Component {
       showModal: this.props.show,
       selectedPerson: this.props.selectedPerson,
       eventPersons: this.props.eventPersons,
-      selectedIndex: this.props.selectedIndex
+      selectedIndex: this.props.selectedIndex,
+      has_bank_account: this.props.selectedPerson && this.props.selectedPerson.iban ? true : false
     };
 
   }
@@ -141,6 +146,9 @@ export default class EventPersonModal extends React.Component {
                       onChangeText={value => this.setState({selectedPerson: {...this.state.selectedPerson, relative: value }})} 
                       autoCapitalize={'words'} />
                       
+                      <Toggle checked={this.state.has_bank_account} onChange={() => this.setBankAccount(true)}>
+                        Hesap Bilgisi Ekle
+                      </Toggle>
                       <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>
 
                   </View>

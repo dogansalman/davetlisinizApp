@@ -2,7 +2,8 @@ export class EventPersonModel {
     constructor ( 
         public firstName: string = '',
         public lastName: string = '',
-        public photo: string = null,
+        public photo: string = '',
+        public iban: string = '',
         public relative: string = '') {
         }
 
