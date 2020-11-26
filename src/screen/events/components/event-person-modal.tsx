@@ -1,22 +1,22 @@
 import React from 'react';
-import {View, ScrollView, StyleSheet, Dimensions, BackHandler, Alert} from 'react-native'
-import {Modal, Button, Text, Toggle } from '@ui-kitten/components';
-import {TextField} from '../../../components/textfield'
-import {KeyboardView} from '../../../components/keyboard-view';
-import {CloseXIcon} from '../../../components/icons'
-import {EventPersonModel} from '../../../model/event-person-model';
+import { View, ScrollView, StyleSheet, Dimensions, BackHandler, Alert, Modal } from 'react-native'
+import { Button, Text, Toggle } from '@ui-kitten/components';
+import { TextField } from '../../../components/textfield'
+import { KeyboardView } from '../../../components/keyboard-view';
+import { CloseXIcon } from '../../../components/icons'
+import { EventPersonModel } from '../../../model/event-person-model';
 import ProfileAvatarPhotoPicker from './profile-avatar-picker.component';
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 
- 
+
 export default class EventPersonModal extends React.Component {
   backHandler: any;
 
   /* Toggle Modal  */
   setPersonModalShow = (visible) => {
-    if(!visible){
-       this.backHandler.remove();
+    if (!visible) {
+      this.backHandler.remove();
     } else {
       this.backHandler = BackHandler.addEventListener(
         "hardwareBackPress",
@@ -25,7 +25,7 @@ export default class EventPersonModal extends React.Component {
     }
     this.setState({ showModal: visible });
   };
-  
+
   /* Native Back Action Handling */
   backAction = () => {
     Alert.alert("Onay", "İşlem iptal edilecek emin misiniz ?", [
@@ -34,19 +34,19 @@ export default class EventPersonModal extends React.Component {
         onPress: () => null,
         style: "cancel"
       },
-      { text: "Tamam", onPress: () => {this.setPersonModalShow(false);} }
+      { text: "Tamam", onPress: () => { this.setPersonModalShow(false); } }
     ]);
     return true;
   };
-  
+
   /* Validation EventPerson */
   validateEventPerson = () => {
-    return (!this.state.selectedPerson || !this.state.selectedPerson.firstName || !this.state.selectedPerson.lastName || !this.state.selectedPerson.relative) 
+    return (!this.state.selectedPerson || !this.state.selectedPerson.firstName || !this.state.selectedPerson.lastName || !this.state.selectedPerson.relative)
   }
 
   /* Change Profile Photo */
   setPhoto = (uri) => {
-    this.setState({selectedPerson: {...this.state.selectedPerson, photo: uri }})
+    this.setState({ selectedPerson: { ...this.state.selectedPerson, photo: uri } })
   }
 
   /* Done Button Press  */
@@ -55,27 +55,27 @@ export default class EventPersonModal extends React.Component {
     this.setPersonModalShow(false);
 
     /* Validate */
-    if(this.validateEventPerson()) return;
+    if (this.validateEventPerson()) return;
 
-    const _person =  new EventPersonModel(this.state.selectedPerson.firstName, this.state.selectedPerson.lastName, this.state.selectedPerson.photo, this.state.selectedPerson.relative);
+    const _person = new EventPersonModel(this.state.selectedPerson.firstName, this.state.selectedPerson.lastName, this.state.selectedPerson.photo, this.state.selectedPerson.relative);
 
     /* Update or Add Event Person  */
     const idx = this.state.selectedIndex;
-    idx === -1 ?  this.props.addEventPersonPress(_person) : this.props.updateEventPerson(_person, this.state.selectedIndex)
+    idx === -1 ? this.props.addEventPersonPress(_person) : this.props.updateEventPerson(_person, this.state.selectedIndex)
 
   }
 
   /* Add New Event Person Press */
   addNewPerson = () => {
     this.setPersonModalShow(true);
-    this.setState({'selectedPerson': ''})
-    this.setState({'selectedIndex': -1})
+    this.setState({ 'selectedPerson': '' })
+    this.setState({ 'selectedIndex': -1 })
   }
 
   setBankAccount = (hasBankAccount) => {
-    this.setState({'has_bank_account':  hasBankAccount})
-  } 
- 
+    this.setState({ 'has_bank_account': hasBankAccount })
+  }
+
   constructor(props) {
     super(props)
     this.state = {
@@ -89,84 +89,88 @@ export default class EventPersonModal extends React.Component {
   }
 
   componentDidMount() {
-  
+
   }
-  
+
   componentWillUnmount() {
     //this.backHandler.remove();
   }
 
   render() {
     return (
+
       <KeyboardView>
-          <ScrollView>
-              <Modal
-                visible={this.state.showModal}
-                backdropStyle={{ backgroundColor: 'rgba(0, 0, 0, 0.5)'}}
-                onBackdropPress={() => {
-                  this.setPersonModalShow(false)
-                }}
-              >
-              <View style={styles.centeredView}>
-                  <View style={styles.modalView}>
-                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent:'center' }}>
-                      <Text style={styles.headerText}> DAMAT/GELİN/YAKIN EKLE</Text>
-                        <Button
-                          appearance="ghost"
-                          accessoryRight={CloseXIcon}
-                          onPress={() => this.backAction()}
-                          status="basic">
-                        </Button>
-                    </View>
-                     <ProfileAvatarPhotoPicker setPhoto={this.setPhoto} eventPerson={this.state.selectedPerson}></ProfileAvatarPhotoPicker>
-                      <TextField
-                      label={"AD"}
-                      validate={'required'}
-                      placeholder={'Ad'}
-                      val={this.state.selectedPerson && this.state.selectedPerson.firstName}
-                      value={this.state.selectedPerson && this.state.selectedPerson.firstName}
-                      onChangeText={value => this.setState({selectedPerson: {...this.state.selectedPerson, firstName: value }})} 
-                      autoCapitalize={'words'} />
-
-                      <TextField
-                      label={"SOYAD"}
-                      validate={'required'}
-                      placeholder={'Soyad'}
-                      val={this.state.selectedPerson && this.state.selectedPerson.lastName}
-                      value={this.state.selectedPerson && this.state.selectedPerson.lastName}
-                      onChangeText={value => this.setState({selectedPerson: {...this.state.selectedPerson, lastName: value }})} 
-                      autoCapitalize={'words'} />
-
-                      <TextField
-                      label={"YAKINLIK"}
-                      validate={'required'}
-                      placeholder={'Yakınlık Derecesi örn: Baba, Anne'}
-                      val={this.state.selectedPerson && this.state.selectedPerson.relative}
-                      value={this.state.selectedPerson && this.state.selectedPerson.relative}
-                      onChangeText={value => this.setState({selectedPerson: {...this.state.selectedPerson, relative: value }})} 
-                      autoCapitalize={'words'} />
-                      
-                      <Toggle checked={this.state.has_bank_account} onChange={() => this.setBankAccount(true)}>
-                        Hesap Bilgisi Ekle
-                      </Toggle>
-                      <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>
-
-                  </View>
+        <ScrollView>
+          <Modal
+            visible={this.state.showModal}
+          // backdropStyle={{ backgroundColor: 'rgba(0, 0, 0, 0.5)'}}
+          // onBackdropPress={() => {
+          //   this.setPersonModalShow(false)
+          // }}
+          >
+            <View style={styles.centeredView}>
+              <View style={styles.modalView}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
+                  <Text style={styles.headerText}> DAMAT/GELİN/YAKIN EKLE</Text>
+                  <Button
+                    appearance="ghost"
+                    accessoryRight={CloseXIcon}
+                    onPress={() => this.backAction()}
+                    status="basic">
+                  </Button>
                 </View>
-              </Modal>
-          </ScrollView>
+                <ProfileAvatarPhotoPicker setPhoto={this.setPhoto} eventPerson={this.state.selectedPerson}></ProfileAvatarPhotoPicker>
+                <TextField
+                  label={"AD"}
+                  validate={'required'}
+                  placeholder={'Ad'}
+                  val={this.state.selectedPerson && this.state.selectedPerson.firstName}
+                  value={this.state.selectedPerson && this.state.selectedPerson.firstName}
+                  onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, firstName: value } })}
+                  autoCapitalize={'words'} />
+
+                <TextField
+                  label={"SOYAD"}
+                  validate={'required'}
+                  placeholder={'Soyad'}
+                  val={this.state.selectedPerson && this.state.selectedPerson.lastName}
+                  value={this.state.selectedPerson && this.state.selectedPerson.lastName}
+                  onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, lastName: value } })}
+                  autoCapitalize={'words'} />
+
+                <TextField
+                  label={"YAKINLIK"}
+                  validate={'required'}
+                  placeholder={'Yakınlık Derecesi örn: Baba, Anne'}
+                  val={this.state.selectedPerson && this.state.selectedPerson.relative}
+                  value={this.state.selectedPerson && this.state.selectedPerson.relative}
+                  onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, relative: value } })}
+                  autoCapitalize={'words'} />
+
+                <Toggle checked={this.state.has_bank_account} onChange={() => this.setBankAccount(true)}>
+                  Hesap Bilgisi Ekle
+                      </Toggle>
+                <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>
+
+              </View>
+            </View>
+
+          </Modal>
+        </ScrollView>
       </KeyboardView>
+
     )
   }
 }
 
+
+
 const styles = StyleSheet.create(
   {
     centeredView: {
-      flex: 1,
-      justifyContent: "flex-start",
-      alignItems: "stretch",
-      marginTop: 0
+      flex: 1, 
+      alignItems: 'center',
+      justifyContent: 'center'
     },
     modalView: {
       margin: 10,
@@ -195,7 +199,7 @@ const styles = StyleSheet.create(
       elevation: 0,
       borderColor: '#27ae60'
     },
-   
+
     textStyle: {
       color: "white",
       fontWeight: "bold",
@@ -208,11 +212,11 @@ const styles = StyleSheet.create(
     headerText: {
       fontSize: 16,
       textAlign: "center",
-      alignContent:'center',
-      alignItems:'center',
+      alignContent: 'center',
+      alignItems: 'center',
       color: "#666",
-      alignSelf:'center',
-      
+      alignSelf: 'center',
+
     }
 
   }
