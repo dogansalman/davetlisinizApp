@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, ScrollView, StyleSheet, Dimensions, BackHandler, Alert, Modal } from 'react-native'
+import { View, ScrollView, StyleSheet, Dimensions, Alert, Modal } from 'react-native'
 import { Button, Text, Toggle } from '@ui-kitten/components';
 import { TextField } from '../../../components/textfield'
 import { KeyboardView } from '../../../components/keyboard-view';
@@ -10,19 +10,10 @@ const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 
 
-export default class EventPersonModal extends React.Component {
-  backHandler: any;
-
+export default class EventPersonModal extends React.Component { 
+  
   /* Toggle Modal  */
   setPersonModalShow = (visible) => {
-    if (!visible) {
-      this.backHandler.remove();
-    } else {
-      this.backHandler = BackHandler.addEventListener(
-        "hardwareBackPress",
-        this.backAction
-      );
-    }
     this.setState({ showModal: visible });
   };
 
@@ -76,6 +67,10 @@ export default class EventPersonModal extends React.Component {
     this.setState({ 'has_bank_account': hasBankAccount })
   }
 
+  setIBAN = (value) => {
+    this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: _value } })
+  }
+
   constructor(props) {
     super(props)
     this.state = {
@@ -88,26 +83,16 @@ export default class EventPersonModal extends React.Component {
 
   }
 
-  componentDidMount() {
-
-  }
-
-  componentWillUnmount() {
-    //this.backHandler.remove();
-  }
-
   render() {
     return (
-
+      <Modal
+      visible={this.state.showModal}
+      animationType={'slide'}
+      presentationStyle={'fullScreen'}
+      onRequestClose={() => this.backAction()}
+      >
       <KeyboardView>
         <ScrollView>
-          <Modal
-            visible={this.state.showModal}
-          // backdropStyle={{ backgroundColor: 'rgba(0, 0, 0, 0.5)'}}
-          // onBackdropPress={() => {
-          //   this.setPersonModalShow(false)
-          // }}
-          >
             <View style={styles.centeredView}>
               <View style={styles.modalView}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
@@ -147,17 +132,28 @@ export default class EventPersonModal extends React.Component {
                   onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, relative: value } })}
                   autoCapitalize={'words'} />
 
-                <Toggle checked={this.state.has_bank_account} onChange={() => this.setBankAccount(true)}>
+                <Toggle style={{justifyContent: 'flex-start', marginTop:15, marginBottom:15}} checked={this.state.has_bank_account} onChange={this.setBankAccount}>
                   Hesap Bilgisi Ekle
-                      </Toggle>
-                <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>
+                </Toggle>
+                <View style={{flexDirection:'column'}}>
+                <Text>TR</Text>
+                <TextField
+                  label={"IBAN"}
+                  validate={''}
+                  placeholder={'TR33000 61005 1978 6457 8413 26'}
+                  val={this.state.selectedPerson && this.state.selectedPerson.iban}
+                  value={this.state.selectedPerson && this.state.selectedPerson.iban}
+                  onChangeText={value => this.setIBAN(value)}
+                  autoCapitalize={'words'} />
+                </View>
 
+                <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>  
               </View>
-            </View>
-
-          </Modal>
+            </View>    
+     
         </ScrollView>
       </KeyboardView>
+      </Modal>
 
     )
   }
