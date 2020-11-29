@@ -86,7 +86,7 @@ export default class Login extends React.Component {
           <View style={styles.formContainer}>
   
             <View style={styles.logoContainer}>
-              <Image style={styles.logo} source={require('../../assets/images/logo.png')}></Image>
+              <Image style={styles.logo} source={require('../../assets/images/image-app-icon.png')}></Image>
             </View>
   
             <Input

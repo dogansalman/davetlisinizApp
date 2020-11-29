@@ -34,21 +34,21 @@
         "wasm",
         "svg"
       ]
+    },
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./src/assets/images/image-app-icon.png",
+    "splash": {
+      "image": "./src/assets/images/image-splash.png",
+      "resizeMode": "cover",   
+      "ldpi": "./src/assets/images/image-splash.png",
+      "mdpi": "./src/assets/images/image-splash.png",
+      "hdpi": "./src/assets/images/image-splash.png",
+      "xhdpi": "./src/assets/images/image-splash.png",
+      "xxhdpi": "./src/assets/images/image-splash.png",
+      "xxxhdpi": "./src/assets/images/image-splash.png",
+      "backgroundColor": "#fff"
     }
-  },
-  "orientation": "portrait",
-  "userInterfaceStyle": "automatic",
-  "icon": "./src/assets/images/image-app-icon.png",
-  "splash": {
-    "image": "./src/assets/images/image-splash.png",
-    "resizeMode": "cover",   
-    "ldpi": "./src/assets/images/image-splash.png",
-    "mdpi": "./src/assets/images/image-splash.png",
-    "hdpi": "./src/assets/images/image-splash.png",
-    "xhdpi": "./src/assets/images/image-splash.png",
-    "xxhdpi": "./src/assets/images/image-splash.png",
-    "xxxhdpi": "./src/assets/images/image-splash.png",
-    "backgroundColor": "#FEF9B0"
   },
   "expo.web.config.firebase":{
     "apiKey": "AIzaSyB5-g76YnHzIwmDQfKMNpIsJzDLRkECHqY",
@@ -60,6 +60,7 @@
     "appId": "1:729248088839:web:d40c5dfa6fecb2205b7ba2",
     "measurementId": "G-3Y88M36F01"
   }
+
 }
 
 

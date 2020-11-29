@@ -48,7 +48,7 @@ export default class EventPersonModal extends React.Component {
     /* Validate */
     if (this.validateEventPerson()) return;
 
-    const _person = new EventPersonModel(this.state.selectedPerson.firstName, this.state.selectedPerson.lastName, this.state.selectedPerson.photo, this.state.selectedPerson.relative);
+    const _person = new EventPersonModel(this.state.selectedPerson.firstName, this.state.selectedPerson.lastName, this.state.selectedPerson.photo, this.state.selectedPerson.relative, this.state.selectedPerson.iban);
 
     /* Update or Add Event Person  */
     const idx = this.state.selectedIndex;
@@ -61,6 +61,8 @@ export default class EventPersonModal extends React.Component {
     this.setPersonModalShow(true);
     this.setState({ 'selectedPerson': '' })
     this.setState({ 'selectedIndex': -1 })
+    this.setState({ '': -1 })
+    this.setState({ 'has_bank_account': false })
   }
 
   setBankAccount = (hasBankAccount) => {
@@ -68,7 +70,7 @@ export default class EventPersonModal extends React.Component {
   }
 
   setIBAN = (value) => {
-    this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: _value } })
+    this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: value } })
   }
 
   constructor(props) {
@@ -80,7 +82,6 @@ export default class EventPersonModal extends React.Component {
       selectedIndex: this.props.selectedIndex,
       has_bank_account: this.props.selectedPerson && this.props.selectedPerson.iban ? true : false
     };
-
   }
 
   render() {
@@ -135,18 +136,18 @@ export default class EventPersonModal extends React.Component {
                 <Toggle style={{justifyContent: 'flex-start', marginTop:15, marginBottom:15}} checked={this.state.has_bank_account} onChange={this.setBankAccount}>
                   Hesap Bilgisi Ekle
                 </Toggle>
-                <View style={{flexDirection:'column'}}>
-                <Text>TR</Text>
-                <TextField
-                  label={"IBAN"}
-                  validate={''}
-                  placeholder={'TR33000 61005 1978 6457 8413 26'}
-                  val={this.state.selectedPerson && this.state.selectedPerson.iban}
-                  value={this.state.selectedPerson && this.state.selectedPerson.iban}
-                  onChangeText={value => this.setIBAN(value)}
-                  autoCapitalize={'words'} />
-                </View>
 
+
+                {this.state.has_bank_account &&  <View style={{flexDirection:'column'}}>
+                  <TextField
+                    label={"IBAN"}
+                    validate={''}
+                    placeholder={'TR33000 61005 1978 6457 8413 26'}
+                    val={this.state.selectedPerson && this.state.selectedPerson.iban}
+                    value={this.state.selectedPerson && this.state.selectedPerson.iban}
+                    onChangeText={value => this.setIBAN(value)}
+                    autoCapitalize={'words'} />
+                  </View>}
                 <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>  
               </View>
             </View>    
