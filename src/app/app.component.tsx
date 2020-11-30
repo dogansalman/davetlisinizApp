@@ -1,5 +1,4 @@
 import React from 'react';
-import { AppearanceProvider } from 'react-native-appearance';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
 import { EvaIconsPack } from '@ui-kitten/eva-icons';
@@ -31,7 +30,6 @@ export const App = (): React.ReactElement => {
   return (    
     <React.Fragment>
       <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>
-      <AppearanceProvider>
       <ApplicationProvider {...eva} theme={{...eva.light, ...appTheme}}>
         <SafeAreaProvider>
             <StatusBar></StatusBar>
@@ -43,7 +41,6 @@ export const App = (): React.ReactElement => {
             <Toast ref={(ref) => Toast.setRef(ref)} />
         </SafeAreaProvider>
       </ApplicationProvider>
-      </AppearanceProvider>
     </React.Fragment>
   );
 };

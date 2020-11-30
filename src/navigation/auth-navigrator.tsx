@@ -3,6 +3,7 @@ import HomeNavigateStacks from './home-stack'
 import SignInStack from './signin-stack'
 import {VerificationWithStack} from '../navigation/home-stack'
 import * as firebase from 'firebase'
+import "@firebase/firestore";
 import  * as firebaseConfig from '../../firebase-web-config.json';
 import LoaderContext from '../components/loader-context';
 
