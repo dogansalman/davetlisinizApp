@@ -2,8 +2,8 @@ import React from 'react'
 import HomeNavigateStacks from './home-stack'
 import SignInStack from './signin-stack'
 import {VerificationWithStack} from '../navigation/home-stack'
-import * as firebase from 'firebase'
-import "@firebase/firestore";
+import * as firebase from 'firebase/app';
+import 'firebase/firestore';
 import  * as firebaseConfig from '../../firebase-web-config.json';
 import LoaderContext from '../components/loader-context';
 
@@ -34,7 +34,7 @@ export default class AuthNavigator extends React.Component {
 
       if(currentUser) {
         this.setState({user: currentUser})   
-        // Listen verification
+        Listen verification
         firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid)
         .onSnapshot(snapshot => {
           this.setState({verificated: snapshot.data().verificated})

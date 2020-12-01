@@ -25,10 +25,12 @@ export default class Login extends React.Component {
   }
   
   componentDidMount() {
+
     setTimeout(() => {
       this.context.setVisible({visible: false})    
     }, (1000));
   }
+
   onSignInButtonPress = (): void => {
     this.context.setVisible({visible: true})
     firebase.auth().
