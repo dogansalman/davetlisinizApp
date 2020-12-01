@@ -34,7 +34,7 @@ export default class AuthNavigator extends React.Component {
 
       if(currentUser) {
         this.setState({user: currentUser})   
-        Listen verification
+        //Listen verification
         firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid)
         .onSnapshot(snapshot => {
           this.setState({verificated: snapshot.data().verificated})
