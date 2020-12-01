@@ -1,4 +1,5 @@
 import { EventPersonModel } from "./event-person-model";
+import * as firebase from 'firebase';
 
 class LatLng {
    constructor(
@@ -19,6 +20,8 @@ export class EventModel {
         public start_time : Date = new Date(),
         public end_time: Date = new Date(),
         public latlng: LatLng = new LatLng(),
+        public owner_user: String = firebase.auth().currentUser.uid,
         public eventPersons: EventPersonModel[] = [],
+        public guests:[] = [],
     ) {}
 }

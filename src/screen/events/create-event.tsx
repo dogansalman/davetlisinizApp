@@ -28,7 +28,7 @@ import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from './components/event-person-modal';
 import {EventModel} from '../../model/event-model'
 import {InfoLabel} from '../../components/info-label.component';
-import EventService from '../../services/events';
+import {createEvent} from '../../services/events';
 import {Storage} from '../../services/storage';
 import * as firebase from 'firebase'
 import EventCoverPhoto from './components/event-cover-photo'
@@ -38,7 +38,7 @@ const deviceHeight = Dimensions.get("window").height;
 let previewMapRef = React.createRef();
 let personModalRef = React.createRef();
 let coverPhotoRef = React.createRef();
-const eventsServ = new EventService();
+
 const storageServ = new Storage();
 
 export default class CreateEvent extends React.Component {
@@ -188,7 +188,8 @@ export default class CreateEvent extends React.Component {
       { required: this.state.eventModel.eventPersons }
     ])
       .then(() => {
-        eventsServ.createEvent(this.state.eventModel)
+        console.log(this.state.eventModel);
+        createEvent(this.state.eventModel)
         .then((event_id) => {
           // Create event ref
           let ref_ = firebase.firestore().collection('events').doc(event_id);

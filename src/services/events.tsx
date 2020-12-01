@@ -14,7 +14,9 @@ const eventConverter = {
             date: event.date,
             event_type: event.event_type,
             latlng: Object.assign({}, event.latlng),
-            eventPersons: event.eventPersons.map(i => Object.assign({}, i))
+            eventPersons: event.eventPersons.map(i => Object.assign({}, i)),
+            owner_user: event.owner_user,
+            guests: event.guests
             }
             
   },
@@ -23,14 +25,23 @@ const eventConverter = {
       return new EventModel(data.title, data.description, null, null, null, null, null)
   }
 }
-export default class EventService {
+
+/* Get User Events */
+export function getEvents()  {
+  /* Todo  */
+  return new Promise((resolve, reject) => {
+    const doc = firebase.firestore().collection('events').where('owner_user', '==', firebase.auth().currentUser.uid)
+    .get().then(e => {
+      resolve(e);
+    }).catch((err) => reject(err))
+  })
+}
+
   /* Create Event  */
-  createEvent = (event: EventModel): any => {
+export function createEvent(event: EventModel) {
     return new Promise((resolve, reject) => {
       const doc = firebase.firestore().collection('events').doc();
       doc.withConverter(eventConverter)
       .set(event).then((r) => resolve(doc.id)).catch((er) => reject(er))
-    })
-    
+    })    
   }
-}
