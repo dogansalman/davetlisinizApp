@@ -1,23 +1,33 @@
 import React, { ReactElement, useState} from 'react';
 import { Dimensions, ImageBackground, ListRenderItemInfo, View, StyleSheet , Modal} from 'react-native';
-import { Button, Card, List, StyleService, Text,Divider, Layout, useStyleSheet } from '@ui-kitten/components';
+import { Button, Card, List, Text,Divider } from '@ui-kitten/components';
+import { ImageOverlay } from '../components/image-overlay.component';
+import { PlusIcon, ShareIcon } from '../components/icons';
+import { ScrollView } from 'react-native-gesture-handler';
 
 import { Training } from '../model/data';
-import { ImageOverlay } from '../components/image-overlay.component';
-import { HeartIcon, PlusIcon, ShareIcon } from '../components/icons';
-import { ScrollView } from 'react-native-gesture-handler';
+
 const data: Training[] = [
   Training.basketball(),
   Training.running(),
   Training.workout(),
 ];
 
+/* get events  */
 export const ProductListScreen = ({ navigation, route }): React.ReactElement => {
  
   const displayEvents: Training[] = data.filter(product => product.category === route.name);
 
   const OnPressEventOrganizationCard = (): void => {
     navigation && navigation.navigate("EventDetail");
+  }
+  
+  const AddEventButton = (): React.ReactElement  => {
+    return (
+      <Card status='basic'>
+        <Text>Henüz bir davetiniz bulunmuyor.</Text>
+      </Card>
+    )
   }
   
   const renderItemHeader = (info: ListRenderItemInfo<Training>): React.ReactElement => (

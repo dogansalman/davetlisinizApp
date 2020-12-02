@@ -23,5 +23,6 @@ export class EventModel {
         public owner_user: String = firebase.auth().currentUser.uid,
         public eventPersons: EventPersonModel[] = [],
         public guests:[] = [],
+        public uid: String = ""
     ) {}
 }

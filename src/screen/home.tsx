@@ -1,15 +1,9 @@
 import React, {useContext} from 'react';
-import { Training } from '../model/data';
-import { Tab,TabBar} from '@ui-kitten/components';
+import { Tab,TabBar, Card, Text} from '@ui-kitten/components';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { ProductListScreen } from './product-list.component';
 import LoaderContext from '../components/loader-context';
-
-const data: Training[] = [
-  Training.basketball(),
-  Training.running(),
-  Training.workout(),
-];
+import { getEvents } from '../services/events'
 
 const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
   const onTabSelect = (index: number): void => {
@@ -32,6 +26,8 @@ const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
   );
 };
 
+
+
 const TopTabs = createMaterialTopTabNavigator();
 
 export default class Home extends React.Component  {
@@ -39,6 +35,11 @@ export default class Home extends React.Component  {
 
   constructor(props) {
     super(props)
+    this.state = {
+      events: []
+    }
+
+
     props.navigation.addListener('focus', e => { 
       this.context.setVisible({visible: false});
     })
@@ -46,10 +47,12 @@ export default class Home extends React.Component  {
 
   // Hide spinner loader
   componentDidMount() {
+    getEvents().then(events => this.setState({events: events}))
     this.context.setVisible({visible: false})
   }
 
   render() {
+
   return (
     <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>
         <TopTabs.Screen name='davetlerim' component={ProductListScreen}/>

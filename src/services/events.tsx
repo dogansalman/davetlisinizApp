@@ -20,21 +20,32 @@ const eventConverter = {
             }
             
   },
-  fromFirestore: function(snapshot, options){
+  fromFirestore: function(snapshot, options) {
+    /* Burada veri derlenirken belki bir işlem yapabiliriz. 
+    */
       const data = snapshot.data(options);
-      return new EventModel(data.title, data.description, null, null, null, null, null)
+      return new EventModel(data.title,
+         data.event_type, 
+         data.description, 
+         data.date, 
+         data.cover, 
+         data.start_time, 
+         data.end_time, 
+         data.latlng,
+         data.owner_user,
+         data.eventPersons,
+         data.guests,
+         snapshot.id
+        )
   }
 }
 
 /* Get User Events */
-export function getEvents()  {
-  /* Todo  */
-  return new Promise((resolve, reject) => {
-    const doc = firebase.firestore().collection('events').where('owner_user', '==', firebase.auth().currentUser.uid)
-    .get().then(e => {
-      resolve(e);
-    }).catch((err) => reject(err))
-  })
+export async function getEvents()  {
+    const collection = [];
+    const snapshot = firebase.firestore().collection('events').withConverter(eventConverter).where('owner_user', '==', firebase.auth().currentUser.uid).get();
+    (await snapshot).docs.forEach(f => collection.push(f.data()))
+    return collection;
 }
 
   /* Create Event  */
