@@ -3,7 +3,7 @@ import { Tab,TabBar, Card, Text} from '@ui-kitten/components';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { ProductListScreen } from './product-list.component';
 import LoaderContext from '../components/loader-context';
-import { getEvents } from '../services/events'
+
 
 const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
   const onTabSelect = (index: number): void => {
@@ -47,7 +47,6 @@ export default class Home extends React.Component  {
 
   // Hide spinner loader
   componentDidMount() {
-    getEvents().then(events => this.setState({events: events}))
     this.context.setVisible({visible: false})
   }
 
@@ -55,7 +54,7 @@ export default class Home extends React.Component  {
 
   return (
     <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>
-        <TopTabs.Screen name='davetlerim' component={ProductListScreen}/>
+        <TopTabs.Screen name='davetlerim'  component={ProductListScreen}/>
         <TopTabs.Screen name='katilimlarim' component={ProductListScreen}/>
      </TopTabs.Navigator>
     )
