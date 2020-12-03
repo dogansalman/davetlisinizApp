@@ -23,6 +23,8 @@ export class EventModel {
         public owner_user: String = firebase.auth().currentUser.uid,
         public eventPersons: EventPersonModel[] = [],
         public guests:[] = [],
-        public uid: String = ""
-    ) {}
+        public uid: String = "",
+        public getShortTitle = () => { return title.length > 30 ?  title.substring(0, 30) : title },
+        public getShortDesc = () => { return description.length > 120 ?  description.substring(0, 120) : description }
+    ) {  }
 }

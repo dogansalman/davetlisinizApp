@@ -1,5 +1,5 @@
-import React, {useContext} from 'react';
-import { Tab,TabBar, Card, Text} from '@ui-kitten/components';
+import React from 'react';
+import { Tab,TabBar} from '@ui-kitten/components';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { ProductListScreen } from './product-list.component';
 import LoaderContext from '../components/loader-context';
@@ -38,7 +38,6 @@ export default class Home extends React.Component  {
     this.state = {
       events: []
     }
-
 
     props.navigation.addListener('focus', e => { 
       this.context.setVisible({visible: false});
