@@ -59,10 +59,6 @@ export default class CreateEvent extends React.Component {
       viewIndex: 0,
       eventModel: new EventModel()
     };
-    // props.navigation.addListener('focus', e => { 
-    //   this.context.setVisible({visible: false});
-    // })
-
   }
 
   componentDidMount() {
@@ -188,7 +184,6 @@ export default class CreateEvent extends React.Component {
       { required: this.state.eventModel.eventPersons }
     ])
       .then(() => {
-        console.log(this.state.eventModel);
         createEvent(this.state.eventModel)
         .then((event_id) => {
           // Create event ref
@@ -231,9 +226,6 @@ export default class CreateEvent extends React.Component {
             }
           })
 
-          // Hide spinner
-          this.context.setVisible({ visible: false });
-
           // Show message
           showToastr('Davetiniz oluşturuldu.', 'success');
 
@@ -251,6 +243,8 @@ export default class CreateEvent extends React.Component {
 
           // Route to home
           navigation.navigate('Home');
+          // // Hide spinner
+          // this.context.setVisible({ visible: false });
        
         })  
       })
@@ -264,10 +258,8 @@ export default class CreateEvent extends React.Component {
   onSelectEventType = (index) => {
     this.setState({eventModel: { ...this.state.eventModel, 'event_type': EventTypes[index].name} })
 
-    setTimeout(() => {
-      this.setState({ 'viewIndex': 1 })
-      this.scrollViewRef.current.scrollTo({ x: 1 * deviceWidth, animated: true });
-    }, 250)
+    this.setState({ 'viewIndex': 1 })
+    this.scrollViewRef.current.scrollTo({ x: 1 * deviceWidth, animated: true });
 
   };
 

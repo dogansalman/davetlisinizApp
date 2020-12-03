@@ -40,6 +40,11 @@ const eventConverter = {
   }
 }
 
+/* Observing Events */
+export function observeEvents() {
+  return firebase.firestore().collection('events').withConverter(eventConverter).where('owner_user', '==', firebase.auth().currentUser.uid);
+}
+
 /* Get User Events */
 export async function getEvents()  {
     const collection = [];

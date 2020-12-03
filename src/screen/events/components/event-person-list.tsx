@@ -25,11 +25,7 @@ const profileImage = (info) => {
 
 /* ReactElement EventPerson Image Avatar */
 const ItemImage = (info) => (
-  
-  <Avatar
-    style={{ tintColor: null }}
-    source={profileImage(info)}
-  />
+  <Avatar source={profileImage(info)} />
 );
 
 /* Render EventPerson in List */

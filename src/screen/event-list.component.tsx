@@ -1,29 +1,21 @@
-import React, {useState} from 'react';
+import React, {useState, useContext} from 'react';
 import {PlusOutLineIcon} from '../components/icons';
 import {useFocusEffect} from '@react-navigation/native'
-import { Dimensions, ImageBackground, ListRenderItemInfo, View, StyleSheet , Modal} from 'react-native';
+import { ListRenderItemInfo, View, StyleSheet} from 'react-native';
 import { Button, Card, List, Text, Divider } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PlusIcon, ShareIcon } from '../components/icons';
 import { ScrollView } from 'react-native-gesture-handler';
-import { getEvents } from '../services/events'
-
-import { Training } from '../model/data';
+import { observeEvents } from '../services/events'
 import { EventModel } from 'src/model/event-model';
+import LoaderContext from "../components/loader-context";
 
-const data: Training[] = [
-  Training.basketball(),
-  Training.running(),
-  Training.workout(),
-];
-
-
-
-/* get events  */
-export const ProductListScreen = ({ navigation, route }): React.ReactElement => {
-  
+export const EventList = ({ navigation, route }): React.ReactElement => {
+  /* Spinner global context */
+  const context = useContext(LoaderContext)
+  /* Set events state  */
   const [events, setEvents] = useState([]);  
-  
+
   
   useFocusEffect(
     React.useCallback(() => {
@@ -34,13 +26,17 @@ export const ProductListScreen = ({ navigation, route }): React.ReactElement => 
     }, []))
   
   React.useEffect(() => {
-    /*
-      Burada yeni ilan eklendiğinde getEvents i tetiklemek ve tekrar renderlama işlemini yapmak gerekiyor.
-    */
-    getEvents().then(events => {
-      console.log(events);
-      setEvents(events);
-    });
+    // Listening events for auth user.
+    observeEvents().onSnapshot(snapshot => {
+      context.setVisible({visible: true});
+      // create events and set state
+      const collection = [];
+      snapshot.docs.forEach(_evnts =>  {
+        collection.push(_evnts.data())
+        setEvents(collection);
+      });
+      context.setVisible({visible: false});
+    })
   }, [navigation]);
 
 
@@ -52,7 +48,10 @@ export const ProductListScreen = ({ navigation, route }): React.ReactElement => 
   }
 
 
-  /* TODO ortala ve görseli iyileştir. göz kanatmasın */
+  /* TODO 
+    Lottie 2 effect eklenecek. expo maalesef henüz lottie 3 desteklemiyor ancak after effect ile 
+    bodymovin eklentisi ile lottie3 json lottie2 ye çevrilebiliyor bunun için after effect indir.
+  */
   const AddEventButton = (): React.ReactElement  => {
     return (
       <View style={{
@@ -60,7 +59,6 @@ export const ProductListScreen = ({ navigation, route }): React.ReactElement => 
         flexDirection: 'column',
         justifyContent: 'center',
       }}>
-        
         <Button accessoryLeft={PlusOutLineIcon}  onPress={onCreateEventButtonPress} size='giant'  appearance='outline' status='primary'>
         DAVET OLUŞTUR
       </Button>
@@ -71,7 +69,7 @@ export const ProductListScreen = ({ navigation, route }): React.ReactElement => 
   const renderItemHeader = (event: ListRenderItemInfo<EventModel>): React.ReactElement => (
     <ImageOverlay
       style={styles.itemHeader}
-      source={{uri: event.item.cover}}>
+      source={event.item.cover ?  {uri: event.item.cover} : null}>
       <Text
         style={styles.itemTitle}
         category='h4'
@@ -113,6 +111,7 @@ export const ProductListScreen = ({ navigation, route }): React.ReactElement => 
   );
 
   return (    
+    
     <View style={styles.container}>
       <ScrollView contentContainerStyle={events.length == 0 ? styles.scrollViewCentered : null}>
         <Divider></Divider>

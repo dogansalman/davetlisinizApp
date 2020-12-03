@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { NavigationContainer } from '@react-navigation/native'
-import { createStackNavigator } from '@react-navigation/stack'
+import { createStackNavigator, HeaderBackground } from '@react-navigation/stack'
 import {HomeBottomNavigation} from './app-tab.navigration'
 import {Button, Icon} from '@ui-kitten/components';
 import ActionBarImage from '../components/actionbar-image';
@@ -29,12 +29,15 @@ const HomeStackScreen = ({navigation}) => (
   <HomeStack.Navigator screenOptions={{
     headerShown: true,
     headerTitle: null,
-    headerTransparent: false,
-    headerTintColor: '#666',
-    headerPressColorAndroid: '#666',
-    headerLeft: () => (
-      <ActionBarImage></ActionBarImage>
-    ),
+    headerTransparent: true,
+    headerTintColor: '#fff',
+    // headerStyle: {
+    //   backgroundColor:'#EE5253'
+    // },
+    headerPressColorAndroid: '#fff',
+    // headerLeft: () => (
+    //   // <ActionBarImage></ActionBarImage>
+    // ),
   }}>
     <HomeStack.Screen name='Home' component={Home}></HomeStack.Screen>
   </HomeStack.Navigator>

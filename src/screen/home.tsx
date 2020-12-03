@@ -1,7 +1,7 @@
 import React from 'react';
 import { Tab,TabBar} from '@ui-kitten/components';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import { ProductListScreen } from './product-list.component';
+import { EventList } from './event-list.component';
 import LoaderContext from '../components/loader-context';
 
 
@@ -20,6 +20,7 @@ const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
   return (
     <TabBar
       selectedIndex={state.index}
+      style={{height:50}}
       onSelect={onTabSelect}>
       {state.routeNames.map(renderTab)}
     </TabBar>
@@ -39,22 +40,22 @@ export default class Home extends React.Component  {
       events: []
     }
 
-    props.navigation.addListener('focus', e => { 
-      this.context.setVisible({visible: false});
-    })
+    // props.navigation.addListener('focus', e => { 
+    //   //this.context.setVisible({visible: false});
+    // })
   }
 
   // Hide spinner loader
-  componentDidMount() {
-    this.context.setVisible({visible: false})
-  }
+  // componentDidMount() {
+  //  // this.context.setVisible({visible: false})
+  // }
 
   render() {
 
   return (
     <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>
-        <TopTabs.Screen name='davetlerim'  component={ProductListScreen}/>
-        <TopTabs.Screen name='katilimlarim' component={ProductListScreen}/>
+        <TopTabs.Screen name='davetlerim'  component={EventList}/>
+        <TopTabs.Screen name='katilimlarim' component={EventList}/>
      </TopTabs.Navigator>
     )
   }
