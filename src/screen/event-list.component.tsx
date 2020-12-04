@@ -26,18 +26,19 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     }, []))
   
   React.useEffect(() => {
+    context.setVisible({visible: true})
     // Listening events for auth user.
     observeEvents().onSnapshot(snapshot => {
-      context.setVisible({visible: true});
+      context.setVisible({visible: true})
       // create events and set state
       const collection = [];
       snapshot.docs.forEach(_evnts =>  {
         collection.push(_evnts.data())
-        setEvents(collection);
+        setEvents(collection)
       });
-      context.setVisible({visible: false});
-    })
-  }, [navigation]);
+      context.setVisible({visible: false})
+    });
+  }, []);
 
 
   const OnPressEventOrganizationCard = (): void => {

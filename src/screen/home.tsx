@@ -27,8 +27,6 @@ const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
   );
 };
 
-
-
 const TopTabs = createMaterialTopTabNavigator();
 
 export default class Home extends React.Component  {
@@ -39,24 +37,13 @@ export default class Home extends React.Component  {
     this.state = {
       events: []
     }
-
-    // props.navigation.addListener('focus', e => { 
-    //   //this.context.setVisible({visible: false});
-    // })
   }
-
-  // Hide spinner loader
-  // componentDidMount() {
-  //  // this.context.setVisible({visible: false})
-  // }
-
   render() {
-
-  return (
-    <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>
-        <TopTabs.Screen name='davetlerim'  component={EventList}/>
-        <TopTabs.Screen name='katilimlarim' component={EventList}/>
-     </TopTabs.Navigator>
-    )
+    return (
+      <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>
+          <TopTabs.Screen name='davetlerim'  component={EventList}/>
+          <TopTabs.Screen name='katilimlarim' component={EventList}/>
+      </TopTabs.Navigator>
+      )
   }
 }
