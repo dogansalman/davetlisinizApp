@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, Dimensions } from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
 import { Spinner, Modal } from '@ui-kitten/components';
 import LoaderContext from './loader-context';
 

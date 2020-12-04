@@ -20,6 +20,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   useFocusEffect(
     React.useCallback(() => {
       console.log('Screen was focused:' + route);
+      context.setVisible({visible: false})
       return () => {
         console.log('Screen was unfocused:' + route);
       };
