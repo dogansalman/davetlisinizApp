@@ -11,21 +11,46 @@ import { TextField } from '../../components/textfield';
 import { Validation } from '../../components/validation';
 import { showToastr } from '../../services/toastr';
 import UserAuth from '../../services/user-auth';
-
+import * as ImagePicker from 'expo-image-picker';
  
-const renderPhotoButton = (): React.ReactElement => (
-  <Button
-    style={styles.photoButton}
-    size='small'
-    status='basic'
-    accessoryLeft={CameraIcon}
-  />
-);
+
+
+
 // User model
 const userAuth = new UserAuth();
 let _isMounted = true;
 
 export default class UserDetail extends React.Component {
+
+  renderPhotoButton = (): React.ReactElement => (
+    <Button
+      style={styles.photoButton}
+      size='small'
+      status='basic'
+      onPress={this.onChooseImagePress}
+      accessoryLeft={CameraIcon}
+    />
+  );
+
+  onChooseImagePress = async () => {
+    //let result = await ImagePicker.launchCameraAsync();
+  
+    // From libary
+    let result = await ImagePicker.launchImageLibraryAsync();
+    if (!result.cancelled) {
+      this.setState({'photo': result.uri })
+      //this.props.setPhoto(result.uri);
+      //this.setState({eventPerson: {...this.state.eventPerson, photo: result.uri }})
+    }
+  }
+  
+  /* Return Profile Image Src */
+  profileImage = () => {
+    if(this.state.photo) {
+      return {uri: this.state.photo}
+    }
+    return require('../../assets/images/profile-photo.jpg');
+  }
 
   static contextType = LoaderContext
   constructor(props, context) {
@@ -90,10 +115,11 @@ export default class UserDetail extends React.Component {
           <Layout
             style={styles.photoSection}
             level='1'>
+            
             <ProfileAvatar
               style={styles.photo}
-              source={{ uri: 'http://www.eharmony.co.uk/dating-advice/wp-content/uploads/2011/04/profilephotos-960x640.jpg' }}
-              editButton={renderPhotoButton}
+              source={this.profileImage()}
+              editButton={this.renderPhotoButton}
             />
             <View style={styles.nameSection}>
               <InfoLabel

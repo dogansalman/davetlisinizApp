@@ -1,5 +1,4 @@
 import { ImageSourcePropType } from 'react-native';
-import * as firebase from 'firebase';
 
 export class Profile {
 
