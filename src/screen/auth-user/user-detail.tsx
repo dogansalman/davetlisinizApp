@@ -10,14 +10,9 @@ import LoaderContext from '../../components/loader-context';
 import { TextField } from '../../components/textfield';
 import { Validation } from '../../components/validation';
 import { showToastr } from '../../services/toastr';
-import UserAuth from '../../services/user-auth';
+import { validateEmail, updateProfile} from '../../services/user-auth';
 import * as ImagePicker from 'expo-image-picker';
  
-
-
-
-// User model
-const userAuth = new UserAuth();
 let _isMounted = true;
 
 export default class UserDetail extends React.Component {
@@ -74,8 +69,8 @@ export default class UserDetail extends React.Component {
       { required: this.state.lastname },
       { email: this.state.email }
     ])
-      .then(() => userAuth.validateEmail(this.state.email))
-      .then(() => userAuth.updateProfile(this.state.firstname, this.state.lastname, this.state.email))
+      .then(() => validateEmail(this.state.email))
+      .then(() => updateProfile(this.state.firstname, this.state.lastname, this.state.email))
       .then(() => {
         this.context.setVisible({ visible: false })
         showToastr('Bilgileriniz güncellendi.', 'success');

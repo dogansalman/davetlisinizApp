@@ -1,6 +1,6 @@
 import React from 'react';
 import {DefaultTheme, NavigationContainer} from '@react-navigation/native';
-import AuthNavigator from './auth-navigrator'
+import {AuthNavigator} from './auth-navigrator'
 /*
  * Navigation theming: https:/navigatorTheme/reactnavigation.org/docs/en/next/themes.html
  */

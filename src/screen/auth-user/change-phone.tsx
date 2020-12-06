@@ -7,12 +7,11 @@ import LoaderContext from '../../components/loader-context';
 import {TextField} from '../../components/textfield';
 import {Validation} from '../../components/validation';
 import {showToastr} from '../../services/toastr'
-import UserAuth from '../../services/user-auth';
+import {changePhone} from '../../services/user-auth';
 
 export default class ChangePhone extends React.Component {
     static contextType = LoaderContext
 
-    userAuth = new UserAuth();
     componentDidMount() {
       this.context.setVisible({visible: true})
       firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
@@ -28,7 +27,7 @@ export default class ChangePhone extends React.Component {
       ])
       .then(() => {
         this.context.setVisible({visible: true})
-        this.userAuth.changePhone(this.state.phone).then(() => {
+        changePhone(this.state.phone).then(() => {
           showToastr('Numaranız güncellendi', 'success')
           this.context.setVisible({visible: false})
         }).catch(err =>  {

@@ -8,7 +8,7 @@ import {
 import { Button, Input, Text, Icon } from "@ui-kitten/components";
 import { ImageOverlay } from "../../components/image-overlay.component";
 import { KeyboardAvoidingView } from "../../components/keyboard-awarescroll";
-import UserAuth from "../../services/user-auth";
+import {logOut, reSendOTP, Verify } from "../../services/user-auth";
 import { showToastr } from "../../services/toastr";
 import LoaderContext from "../../components/loader-context";
 
@@ -31,8 +31,6 @@ export default class extends React.Component {
   componentDidMount() {
     this.context.setVisible({ visible: false });
   }
-  userAuth = new UserAuth();
-
   onVerificationButtonPress = (): void => {
     if (!this.state.verification_code) {
       showToastr("Doğrulama kodunu giriniz.", "error");
@@ -41,8 +39,7 @@ export default class extends React.Component {
     // OTP validity date check
     this.context.setVisible({ visible: true });
 
-    this.userAuth
-      .Verify(this.state.verification_code)
+    Verify(this.state.verification_code)
       .then(() => {
         showToastr("Hesabınız doğrulandı.", "success");
         this.context.setVisible({ visible: false });
@@ -55,8 +52,7 @@ export default class extends React.Component {
 
   onLogOutButtonPress = (): void => {
     this.context.setVisible({ visible: true });
-    this.userAuth
-      .LogOut()
+      logOut()
       .then(() => {
         this.context.setVisible({ visible: false });
       })
@@ -65,8 +61,7 @@ export default class extends React.Component {
 
   onReSendButtonPress = (): void => {
     this.context.setVisible({ visible: true });
-    this.userAuth
-      .reSendOTP()
+      reSendOTP()
       .then(() => {
         setTimeout(() => {
           this.context.setVisible({ visible: false });

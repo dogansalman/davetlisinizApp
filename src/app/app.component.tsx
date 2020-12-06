@@ -11,11 +11,13 @@ import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
 import { appTheme} from './app-theme';
 import Toast from 'react-native-toast-message';
 import { LoaderProvider } from '../components/loader-context';
+import { UserProvider} from '../components/user-context';
 import SpinnerLoader from '../components/spinnerloader';
 
 // Disable setting timer warn
-import { YellowBox } from 'react-native';
-YellowBox.ignoreWarnings(['Setting a timer']);
+import { LogBox } from 'react-native';
+LogBox.ignoreLogs(['Setting a timer']);
+LogBox.ignoreLogs(['Remote debugger']);
 
 const loadingTasks: Task[] = [
   // Should be used it when running Expo.
@@ -34,9 +36,10 @@ export const App = (): React.ReactElement => {
         <SafeAreaProvider>
             <StatusBar></StatusBar>
             <LoaderProvider>   
+            <UserProvider>
               <SpinnerLoader></SpinnerLoader>
               <AppNavigator/>
-          
+            </UserProvider>
             </LoaderProvider>
             <Toast ref={(ref) => Toast.setRef(ref)} />
         </SafeAreaProvider>

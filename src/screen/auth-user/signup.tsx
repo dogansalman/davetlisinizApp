@@ -7,11 +7,9 @@ import {ArrowForwardIconOutline, FacebookIcon, GoogleIcon, TwitterIcon } from '.
 import {KeyboardView} from '../../components/keyboard-view';
 import LoaderContext from '../../components/loader-context';
 import {Validation} from '../../components/validation';
-import UserAuth from '../../services/user-auth';
+import {SingUp, validateEmail, validatePhone, sendOTP} from '../../services/user-auth';
 import {showToastr} from '../../services/toastr';
 
-// User Auth Service
-const userAuth = new UserAuth();
 
 const onSignInButtonPress = (navigation): void => {
   navigation && navigation.navigate('Login');
@@ -34,10 +32,10 @@ export default class Signup extends React.Component  {
   }
 
   /* SingUp */
-  SingUp = (navigation): any => {
+  SingUpUser = (navigation): any => {
     this.context.setVisible({visible: true})
-    userAuth.SingUp(this.state.email, this.state.password, this.state.firstname, this.state.lastname, this.state.gsm)
-    .then((user) => userAuth.sendOTP(user.phone, user.otp_no))
+    SingUp(this.state.email, this.state.password, this.state.firstname, this.state.lastname, this.state.gsm)
+    .then((user) => sendOTP(user.phone, user.otp_no))
     .then(() => this.context.setVisible({visible: false}))
     .catch((err) => {      
       switch(err.code) {
@@ -80,9 +78,9 @@ export default class Signup extends React.Component  {
       {gsm: this.state.gsm}
     ])
     .then(() =>  this.context.setVisible({visible: true}))
-    .then(() =>  userAuth.validateEmail(this.state.email))
-    .then(() =>  userAuth.validatePhone(this.state.gsm))
-    .then(() =>  this.SingUp())
+    .then(() =>  validateEmail(this.state.email))
+    .then(() =>  validatePhone(this.state.gsm))
+    .then(() =>  this.SingUpUser())
     .catch(err => {
       showToastr(err, 'error')
     }).finally(() => {
