@@ -10,7 +10,7 @@ import LoaderContext from "../components/loader-context";
 /* Screens */
 import Home from '../screen/home'
 import User from '../screen/auth-user/user';
-import UserDetail from '../screen/auth-user/user-detail'
+import {UserDetail} from '../screen/auth-user/user-detail'
 import {EventDetail} from '../screen/events/event-detail';
 import ChangePhone from '../screen/auth-user/change-phone';
 import ChangePass from '../screen/auth-user/change-pass';

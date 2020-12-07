@@ -21,6 +21,13 @@ export const AuthNavigator = (props): React.ReactElement => {
   useEffect(() => {
     contextLoader.setVisible({visible: true})
     
+   
+    /* TODO: 
+      Authstatechange içerisinde verification state için dinliyoruz ancak burada app her açıldığında user bilgisini get edip userContext in user state'ine set
+      etmek gerekiyor. Bu user bilgilerini sağda solda kullanabiliriz. 
+      
+    */
+
     // Init firebase
     firebase.initializeApp(firebaseConfig);
   
