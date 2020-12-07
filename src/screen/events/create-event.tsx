@@ -29,24 +29,21 @@ import EventPersonModal from './components/event-person-modal';
 import {EventModel} from '../../model/event-model'
 import {InfoLabel} from '../../components/info-label.component';
 import {createEvent} from '../../services/events';
-import {Storage} from '../../services/storage';
+import {uploadImage} from '../../services/storage';
 import * as firebase from 'firebase'
 import EventCoverPhoto from './components/event-cover-photo'
 
 const deviceWidth = Dimensions.get("window").width;
 const deviceHeight = Dimensions.get("window").height;
+
 let previewMapRef = React.createRef();
 let personModalRef = React.createRef();
 let coverPhotoRef = React.createRef();
-
-const storageServ = new Storage();
 
 export default class CreateEvent extends React.Component {
   
   /* Global Loading Context */
   static contextType = LoaderContext;
-  
-
 
   constructor(props, context) {
     super(props);
@@ -64,6 +61,7 @@ export default class CreateEvent extends React.Component {
   componentDidMount() {
     this.context.setVisible({visible: false});
   }
+
   /* Container ScrollView Ref*/
   scrollViewRef = React.createRef();
 
@@ -103,12 +101,14 @@ export default class CreateEvent extends React.Component {
     this.setState({ 'showDateDialog': true })
     this.setState({ 'mode': currentMode })
   };
+
   /* Tarih modunda datepicker'ı gösterir */
   showDatepicker = (key) => {
     this.setState({ 'date_value': new Date(this.state.eventModel.date) })
     this.setState({ 'key': key })
     this.showMode('date');
   };
+  
   /* Saat modunda datepicker'ı gösterir */
   showTimepicker = (key) => {
     this.setState({ 'date_value': new Date(this.state.eventModel[key]) })
@@ -191,7 +191,7 @@ export default class CreateEvent extends React.Component {
 
           /* Upload & Update eventModel cover photo */
           if(this.state.eventModel.cover) {
-            storageServ.uploadImage(this.state.eventModel.cover, `${event_id}/cover`)
+            uploadImage(this.state.eventModel.cover, `${event_id}/cover`)
             .then(r => {
               r.ref.getDownloadURL().then(url_ => {
                 ref_.update({
@@ -204,7 +204,7 @@ export default class CreateEvent extends React.Component {
           /* Upload & Update event person photo Url */
           this.state.eventModel.eventPersons.forEach(p => {
             if(p.photo) {
-              storageServ.uploadImage(p.photo, `${event_id}/person`)
+              uploadImage(p.photo, `${event_id}/person`)
               .then(r => {
                 r.ref.getDownloadURL().then(url_ => {
                   // Delete array firestore

@@ -7,14 +7,13 @@ import LoaderContext from "../../components/loader-context";
 import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
-import UserAuth from "../../services/user-auth";
+import {changePass} from '../../services/user-auth';
 
 export default class ChangePass extends React.Component {
   static contextType = LoaderContext;
 
-  userAuth = new UserAuth();
   componentDidMount() {
-    //this.context.setVisible({visible: false})
+    this.context.setVisible({visible: false})
   }
 
   onChangePassButtonPress = (): void => {
@@ -40,8 +39,7 @@ export default class ChangePass extends React.Component {
         user
           .reauthenticateWithCredential(credential)
           .then(() => {
-            this.userAuth
-              .changePass(this.state.password, this.state.new_password)
+              changePass(this.state.password, this.state.new_password)
               .then(() => {
                 this.props.navigation.goBack();
                 showToastr("Şifre güncellendi", "success");

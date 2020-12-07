@@ -2,7 +2,6 @@ import React from "react";
 import { ScrollView,  StyleSheet, View } from "react-native";
 import { Layout, Divider, Toggle } from "@ui-kitten/components";
 import LoaderContext from "../../components/loader-context";
-import UserAuth from "../../services/user-auth";
 import { Setting } from "../../components/settings-section.component";
 import * as firebase from 'firebase'
 import {showToastr} from '../../services/toastr'
@@ -17,8 +16,6 @@ import {showToastr} from '../../services/toastr'
 
 export default class Settings extends React.Component {
   static contextType = LoaderContext;
-
-  userAuth = new UserAuth();
   componentDidMount() {
     this.context.setVisible({visible: false})
   }
@@ -33,11 +30,9 @@ export default class Settings extends React.Component {
   render() {
     return (
       <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
-        
         <Layout style={styles.layoutSectionHeader}>
           <Divider></Divider>
         </Layout>
-
         <Layout style={styles.layoutSection}>
           <Setting style={styles.setting} hint="Şifre Değiştir" onPress={() => this.props.navigation.navigate('ChangePass')} />
           <Setting style={[styles.setting, styles.section]} hint="Gsm Numarasını Değiştir" onPress={() => this.props.navigation.navigate('ChangePhone')}/>

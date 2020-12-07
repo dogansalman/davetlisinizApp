@@ -1,4 +1,5 @@
 import React, {useEffect, useContext, useState} from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { ScrollView, View, StyleSheet, TouchableOpacity, Text } from 'react-native';
 import { Button, Layout, Divider } from '@ui-kitten/components';
 import { InfoLabel } from '../../components/info-label.component';
@@ -6,19 +7,20 @@ import { ProfileAvatar } from '../../components/profile-avatar.component';
 import { CameraIcon } from '../../components/icons';
 import { KeyboardView } from '../../components/keyboard-view';
 import LoaderContext from '../../components/loader-context';
+import * as firebase from 'firebase';
 import UserContext  from '../../components/user-context';
 import { TextField } from '../../components/textfield';
 import { Validation } from '../../components/validation';
 import { showToastr } from '../../services/toastr';
 import { validateEmail, updateProfile} from '../../services/user-auth';
 import * as ImagePicker from 'expo-image-picker';
-  
+import {uploadImage} from '../../services/storage';
 
 export const UserDetail = (props): React.ReactElement => {
 
   const contextLoader= useContext(LoaderContext)
   const contextUser = useContext(UserContext)
-  const [user, setUser] = useState(UserContext.user);
+  const [user, setUser] = useState(null);
 
   const renderPhotoButton = (): React.ReactElement => (
     <Button
@@ -30,16 +32,11 @@ export const UserDetail = (props): React.ReactElement => {
     />
   );
 
-  const onChooseImagePress = async () => {
-      //let result = await ImagePicker.launchCameraAsync();
-    
+  const onChooseImagePress = async () => {    
       // From libary
       let result = await ImagePicker.launchImageLibraryAsync();
       if (!result.cancelled) {
-
-        //this.setState({'photo': result.uri })
-        //this.props.setPhoto(result.uri);
-        //this.setState({eventPerson: {...this.state.eventPerson, photo: result.uri }})
+        setUser({ ...user, photo: result.uri})
       }
   }
     /* Return Profile Image Src */
@@ -53,32 +50,57 @@ export const UserDetail = (props): React.ReactElement => {
    /* Update Profile */
   const onDoneButtonPress = (): void => {
 
-    // this.context.setVisible({ visible: true })
-    // Validation([
-    //   { required: this.state.firstname },
-    //   { required: this.state.lastname },
-    //   { email: this.state.email }
-    // ])
-    //   .then(() => validateEmail(this.state.email))
-    //   .then(() => updateProfile(this.state.firstname, this.state.lastname, this.state.email))
-    //   .then(() => {
-    //     this.context.setVisible({ visible: false })
-    //     showToastr('Bilgileriniz güncellendi.', 'success');
-    //   })
-    //   .catch(err => {
-    //     this.context.setVisible({ visible: false })
-    //     showToastr(err, 'error')
-    //   })
-
+    contextLoader.setVisible({ visible: true })
+    Validation([
+      { required: user.firstname },
+      { required: user.lastname },
+      { email: user.email }
+    ])
+      .then(() => validateEmail(user.email))
+      .then(() => updateProfile(user.firstname, user.lastname, user.email))
+      .then(() => {
+        // TODO image güncellensede state güncellenmiyor.
+        if(user.photo) {
+          let ref_ = firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid);
+          uploadImage(user.photo, `users/${firebase.auth().currentUser.uid}/profile`)
+          .then(r => {
+            r.ref.getDownloadURL().then(url_ => {
+              setUser({ ...user, photo: url_})
+              console.log(user, "USER");
+              contextUser.setUser(user)
+              ref_.update({
+                'photo': url_
+              });
+            });
+          })
+        } else{
+          contextUser.setUser(user)
+        }
+        
+        contextLoader.setVisible({ visible: false })
+        showToastr('Bilgileriniz güncellendi.', 'success');
+      })
+      .catch(err => {
+        contextLoader.setVisible({ visible: false })
+        contextUser.setUser(user);
+        showToastr(err, 'error')
+      })
   };
-
 
   useEffect(() => {
     // Get and set global user provided value
-    console.log(contextUser.user, "USER DATA")
-    setUser(contextUser.user)
+    const _user =  contextUser.user;
+    setUser(_user)
     return () => {}
   }, [])
+
+  useFocusEffect(
+    // Set context user data on focus screen
+    React.useCallback(() => {
+      setUser(contextUser.user)
+      return () => {}
+    }, [])
+  );
 
   
   return (
@@ -98,11 +120,11 @@ export const UserDetail = (props): React.ReactElement => {
           <View style={styles.nameSection}>
             <InfoLabel
               style={styles.padding}
-              value={user.firstname}
+              value={user?.firstname}
             />
             <InfoLabel
               style={styles.padding}
-              value={user.lastname}
+              value={user?.lastname}
             />
           </View>
         </Layout>
@@ -111,29 +133,29 @@ export const UserDetail = (props): React.ReactElement => {
           <TextField
             label={"AD"}
             validate={'required'}
-            val={user.firstname}
+            val={user?.firstname}
             onChangeText={value => setUser({ ...user, firstname: value})}
-            value={user.firstname}
-            placeholder={user.firstname}
+            value={user?.firstname}
+            placeholder={user?.firstname}
             autoCapitalize={'words'}
           />
 
           <TextField
             label={"SOYAD"}
             validate={'required'}
-            val={user.lastname}
+            val={user?.lastname}
             onChangeText={value => setUser({...user, lastname: value})}
-            value={user.lastname}
-            placeholder={user.lastname}
+            value={user?.lastname}
+            placeholder={user?.lastname}
             autoCapitalize={'words'} />
 
           <TextField
             label={'E-Posta'}
             validate={'email'}
             placeholder='E-posta'
-            val={user.email}
+            val={user?.email}
             onChangeText={value => setUser({...user, email: value})}
-            value={user.email}
+            value={user?.email}
             keyboardType={'email-address'}/>
              
           <Divider></Divider>
