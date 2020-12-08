@@ -12,7 +12,6 @@ export const HomeBottomNavigation = (props): React.ReactElement => {
   
   const onSelect = (index: number): void => {
     if(index == props.state.index) return;
-    context.setVisible({visible: true});
     props.navigation.navigate(props.state.routeNames[index]);
   };
 
@@ -23,7 +22,7 @@ export const HomeBottomNavigation = (props): React.ReactElement => {
       <View>
           <Divider/>
           <BottomNavigation
-          appearance='noIndicator'
+          indicatorStyle={{backgroundColor: '#EE5253', height: 5}}
           selectedIndex={props.state.index}
           onSelect={onSelect}>
             <BottomNavigationTab

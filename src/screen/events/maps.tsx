@@ -1,9 +1,7 @@
 import React from 'react';
 import LoaderContext from "../../components/loader-context";
-import MapView from 'react-native-maps';
 import { StyleSheet, Text, View, Dimensions } from 'react-native';
-import { showToastr } from "../../services/toastr";
-import {Gmap} from '../../components/map-component'
+import Gmap from '../../components/map-component'
 export default class Maps extends React.Component {
   static contextType = LoaderContext;
   

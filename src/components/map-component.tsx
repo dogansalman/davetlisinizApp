@@ -47,7 +47,9 @@ export default class Gmap extends React.Component {
             onPress={(e) => this.addMarker(e)}
             initialRegion={initialLatLng}
           >
-         <Marker draggable={true} onDragEnd={(e) => this.props.setLatLng(e)} coordinate={this.props.marker}/></MapView>
+        {this.props.marker && <Marker draggable={true} onDragEnd={(e) => this.props.setLatLng(e)} coordinate={this.props.marker}/>} 
+         
+         </MapView>
       </View>
     )
   }

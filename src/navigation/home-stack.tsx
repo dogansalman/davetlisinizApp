@@ -6,7 +6,6 @@ import {Button, Icon} from '@ui-kitten/components';
 
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {MenuIcon, LeftBackButton, CloseIcon, SettingForkIcon} from '../components/icons';
-import LoaderContext from "../components/loader-context";
 /* Screens */
 import Home from '../screen/home'
 import User from '../screen/auth-user/user';
@@ -20,9 +19,6 @@ import Maps from '../screen/events/maps';
 import CreateEvent from '../screen/events/create-event';
 import ImageView from '../screen/image-view';
 import PlacesAutoComplete from '../screen/places';
-
-const BottomTab = createBottomTabNavigator();
-
 
 
 /* TODO Animation Examples
@@ -255,50 +251,42 @@ const MapStackScreen = ({navigation}) => (
       headerLeft: () => (
         <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
       ),
-      
       headerBackImage: () => <Icon name='arrow-forward-outline'/>,
     }}>
       <GooglePlaces.Screen name='Places' component={PlacesAutoComplete}></GooglePlaces.Screen>
     </GooglePlaces.Navigator>
   )
 
-export default class HomeNavigateStacks extends React.Component {
-
-  static contextType = LoaderContext;
-  
-  render() {
-    return (
-      <NavigationContainer>
-      <BottomTab.Navigator 
-      tabBar={props => <HomeBottomNavigation {...props} />}>
-        <BottomTab.Screen name='Home'  component={HomeStackScreen}></BottomTab.Screen>
-        <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
-        <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
-        <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
-        <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
-        <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
-        <BottomTab.Screen name='ImageView' component={ImageViewStackScreen}></BottomTab.Screen>
-        <BottomTab.Screen name='ChangePass' component={ChangePassStackScreen}></BottomTab.Screen>
-        <BottomTab.Screen name='Settings' component={SettingStackScreen}></BottomTab.Screen>
-        <BottomTab.Screen name="Map" component={MapStackScreen}></BottomTab.Screen>
-        <BottomTab.Screen name="CreateEvent" component={CreateEventStackScreen}></BottomTab.Screen>
-        <BottomTab.Screen name="Places" component={GooglePlacesScreen}></BottomTab.Screen>
-      </BottomTab.Navigator>
-    </NavigationContainer>
-    )
-  }
-}
+const BottomTab = createBottomTabNavigator();
+export const HomeNavigateStacks = (): React.ReactElement => (
+  <NavigationContainer>
+  <BottomTab.Navigator tabBar={props => <HomeBottomNavigation {...props} />}>
+    <BottomTab.Screen name='Home'  component={HomeStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></  BottomTab.Screen>
+    <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='ImageView' component={ImageViewStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='ChangePass' component={ChangePassStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='Settings' component={SettingStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name="Map" component={MapStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name="CreateEvent" component={CreateEventStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name="Places" component={GooglePlacesScreen}></BottomTab.Screen>
+  </BottomTab.Navigator>
+</NavigationContainer>
+)
 
   
-  const VerificationStacks = createStackNavigator()
-  export const VerificationWithStack = (): React.ReactElement => (
-      <NavigationContainer>
-        <VerificationStacks.Navigator headerMode="none">
-          <VerificationStacks.Screen name="Verification" component={VerificationStackScreen} />
-          <VerificationStacks.Screen name="ChangePhone" component={ChangePhoneStackScreen} />
-        </VerificationStacks.Navigator>
-      </NavigationContainer>
-  )
+const VerificationStacks = createStackNavigator()
+export const VerificationWithStack = (): React.ReactElement => (
+  <NavigationContainer>
+    <VerificationStacks.Navigator headerMode="none">
+      <VerificationStacks.Screen name="Verification" component={VerificationStackScreen} />
+      <VerificationStacks.Screen name="ChangePhone" component={ChangePhoneStackScreen} />
+    </VerificationStacks.Navigator>
+  </NavigationContainer>
+)
 
 
 
