@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator, HeaderBackground } from '@react-navigation/stack'
 import {HomeBottomNavigation} from './app-tab.navigration'
 import {Button, Icon} from '@ui-kitten/components';
-import ActionBarImage from '../components/actionbar-image';
+
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {MenuIcon, LeftBackButton, CloseIcon, SettingForkIcon} from '../components/icons';
 import LoaderContext from "../components/loader-context";
@@ -22,6 +22,13 @@ import ImageView from '../screen/image-view';
 import PlacesAutoComplete from '../screen/places';
 
 const BottomTab = createBottomTabNavigator();
+
+
+
+/* TODO Animation Examples
+    https://github.com/nathvarun/React-Navigation-5/blob/02-Stack-Navigator-Animations/App.js
+*/
+
 
 /* Home Screen Stack */
 const HomeStack = createStackNavigator();

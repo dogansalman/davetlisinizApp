@@ -36,7 +36,22 @@ export const UserDetail = (props): React.ReactElement => {
       // From libary
       let result = await ImagePicker.launchImageLibraryAsync();
       if (!result.cancelled) {
+        contextLoader.setVisible({visible: true})
         setUser({ ...user, photo: result.uri})
+        let ref_ = firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid);
+
+        uploadImage(result.uri, `users/${firebase.auth().currentUser.uid}/profile`)
+          .then(r => {
+            r.ref.getDownloadURL()
+            .then(url_ => {
+              ref_.update({  'photo': url_ }).then(() => { 
+                contextLoader.setVisible({visible: false})
+                showToastr('Bilgileriniz güncellendi.', 'success');
+                contextUser.setUser({user: user})
+              });
+
+            }).catch(() => contextLoader.setVisible({visible: false}))
+          })
       }
   }
     /* Return Profile Image Src */
@@ -59,23 +74,7 @@ export const UserDetail = (props): React.ReactElement => {
       .then(() => validateEmail(user.email))
       .then(() => updateProfile(user.firstname, user.lastname, user.email))
       .then(() => {
-        // TODO image güncellensede state güncellenmiyor.
-        if(user.photo) {
-          let ref_ = firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid);
-          uploadImage(user.photo, `users/${firebase.auth().currentUser.uid}/profile`)
-          .then(r => {
-            r.ref.getDownloadURL().then(url_ => {
-              setUser({ ...user, photo: url_})
-              console.log(user, "USER");
-              contextUser.setUser(user)
-              ref_.update({
-                'photo': url_
-              });
-            });
-          })
-        } else{
-          contextUser.setUser(user)
-        }
+        
         
         contextLoader.setVisible({ visible: false })
         showToastr('Bilgileriniz güncellendi.', 'success');
