@@ -16,7 +16,7 @@ import ChangePass from '../screen/auth-user/change-pass';
 import Settings from '../screen/auth-user/setting';
 import Verification from '../screen/auth-user/verification';
 import Maps from '../screen/events/maps';
-import CreateEvent from '../screen/events/create-event';
+import {CreateEventScreen} from '../screen/events/create-event';
 import ImageView from '../screen/image-view';
 import PlacesAutoComplete from '../screen/places';
 
@@ -177,7 +177,7 @@ const CreateEventStackScreen = ({navigation}) => (
       <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
     )
   }}>
-    <CreateEventStack.Screen name='CreateEvent' component={CreateEvent}></CreateEventStack.Screen>
+    <CreateEventStack.Screen name='CreateEvent' component={CreateEventScreen}></CreateEventStack.Screen>
   </CreateEventStack.Navigator>
 )
 
