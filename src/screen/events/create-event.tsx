@@ -105,7 +105,6 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
     setKey(key)
     setMode('time')
     showMode('time');
-    console.log(mode)
   };
 
   /* Change Coordinates*/

@@ -18,12 +18,7 @@ import Verification from '../screen/auth-user/verification';
 import Maps from '../screen/events/maps';
 import {CreateEventScreen} from '../screen/events/create-event';
 import ImageView from '../screen/image-view';
-import PlacesAutoComplete from '../screen/places';
-
-
-/* TODO Animation Examples
-    https://github.com/nathvarun/React-Navigation-5/blob/02-Stack-Navigator-Animations/App.js
-*/
+import {PlacesAutoComplete} from '../screen/places';
 
 
 /* Home Screen Stack */

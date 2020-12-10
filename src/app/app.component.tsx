@@ -14,10 +14,18 @@ import { LoaderProvider } from '../components/loader-context';
 import { UserProvider} from '../components/user-context';
 import SpinnerLoader from '../components/spinnerloader';
 
-// Disable setting timer warn
+
 import { LogBox } from 'react-native';
+/*
+ * Will warn because container view is ScrollView that contains 3 List components inside.
+ * Better workaround depends on the user needs.
+ */
+LogBox.ignoreLogs(['VirtualizedLists should never be nested inside plain ScrollViews']);
+LogBox.ignoreLogs(["Non-serializable values were found in the navigation state"])
+// Disable setting timer warn
 LogBox.ignoreLogs(['Setting a timer']);
 LogBox.ignoreLogs(['Remote debugger']);
+
 
 const loadingTasks: Task[] = [
   // Should be used it when running Expo.

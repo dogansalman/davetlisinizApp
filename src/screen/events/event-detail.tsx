@@ -1,16 +1,10 @@
 import React from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, View, YellowBox} from 'react-native';
+import { ImageBackground, ListRenderItemInfo, ScrollView, View} from 'react-native';
 import { Avatar, Button, List, StyleService, Text, useStyleSheet } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon } from '../../components/icons';
 import { Post, Profile } from '../../model/data-event';
-
-/*
- * Will warn because container view is ScrollView that contains 3 List components inside.
- * Better workaround depends on the user needs.
- */
-YellowBox.ignoreWarnings(['VirtualizedLists should never be nested inside plain ScrollViews']);
 
 const profile: Profile = Profile.helenKuper();
 

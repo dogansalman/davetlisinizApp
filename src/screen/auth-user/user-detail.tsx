@@ -1,10 +1,9 @@
 import React, {useEffect, useContext, useState} from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { ScrollView, View, StyleSheet, TouchableOpacity, Text } from 'react-native';
-import { Button, Layout, Divider } from '@ui-kitten/components';
-import { InfoLabel } from '../../components/info-label.component';
+import { ScrollView, View, StyleSheet, TouchableOpacity } from 'react-native';
+import { Button, Layout, Divider, Text } from '@ui-kitten/components';
 import { ProfileAvatar } from '../../components/profile-avatar.component';
-import { CameraIcon } from '../../components/icons';
+import { CameraIcon, TrashIcon } from '../../components/icons';
 import { KeyboardView } from '../../components/keyboard-view';
 import LoaderContext from '../../components/loader-context';
 import * as firebase from 'firebase';
@@ -25,7 +24,7 @@ export const UserDetail = (props): React.ReactElement => {
   const renderPhotoButton = (): React.ReactElement => (
     <Button
       style={styles.photoButton}
-      size='small'
+      size='medium'
       status='basic'
       onPress={onChooseImagePress}
       accessoryLeft={CameraIcon}
@@ -110,22 +109,16 @@ export const UserDetail = (props): React.ReactElement => {
         <Layout
           style={styles.photoSection}
           level='1'>
-          
           <ProfileAvatar
             style={styles.photo}
             source={profileImage()}
             editButton={renderPhotoButton}
           />
-          <View style={styles.nameSection}>
-            <InfoLabel
-              style={styles.padding}
-              value={user?.firstname}
-            />
-            <InfoLabel
-              style={styles.padding}
-              value={user?.lastname}
-            />
-          </View>
+        </Layout>
+        <Layout style={{ alignItems:'center', paddingTop:5}}>
+        <Button accessoryLeft={TrashIcon} appearance='ghost' onPress={() => alert("delete photo")} size='small' status='basic'>
+          Fotoğrafı Kaldır
+        </Button>
         </Layout>
         <View style={[styles.container, styles.formContainer]}>
 
@@ -188,11 +181,14 @@ const styles = StyleSheet.create({
   photoSection: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 16,
+    marginTop:0,
+    paddingTop:20,
+    justifyContent: 'center',
+    alignContent: 'center'
   },
   photo: {
     aspectRatio: 1.0,
-    height: 76,
+    height: 140,
   },
   formContainer: {
     marginTop: 48,
