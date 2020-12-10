@@ -29,7 +29,7 @@ export default class PlacesAutoComplete extends React.Component {
           fetchDetails={true}
           renderDescription={row => row.description} // custom description render
           onPress={(data, details = null) => {
-
+            // Todo route parametre gönderilen function serialize uyarısı veriyor bunu düzelt 
             const { route } = this.props;
             route.params.setLatLng(details.geometry.location)
             this.searchText.setAddressText("");
@@ -93,7 +93,4 @@ export default class PlacesAutoComplete extends React.Component {
 
     )
   }
-}
-export function getSelectedPlace() {
-  return places;
 }

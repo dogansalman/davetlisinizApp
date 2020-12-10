@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useContext} from "react";
+import React, {useEffect, useState, useContext, useRef} from "react";
 import {
   ScrollView,
   View,
@@ -41,13 +41,13 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
   const deviceHeight = Dimensions.get("window").height;
 
 
-  let previewMapRef = React.createRef();
-  let personModalRef = React.createRef();
-  let coverPhotoRef = React.createRef();
-  let scrollViewRef = React.createRef();
+  let previewMapRef = React.useRef();
+  let personModalRef = React.useRef();
+  let coverPhotoRef = React.useRef();
+  let scrollViewRef = React.useRef();
   const contextLoader = useContext(LoaderContext);
 
-  const [mode, setMode] = useState(null);
+  const [mode, setMode] = useState('date');
   const [showDateDialog, setDateDialog] = useState(false);
   const [key, setKey] = useState('')
   const [dateValue, setDateValue] = useState(new Date())
@@ -104,6 +104,8 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
     setDateValue(new Date(eventModel[key]))
     setKey(key)
     setMode('time')
+    showMode('time');
+    console.log(mode)
   };
 
   /* Change Coordinates*/
@@ -130,7 +132,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
       latitudeDelta: 0.0023,
       longitudeDelta: 0.0014,
     };
-    previewMapRef.animateToRegion(previewRegion, 1000);
+    previewMapRef.current.animateToRegion(previewRegion, 1000);
     getMapRef().animateToRegion(region, 1000)
   }
 
@@ -158,7 +160,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
 
   /* Navigate to Places Screen  */
   const onPressPlaces = () => {
-    props.navigation.navigate("Places", { screen: "Places", params: { latlng: eventModel.latlng, setLatLng: setLatLng } })
+    props.navigation.navigate("Places", { screen: "Places", params: { latlng: eventModel.latlng,  setLatLng: setLatLng} })
   }
 
   /* Save Button Press  */
@@ -229,7 +231,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
           scrollViewRef.current.scrollTo({ x: 0, animated: true });
           
           // Remove cover photo
-          coverPhotoRef._onChangeCoverState('');
+          coverPhotoRef.current._onChangeCoverState('');
 
           // Route to home
           navigation.navigate('Home');
@@ -271,7 +273,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
   }
 
   /* Change Cover Photo */
-  const setCoverPhoto = (uri) => {
+  const _setCoverPhoto = (uri) => {
     setEvent({...eventModel, cover: uri })
   }
 
@@ -428,7 +430,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
         {/* Information */}
         <ScrollView>
           <View>
-          <EventCoverPhoto ref={(ref) => coverPhotoRef = ref} setCoverPhoto={setCoverPhoto} eventModel={eventModel}></EventCoverPhoto>
+          <EventCoverPhoto ref={coverPhotoRef} setCoverPhoto={_setCoverPhoto} eventModel={eventModel}></EventCoverPhoto>
           </View>
           <View style={[styles.viewInScrollWithoutHeight, { flex: .5 }]}>
 
@@ -503,20 +505,20 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
                 Gelin, Damat ve yakınlarını davetinize ekleyebilirsiniz. Eklediğiniz kişiler, katılımcılarınız tarafından görüntülenebilir.
             </Text>
 
-              <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={personModalRef?.addNewPerson} appearance='filled' size='small' status='primary'>
+              <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={() => personModalRef && personModalRef.current.addNewPerson()} appearance='filled' size='small' status='primary'>
                 Davet Sahibi veya Yakını Ekle
               </Button>
             </View>
 
             <PersonInList modalRef={personModalRef} removeEventPerson={removeNewEventPerson} eventPersons={eventModel.eventPersons}></PersonInList>
-            <EventPersonModal addEventPersonPress={addNewEventPerson} updateEventPerson={updateEventPerson} eventPersons={eventModel.eventPersons} ref={(ref) => { personModalRef = ref }} show={false} ></EventPersonModal>
+            <EventPersonModal addEventPersonPress={addNewEventPerson} updateEventPerson={updateEventPerson} eventPersons={eventModel.eventPersons} ref={personModalRef} show={false} ></EventPersonModal>
           </View>
         </ScrollView>
 
         {/* Location */}
         <View style={styles.viewInScroll}>
           <View style={{ flex: 1 }}>
-            <Gmap ref={(ref) => { mapRef = ref }} marker={eventModel.latlng} onPressPlaces={onPressPlaces} setLatLng={setLatLng} height={Dimensions.get('window').height} props={props}></Gmap>
+            <Gmap marker={eventModel.latlng} onPressPlaces={onPressPlaces} setLatLng={setLatLng} height={Dimensions.get('window').height} props={props}></Gmap>
           </View>
         </View>
 
@@ -528,7 +530,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
               rotateEnabled={false}
               scrollEnabled={false}
               zoomEnabled={false}
-              ref={(ref) => { previewMapRef = ref }}
+              ref={previewMapRef}
               initialRegion={{
                 latitude: 39.030310,
                 longitude: 33.676938,
