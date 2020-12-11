@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
 import { EvaIconsPack } from '@ui-kitten/eva-icons';
@@ -11,9 +11,9 @@ import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
 import { appTheme} from './app-theme';
 import Toast from 'react-native-toast-message';
 import { LoaderProvider } from '../components/loader-context';
-import { UserProvider} from '../components/user-context';
 import SpinnerLoader from '../components/spinnerloader';
-import { AuthProvider } from '../components/test-context';
+import {UserProfileProvider} from '../components/profile-context';
+
 
 import { LogBox } from 'react-native';
 /*
@@ -43,14 +43,12 @@ export const App = (): React.ReactElement => {
       <ApplicationProvider {...eva} theme={{...eva.light, ...appTheme}}>
         <SafeAreaProvider>
             <StatusBar></StatusBar>
-            <AuthProvider>
-            <LoaderProvider>   
-            <UserProvider>
-              <SpinnerLoader></SpinnerLoader>
-              <AppNavigator/>
-            </UserProvider>
-            </LoaderProvider>
-            </AuthProvider>
+            <UserProfileProvider>
+              <LoaderProvider>   
+                  <SpinnerLoader></SpinnerLoader>
+                  <AppNavigator/>
+              </LoaderProvider>
+              </UserProfileProvider>
             <Toast ref={(ref) => Toast.setRef(ref)} />
         </SafeAreaProvider>
       </ApplicationProvider>

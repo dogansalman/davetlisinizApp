@@ -6,12 +6,15 @@ import * as firebase from 'firebase/app';
 import 'firebase/firestore';
 import  * as firebaseConfig from '../../firebase-web-config.json';
 import loaderContext from '../components/loader-context'
-import UserContext from '../components/user-context';
+import {UserProfileContext } from '../components/profile-context';
+
 import {observeUserProfile} from '../services/user-auth';
 
 export const AuthNavigator = (props): React.ReactElement => {
 
-  const contextUser = useContext(UserContext)
+
+  const {profile, setProfile} = useContext(UserProfileContext)
+
   const contextLoader = useContext(loaderContext);
 
   let unsubscrineProfile;
@@ -29,14 +32,14 @@ export const AuthNavigator = (props): React.ReactElement => {
       if(currentUser) {
         unsubscrineProfile = observeUserProfile().onSnapshot(r => {
           const userProfile = r.data();
-          contextUser.setUser(userProfile)
+          setProfile(userProfile)
           setVerificated(userProfile.verificated)
           setloadEnd(true)
         })
       } else {
         /* unsubscribe on user logout */
         if(unsubscrineProfile) unsubscrineProfile();
-        contextUser.setUser(null);
+        setProfile(false)
         setVerificated(false);
         setloadEnd(true)
       }
@@ -46,7 +49,7 @@ export const AuthNavigator = (props): React.ReactElement => {
   }, [])
 
   const renderStacksConditional = () => {
-    const isLoggedIn = contextUser.user;
+    const isLoggedIn = profile;
     const isVerified =  verificated;
 
     if(loadEnd) {
