@@ -1,31 +1,44 @@
-import React, { Component } from 'react'
-const LoaderContext = React.createContext({})
+import React, { useState } from 'react'
 
-class LoaderProvider extends Component {
+export const LoaderContext = React.createContext({
+  visible: false,
+  setVisible: (visible) => {}
+})
 
-    // Context state
-    state = {
-      visible: false,
-    }
-  
-    // Method to update state
-    setVisible = (visible) => {
-      this.setState((prevState) => ({ 'visible': visible }))
-    }
-  
-    render() {
-      const { children } = this.props
-      const { visible } = this.state
-      const { setVisible } = this
-  
-      return (
-        <LoaderContext.Provider value={{visible,setVisible}}>
-            {children}
-        </LoaderContext.Provider>
-      )
-    }
-  }
+export const LoaderProvider = (props) => {
+  const [visible, setVisible] = useState(false)
+  return (
+    <LoaderContext.Provider value={{visible, setVisible}}>
+      {props.children}
+    </LoaderContext.Provider>
+  )
+}
 
-  export default LoaderContext
+// class LoaderProvider extends Component {
+
+//     // Context state
+//     state = {
+//       visible: false,
+//     }
   
-  export { LoaderProvider }
+//     // Method to update state
+//     setVisible = (visible) => {
+//       this.setState((prevState) => ({ 'visible': visible }))
+//     }
+  
+//     render() {
+//       const { children } = this.props
+//       const { visible } = this.state
+//       const { setVisible } = this
+  
+//       return (
+//         <LoaderContext.Provider value={{visible,setVisible}}>
+//             {children}
+//         </LoaderContext.Provider>
+//       )
+//     }
+//   }
+
+//   export default LoaderContext
+  
+//   export { LoaderProvider }

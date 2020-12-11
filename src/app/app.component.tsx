@@ -11,7 +11,7 @@ import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
 import { appTheme} from './app-theme';
 import Toast from 'react-native-toast-message';
 import { LoaderProvider } from '../components/loader-context';
-import SpinnerLoader from '../components/spinnerloader';
+import {SpinnerLoader} from '../components/spinnerloader';
 import {UserProfileProvider} from '../components/profile-context';
 
 
