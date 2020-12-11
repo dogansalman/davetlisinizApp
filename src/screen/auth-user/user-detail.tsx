@@ -14,12 +14,15 @@ import { showToastr } from '../../services/toastr';
 import { validateEmail, updateProfile} from '../../services/user-auth';
 import * as ImagePicker from 'expo-image-picker';
 import {uploadImage} from '../../services/storage';
+import { AuthContext } from "../../components/test-context";
+
 
 export const UserDetail = (props): React.ReactElement => {
 
   const contextLoader= useContext(LoaderContext)
   const contextUser = useContext(UserContext)
   const [user, setUser] = useState(null);
+  const { authState, authActions } = React.useContext(AuthContext);
 
   const renderPhotoButton = (): React.ReactElement => (
     <Button
@@ -64,6 +67,11 @@ export const UserDetail = (props): React.ReactElement => {
    /* Update Profile */
   const onDoneButtonPress = (): void => {
 
+
+    authActions.authStateChanged({ name: "Burhanuddin" });
+    console.log("updatedd")
+    return;
+
     contextLoader.setVisible({ visible: true })
     Validation([
       { required: user.firstname },
@@ -96,6 +104,7 @@ export const UserDetail = (props): React.ReactElement => {
     // Set context user data on focus screen
     React.useCallback(() => {
       setUser(contextUser.user)
+      console.log(authState)
       return () => {}
     }, [])
   );

@@ -13,7 +13,7 @@ import Toast from 'react-native-toast-message';
 import { LoaderProvider } from '../components/loader-context';
 import { UserProvider} from '../components/user-context';
 import SpinnerLoader from '../components/spinnerloader';
-
+import { AuthProvider } from '../components/test-context';
 
 import { LogBox } from 'react-native';
 /*
@@ -43,12 +43,14 @@ export const App = (): React.ReactElement => {
       <ApplicationProvider {...eva} theme={{...eva.light, ...appTheme}}>
         <SafeAreaProvider>
             <StatusBar></StatusBar>
+            <AuthProvider>
             <LoaderProvider>   
             <UserProvider>
               <SpinnerLoader></SpinnerLoader>
               <AppNavigator/>
             </UserProvider>
             </LoaderProvider>
+            </AuthProvider>
             <Toast ref={(ref) => Toast.setRef(ref)} />
         </SafeAreaProvider>
       </ApplicationProvider>
