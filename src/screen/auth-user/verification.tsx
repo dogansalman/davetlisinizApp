@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useContext, useState, useEffect} from "react";
 import {
   StyleSheet,
   View,
@@ -12,120 +12,113 @@ import {logOut, reSendOTP, Verify } from "../../services/user-auth";
 import { showToastr } from "../../services/toastr";
 import {LoaderContext} from "../../components/loader-context";
 
-export default class extends React.Component {
-  static contextType = LoaderContext;
 
-  constructor(props) {
-    super(props);
-    this.state = {
-      verification_code: "",
-    };
-  }
+const Verification = (props): React.ReactElement => {
+  const {setVisible} = useContext(LoaderContext);
+  const [verification_code, setVerificationCode] = useState(null)
 
-  renderIcon = (props) => (
-    <TouchableWithoutFeedback onPress={this.onReSendButtonPress}>
+  const renderIcon = (props) => (
+    <TouchableWithoutFeedback onPress={onReSendButtonPress}>
       <Icon {...props} name="refresh-outline" />
     </TouchableWithoutFeedback>
   );
-  // Hide Loader
-  componentDidMount() {
-    this.context.setVisible({ visible: false });
-  }
-  onVerificationButtonPress = (): void => {
-    if (!this.state.verification_code) {
+  const onVerificationButtonPress = (): void => {
+    if (!verification_code) {
       showToastr("Doğrulama kodunu giriniz.", "error");
       return;
     }
     // OTP validity date check
-    this.context.setVisible({ visible: true });
+    setVisible(true)
 
-    Verify(this.state.verification_code)
+    Verify(verification_code)
       .then(() => {
         showToastr("Hesabınız doğrulandı.", "success");
-        this.context.setVisible({ visible: false });
+        setVisible(false)
       })
       .catch((err) => {
-        this.context.setVisible({ visible: false });
+        setVisible(false)
         showToastr(err, "error");
       });
   };
 
-  onLogOutButtonPress = (): void => {
-    this.context.setVisible({ visible: true });
+  const onLogOutButtonPress = (): void => {
+    setVisible(true)
       logOut()
       .then(() => {
-        this.context.setVisible({ visible: false });
+        setVisible(false)
       })
-      .finally(() => this.context.setVisible({ visible: false }));
+      .finally(() => setVisible(false));
   };
 
-  onReSendButtonPress = (): void => {
-    this.context.setVisible({ visible: true });
+  const onReSendButtonPress = (): void => {
+    setVisible(true)
       reSendOTP()
       .then(() => {
         setTimeout(() => {
-          this.context.setVisible({ visible: false });
+          setVisible(false)
           showToastr("Doğrulama kodu gönderildi.", "success");
         }, 3000);
       })
       .catch((err) => {
-        this.context.setVisible({ visible: false });
+        setVisible(false)
         showToastr(err, "error");
       });
   };
 
-  render() {
-    return (
-      <KeyboardAvoidingView>
-        <ImageOverlay
-          style={styles.container}
-          source={require("../../assets/images/image-background.png")}
+  useEffect(() => {
+    setVisible(false);
+  }, [])
+
+
+  return (
+    <KeyboardAvoidingView>
+      <ImageOverlay
+        style={styles.container}
+        source={require("../../assets/images/image-background.png")}
+      >
+        <Text style={styles.verificationLabel} category="h2" status="control">
+          Telefon Numaranızı Doğrulayın !
+        </Text>
+        <Text style={styles.enterCodeLabel} status="control">
+          Lütfen doğrulama kodunuzu giriniz.
+        </Text>
+        <View style={styles.formContainer}>
+          <Input
+            size="large"
+            status="control"
+            keyboardType={"numeric"}
+            placeholder="Onay Kodu"
+            accessoryRight={renderIcon}
+            onChangeText={(value) => setVerificationCode(value) }
+          />
+        </View>
+
+        <Button
+          size="giant"
+          onPress={() => onVerificationButtonPress()}
         >
-          <Text style={styles.verificationLabel} category="h2" status="control">
-            Telefon Numaranızı Doğrulayın !
-          </Text>
-          <Text style={styles.enterCodeLabel} status="control">
-            Lütfen doğrulama kodunuzu giriniz.
-          </Text>
-          <View style={styles.formContainer}>
-            <Input
-              size="large"
-              status="control"
-              keyboardType={"numeric"}
-              placeholder="Onay Kodu"
-              accessoryRight={this.renderIcon}
-              onChangeText={(value) =>
-                this.setState({ verification_code: value })
-              }
-            />
-          </View>
+          DOĞRULA
+        </Button>
 
-          <Button
-            size="giant"
-            onPress={() => this.onVerificationButtonPress()}
-          >
-            DOĞRULA
-          </Button>
+        <TouchableOpacity
+          style={styles.tinyButtonContainer}
+          activeOpacity={0.8}
+          onPress={() => props.navigation.navigate('ChangePhone')}
+        >
+          <Text style={styles.tinyButton}>Gsm Numarasını Değiştir</Text>
+        </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.tinyButtonContainer}
-            activeOpacity={0.8}
-            onPress={() => this.props.navigation.navigate('ChangePhone')}
-          >
-            <Text style={styles.tinyButton}>Gsm Numarasını Değiştir</Text>
-          </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.tinyButtonContainer}
+          activeOpacity={0.8}
+          onPress={onLogOutButtonPress}
+        >
+          <Text style={styles.tinyButton}>Oturumu Kapat</Text>
+        </TouchableOpacity>
+      </ImageOverlay>
+    </KeyboardAvoidingView>
+  );
 
-          <TouchableOpacity
-            style={styles.tinyButtonContainer}
-            activeOpacity={0.8}
-            onPress={this.onLogOutButtonPress}
-          >
-            <Text style={styles.tinyButton}>Oturumu Kapat</Text>
-          </TouchableOpacity>
-        </ImageOverlay>
-      </KeyboardAvoidingView>
-    );
-  }
 }
 
 const styles = StyleSheet.create({
@@ -160,3 +153,5 @@ const styles = StyleSheet.create({
     marginVertical: 0,
   },
 });
+
+export default Verification

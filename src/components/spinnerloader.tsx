@@ -7,29 +7,10 @@ import {LoaderContext} from './loader-context';
 export const SpinnerLoader = (): React.ReactElement => {
   const {visible, setVisible} = useContext(LoaderContext);
   return (
-    visible &&  <Modal visible={true} backdropStyle={styles.backdrop}> <Spinner size='giant' style={styles.spinner}></Spinner> </Modal>
+    visible &&  <Modal visible={true} backdropStyle={styles.backdrop}><Spinner size='giant' style={styles.spinner}></Spinner></Modal>
   )
   
 }
-// export default class SpinnerLoader extends React.Component {
-//   static contextType = LoaderContext
-  
-//   render() {
-//     const { visible, setVisible } = this.context
-//     if(visible.visible) {
-//       return(
-//             <Modal visible={true} backdropStyle={styles.backdrop}>
-//               <Spinner size='giant' style={styles.spinner}></Spinner>
-//             </Modal>
-//       )
-//     } else {
-//       return null;
-//     }
- 
-//   }
-
-// };
-
 const styles = StyleSheet.create({
   container: {
     flex:1,
@@ -43,7 +24,7 @@ const styles = StyleSheet.create({
     alignContent:'center',
   },
   backdrop: {
-    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    backgroundColor: 'rgba(000, 000, 000, 0.9)',
   }
 
 });

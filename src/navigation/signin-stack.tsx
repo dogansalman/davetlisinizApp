@@ -2,7 +2,7 @@ import * as React from 'react'
 import {NavigationContainer} from '@react-navigation/native'
 import {createStackNavigator} from '@react-navigation/stack'
 import Login from '../screen/auth-user/login'
-import Signup from '../screen/auth-user/signup';
+import SingUpScreen from '../screen/auth-user/signup';
 import {Icon} from '@ui-kitten/components';
 
 
@@ -28,7 +28,7 @@ const SignUpStackScreen = ({navigation}) => (
     headerShown: false,
     headerTitle: null,
   }}>
-    <SignUpStack.Screen name='Signup' component={Signup}></SignUpStack.Screen>
+    <SignUpStack.Screen name='Signup' component={SingUpScreen}></SignUpStack.Screen>
   </SignUpStack.Navigator>
 )
 

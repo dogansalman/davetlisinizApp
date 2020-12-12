@@ -1,5 +1,4 @@
 import React, {useEffect, useContext, useState} from 'react';
-import { useFocusEffect } from '@react-navigation/native';
 import { ScrollView, View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Button, Layout, Divider, Text } from '@ui-kitten/components';
 import { ProfileAvatar } from '../../components/profile-avatar.component';

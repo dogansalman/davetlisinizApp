@@ -41,7 +41,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     });
   }, []);
 
-
   const OnPressEventOrganizationCard = (): void => {
     navigation && navigation.navigate("EventDetail");
   }
@@ -49,11 +48,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     navigation && navigation.navigate('CreateEvent', {screen: 'CreateEvent', params: {start_scroll: true}});
   }
 
-
-  /* TODO 
-    Lottie 2 effect eklenecek. expo maalesef henüz lottie 3 desteklemiyor ancak after effect ile 
-    bodymovin eklentisi ile lottie3 json lottie2 ye çevrilebiliyor bunun için after effect indir.
-  */
   const AddEventButton = (): React.ReactElement  => {
     return (
       <View style={{

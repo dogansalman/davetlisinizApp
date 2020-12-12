@@ -1,6 +1,6 @@
 import React, {useEffect, useContext, useState} from "react";
 import { ScrollView, View, StyleSheet} from "react-native";
-import { Button, Layout, Divider } from "@ui-kitten/components";
+import { Button, Layout, Divider, Text } from "@ui-kitten/components";
 import * as firebase from "firebase";
 import { KeyboardView } from "../../components/keyboard-view";
 import {LoaderContext} from "../../components/loader-context";

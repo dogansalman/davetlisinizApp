@@ -10,8 +10,8 @@ import {LoaderContext} from '../../components/loader-context';
 
 export const Login = (props): React.ReactElement => {
 
-  const onSignUpButtonPress = (): void => {
-    props.navigate('Signup')
+  const onSignUpButtonPress = (props): void => {
+    props.navigation.navigate('Signup')
   };
 
   const {setVisible} = useContext(LoaderContext);
@@ -20,7 +20,9 @@ export const Login = (props): React.ReactElement => {
 
 
   const onSignInButtonPress = (): void => {
+    if(!email || !password) return;
     setVisible(true)
+    
     firebase.auth().
     signInWithEmailAndPassword(email, password)
     .then(u => {
@@ -70,7 +72,7 @@ export const Login = (props): React.ReactElement => {
             status='control'
             size='giant'
             accessoryLeft={ArrowForwardIcon}
-            onPress={() => onSignUpButtonPress(props.navigation)}>
+            onPress={() => onSignUpButtonPress(props)}>
             KAYIT
           </Button>
         </View>
@@ -134,6 +136,8 @@ export const Login = (props): React.ReactElement => {
  
   );
 }
+
+export default Login;
 
 /* Styles */
 const styles = StyleSheet.create({
