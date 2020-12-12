@@ -1,7 +1,7 @@
 import React from "react";
 import { ScrollView,  StyleSheet, View } from "react-native";
 import { Layout, Divider, Toggle } from "@ui-kitten/components";
-import LoaderContext from "../../components/loader-context";
+import {LoaderContext} from "../../components/loader-context";
 import { Setting } from "../../components/settings-section.component";
 import * as firebase from 'firebase'
 import {showToastr} from '../../services/toastr'

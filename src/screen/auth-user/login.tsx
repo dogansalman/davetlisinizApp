@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState, useContext} from 'react';
 import {StyleSheet, View, Image } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
 import {ImageOverlay} from '../../components/image-overlay.component';
@@ -6,39 +6,26 @@ import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../../co
 import {KeyboardView} from '../../components/keyboard-view';
 import * as firebase from 'firebase';
 import {showToastr} from '../../services/toastr';
-import LoaderContext from '../../components/loader-context';
+import {LoaderContext} from '../../components/loader-context';
+
+export const Login = (props): React.ReactElement => {
+
+  const onSignUpButtonPress = (): void => {
+    props.navigate('Signup')
+  };
+
+  const {setVisible} = useContext(LoaderContext);
+  const [email, setEmail] = useState(null)
+  const [password, setPassword] = useState(null)
 
 
-const onSignUpButtonPress = (props): void => {
-  props.navigate('Signup')
-};
-
-export default class Login extends React.Component {
-
-  static contextType = LoaderContext
-  constructor(props) {
-    super(props)
-    this.state = {
-      'email': '',
-      'password': ''
-    }
-  }
-  
-  componentDidMount() {
-
-    setTimeout(() => {
-      this.context.setVisible({visible: false})    
-    }, (1000));
-  }
-
-  onSignInButtonPress = (): void => {
-    this.context.setVisible({visible: true})
+  const onSignInButtonPress = (): void => {
+    setVisible(true)
     firebase.auth().
-    signInWithEmailAndPassword(this.state.email, this.state.password)
+    signInWithEmailAndPassword(email, password)
     .then(u => {
-      this.setState({"showSpiner": false})
     }).catch(err => {
-      this.setState({"showSpiner": false})
+      setVisible(false)
       switch(err.code) {
         case 'auth/network-request-failed':
           showToastr('İsteğiniz zaman aşımına uğradı', 'error')
@@ -58,96 +45,95 @@ export default class Login extends React.Component {
         default:
           showToastr(err.message, 'error')
       }
-    }).finally(() => this.context.setVisible({visible: false}))
-};
+    }).finally(() => setVisible(false))
+  };
 
-  render() {
-    return (
-      <KeyboardView>
-        <ImageOverlay
-          style={styles.container}
-          source={require('../../assets/images/image-background.png')}>
-          <View style={styles.signInContainer}>
-            <Text
-              style={styles.signInLabel}
-              status='control'
-              category='h4'>
-              OTURUM AÇ
-            </Text>
-            <Button
-              style={styles.signUpButton}
-              appearance='ghost'
-              status='control'
-              size='giant'
-              accessoryLeft={ArrowForwardIcon}
-              onPress={() => onSignUpButtonPress(this.props.navigation)}>
-              KAYIT
-            </Button>
-          </View>
-          
-          <View style={styles.formContainer}>
-  
-            <View style={styles.logoContainer}>
-              <Image style={styles.logo} source={require('../../assets/images/image-app-icon.png')}></Image>
-            </View>
-  
-            <Input
-              label='E-POSTA'
-              placeholder='Email'
-              status='control'
-              onChangeText={(value => this.setState({'email': value}))}
-            />
-            <Input
-              style={styles.passwordInput}
-              secureTextEntry={true}
-              placeholder='****'
-              label='ŞİFRE'
-              status='control'
-              onChangeText={(value => this.setState({'password': value}))}
-            />
-          </View>
+  useEffect(() => {
+    setVisible(false)  
+  }, [])
 
-          <Button
-            size='medium'
-            onPress={() => this.onSignInButtonPress()}>
+  return (
+    <KeyboardView>
+      <ImageOverlay
+        style={styles.container}
+        source={require('../../assets/images/image-background.png')}>
+        <View style={styles.signInContainer}>
+          <Text
+            style={styles.signInLabel}
+            status='control'
+            category='h4'>
             OTURUM AÇ
+          </Text>
+          <Button
+            style={styles.signUpButton}
+            appearance='ghost'
+            status='control'
+            size='giant'
+            accessoryLeft={ArrowForwardIcon}
+            onPress={() => onSignUpButtonPress(props.navigation)}>
+            KAYIT
           </Button>
-          <View style={styles.socialAuthContainer}>
-            <Text
-              style={styles.socialAuthHintText}
-              status='control'>
-              Sosyal hesaplarınız ile kayıt olun
-            </Text>
-            <View style={styles.socialAuthButtonsContainer}>
-              <Button
-                appearance='ghost'
-                size='giant'
-                status='control'
-                accessoryLeft= {GoogleIcon}
-              />
-              <Button
-                appearance='ghost'
-                size='giant'
-                status='control'
-                accessoryLeft={FacebookIcon}
-              />
-              <Button
-                appearance='ghost'
-                size='giant'
-                status='control'
-                accessoryLeft={TwitterIcon}
-              />
-            </View>
+        </View>
+        
+        <View style={styles.formContainer}>
+
+          <View style={styles.logoContainer}>
+            <Image style={styles.logo} source={require('../../assets/images/image-app-icon.png')}></Image>
           </View>
-          
-          
-        </ImageOverlay>
-       
-  </KeyboardView>
-   
-    );
-  } 
-};
+
+          <Input
+            label='E-POSTA'
+            placeholder='Email'
+            status='control'
+            onChangeText={(value => setEmail(value))}
+          />
+          <Input
+            style={styles.passwordInput}
+            secureTextEntry={true}
+            placeholder='****'
+            label='ŞİFRE'
+            status='control'
+            onChangeText={(value => setPassword(value))}
+          />
+        </View>
+
+        <Button
+          size='medium'
+          onPress={() => onSignInButtonPress()}>
+          OTURUM AÇ
+        </Button>
+        <View style={styles.socialAuthContainer}>
+          <Text
+            style={styles.socialAuthHintText}
+            status='control'>
+            Sosyal hesaplarınız ile kayıt olun
+          </Text>
+          <View style={styles.socialAuthButtonsContainer}>
+            <Button
+              appearance='ghost'
+              size='giant'
+              status='control'
+              accessoryLeft= {GoogleIcon}
+            />
+            <Button
+              appearance='ghost'
+              size='giant'
+              status='control'
+              accessoryLeft={FacebookIcon}
+            />
+            <Button
+              appearance='ghost'
+              size='giant'
+              status='control'
+              accessoryLeft={TwitterIcon}
+            />
+          </View>
+        </View>
+      </ImageOverlay>
+    </KeyboardView>
+ 
+  );
+}
 
 /* Styles */
 const styles = StyleSheet.create({

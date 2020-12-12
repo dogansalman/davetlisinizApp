@@ -8,11 +8,11 @@ import { PlusIcon, ShareIcon } from '../components/icons';
 import { ScrollView } from 'react-native-gesture-handler';
 import { observeEvents } from '../services/events'
 import { EventModel } from 'src/model/event-model';
-import LoaderContext from "../components/loader-context";
+import {LoaderContext} from "../components/loader-context";
 
 export const EventList = ({ navigation, route }): React.ReactElement => {
   /* Spinner global context */
-  const context = useContext(LoaderContext)
+  const {setVisible} = useContext(LoaderContext)
   /* Set events state  */
   const [events, setEvents] = useState([]);  
 
@@ -20,24 +20,24 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   useFocusEffect(
     React.useCallback(() => {
       console.log('Screen was focused:' + route);
-      context.setVisible({visible: false})
+      setVisible(false)
       return () => {
         console.log('Screen was unfocused:' + route);
       };
     }, []))
   
   React.useEffect(() => {
-    context.setVisible({visible: true})
+    setVisible(true)
     // Listening events for auth user.
     observeEvents().onSnapshot(snapshot => {
-      context.setVisible({visible: true})
+      setVisible(true)
       // create events and set state
       const collection = [];
       snapshot.docs.forEach(_evnts =>  {
         collection.push(_evnts.data())
         setEvents(collection)
       });
-      context.setVisible({visible: false})
+      setVisible(false)
     });
   }, []);
 

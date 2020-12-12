@@ -17,7 +17,7 @@ import {
 import { PersonInList } from './components/event-person-list';
 import MapView, { Marker } from 'react-native-maps';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import LoaderContext from "../../components/loader-context";
+import {LoaderContext} from "../../components/loader-context";
 import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";

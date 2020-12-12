@@ -10,7 +10,7 @@ import { ImageOverlay } from "../../components/image-overlay.component";
 import { KeyboardAvoidingView } from "../../components/keyboard-awarescroll";
 import {logOut, reSendOTP, Verify } from "../../services/user-auth";
 import { showToastr } from "../../services/toastr";
-import LoaderContext from "../../components/loader-context";
+import {LoaderContext} from "../../components/loader-context";
 
 export default class extends React.Component {
   static contextType = LoaderContext;

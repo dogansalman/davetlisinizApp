@@ -5,7 +5,7 @@ import {VerificationWithStack} from '../navigation/home-stack'
 import * as firebase from 'firebase/app';
 import 'firebase/firestore';
 import  * as firebaseConfig from '../../firebase-web-config.json';
-import loaderContext from '../components/loader-context'
+import {LoaderContext} from '../components/loader-context'
 import {UserProfileContext } from '../components/profile-context';
 
 import {observeUserProfile} from '../services/user-auth';
@@ -15,14 +15,14 @@ export const AuthNavigator = (props): React.ReactElement => {
 
   const {profile, setProfile} = useContext(UserProfileContext)
 
-  const contextLoader = useContext(loaderContext);
+  const {setVisible} = useContext(LoaderContext);
 
   let unsubscrineProfile;
   const [verificated, setVerificated] = useState(false);
   const [loadEnd, setloadEnd] = useState(false)
 
   useEffect(() => {
-    contextLoader.setVisible({visible: true})
+    setVisible(true)
 
     // Init firebase
     firebase.initializeApp(firebaseConfig);

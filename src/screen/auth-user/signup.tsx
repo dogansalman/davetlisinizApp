@@ -5,7 +5,7 @@ import { ImageOverlay } from '../../components/image-overlay.component';
 import { TextField } from '../../components/textfield';
 import {ArrowForwardIconOutline, FacebookIcon, GoogleIcon, TwitterIcon } from '../../components/icons';
 import {KeyboardView} from '../../components/keyboard-view';
-import LoaderContext from '../../components/loader-context';
+import {LoaderContext} from '../../components/loader-context';
 import {Validation} from '../../components/validation';
 import {SingUp, validateEmail, validatePhone, sendOTP} from '../../services/user-auth';
 import {showToastr} from '../../services/toastr';

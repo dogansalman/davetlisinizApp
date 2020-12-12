@@ -2,7 +2,7 @@ import React from 'react';
 import { Tab,TabBar} from '@ui-kitten/components';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { EventList } from './event-list.component';
-import LoaderContext from '../components/loader-context';
+import {LoaderContext} from '../components/loader-context';
 
 
 const ProductsTabBar = ({ navigation, state }): React.ReactElement => {

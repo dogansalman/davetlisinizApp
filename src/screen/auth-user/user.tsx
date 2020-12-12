@@ -11,7 +11,7 @@ import { ProfileSocial } from '../../components/profile-social.component';
 import { CategoryList } from '../../components/category-list.component';
 import { PersonIcon, PlusOutLineIcon, PinIcon } from '../../components/icons';
 import { Post, Profile } from '../../model/data-profile';
-import LoaderContext from '../../components/loader-context';
+import {LoaderContext} from '../../components/loader-context';
 
 const profile: Profile = Profile.helenKuper();
 

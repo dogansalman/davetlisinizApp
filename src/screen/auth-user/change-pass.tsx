@@ -1,57 +1,59 @@
-import React from "react";
-import { ScrollView, View, StyleSheet, Alert } from "react-native";
-import { Button, Layout, Divider, Text, Icon } from "@ui-kitten/components";
+import React, {useEffect, useContext, useState} from "react";
+import { ScrollView, View, StyleSheet} from "react-native";
+import { Button, Layout, Divider } from "@ui-kitten/components";
 import * as firebase from "firebase";
 import { KeyboardView } from "../../components/keyboard-view";
-import LoaderContext from "../../components/loader-context";
+import {LoaderContext} from "../../components/loader-context";
 import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import {changePass} from '../../services/user-auth';
 
-export default class ChangePass extends React.Component {
-  static contextType = LoaderContext;
 
-  componentDidMount() {
-    this.context.setVisible({visible: false})
-  }
 
-  onChangePassButtonPress = (): void => {
-    if (this.state.new_password != this.state.reply_password) {
+export const ChangePass = (props): React.ReactElement => {
+  const [password, setPassword] = useState(null)
+  const [reply_password, setReplyPassword] = useState(null);
+  const [new_password, setNewPassword] = useState(null);
+
+  const {setVisible} = useContext(LoaderContext)
+
+  const onChangePassButtonPress = (): void => {
+    if (new_password != reply_password) {
       showToastr("Şifre tekrarı hatalı", "info");
       return;
     }
 
     Validation([
-      { password: this.state.password },
-      { password: this.state.new_password },
-      { password: this.state.reply_password },
+      { password: password },
+      { password: new_password },
+      { password: reply_password },
     ])
       .then(() => {
-        this.context.setVisible({ visible: true });
+        setVisible(true)
 
         const user = firebase.auth().currentUser;
         const credential = firebase.auth.EmailAuthProvider.credential(
           user.email,
-          this.state.password
+          password
         );
 
         user
           .reauthenticateWithCredential(credential)
           .then(() => {
-              changePass(this.state.password, this.state.new_password)
+              changePass(password, new_password)
               .then(() => {
-                this.props.navigation.goBack();
+                props.navigation.goBack();
                 showToastr("Şifre güncellendi", "success");
-                this.context.setVisible({ visible: false });
+                setVisible(false)
               })
               .catch((err) => {
-                this.context.setVisible({ visible: false });
+                setVisible(false)
                 showToastr(err, "error");
               });
           })
           .catch((err) => {
-            this.context.setVisible({ visible: false });
+            setVisible(false)
             switch(err.code) {
               case 'auth/network-request-failed':
                 showToastr('İsteğiniz zaman aşımına uğradı', 'error')
@@ -75,78 +77,75 @@ export default class ChangePass extends React.Component {
       })
       .catch((err) => {
         showToastr(err, "error");
-        this.context.setVisible({ visible: false });
+        setVisible(false)
       });
   };
 
-  constructor(props) {
-    super(props);
-    this.state = {
-      password: null,
-      reply_password: null,
-      new_password: null,
-    };
-  }
-  render() {
-    return (
-      <KeyboardView>
-        <ScrollView
-          style={styles.container}
-          contentContainerStyle={styles.contentContainer}
-        >
-          <Layout style={styles.layoutSectionHeader}>
-            <Divider></Divider>
-          </Layout>
+  useEffect(() => {
+    setVisible(false);
 
-          <Layout style={styles.layoutSection} level="1">
-            <Divider></Divider>
-          </Layout>
+  }, [])
 
-          <View style={[styles.formContainer]}>
-            <TextField
-              label={"Mevcut Şifre"}
-              validate={"password"}
-              secureTextEntry={true}
-              val={this.state.password}
-              onChangeText={(value) => this.setState({ password: value })}
-              placeholder={"*****"}
-              autoCapitalize={"words"}
-            />
+  return (
+    <KeyboardView>
+      <ScrollView
+        style={styles.container}
+        contentContainerStyle={styles.contentContainer}
+      >
+        <Layout style={styles.layoutSectionHeader}>
+          <Divider></Divider>
+        </Layout>
 
-            <TextField
-              label={"Yeni Şifre"}
-              validate={"password"}
-              val={this.state.new_password}
-              secureTextEntry={true}
-              onChangeText={(value) => this.setState({ new_password: value })}
-              placeholder={"*****"}
-              autoCapitalize={"words"}
-            />
+        <Layout style={styles.layoutSection} level="1">
+          <Divider></Divider>
+        </Layout>
 
-            <TextField
-              label={"Yeni Şifre (Tekrar)"}
-              validate={"password"}
-              val={this.state.reply_password}
-              secureTextEntry={true}
-              onChangeText={(value) => this.setState({ reply_password: value })}
-              placeholder={"*****"}
-              autoCapitalize={"words"}
-            />
-          </View>
-        </ScrollView>
+        <View style={[styles.formContainer]}>
+          <TextField
+            label={"Mevcut Şifre"}
+            validate={"password"}
+            secureTextEntry={true}
+            val={password}
+            onChangeText={(value) => setPassword(value)}
+            placeholder={"*****"}
+            autoCapitalize={"words"}
+          />
 
-        <View style={styles.footerContainer}>
-          <Button
-            style={styles.doneButton}
-            onPress={this.onChangePassButtonPress}
-          >
-            TAMAM
-          </Button>
+          <TextField
+            label={"Yeni Şifre"}
+            validate={"password"}
+            val={new_password}
+            secureTextEntry={true}
+            onChangeText={(value) => setNewPassword(value)}
+            placeholder={"*****"}
+            autoCapitalize={"words"}
+          />
+
+          <TextField
+            label={"Yeni Şifre (Tekrar)"}
+            validate={"password"}
+            val={reply_password}
+            secureTextEntry={true}
+            onChangeText={(value) => {setNewPassword(value)}}
+            placeholder={"*****"}
+            autoCapitalize={"words"}
+          />
         </View>
-      </KeyboardView>
-    );
-  }
+      </ScrollView>
+
+      <View style={styles.footerContainer}>
+        <Button
+          style={styles.doneButton}
+          onPress={onChangePassButtonPress}
+        >
+          TAMAM
+        </Button>
+      </View>
+    </KeyboardView>
+  );
 }
+
+export default changePass;
 
 /* Styles */
 const styles = StyleSheet.create({

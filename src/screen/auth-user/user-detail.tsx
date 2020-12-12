@@ -5,7 +5,7 @@ import { Button, Layout, Divider, Text } from '@ui-kitten/components';
 import { ProfileAvatar } from '../../components/profile-avatar.component';
 import { CameraIcon, TrashIcon } from '../../components/icons';
 import { KeyboardView } from '../../components/keyboard-view';
-import LoaderContext from '../../components/loader-context';
+import {LoaderContext} from '../../components/loader-context';
 import * as firebase from 'firebase';
 import { TextField } from '../../components/textfield';
 import { Validation } from '../../components/validation';
