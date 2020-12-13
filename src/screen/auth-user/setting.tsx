@@ -1,15 +1,11 @@
 import React, {useContext, useEffect} from "react";
-import { ScrollView,  StyleSheet } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
 import { Layout, Divider, Toggle } from "@ui-kitten/components";
-import {LoaderContext} from "../../components/loader-context";
 import { Setting } from "../../components/settings-section.component";
 import * as firebase from 'firebase'
 import {showToastr} from '../../services/toastr'
 
-
-
 export const Settings = (props): React.ReactElement => {
-  const {setVisible} = useContext(LoaderContext)
   /* Logout */
   const onLogoutButtonPress = (): void => {
     firebase.auth().signOut().then(r => {
@@ -18,9 +14,7 @@ export const Settings = (props): React.ReactElement => {
     })
   }
 
-  useEffect(() => {
-    setVisible(false);
-  }, [])
+  useEffect(() => { }, [])
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
@@ -67,4 +61,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Setting;
+export default Settings;

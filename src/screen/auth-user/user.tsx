@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useContext, useState, useEffect} from 'react';
 import { ImageBackground, ListRenderItemInfo, ScrollView, StyleSheet, View, TouchableOpacity } from 'react-native';
 import {
   Avatar,
@@ -9,18 +9,17 @@ import {
 } from '@ui-kitten/components';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { CategoryList } from '../../components/category-list.component';
-import { PersonIcon, PlusOutLineIcon, PinIcon } from '../../components/icons';
-import { Post, Profile } from '../../model/data-profile';
+import { PersonIcon, PlusOutLineIcon } from '../../components/icons';
+import { Post } from '../../model/data-profile';
 import {LoaderContext} from '../../components/loader-context';
-
-const profile: Profile = Profile.helenKuper();
+import {UserProfileContext} from '../../components/profile-context';
+import { userModel } from '../../model/user-model';
 
 const plantPosts: Post[] = [
   Post.plant1(),
   Post.plant2(),
   Post.plant3(),
 ];
-
 
 const travelPosts: Post[] = [
   Post.travel1(),
@@ -55,7 +54,7 @@ const styles = StyleSheet.create(
       alignItems: 'center',
     },
     profileLocation: {
-      marginHorizontal: 8,
+      marginHorizontal: 0,
     },
     profileAvatar: {
       marginHorizontal: 8,
@@ -100,28 +99,13 @@ const styles = StyleSheet.create(
   }
 );
 
-export default class extends React.Component {
+const User = (props): React.ReactElement => {
+  const {profile} = useContext(UserProfileContext);
+  const [user, setUser] = useState(new userModel());
 
-  static contextType = LoaderContext;
- 
-  constructor(props) {
-    super(props);
-    props.navigation.addListener('focus', () => {
-      this.context.setVisible({visible: false});
-    })
-  }
-
-  componentDidMount() {
-    this.context.setVisible({visible: false});
-  }
-
-  abortController = new AbortController();
-  componentWillUnmount() {
-    this.abortController.abort();
-  }
-
-  renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => (
-    <TouchableOpacity style={styles.tinyButtonContainer} activeOpacity={.8} onPress={() => this.OpenImageView(this.props, info)}>
+  const {setVisible} = useContext(LoaderContext);  
+  const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => (
+    <TouchableOpacity style={styles.tinyButtonContainer} activeOpacity={.8} onPress={() => OpenImageView(props, info)}>
       <ImageBackground
         style={styles.postItem}
         source={info.item.photo}
@@ -129,99 +113,109 @@ export default class extends React.Component {
     </TouchableOpacity>
   );
 
-  onCreateEventButtonPress = (): void => {
-    this.props.navigation && this.props.navigation.navigate('CreateEvent', {screen: 'CreateEvent', params: {start_scroll: true}});
+  const onCreateEventButtonPress = (): void => {
+    props.navigation && props.navigation.navigate('CreateEvent', {screen: 'CreateEvent', params: {start_scroll: true}});
   };
 
-
-  onUserDetailButtonPress = (): void => {
-    this.props.navigation && this.props.navigation.navigate('UserDetail');
+  const onUserDetailButtonPress = (): void => {
+    props.navigation && props.navigation.navigate('UserDetail');
   };
 
-  OpenImageView = (props, imgSrc) => {
-    this.props.navigation && this.props.navigation.navigate('ImageView', {});
+  const OpenImageView = (props, imgSrc) => {
+    props.navigation && props.navigation.navigate('ImageView', {});
   }
 
 
-  render() {
-    return (
-      <ScrollView style={styles.contentContainer}>
-        <Layout
-          style={styles.header}
-          level='1'>
-          <View style={styles.profileContainer}>
-            <View style={styles.profileDetailsContainer}>
-              <Text category='h4'>
-                {profile.fullName}
+  useEffect(() => {
+    console.log("changed state")
+    console.log(profile);
+    setUser(profile);
+    return () => {}
+
+    // return function cleanup() {
+    //   let abortController = new AbortController();
+    //   abortController.abort();
+    // };
+  })
+
+  return (
+    <ScrollView style={styles.contentContainer}>
+      <Layout
+        style={styles.header}
+        level='1'>
+        <View style={styles.profileContainer}>
+          <View style={styles.profileDetailsContainer}>
+            <Text category='h4'>
+              {user.getFullName()}
+            </Text>
+            <View style={styles.profileLocationContainer}>
+              <Text
+                style={styles.profileLocation}
+                appearance='hint'
+                category='s1'>
+                {user.email}
               </Text>
-              <View style={styles.profileLocationContainer}>
-                <PinIcon />
-                <Text
-                  style={styles.profileLocation}
-                  appearance='hint'
-                  category='s1'>
-                  {profile.location}
-                </Text>
-              </View>
             </View>
-            <Avatar
-              style={styles.profileAvatar}
-              size='large'
-              source={profile.photo}
-            />
           </View>
-          <View style={styles.profileButtonsContainer}>
-            <Button
-              style={styles.profileButton}
-              accessoryLeft={PlusOutLineIcon}
-              onPress={() => this.onCreateEventButtonPress()}
-            >
-              DAVET OLUŞTUR
-              </Button>
-            <Button
-              appearance='outline'
-              style={styles.profileButton}
-              accessoryLeft={PersonIcon}
-              onPress={() => this.onUserDetailButtonPress()}>
-              HESABIM
-              </Button>
-          </View>
-          <Divider style={styles.profileSocialsDivider} />
-          <View style={styles.profileSocialsContainer}>
-            <ProfileSocial
-              hint='Fotoğraf'
-              value={`${profile.followers}`}
-            />
-            <ProfileSocial
-              hint='Davet'
-              value={`${profile.following}`}
-            />
-            <ProfileSocial
-              hint='Davetiye'
-              value={`${profile.posts}`}
-            />
-          </View>
-        </Layout>
-        <CategoryList
-          contentContainerStyle={styles.postsList}
-          hint='@Kerem & Aslı Düğünü'
-          data={[...plantPosts, ...plantPosts]}
-          renderItem={this.renderPostItem}
-        />
-        <CategoryList
-          contentContainerStyle={styles.postsList}
-          hint='@Ayşe & Ali Düğünü'
-          data={[...travelPosts, ...travelPosts]}
-          renderItem={this.renderPostItem}
-        />
-        <CategoryList
-          contentContainerStyle={styles.postsList}
-          hint='@Fatma & Mustafa Düğünü'
-          data={[...stylePosts, ...stylePosts]}
-          renderItem={this.renderPostItem}
-        />
+          <Avatar
+            style={styles.profileAvatar}
+            size='large'
+            source={{uri: user.photo}}
+          />
+        </View>
+        <View style={styles.profileButtonsContainer}>
+          <Button
+            style={styles.profileButton}
+            accessoryLeft={PlusOutLineIcon}
+            onPress={() => onCreateEventButtonPress()}
+          >
+            DAVET OLUŞTUR
+            </Button>
+          <Button
+            appearance='outline'
+            style={styles.profileButton}
+            accessoryLeft={PersonIcon}
+            onPress={() => onUserDetailButtonPress()}>
+            HESABIM
+            </Button>
+        </View>
+        <Divider style={styles.profileSocialsDivider} />
+        <View style={styles.profileSocialsContainer}>
+          <ProfileSocial
+            hint='Fotoğraf'
+            value={`${5}`}
+          />
+          <ProfileSocial
+            hint='Davet'
+            value={`${3}`}
+          />
+          <ProfileSocial
+            hint='Davetiye'
+            value={`${6}`}
+          />
+        </View>
+      </Layout>
+      <CategoryList
+        contentContainerStyle={styles.postsList}
+        hint='@Kerem & Aslı Düğünü'
+        data={[...plantPosts, ...plantPosts]}
+        renderItem={renderPostItem}
+      />
+      <CategoryList
+        contentContainerStyle={styles.postsList}
+        hint='@Ayşe & Ali Düğünü'
+        data={[...travelPosts, ...travelPosts]}
+        renderItem={renderPostItem}
+      />
+      <CategoryList
+        contentContainerStyle={styles.postsList}
+        hint='@Fatma & Mustafa Düğünü'
+        data={[...stylePosts, ...stylePosts]}
+        renderItem={renderPostItem}
+      />
 
-      </ScrollView>
-    )
-  }
-};
+    </ScrollView>
+  )  
+}
+
+export default User

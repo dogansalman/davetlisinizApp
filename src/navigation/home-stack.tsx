@@ -11,8 +11,8 @@ import Home from '../screen/home'
 import User from '../screen/auth-user/user';
 import {UserDetail} from '../screen/auth-user/user-detail'
 import {EventDetail} from '../screen/events/event-detail';
-import ChangePhone from '../screen/auth-user/change-phone';
-import ChangePass from '../screen/auth-user/change-pass';
+import ChangePhoneScreen from '../screen/auth-user/change-phone';
+import ChangePassScreen from '../screen/auth-user/change-pass';
 import Settings from '../screen/auth-user/setting';
 import Verification from '../screen/auth-user/verification';
 import Maps from '../screen/events/maps';
@@ -134,7 +134,7 @@ const ChangePhoneStackScreen = ({navigation}) => (
     
     headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
-    <ChangePhoneStack.Screen name='ChangePhone' component={ChangePhone}></ChangePhoneStack.Screen>
+    <ChangePhoneStack.Screen name='ChangePhone' component={ChangePhoneScreen}></ChangePhoneStack.Screen>
   </ChangePhoneStack.Navigator>
 )
 
@@ -154,7 +154,7 @@ const ChangePassStackScreen = ({navigation}) => (
     
     headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
-    <ChangePassStack.Screen name='ChangePass' component={ChangePass}></ChangePassStack.Screen>
+    <ChangePassStack.Screen name='ChangePass' component={ChangePassScreen}></ChangePassStack.Screen>
   </ChangePassStack.Navigator>
 )
 

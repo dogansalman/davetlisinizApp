@@ -23,7 +23,6 @@ export const AuthNavigator = (props): React.ReactElement => {
 
   useEffect(() => {
     setVisible(true)
-
     // Init firebase
     firebase.initializeApp(firebaseConfig);
   

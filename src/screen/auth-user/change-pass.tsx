@@ -1,4 +1,5 @@
 import React, {useEffect, useContext, useState} from "react";
+import {useFocusEffect} from '@react-navigation/native';
 import { ScrollView, View, StyleSheet} from "react-native";
 import { Button, Layout, Divider, Text } from "@ui-kitten/components";
 import * as firebase from "firebase";
@@ -9,12 +10,11 @@ import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import {changePass} from '../../services/user-auth';
 
+export const ChangePassScreen = (props): React.ReactElement => {
 
-
-export const ChangePass = (props): React.ReactElement => {
-  const [password, setPassword] = useState(null)
-  const [reply_password, setReplyPassword] = useState(null);
-  const [new_password, setNewPassword] = useState(null);
+  const [password, setPassword] = useState('')
+  const [reply_password, setReplyPassword] = useState('');
+  const [new_password, setNewPassword] = useState('');
 
   const {setVisible} = useContext(LoaderContext)
 
@@ -23,15 +23,13 @@ export const ChangePass = (props): React.ReactElement => {
       showToastr("Şifre tekrarı hatalı", "info");
       return;
     }
-
+    setVisible(true)
     Validation([
       { password: password },
       { password: new_password },
       { password: reply_password },
     ])
       .then(() => {
-        setVisible(true)
-
         const user = firebase.auth().currentUser;
         const credential = firebase.auth.EmailAuthProvider.credential(
           user.email,
@@ -53,7 +51,6 @@ export const ChangePass = (props): React.ReactElement => {
               });
           })
           .catch((err) => {
-            setVisible(false)
             switch(err.code) {
               case 'auth/network-request-failed':
                 showToastr('İsteğiniz zaman aşımına uğradı', 'error')
@@ -73,6 +70,7 @@ export const ChangePass = (props): React.ReactElement => {
               default:
                 showToastr('Ups bir sorun oluştu! Tekrar deneyin.', 'error')
             }
+            setVisible(false)
           });
       })
       .catch((err) => {
@@ -81,10 +79,13 @@ export const ChangePass = (props): React.ReactElement => {
       });
   };
 
-  useEffect(() => {
-    setVisible(false);
-
-  }, [])
+  useFocusEffect(
+    React.useCallback(() => {
+        setPassword('');
+        setNewPassword('');
+        setReplyPassword('')
+    }, [])
+  );
 
   return (
     <KeyboardView>
@@ -126,7 +127,7 @@ export const ChangePass = (props): React.ReactElement => {
             validate={"password"}
             val={reply_password}
             secureTextEntry={true}
-            onChangeText={(value) => {setNewPassword(value)}}
+            onChangeText={(value) => {setReplyPassword(value)}}
             placeholder={"*****"}
             autoCapitalize={"words"}
           />
@@ -145,7 +146,7 @@ export const ChangePass = (props): React.ReactElement => {
   );
 }
 
-export default changePass;
+export default ChangePassScreen;
 
 /* Styles */
 const styles = StyleSheet.create({

@@ -1,6 +1,6 @@
 import React, {useEffect, useContext, useState} from 'react';
-import { ScrollView, View, StyleSheet, TouchableOpacity } from 'react-native';
-import { Button, Layout, Divider, Text } from '@ui-kitten/components';
+import { ScrollView, View, StyleSheet } from 'react-native';
+import { Button, Layout, Divider } from '@ui-kitten/components';
 import { ProfileAvatar } from '../../components/profile-avatar.component';
 import { CameraIcon, TrashIcon } from '../../components/icons';
 import { KeyboardView } from '../../components/keyboard-view';
@@ -17,7 +17,7 @@ import  {UserProfileContext}  from '../../components/profile-context'
 
 export const UserDetail = (props): React.ReactElement => {
 
-  const contextLoader= useContext(LoaderContext)
+  const {setVisible} = useContext(LoaderContext)
   const { profile, setProfile } = useContext(UserProfileContext);
   const [user, setUser] = useState(null);
 
@@ -35,7 +35,7 @@ export const UserDetail = (props): React.ReactElement => {
       // From libary
       let result = await ImagePicker.launchImageLibraryAsync();
       if (!result.cancelled) {
-        contextLoader.setVisible({visible: true})
+        setVisible(true)
         setUser({ ...user, photo: result.uri})
         let ref_ = firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid);
 
@@ -44,12 +44,18 @@ export const UserDetail = (props): React.ReactElement => {
             r.ref.getDownloadURL()
             .then(url_ => {
               ref_.update({  'photo': url_ }).then(() => { 
-                contextLoader.setVisible({visible: false})
+                setVisible(false)
+                // TODO global context value değişmiyor (user screen içinde)
+                let u = user;
+                u.photo = url_;
+                console.log(u)
+                setUser(u);
+                setProfile(u);
+                //setUser({ ...user, photo: result.uri})
                 showToastr('Bilgileriniz güncellendi.', 'success');
-                setProfile(user)
               });
 
-            }).catch(() => contextLoader.setVisible({visible: false}))
+            }).catch(() => setVisible(false))
           })
       }
   }
@@ -64,7 +70,7 @@ export const UserDetail = (props): React.ReactElement => {
    /* Update Profile */
   const onDoneButtonPress = (): void => {
 
-    contextLoader.setVisible({ visible: true })
+    setVisible(true)
     Validation([
       { required: user.firstname },
       { required: user.lastname },
@@ -73,13 +79,11 @@ export const UserDetail = (props): React.ReactElement => {
       .then(() => validateEmail(user.email))
       .then(() => updateProfile(user.firstname, user.lastname, user.email))
       .then(() => {
-        
-        
-        contextLoader.setVisible({ visible: false })
+        setVisible(false)
         showToastr('Bilgileriniz güncellendi.', 'success');
       })
       .catch(err => {
-        contextLoader.setVisible({ visible: false })
+        setVisible(false)
         setProfile(user)
         showToastr(err, 'error')
       })
