@@ -23,7 +23,8 @@ const userConverter = {
       data.photo,
       data.email,
       data.phone,
-      data.verificated
+      data.verificated,
+      data.id
     )
   }
 }

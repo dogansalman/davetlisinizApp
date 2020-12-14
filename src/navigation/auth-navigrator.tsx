@@ -31,6 +31,7 @@ export const AuthNavigator = (props): React.ReactElement => {
       if(currentUser) {
         unsubscrineProfile = observeUserProfile().onSnapshot(r => {
           const userProfile = r.data();
+          console.log(userProfile)
           setProfile(userProfile)
           setVerificated(userProfile.verificated)
           setloadEnd(true)

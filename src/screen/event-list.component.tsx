@@ -9,36 +9,44 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { observeEvents } from '../services/events'
 import { EventModel } from 'src/model/event-model';
 import {LoaderContext} from "../components/loader-context";
+import {UserProfileContext} from '../components/profile-context';
 
 export const EventList = ({ navigation, route }): React.ReactElement => {
   /* Spinner global context */
-  const {setVisible} = useContext(LoaderContext)
+  const {visible, setVisible} = useContext(LoaderContext)
+  const {profile} = useContext(UserProfileContext);
+
+
   /* Set events state  */
   const [events, setEvents] = useState([]);  
-
+  
+  const [viewedEvents, setViewEvents] = useState([]);  
+  
+  /* Set current focused scrollview */
+  const [view, setView] = useState(null);
   
   useFocusEffect(
+    
     React.useCallback(() => {
-      console.log('Screen was focused:' + route);
-      setVisible(false)
+      // Set focused screen in scrollview
+      setView(route.name);
       return () => {
-        console.log('Screen was unfocused:' + route);
       };
     }, []))
   
   React.useEffect(() => {
-    setVisible(true)
     // Listening events for auth user.
     observeEvents().onSnapshot(snapshot => {
-      setVisible(true)
       // create events and set state
       const collection = [];
       snapshot.docs.forEach(_evnts =>  {
         collection.push(_evnts.data())
         setEvents(collection)
-      });
+      }); 
+      
       setVisible(false)
     });
+    setVisible(false)
   }, []);
 
   const OnPressEventOrganizationCard = (): void => {
@@ -46,6 +54,15 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   }
   const onCreateEventButtonPress = (): void => {
     navigation && navigation.navigate('CreateEvent', {screen: 'CreateEvent', params: {start_scroll: true}});
+  }
+
+  const IsEmpty = () => {
+    if(view == "davetlerim") {
+      return events.filter(i => i.owner_user == profile.uid).length == 0
+    } 
+    if(view == "katilimlarim") {
+      return events.filter(i => i.owner_user == "").length == 0
+    } 
   }
 
   const AddEventButton = (): React.ReactElement  => {
@@ -61,7 +78,24 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       </View>
     );
   }
+  const EmptyMessage = (): React.ReactElement => {
+    return (
+      <View style={{
+          flex: 1,
+          flexDirection: 'column',
+          justifyContent: 'center',
+          backgroundColor:'#ffffff',
+          alignItems: 'center'
+        }}>
+          <Text>kayıt yok</Text>
+        
+      </View>
+      
+    )
+  }
   
+  
+
   const renderItemHeader = (event: ListRenderItemInfo<EventModel>): React.ReactElement => (
     <ImageOverlay
       style={styles.itemHeader}
@@ -109,14 +143,22 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   return (    
     
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={events.length == 0 ? styles.scrollViewCentered : null}>
+      <ScrollView contentContainerStyle={IsEmpty() ? styles.scrollViewCentered : null}>
         <Divider></Divider>
-        { events.length > 0  ? <List
+        {(view == "davetlerim" && !IsEmpty()) && <List
           contentContainerStyle={styles.listContent}
-          data={events}
+          data={events.filter(i => i.owner_user == profile.uid)}
           renderItem={renderItem}
-        ></List> : <AddEventButton></AddEventButton> }
-        
+        ></List> }
+
+        {(view == "katilimlarim" && IsEmpty()) &&  <List
+          contentContainerStyle={styles.listContent}
+          data={events.filter(i => i.owner_user == "")}
+          renderItem={renderItem}
+        ></List> }
+      
+        {(IsEmpty() && view == "davetlerim") && <AddEventButton></AddEventButton>}
+        {(IsEmpty() && view == "katilimlarim") && <EmptyMessage></EmptyMessage>}
       </ScrollView>
     </View>
   );

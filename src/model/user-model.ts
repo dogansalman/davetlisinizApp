@@ -7,6 +7,7 @@ export class userModel {
     public email: string = '',
     public phone: string = '',
     public verificated: Boolean = false,
+    public uid: string = '',
     public getFullName = () => {
       return firstname + " " + lastname;
     }
