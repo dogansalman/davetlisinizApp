@@ -9,10 +9,11 @@ import * as firebase from 'firebase';
 import { TextField } from '../../components/textfield';
 import { Validation } from '../../components/validation';
 import { showToastr } from '../../services/toastr';
-import { validateEmail, updateProfile} from '../../services/user-auth';
+import { validateEmail, updateProfile, removeProfilePhoto} from '../../services/user-auth';
 import * as ImagePicker from 'expo-image-picker';
 import {uploadImage} from '../../services/storage';
 import  {UserProfileContext}  from '../../components/profile-context'
+
 
 
 export const UserDetail = (props): React.ReactElement => {
@@ -36,7 +37,6 @@ export const UserDetail = (props): React.ReactElement => {
       let result = await ImagePicker.launchImageLibraryAsync();
       if (!result.cancelled) {
         setVisible(true)
-        setUser({ ...user, photo: result.uri})
         let ref_ = firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid);
 
         uploadImage(result.uri, `users/${firebase.auth().currentUser.uid}/profile`)
@@ -48,10 +48,8 @@ export const UserDetail = (props): React.ReactElement => {
                 // TODO global context value değişmiyor (user screen içinde)
                 let u = user;
                 u.photo = url_;
-                console.log(u)
                 setUser(u);
-                setProfile(u);
-                //setUser({ ...user, photo: result.uri})
+                setProfile(user);
                 showToastr('Bilgileriniz güncellendi.', 'success');
               });
 
@@ -59,6 +57,30 @@ export const UserDetail = (props): React.ReactElement => {
           })
       }
   }
+
+  const removePPhoto = () => {
+    setVisible(true);
+    removeProfilePhoto().then(() => {
+      setUser({ ...user, photo: null})
+      setVisible(false);
+    }).catch((err) => {
+      showToastr(err, 'error')
+      setVisible(true)
+    })
+  }
+  const RemoveProfilePhotoButton = (): React.ReactElement => {
+    if(user && user.photo) 
+    {
+      return (
+        <Button accessoryLeft={TrashIcon} appearance='ghost' onPress={() => removePPhoto()} size='small' status='basic'>
+        Fotoğrafı Kaldır
+        </Button>
+      )
+    } 
+    return ( null )
+  }
+
+
     /* Return Profile Image Src */
   const profileImage = () => {
     if(user && user.photo) {
@@ -96,7 +118,7 @@ export const UserDetail = (props): React.ReactElement => {
       setUser(_user)
     }
     return () => {}
-  })
+  }, [])
 
   return (
     <KeyboardView style={styles.container}>
@@ -113,9 +135,9 @@ export const UserDetail = (props): React.ReactElement => {
           />
         </Layout>
         <Layout style={{ alignItems:'center', paddingTop:5}}>
-        <Button accessoryLeft={TrashIcon} appearance='ghost' onPress={() => alert("delete photo")} size='small' status='basic'>
-          Fotoğrafı Kaldır
-        </Button>
+
+        <RemoveProfilePhotoButton></RemoveProfilePhotoButton>
+
         </Layout>
         <View style={[styles.container, styles.formContainer]}>
 

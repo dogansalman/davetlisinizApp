@@ -160,7 +160,7 @@ const User = (props): React.ReactElement => {
           <Avatar
             style={styles.profileAvatar}
             size='large'
-            source={{uri: user.photo}}
+            source={user.photo ? {uri: user.photo}:  require('../../assets/images/profile-photo.jpg')}
           />
         </View>
         <View style={styles.profileButtonsContainer}>

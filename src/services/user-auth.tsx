@@ -38,6 +38,7 @@ export const logOut = () => {
   return firebase.auth().signOut()
 }
 
+
 export const SingUp = (email, password, firstname, lastname, gsm): any => {
   const last_valid_time = firebase.firestore.Timestamp.now().toDate();
   last_valid_time.setMinutes(last_valid_time.getMinutes() + 4);
@@ -230,4 +231,14 @@ export const updateProfile = (firstname, lastname, email): any => {
       })
 
   })
+}
+
+/* Remove Profile Photo */
+export const removeProfilePhoto = (): any => {
+  return new Promise((resolve, reject) => {
+    firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`).update({photo: ''}).then(() => resolve(true)).catch(err => reject(err))
+  })
+  
+    
+  
 }

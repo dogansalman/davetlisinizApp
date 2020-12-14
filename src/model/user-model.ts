@@ -7,12 +7,6 @@ export class userModel {
     public email: string = '',
     public phone: string = '',
     public verificated: Boolean = false,
-    public getImage = () => {
-        if(photo) {
-          return {uri: photo}
-        }
-        return require('../assets/images/profile-photo.jpg');
-    },
     public getFullName = () => {
       return firstname + " " + lastname;
     }
