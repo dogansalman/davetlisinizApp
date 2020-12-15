@@ -53,6 +53,10 @@ export async function getEvents()  {
     return collection;
 }
 
+export async function getEvent(id)  {
+  return firebase.firestore().collection('events').doc(id).withConverter(eventConverter).get()
+}
+
   /* Create Event  */
 export function createEvent(event: EventModel) {
     return new Promise((resolve, reject) => {

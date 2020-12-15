@@ -11,6 +11,7 @@ import { EventModel } from 'src/model/event-model';
 import {LoaderContext} from "../components/loader-context";
 import {UserProfileContext} from '../components/profile-context';
 
+
 export const EventList = ({ navigation, route }): React.ReactElement => {
   /* Spinner global context */
   const {visible, setVisible} = useContext(LoaderContext)
@@ -81,14 +82,13 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   const EmptyMessage = (): React.ReactElement => {
     return (
       <View style={{
-          flex: 1,
-          flexDirection: 'column',
-          justifyContent: 'center',
-          backgroundColor:'#ffffff',
-          alignItems: 'center'
-        }}>
-          <Text>kayıt yok</Text>
+        flex: 1,
+        flexDirection: 'column',
+        justifyContent: 'flex-start',
+        backgroundColor: 'White'
+      }}>
         
+      <Text>Bir Katılımınız Bulunamadı.</Text>
       </View>
       
     )
@@ -128,7 +128,8 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   );
 
   const renderItem = (info: ListRenderItemInfo<EventModel>): React.ReactElement => (
-     <Card onPress={OnPressEventOrganizationCard}
+    
+    !IsEmpty() && <Card onPress={OnPressEventOrganizationCard}
           style={styles.item}
           header={() => renderItemHeader(info)}
           footer={renderItemFooter}>
@@ -143,22 +144,32 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   return (    
     
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={IsEmpty() ? styles.scrollViewCentered : null}>
+      <ScrollView contentContainerStyle={IsEmpty() ? styles.scrollViewCentered : styles.container}>
         <Divider></Divider>
+        <View style={{flex:1, backgroundColor:'#fff'}}>
+        {(IsEmpty() && view == "davetlerim") && <AddEventButton></AddEventButton>}
         {(view == "davetlerim" && !IsEmpty()) && <List
           contentContainerStyle={styles.listContent}
           data={events.filter(i => i.owner_user == profile.uid)}
           renderItem={renderItem}
         ></List> }
+         
+        </View>
+        <View style={{flex:1, backgroundColor:'#fff'}}>
+        {(IsEmpty() && view == "katilimlarim") && <EmptyMessage></EmptyMessage>}
 
-        {(view == "katilimlarim" && IsEmpty()) &&  <List
+        {!IsEmpty() &&  <List 
           contentContainerStyle={styles.listContent}
           data={events.filter(i => i.owner_user == "")}
           renderItem={renderItem}
         ></List> }
       
-        {(IsEmpty() && view == "davetlerim") && <AddEventButton></AddEventButton>}
-        {(IsEmpty() && view == "katilimlarim") && <EmptyMessage></EmptyMessage>}
+        </View>
+
+       
+      
+      
+      
       </ScrollView>
     </View>
   );

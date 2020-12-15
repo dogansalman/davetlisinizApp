@@ -1,10 +1,11 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import { ImageBackground, ListRenderItemInfo, ScrollView, View} from 'react-native';
 import { Avatar, Button, List, StyleService, Text, useStyleSheet } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon } from '../../components/icons';
 import { Post, Profile } from '../../model/data-event';
+import { getEvent } from '../../services/events';
 
 const profile: Profile = Profile.helenKuper();
 
@@ -58,6 +59,11 @@ export const EventDetail = ({ navigation }): React.ReactElement => {
       source={info.item.photo}
     />
   );
+
+  useEffect(() => {
+    getEvent("YxKXuS68ncdJx6Hhnm6i").then(r => console.log(r.data(), "EVENT"))
+
+  })
 
   return (
     <ScrollView style={styles.container}>
