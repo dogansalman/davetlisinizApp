@@ -95,7 +95,7 @@ const EventOrganizationStackScreen = ({navigation}) => (
     ),
     headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
-    <EventDetailStack.Screen name='EventOrganization' component={EventDetail}></EventDetailStack.Screen>
+    <EventDetailStack.Screen name='EventDetail' component={EventDetail}></EventDetailStack.Screen>
   </EventDetailStack.Navigator>
 )
 

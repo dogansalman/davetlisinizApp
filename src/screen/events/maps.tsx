@@ -2,6 +2,7 @@ import React from 'react';
 import {LoaderContext} from "../../components/loader-context";
 import { StyleSheet, Dimensions } from 'react-native';
 import Gmap from '../../components/map-component'
+
 export default class Maps extends React.Component {
   static contextType = LoaderContext;
   
@@ -11,8 +12,7 @@ export default class Maps extends React.Component {
 
   render() {
     return (
-      //null
-       <Gmap markers={[{latitude: 41.155812, longitude: 27.813732}]}></Gmap>
+      <Gmap marker={{latitude: 41.155812, longitude: 27.813732}} height={Dimensions.get('window').height} props={this.props}></Gmap>
     )
   }
 

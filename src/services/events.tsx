@@ -53,7 +53,7 @@ export async function getEvents()  {
     return collection;
 }
 
-export async function getEvent(id)  {
+export function getEvent(id)  {
   return firebase.firestore().collection('events').doc(id).withConverter(eventConverter).get()
 }
 

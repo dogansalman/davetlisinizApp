@@ -10,6 +10,7 @@ import { observeEvents } from '../services/events'
 import { EventModel } from 'src/model/event-model';
 import {LoaderContext} from "../components/loader-context";
 import {UserProfileContext} from '../components/profile-context';
+import { event } from 'react-native-reanimated';
 
 
 export const EventList = ({ navigation, route }): React.ReactElement => {
@@ -21,7 +22,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   /* Set events state  */
   const [events, setEvents] = useState([]);  
   
-  const [viewedEvents, setViewEvents] = useState([]);  
   
   /* Set current focused scrollview */
   const [view, setView] = useState(null);
@@ -42,17 +42,20 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       const collection = [];
       snapshot.docs.forEach(_evnts =>  {
         collection.push(_evnts.data())
-        setEvents(collection)
       }); 
-      
+      setEvents(collection)
+      console.log(events, "events")
       setVisible(false)
     });
     setVisible(false)
   }, []);
 
-  const OnPressEventOrganizationCard = (): void => {
-    navigation && navigation.navigate("EventDetail");
+
+  const OnPressEventOrganizationCard = (id): void => {
+    setVisible(true)
+    navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: id} })
   }
+
   const onCreateEventButtonPress = (): void => {
     navigation && navigation.navigate('CreateEvent', {screen: 'CreateEvent', params: {start_scroll: true}});
   }
@@ -68,10 +71,15 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
   const AddEventButton = (): React.ReactElement  => {
     return (
+
       <View style={{
         flex: 1,
         flexDirection: 'column',
         justifyContent: 'center',
+        alignContent: 'center',
+        alignItems: 'center',
+        alignSelf: 'center',
+        backgroundColor: 'White'
       }}>
         <Button accessoryLeft={PlusOutLineIcon}  onPress={onCreateEventButtonPress} size='giant'  appearance='outline' status='primary'>
         DAVET OLUŞTUR
@@ -84,13 +92,15 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       <View style={{
         flex: 1,
         flexDirection: 'column',
-        justifyContent: 'flex-start',
+        justifyContent: 'center',
+        alignContent: 'center',
+        alignItems: 'center',
+        alignSelf: 'center',
         backgroundColor: 'White'
       }}>
         
       <Text>Bir Katılımınız Bulunamadı.</Text>
       </View>
-      
     )
   }
   
@@ -128,8 +138,8 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   );
 
   const renderItem = (info: ListRenderItemInfo<EventModel>): React.ReactElement => (
-    
-    !IsEmpty() && <Card onPress={OnPressEventOrganizationCard}
+     
+    !IsEmpty() && <Card onPress={() => OnPressEventOrganizationCard(info.item.uid)}
           style={styles.item}
           header={() => renderItemHeader(info)}
           footer={renderItemFooter}>
@@ -142,34 +152,18 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   );
 
   return (    
-    
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={IsEmpty() ? styles.scrollViewCentered : styles.container}>
+      <ScrollView contentContainerStyle={styles.container}>
         <Divider></Divider>
-        <View style={{flex:1, backgroundColor:'#fff'}}>
-        {(IsEmpty() && view == "davetlerim") && <AddEventButton></AddEventButton>}
-        {(view == "davetlerim" && !IsEmpty()) && <List
-          contentContainerStyle={styles.listContent}
-          data={events.filter(i => i.owner_user == profile.uid)}
-          renderItem={renderItem}
-        ></List> }
-         
-        </View>
-        <View style={{flex:1, backgroundColor:'#fff'}}>
-        {(IsEmpty() && view == "katilimlarim") && <EmptyMessage></EmptyMessage>}
-
-        {!IsEmpty() &&  <List 
-          contentContainerStyle={styles.listContent}
-          data={events.filter(i => i.owner_user == "")}
-          renderItem={renderItem}
-        ></List> }
-      
-        </View>
-
-       
-      
-      
-      
+          <View style={{flex:1, backgroundColor:'#fff'}}>
+            {(IsEmpty() && view == "davetlerim") && <AddEventButton></AddEventButton>}
+            {(IsEmpty() && view == "katilimlarim") && <EmptyMessage></EmptyMessage>}
+            { !IsEmpty()  && <List
+                contentContainerStyle={styles.listContent}
+                data={events.filter(i => i.owner_user == profile.uid)}
+                renderItem={renderItem}
+              ></List>}
+          </View>
       </ScrollView>
     </View>
   );
@@ -177,11 +171,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
 const styles = StyleSheet.create({
 
-  scrollViewCentered: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
   addButton: {
     marginHorizontal: 16,
     marginVertical: 24,
