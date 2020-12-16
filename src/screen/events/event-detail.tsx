@@ -12,8 +12,6 @@ import { showToastr } from "../../services/toastr";
 import {LoaderContext} from "../../components/loader-context";
 
 
-const profile: Profile = Profile.helenKuper();
-
 const friends: Profile[] = [
   Profile.jenAustin(),
   Profile.jenniferGreen(),
@@ -49,7 +47,7 @@ export const EventDetail = ({navigation, route}): React.ReactElement => {
   };
 
   const onShowLocation = (): void => {
-    navigation && navigation.navigate('Map');
+    navigation && navigation.navigate('Map', {screen: 'Map',  params: {latlng: eventDetail.latlng}});
   };
 
   const renderFriendItem = (info: ListRenderItemInfo<Profile>): React.ReactElement => (

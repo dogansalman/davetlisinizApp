@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 
 export const LoaderContext = React.createContext({
   visible: false,
@@ -8,9 +8,7 @@ export const LoaderContext = React.createContext({
 export const LoaderProvider = (props) => {
 
   const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    console.log("UPDATED LOADER")
-  }, [visible])
+
   return (
     <LoaderContext.Provider value={{visible, setVisible}}>
       {props.children}

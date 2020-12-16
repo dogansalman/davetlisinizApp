@@ -156,6 +156,10 @@ export const StarOutlineIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='star-outline'/>
 );
 
+export const BackArrowButtonIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='arrow-ios-back-outline'></Icon>
+)
+
 export const TrashIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='trash'/>
 );

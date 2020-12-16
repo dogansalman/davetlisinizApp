@@ -44,7 +44,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
         collection.push(_evnts.data())
       }); 
       setEvents(collection)
-      console.log(events, "events")
       setVisible(false)
     });
     setVisible(false)

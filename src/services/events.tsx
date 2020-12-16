@@ -21,6 +21,7 @@ const eventConverter = {
             
   },
   fromFirestore: function(snapshot, options) {
+    
     /* Burada veri derlenirken belki bir işlem yapabiliriz. 
     */
       const data = snapshot.data(options);

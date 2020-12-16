@@ -127,15 +127,8 @@ const User = (props): React.ReactElement => {
 
 
   useEffect(() => {
-    console.log("changed state")
-    console.log(profile);
     setUser(profile);
     return () => {}
-
-    // return function cleanup() {
-    //   let abortController = new AbortController();
-    //   abortController.abort();
-    // };
   })
 
   return (
