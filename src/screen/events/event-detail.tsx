@@ -42,13 +42,14 @@ export const EventDetail = ({navigation, route}): React.ReactElement => {
   const {setVisible} = useContext(LoaderContext);
 
 
-  const onFollowButtonPress = (): void => {
-    navigation && navigation.goBack();
+  const onNavigateContacts = (): void => {
+    navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, guests: eventDetail.guests }});
   };
 
   const onShowLocation = (): void => {
     navigation && navigation.navigate('Map', {screen: 'Map',  params: {latlng: eventDetail.latlng}});
   };
+
 
   const renderFriendItem = (info: ListRenderItemInfo<Profile>): React.ReactElement => (
     <View style={styles.friendItem}>
@@ -101,28 +102,21 @@ export const EventDetail = ({navigation, route}): React.ReactElement => {
           {profile.getFullName()}
         </Text>
         <View style={styles.locationContainer}>
-          <MapPinIcon style={{fill: '#fff', width:'18px', height: '18px'}} />
           <Text
-            style={styles.location}
+            style={[styles.title, {fontSize:18}]}
             status='control'>
-            {eventDetail.event_type}
+            {eventDetail.getShortTitle()}...
           </Text>
         </View>
-        <View style={styles.locationContainer}>
-          <MapPinIcon style={{fill: '#fff', width:'18px', height: '18px'}} />
-          <Text
-            style={styles.location}
-            status='control'>
-            {eventDetail.description}
-          </Text>
-        </View>
+
         <View style={styles.profileButtonsContainer}>
-          <Button
+          {eventDetail.owner_user == profile.uid &&  <Button
             style={styles.profileButton}
             accessoryLeft={PersonAddIcon}
-            onPress={onFollowButtonPress}>
+            onPress={onNavigateContacts}>
             DAVET GÖNDER
-          </Button>
+          </Button> }
+     
           <Button
             style={styles.profileButton}
             status='control'
@@ -144,8 +138,8 @@ export const EventDetail = ({navigation, route}): React.ReactElement => {
           />
           <ProfileSocial
             style={styles.profileSocial}
-            hint='SSS'
-            value={`${0}`}
+            hint='Davet Tipi'
+            value={eventDetail.event_type}
           />
         </View>
       </ImageOverlay>
@@ -210,7 +204,7 @@ const themedStyle = StyleService.create({
     alignItems: 'center',
     color: 'white'
   },
-  location: {
+  title: {
     marginVertical: 8,
     color: 'white'
   },
@@ -225,9 +219,10 @@ const themedStyle = StyleService.create({
   },
   socialsContainer: {
     flexDirection: 'row',
-    width: '75%',
-    marginVertical: 8,
+    width: '100%',
+    marginVertical: 0,
     color: 'White',
+    
   },
   profileSocial: {
     flex: 1,
@@ -259,6 +254,3 @@ const themedStyle = StyleService.create({
     color: 'white'
   }
 });
-
-
-

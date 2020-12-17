@@ -1,10 +1,13 @@
 import React, {useEffect, useState} from 'react';
-import { StyleSheet, Dimensions, View } from 'react-native';
+import { StyleSheet, Dimensions, View, Text } from 'react-native';
 import {Button} from '@ui-kitten/components';
 import MapView, {Marker} from 'react-native-maps';
-import {BackArrowButtonIcon} from '../../components/icons';
+import {CloseXIcon} from '../../components/icons';
 
 export const Maps = ({navigation, route}): React.ReactElement => {
+
+  
+
   let mapRef = React.useRef();  
   const [region, setRegion] = useState(null);
 
@@ -22,12 +25,9 @@ export const Maps = ({navigation, route}): React.ReactElement => {
   return (
     <View style={{flex:1}}>
       <MapView  ref={((r) => mapRef = r)} style={style.mapStyle} initialRegion={region}>
-            <Marker draggable={false} coordinate={region} />
+            {region && <Marker draggable={false} coordinate={region} />}
       </MapView>
-
-      <Button accessoryLeft={BackArrowButtonIcon} style={style.backButton} appearance='outline' status='primary'>
-        GERİ
-      </Button>
+      <Button onPress={navigation.goBack} accessoryLeft={CloseXIcon} style={style.backButton} appearance="ghost" size='giant' status='basic'></Button>
     </View>
   )
 }
@@ -40,11 +40,8 @@ const style = StyleSheet.create({
   backButton: {
     position:'absolute', 
     zIndex:999,
-    bottom:0,
-    alignContent:'center',
-    alignItems:'center',
-    alignSelf:'center',
-    textAlign:'center'
+    top:5,
+    right: 10,
   }
 })
 export default Maps

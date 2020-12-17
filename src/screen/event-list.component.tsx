@@ -10,7 +10,6 @@ import { observeEvents } from '../services/events'
 import { EventModel } from 'src/model/event-model';
 import {LoaderContext} from "../components/loader-context";
 import {UserProfileContext} from '../components/profile-context';
-import { event } from 'react-native-reanimated';
 
 
 export const EventList = ({ navigation, route }): React.ReactElement => {

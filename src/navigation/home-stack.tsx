@@ -6,6 +6,7 @@ import {Button, Icon} from '@ui-kitten/components';
 
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {MenuIcon, LeftBackButton, CloseIcon, SettingForkIcon} from '../components/icons';
+
 /* Screens */
 import Home from '../screen/home'
 import User from '../screen/auth-user/user';
@@ -19,7 +20,7 @@ import Maps from '../screen/events/maps';
 import {CreateEventScreen} from '../screen/events/create-event';
 import ImageView from '../screen/image-view';
 import {PlacesAutoComplete} from '../screen/places';
-
+import {Contacts} from '../screen/events/contacts';
 
 /* Home Screen Stack */
 const HomeStack = createStackNavigator();
@@ -234,32 +235,33 @@ const MapStackScreen = ({navigation}) => (
   </MapStack.Navigator>
 )
 
-  /* Google Places */
-  const GooglePlaces = createStackNavigator();
-  const GooglePlacesScreen = ({navigation}) => (
-    <GooglePlaces.Navigator screenOptions={{
-      headerShown: true,
-      headerTitle: 'Konum Arayın',
-      headerTransparent: true,
-      headerTintColor: '#666',
-      headerPressColorAndroid: '#666',
-      headerLeft: () => (
-        <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
-      ),
-      headerBackImage: () => <Icon name='arrow-forward-outline'/>,
-    }}>
-      <GooglePlaces.Screen name='Places' component={PlacesAutoComplete}></GooglePlaces.Screen>
-    </GooglePlaces.Navigator>
-  )
+/* Google Places */
+const GooglePlaces = createStackNavigator();
+const GooglePlacesScreen = ({navigation}) => (
+  <GooglePlaces.Navigator screenOptions={{
+    headerShown: true,
+    headerTitle: 'Konum Arayın',
+    headerTransparent: true,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+    ),
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <GooglePlaces.Screen name='Places' component={PlacesAutoComplete}></GooglePlaces.Screen>
+  </GooglePlaces.Navigator>
+)
 
 const BottomTab = createBottomTabNavigator();
 export const HomeNavigateStacks = (): React.ReactElement => (
   <NavigationContainer>
   <BottomTab.Navigator tabBar={props => <HomeBottomNavigation {...props} />}>
     <BottomTab.Screen name='Home'  component={HomeStackScreen}></BottomTab.Screen>
-    <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
-    <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></  BottomTab.Screen>
+    <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='Contacts' component={Contacts}></BottomTab.Screen>
     <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='ImageView' component={ImageViewStackScreen}></BottomTab.Screen>

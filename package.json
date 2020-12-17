@@ -47,7 +47,8 @@
     "react-native-toast-notification": "^1.1.2",
     "react-native-webview": "11.0.0",
     "react-refresh": "^0.9.0",
-    "validate.js": "^0.13.1"
+    "validate.js": "^0.13.1",
+    "expo-contacts": "~8.6.0"
   },
   "devDependencies": {
     "@babel/core": "^7.6.2",
