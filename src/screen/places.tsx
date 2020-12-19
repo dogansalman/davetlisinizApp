@@ -36,7 +36,7 @@ export const PlacesAutoComplete = ({navigation, route}): React.ReactElement => {
       ref={placesRef}
       placeholder='Konum Arayın (Örnek: İstanbul)'
       minLength={2} // minimum length of text to search
-      autoFocus={true}
+      // autoFocus={true}
       returnKeyType={'search'} // Can be left out for default return key https://facebook.github.io/react-native/docs/textinput.html#returnkeytype
       keyboardAppearance={'light'} // Can be left out for default keyboardAppearance https://facebook.github.io/react-native/docs/textinput.html#keyboardappearance
       fetchDetails={true}

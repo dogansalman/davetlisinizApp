@@ -1,8 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { FlatList, View, StyleSheet} from 'react-native';
 import * as ContactApi from 'expo-contacts';
-import {AssetCheckBoxIcon} from '../../components/icons';
-import { Button, Text, Icon, ListItem,  Divider, Input, Spinner  } from '@ui-kitten/components';
+import { Button, Icon, ListItem,  Divider, Input, Spinner  } from '@ui-kitten/components';
 import { LoaderContext } from '../../components/loader-context';
 
 /* Docs
@@ -12,24 +11,42 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
 
   const { setVisible } = useContext(LoaderContext);
   const [contactList, setContactList] = useState([]);
-  const [offset, setOffset] = useState(30)
+  const [selectedContact, setSelectContact] = useState([]);
+  const [offset, setOffset] = useState(0)
   const [loading, setLoading] = useState(false)
   
 
   const selectContact = (contact) => {
-    const toggleChecked = contact.selected ? false : true;
-    let newContactList = contactList.map(el => (
-      el.id=== contact.id ? {...el, selected: toggleChecked} : el
-    ));
-    setContactList(newContactList)
-    console.log(toggleChecked)
+    let _selectedContact = selectedContact;
+    let isItemSelected =
+      _selectedContact.filter(item => {
+        return item.id.includes(contact.id);
+      }).length > 0
+        ? true
+        : false;
+
+    if (isItemSelected) {
+      const index = _selectedContact.findIndex(
+        obj => obj.id === contact.id
+      );
+      _selectedContact.splice(index, 1);
+    } else {
+      _selectedContact.push(contact);
+    }
+    setSelectContact(_selectedContact);
   }
   const renderItemIcon = (item) => (
-    <Icon
+    isSelectedContact(item) ? <Icon
+    animation='zoom'
     style={{width: 32, height: 32}}
-    fill={item.selected ? '#2ecc71' : '#bdc3c7'}
+    fill={'#2ecc71'}
     name='person'
-  />
+    /> : <Icon
+        style={{width: 32, height: 32}}
+        fill={'#bdc3c7'}
+        name='person'
+      /> 
+
   );
 
   const footerIndicator = () => {
@@ -42,6 +59,13 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     ) : null
   };
 
+  const isSelectedContact = (item) => {
+    return selectedContact.filter(o => {
+        return o.id === item.id;
+      }).length > 0
+        ? true
+        : false;
+  }
   const renderItem = ({ item }) => (
     <ListItem onPress={() => selectContact(item) }
       title={`${item.name} ID: ${item.id}`}
@@ -50,21 +74,19 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     />
   );
 
-  const getContact = async ()  =>  {
-    /* TODO Contact listesini load ederken contactList array yeniden değer atanıyor buda selected olanlarin seçiminin iptal olmasına neden oluyor
-       
-    */
-    setOffset(offset + 30);
+  const getContact = async ()  =>  {    
     setLoading(true)
     const { data } = await ContactApi.getPagedContactsAsync({
       fields: [ContactApi.Fields.PhoneNumbers, ContactApi.Fields.FirstName, ContactApi.Fields.LastName, ContactApi.Fields.Name],
-      pageSize: offset,
+      pageOffset: offset
     })
-    console.log(data);
+    
     if (data.length > 0 && data.length != contactList.length) {
-      setContactList(data);
+      let c  =  contactList;
+      setContactList(c.concat(data));
       setVisible(false)
     }
+    setOffset(offset + 30);
     setLoading(false)
   }
 
@@ -89,8 +111,8 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
         <Divider></Divider>
           <FlatList
             data={contactList}
-            renderItem={(i) => renderItem(i)}
-            keyExtractor={item => item.id.toString()}
+            renderItem={(i) =>  i && renderItem(i)}
+            keyExtractor={item => item.id}
             onEndReached={getContact}
             ListFooterComponent={footerIndicator}
             onEndReachedThreshold={0.5}
