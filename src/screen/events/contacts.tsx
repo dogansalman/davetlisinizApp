@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react'
-import { FlatList, View, StyleSheet} from 'react-native';
+import { FlatList, View, StyleSheet, ScrollView } from 'react-native';
 import * as ContactApi from 'expo-contacts';
-import { Button, Icon, ListItem,  Divider, Input, Spinner  } from '@ui-kitten/components';
+import { Button, Icon, ListItem,  Divider, Input, Spinner } from '@ui-kitten/components';
 import { LoaderContext } from '../../components/loader-context';
 
 /* Docs
@@ -12,7 +12,6 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   const { setVisible } = useContext(LoaderContext);
   const [contactList, setContactList] = useState([]);
   const [selectedContact, setSelectContact] = useState([]);
-  const [offset, setOffset] = useState(0)
   const [loading, setLoading] = useState(false)
   
 
@@ -37,14 +36,13 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   }
   const renderItemIcon = (item) => (
     isSelectedContact(item) ? <Icon
-    animation='zoom'
     style={{width: 32, height: 32}}
     fill={'#2ecc71'}
-    name='person'
+    name='checkmark-outline'
     /> : <Icon
         style={{width: 32, height: 32}}
-        fill={'#bdc3c7'}
-        name='person'
+        fill={'#666'}
+        name='arrow-ios-forward-outline'
       /> 
 
   );
@@ -66,28 +64,30 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
         ? true
         : false;
   }
-  const renderItem = ({ item }) => (
-    <ListItem onPress={() => selectContact(item) }
-      title={`${item.name} ID: ${item.id}`}
-      description={`${item.phoneNumbers && item.phoneNumbers[0].number} ${item.id}`}
-      accessoryLeft={() => renderItemIcon(item)}
-    />
-  );
+  const renderItem = ({ item }) => {
+    
+    return (
+      (
+    
+        <ListItem onPress={() => selectContact(item) }
+          title={`${item.name} ID: ${item.id}`}
+          description={`${item.phoneNumbers && item.phoneNumbers[0].number} ${item.id}`}
+          accessoryLeft={() => renderItemIcon(item)}
+        />
+      )
+    )
+  };
 
   const getContact = async ()  =>  {    
     setLoading(true)
     const { data } = await ContactApi.getPagedContactsAsync({
       fields: [ContactApi.Fields.PhoneNumbers, ContactApi.Fields.FirstName, ContactApi.Fields.LastName, ContactApi.Fields.Name],
-      pageOffset: offset
     })
-    
-    if (data.length > 0 && data.length != contactList.length) {
+
+    if (data.length > 0 && data.length != contactList.length) {      
       let c  =  contactList;
-      setContactList(c.concat(data));
-      setVisible(false)
+      setContactList(c.concat(data.filter(f => f.phoneNumbers)));
     }
-    setOffset(offset + 30);
-    setLoading(false)
   }
 
   useEffect(() => {
@@ -99,29 +99,23 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
 
 
   return (
-    <View style={{ flex: 1 }}>
-        {/* <View>
-          <Input
-            value={""}
-            placeholder='Ara'
-            accessoryRight={renderItemIcon}
-          // onChangeText={nextValue => setValue(nextValue)}
-          />
-        </View> */}
+    <View style={{flex:1}}>
+    <ScrollView style={{ flex: 1 }}>
         <Divider></Divider>
           <FlatList
             data={contactList}
             renderItem={(i) =>  i && renderItem(i)}
             keyExtractor={item => item.id}
-            onEndReached={getContact}
+            onEndReached={() => setVisible(false)}
             ListFooterComponent={footerIndicator}
-            onEndReachedThreshold={0.5}
           />
-          <View>
-          <Button status='primary'>
-             Tamam
-          </Button>
-        </View>
+    </ScrollView>
+      <View>
+        <Button status='primary'>
+          Tamam
+        </Button>
+      </View>
     </View>
+
   )
 } 
