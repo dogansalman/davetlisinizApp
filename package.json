@@ -48,7 +48,8 @@
     "react-native-webview": "11.0.0",
     "react-refresh": "^0.9.0",
     "validate.js": "^0.13.1",
-    "expo-contacts": "~8.6.0"
+    "expo-contacts": "~8.6.0",
+    "expo-blur": "~8.2.2"
   },
   "devDependencies": {
     "@babel/core": "^7.6.2",
