@@ -1,15 +1,16 @@
 import React, {useEffect, useState, useRef } from 'react'
-import { FlatList, View, StyleSheet, Animated, SafeAreaView, Dimensions, TouchableOpacity} from 'react-native';
+import { FlatList, View, StyleSheet, Animated, SafeAreaView, Dimensions} from 'react-native';
 import * as ContactApi from 'expo-contacts';
 import { Button, Icon, ListItem, Text, Spinner} from '@ui-kitten/components';
 import ContentLoader, { Rect, Circle } from 'react-content-loader/native';
+import {addInvitation} from '../../services/events';
+
 /* Docs
   https://docs.expo.io/versions/latest/sdk/contacts/
   
  */
 export const Contacts = ({ navigation, route }): React.ReactElement => {
 
-  
   const [contactList, setContactList] = useState([]);
   const [selectedContact, setSelectContact] = useState([]);
   const [loading, setLoading] = useState(true)
@@ -171,6 +172,11 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     }
   }
   
+  const addInvitationFromContact = () => {
+    // TODO...
+    addInvitation(route.params.event_id, selectedContact).then(r => console.log(r))
+  }
+
   const styles = StyleSheet.create({
     saveArea: {
       flex: 1,
@@ -270,7 +276,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
             />
         </Animated.ScrollView>
         <View>
-        <Button status='primary'>TAMAM</Button>
+        <Button status='primary' onPress={addInvitationFromContact}>TAMAM</Button>
         </View>
         <Animated.View
             style={[styles.header, {transform: [{translateY: headerTranslateY}]}]}>

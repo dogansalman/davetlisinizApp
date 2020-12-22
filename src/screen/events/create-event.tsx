@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useContext, useRef} from "react";
+import React, {useState, useContext} from "react";
 import {
   ScrollView,
   View,

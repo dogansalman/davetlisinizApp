@@ -1,5 +1,7 @@
-export class userModel {
+/* User Model
 
+*/
+export class userModel {
   constructor(
     public firstname: string = '',
     public lastname: string = '',

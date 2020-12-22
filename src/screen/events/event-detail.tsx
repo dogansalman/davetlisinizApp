@@ -35,15 +35,13 @@ const posts: Post[] = [
 
 export const EventDetail = ({navigation, route}): React.ReactElement => {
 
-
   const styles = useStyleSheet(themedStyle);
   const {profile} = useContext(UserProfileContext);
   const [eventDetail, setEventDetail] = useState(new EventModel);
   const {setVisible} = useContext(LoaderContext);
 
-
   const onNavigateContacts = (): void => {
-    navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, guests: eventDetail.guests }});
+    navigation && navigation.navigate('Contacts', {event_id: eventDetail.uid});
   };
 
   const onShowLocation = (): void => {

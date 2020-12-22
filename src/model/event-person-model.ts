@@ -1,3 +1,6 @@
+/* Event Person Model
+
+*/
 export class EventPersonModel {
     constructor ( 
         public firstName: string = '',

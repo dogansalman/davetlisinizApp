@@ -1,5 +1,6 @@
 import * as firebase from 'firebase';
 import {EventModel} from '../model/event-model'
+import {EventInvitation, InvitationConverter } from '../model/event-invitation-model';
 
 // Documentation  
 // https://cloud.google.com/firestore/docs/manage-data/add-data
@@ -54,15 +55,23 @@ export async function getEvents()  {
     return collection;
 }
 
+/* Get Event Detail */
 export function getEvent(id)  {
   return firebase.firestore().collection('events').doc(id).withConverter(eventConverter).get()
 }
 
-  /* Create Event  */
+/* Create Event  */
 export function createEvent(event: EventModel) {
     return new Promise((resolve, reject) => {
       const doc = firebase.firestore().collection('events').doc();
       doc.withConverter(eventConverter)
       .set(event).then((r) => resolve(doc.id)).catch((er) => reject(er))
     })    
-  }
+}
+
+/* Add Invitation  */
+export const addInvitation = (event_id, users) => {
+  return firebase.firestore().collection(`events/${event_id}/invitation`).doc().withConverter(InvitationConverter)
+  .set(users)
+  
+}

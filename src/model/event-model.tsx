@@ -1,3 +1,6 @@
+/* Event Model 
+
+ */
 import { EventPersonModel } from "./event-person-model";
 import * as firebase from 'firebase';
 
