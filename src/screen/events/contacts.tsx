@@ -1,5 +1,5 @@
 import React, {useEffect, useState, useRef } from 'react'
-import { FlatList, View, StyleSheet, Animated, SafeAreaView, Dimensions  } from 'react-native';
+import { FlatList, View, StyleSheet, Animated, SafeAreaView, Dimensions, TouchableOpacity} from 'react-native';
 import * as ContactApi from 'expo-contacts';
 import { Button, Icon, ListItem, Text, Spinner} from '@ui-kitten/components';
 import ContentLoader, { Rect, Circle } from 'react-content-loader/native';
@@ -13,15 +13,13 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   const [contactList, setContactList] = useState([]);
   const [selectedContact, setSelectContact] = useState([]);
   const [loading, setLoading] = useState(true)
-  
-
   const HEADER_MAX_HEIGHT = 240;
   const HEADER_MIN_HEIGHT = 84;
   const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT;
   const scrollY = useRef(new Animated.Value(0)).current;
+  const infinityIconRef = useRef()
 
-  
-  
+
   const SkeletonLoader = (props): React.ReactElement => {
     return (
       <ContentLoader speed={1} style={{justifyContent:'flex-start'}} viewBox="0 0 450 465" height={450} width={Dimensions.get('screen').width} {...props}>
@@ -102,18 +100,24 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     }
     setSelectContact(_selectedContact);
   }
-  const renderItemIcon = (item) => (
-    isSelectedContact(item) ? <Icon
-    style={{width: 32, height: 32}}
-    fill={'#2ecc71'}
-    name='checkmark-outline'
-    /> : <Icon
-        style={{width: 32, height: 32}}
-        fill={'#666'}
-        name='arrow-ios-forward-outline'
-      /> 
 
+  const renderItemIcon = (item) => (
+    isSelectedContact(item) && <Icon
+    style={{width: 32, height: 32}}
+    fill={'#00b894'}
+    name='checkmark-outline'
+    /> 
   );
+
+  const InfinityIcon = (props) => (
+    <Icon
+    {...props}
+    ref={infinityIconRef}
+    animationConfig={{ cycles: Infinity }}
+    animation='shake'
+    name='email-outline'
+  />
+  )
 
   const LoadingContacts = (): React.ReactElement => {
 
@@ -130,7 +134,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
             width: Dimensions.get("screen").width,
             height: Dimensions.get("screen").height - 240
           }}>
-            <SkeletonLoader></SkeletonLoader>
+          <SkeletonLoader></SkeletonLoader>
       </View>
     )
   };
@@ -142,13 +146,15 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
         ? true
         : false;
   }
+
   const renderItem = ({ item }) => {
     return (
       (
         <ListItem onPress={() => selectContact(item) }
-          title={`${item.name} ID: ${item.id}`}
-          description={`${item.phoneNumbers && item.phoneNumbers[0].number} ${item.id}`}
-          accessoryLeft={() => renderItemIcon(item)}
+          title={`${item.name}`}
+          description={`${item.phoneNumbers && item.phoneNumbers[0].number}`}
+          accessoryLeft={() => <Icon style={{width: 32, height: 32}} fill={'#666'} name='person'/> }
+          accessoryRight={() => renderItemIcon(item) }
         />
       )
     )
@@ -207,8 +213,8 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
       resizeMode: 'cover',
     },
     topBar: {
-      marginTop: 50,
-      height: 50,
+      marginTop: 40,
+      height: 40,
       alignItems: 'center',
       justifyContent: 'center',
       position: 'absolute',
@@ -224,7 +230,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
       color: 'white',
       fontSize: 14,
       marginTop:0,
-      padding:10
+      padding:5
     },
     nonBlurredContent: {
       alignItems: 'center',
@@ -234,6 +240,8 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   
 
   useEffect(() => {
+    infinityIconRef.current && infinityIconRef.current.startAnimation()
+
     ContactApi.requestPermissionsAsync().then((r => {
       if(r.status == 'granted') getContact()
     }))
@@ -245,14 +253,14 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
       {loading && <LoadingContacts></LoadingContacts>}
 
       <Animated.ScrollView
-          contentContainerStyle={{paddingTop: HEADER_MAX_HEIGHT - 32}}
+          contentContainerStyle={{paddingTop: HEADER_MAX_HEIGHT}}
           scrollEventThrottle={16}
           onScroll={Animated.event(
             [{nativeEvent: {contentOffset: {y: scrollY}}}],
             {useNativeDriver: true},
           )}>
             <FlatList
-            onMomentumScrollEnd={() => console.log("scroll end")}
+              onMomentumScrollEnd={() => console.log("scroll end")}
               data={contactList}
               renderItem={(i) =>  i && renderItem(i)}
               keyExtractor={item => item.id}
@@ -262,22 +270,26 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
             />
         </Animated.ScrollView>
         <View>
-        <Button status='primary'>Tamam</Button>
-      </View>
+        <Button status='primary'>TAMAM</Button>
+        </View>
         <Animated.View
             style={[styles.header, {transform: [{translateY: headerTranslateY}]}]}>
             <Animated.Image
               style={[styles.headerBackground,{opacity: imageOpacity,transform: [{translateY: imageTranslateY}]}]}
               source={require('../../assets/images/image-background.png')}
             />
+            { !loading && <Button status='primary' accessoryLeft={InfinityIcon} style={{marginTop:HEADER_MIN_HEIGHT + 20,  alignSelf:'center'}}>ÖZEL DAVETLİLER</Button> }
           </Animated.View>
           
           <Animated.View
-            style={[styles.topBar,{ transform: [{scale: titleScale}, {translateY: titleTranslateY}]}]}>
-            { loading && <Spinner style={{alignSelf:'center', alignItems:'center', alignContent:'center'}} status='primary'/> } 
-            { !loading && <Text style={styles.title}>Rehberinize Davet Gönderin</Text>}
-            { !loading &&  <Text style={styles.desc}>Rehberinizden seçim yaparak hemen davetiyenizie iletebilirsiniz.</Text> }
-            { !loading && <Button appearance='basic' status='primary'>   Bölgedeki Davete Açık Kullanıcılar</Button> }
+          
+            style={[styles.topBar,{transform: [{scale: titleScale}, {translateY: titleTranslateY}]}]}>
+              
+             { !loading && <Text style={styles.title}>Rehberinize Davet Gönderin</Text>}
+             { loading && <Spinner style={{alignSelf:'center', alignItems:'center', alignContent:'center'}} status='primary'/> } 
+             { !loading &&  <Text style={styles.desc}>Rehberinizden seçim yaparak hemen davetiyenizie iletebilirsiniz.</Text> }
+             
+           
           </Animated.View>
     </SafeAreaView>
   )
