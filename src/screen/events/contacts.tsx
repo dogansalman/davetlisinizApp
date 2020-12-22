@@ -1,9 +1,8 @@
-import React, { useContext, useEffect, useState, useRef } from 'react'
-import { FlatList, View, StyleSheet, Animated, SafeAreaView, Text, Dimensions  } from 'react-native';
+import React, {useEffect, useState, useRef } from 'react'
+import { FlatList, View, StyleSheet, Animated, SafeAreaView, Dimensions  } from 'react-native';
 import * as ContactApi from 'expo-contacts';
-import { BlurView } from 'expo-blur';
-import { Button, Icon, ListItem, Spinner } from '@ui-kitten/components';
-
+import { Button, Icon, ListItem, Text, Spinner} from '@ui-kitten/components';
+import ContentLoader, { Rect, Circle } from 'react-content-loader/native';
 /* Docs
   https://docs.expo.io/versions/latest/sdk/contacts/
   
@@ -21,6 +20,42 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT;
   const scrollY = useRef(new Animated.Value(0)).current;
 
+  
+  
+  const SkeletonLoader = (props): React.ReactElement => {
+    return (
+      <ContentLoader speed={1} style={{justifyContent:'flex-start'}} viewBox="0 0 450 465" height={450} width={Dimensions.get('screen').width} {...props}>
+  
+      <Circle cx="20" cy="8" r="8" />
+      <Rect x="35" y="0" rx="5" ry="5" width={(Dimensions.get('screen').width - 60)} height="20" />
+      
+      <Circle cx="20" cy="70" r="8" />
+      <Rect x="35" y="60" rx="5" ry="5" width={(Dimensions.get('screen').width - 60)} height="20" />
+      
+      <Circle cx="20" cy="127" r="8" />
+      <Rect x="35" y="120" rx="5" ry="5" width={(Dimensions.get('screen').width - 60)} height="20" />
+
+      <Circle cx="20" cy="184" r="8" />
+      <Rect x="35" y="177" rx="5" ry="5" width={(Dimensions.get('screen').width - 60)} height="20" />
+
+      <Circle cx="20" cy="241" r="8" />
+      <Rect x="35" y="234" rx="5" ry="5" width={(Dimensions.get('screen').width - 60)} height="20" />
+
+      <Circle cx="20" cy="298" r="8" />
+      <Rect x="35" y="291" rx="5" ry="5" width={(Dimensions.get('screen').width - 60)} height="20" />
+
+      <Circle cx="20" cy="355" r="8" />
+      <Rect x="35" y="348" rx="5" ry="5" width={(Dimensions.get('screen').width - 60)} height="20" />
+
+      <Circle cx="20" cy="412" r="8" />
+      <Rect x="35" y="405" rx="5" ry="5" width={(Dimensions.get('screen').width - 60)} height="20" />
+
+      <Circle cx="20" cy="469" r="8" />
+      <Rect x="35" y="462" rx="5" ry="5" width={(Dimensions.get('screen').width - 60)} height="20" />
+
+    </ContentLoader>
+   )
+  }
   
   const headerTranslateY = scrollY.interpolate({
     inputRange: [0, HEADER_SCROLL_DISTANCE],
@@ -87,19 +122,15 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
             top:240,
             position:'absolute',
             zIndex:22,
-            alignContent: 'center',
-            backgroundColor: '#ffffff3b',
-            width:  Dimensions.get("window").width,
-            height:  Dimensions.get("window").height
+            alignItems: 'flex-start',
+            alignSelf: 'flex-start',
+            justifyContent: 'flex-start',
+            alignContent: 'flex-start',
+            backgroundColor: '#ffffff',
+            width: Dimensions.get("screen").width,
+            height: Dimensions.get("screen").height - 240
           }}>
-        <BlurView intensity={100} style={[StyleSheet.absoluteFill, styles.nonBlurredContent]}>
-          <Text>Hello! I am bluring contents underneath</Text>
-        </BlurView>
-
-               {/* <Spinner style={{alignSelf:'center', alignItems:'center', alignContent:'center'}} status='primary'/> */}
-        {/* <View style={{alignContent:'center', alignItems:'center', alignSelf:'center'}}>
-          <Spinner style={{alignSelf:'center', alignItems:'center', alignContent:'center'}} status='primary'/>
-        </View> */}
+            <SkeletonLoader></SkeletonLoader>
       </View>
     )
   };
@@ -162,7 +193,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
       top: 0,
       left: 0,
       right: 0,
-      backgroundColor: '#62d1bc',
+      backgroundColor: '#ef5255',
       overflow: 'hidden',
       height: HEADER_MAX_HEIGHT,
     },
@@ -176,7 +207,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
       resizeMode: 'cover',
     },
     topBar: {
-      marginTop: 40,
+      marginTop: 50,
       height: 50,
       alignItems: 'center',
       justifyContent: 'center',
@@ -192,7 +223,8 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     desc: {
       color: 'white',
       fontSize: 14,
-      marginTop:15
+      marginTop:0,
+      padding:10
     },
     nonBlurredContent: {
       alignItems: 'center',
@@ -219,43 +251,33 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
             [{nativeEvent: {contentOffset: {y: scrollY}}}],
             {useNativeDriver: true},
           )}>
-      
-
             <FlatList
             onMomentumScrollEnd={() => console.log("scroll end")}
               data={contactList}
               renderItem={(i) =>  i && renderItem(i)}
               keyExtractor={item => item.id}
-              onEndReached={() => {setLoading(false);}}
+              onEndReached={() => {
+                setLoading(false);
+              }}
             />
         </Animated.ScrollView>
         <View>
-        <Button status='primary'>
-          Tamam
-        </Button>
+        <Button status='primary'>Tamam</Button>
       </View>
         <Animated.View
             style={[styles.header, {transform: [{translateY: headerTranslateY}]}]}>
             <Animated.Image
-              style={[
-                styles.headerBackground,
-                {
-                  opacity: imageOpacity,
-                  transform: [{translateY: imageTranslateY}],
-                },
-              ]}
+              style={[styles.headerBackground,{opacity: imageOpacity,transform: [{translateY: imageTranslateY}]}]}
               source={require('../../assets/images/image-background.png')}
             />
           </Animated.View>
+          
           <Animated.View
-            style={[
-              styles.topBar,
-              {
-                transform: [{scale: titleScale}, {translateY: titleTranslateY}],
-              },
-            ]}>
-            <Text style={styles.title}>Rehberinize Davet Gönderin</Text>
-            <Text style={styles.desc}>Lorem ipsum sit amet dolor set sit amet dolor ipsum a set lorem</Text>
+            style={[styles.topBar,{ transform: [{scale: titleScale}, {translateY: titleTranslateY}]}]}>
+            { loading && <Spinner style={{alignSelf:'center', alignItems:'center', alignContent:'center'}} status='primary'/> } 
+            { !loading && <Text style={styles.title}>Rehberinize Davet Gönderin</Text>}
+            { !loading &&  <Text style={styles.desc}>Rehberinizden seçim yaparak hemen davetiyenizie iletebilirsiniz.</Text> }
+            { !loading && <Button appearance='basic' status='primary'>   Bölgedeki Davete Açık Kullanıcılar</Button> }
           </Animated.View>
     </SafeAreaView>
   )
