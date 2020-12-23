@@ -71,8 +71,32 @@ export function createEvent(event: EventModel) {
 
 /* Add Invitation  */
 export const addInvitation = (event_id, contacts) => {
- 
-    /* in DocumentReference.set() called with invalid data. Data must be an object, but it was: an array  */
-   return firebase.firestore().collection(`events/${event_id}/invitation`).doc().withConverter(InvitationConverter).update(contacts)
-  
+    const contactRef = firebase.firestore().collection(`events`).doc(event_id).collection("invitations");
+    if(contacts) {
+      var contactPromises = [];
+
+      /// Convert contact data
+      let contactList = contacts.map((el) => {
+        const numb = el.phoneNumbers[0].number.replace(/\s/g,'').trim();
+        if(numb.length < 10) return;
+        let o = Object.assign({}, {
+          "gsm": numb.slice(-10),
+          "sended": false,
+          "fullname": el.name,
+          "invitated_date": new Date()
+        });
+        return o
+      });
+
+      contactList.forEach(f => {
+        if(!f) return;
+        const p =  contactRef.doc(f.gsm).set(f);
+        contactPromises.push(p);
+      });
+
+      // TODO loader
+      return Promise.all(contactPromises).then(() => {
+       alert("ok")
+      })
+    }
 }

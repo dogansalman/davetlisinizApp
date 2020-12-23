@@ -173,7 +173,9 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   }
   
   const addInvitationFromContact = () => {
-    addInvitation(route.params.event_id, selectedContact).then(r => console.log(r))
+    addInvitation(route.params.event_id, selectedContact)
+
+    //addInvitation(route.params.event_id, selectedContact).then(r => console.log(r))
   }
 
   const styles = StyleSheet.create({
