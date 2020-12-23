@@ -70,8 +70,9 @@ export function createEvent(event: EventModel) {
 }
 
 /* Add Invitation  */
-export const addInvitation = (event_id, users) => {
-  return firebase.firestore().collection(`events/${event_id}/invitation`).doc().withConverter(InvitationConverter)
-  .set(users)
+export const addInvitation = (event_id, contacts) => {
+ 
+    /* in DocumentReference.set() called with invalid data. Data must be an object, but it was: an array  */
+   return firebase.firestore().collection(`events/${event_id}/invitation`).doc().withConverter(InvitationConverter).update(contacts)
   
 }
