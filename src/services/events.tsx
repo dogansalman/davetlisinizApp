@@ -1,6 +1,6 @@
 import * as firebase from 'firebase';
 import {EventModel} from '../model/event-model'
-import {EventInvitation, InvitationConverter } from '../model/event-invitation-model';
+
 
 // Documentation  
 // https://cloud.google.com/firestore/docs/manage-data/add-data
@@ -47,6 +47,10 @@ export function observeEvents() {
   return firebase.firestore().collection('events').withConverter(eventConverter).where('owner_user', '==', firebase.auth().currentUser.uid);
 }
 
+/* Observing Invitations */
+export function observeInvitation(event_id) {
+  return firebase.firestore().collection(`events/${event_id}/invitations`).where('sended', '==', true);
+}
 /* Get User Events */
 export async function getEvents()  {
     const collection = [];
@@ -71,6 +75,8 @@ export function createEvent(event: EventModel) {
 
 /* Add Invitation  */
 export const addInvitation = (event_id, contacts) => {
+
+  
     const contactRef = firebase.firestore().collection(`events`).doc(event_id).collection("invitations");
     if(contacts) {
       var contactPromises = [];
@@ -95,8 +101,6 @@ export const addInvitation = (event_id, contacts) => {
       });
 
       // TODO loader
-      return Promise.all(contactPromises).then(() => {
-       alert("ok")
-      })
+      return Promise.all(contactPromises);
     }
 }

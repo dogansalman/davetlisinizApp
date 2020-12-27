@@ -1,25 +1,27 @@
-import React, {useEffect, useState, useRef } from 'react'
+import React, {useEffect, useState, useRef, useContext } from 'react'
 import { FlatList, View, StyleSheet, Animated, SafeAreaView, Dimensions} from 'react-native';
 import * as ContactApi from 'expo-contacts';
 import { Button, Icon, ListItem, Text, Spinner} from '@ui-kitten/components';
 import ContentLoader, { Rect, Circle } from 'react-content-loader/native';
-import {addInvitation} from '../../services/events';
-
+import {addInvitation, observeInvitation} from '../../services/events';
+import { showToastr } from "../../services/toastr";
 /* Docs
   https://docs.expo.io/versions/latest/sdk/contacts/
   
  */
 export const Contacts = ({ navigation, route }): React.ReactElement => {
 
+  
   const [contactList, setContactList] = useState([]);
+  const [invitations, setInvitations] = useState([])
   const [selectedContact, setSelectContact] = useState([]);
   const [loading, setLoading] = useState(true)
   const HEADER_MAX_HEIGHT = 240;
   const HEADER_MIN_HEIGHT = 84;
   const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT;
   const scrollY = useRef(new Animated.Value(0)).current;
-  const infinityIconRef = useRef()
 
+  
 
   const SkeletonLoader = (props): React.ReactElement => {
     return (
@@ -102,20 +104,28 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     setSelectContact(_selectedContact);
   }
 
-  const renderItemIcon = (item) => (
-    isSelectedContact(item) && <Icon
-    style={{width: 32, height: 32}}
-    fill={'#00b894'}
-    name='checkmark-outline'
-    /> 
-  );
-
+  
+  const renderItemIcon = (item) =>  {
+    if(isSendedInvitation(item.phoneNumbers[0].number)) {
+      return (
+        <Button size='tiny'>Davet Edildi</Button>
+      )
+    } 
+    if(isSelectedContact(item)) {
+      return (
+        <Icon
+          style={{width: 32, height: 32}}
+          fill={'#00b894'}
+          name='checkmark-outline'
+          /> 
+      )
+    }
+    return null
+  }
+  
   const InfinityIcon = (props) => (
     <Icon
     {...props}
-    ref={infinityIconRef}
-    animationConfig={{ cycles: Infinity }}
-    animation='shake'
     name='email-outline'
   />
   )
@@ -148,14 +158,22 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
         : false;
   }
 
+  const isSendedInvitation = (gsm) => {
+    return invitations.filter(o => {
+        return o.gsm === gsm.replace(/\s/g,'').trim().slice(-10);
+      }).length > 0
+        ? true
+        : false;
+  }
+
   const renderItem = ({ item }) => {
     return (
       (
-        <ListItem onPress={() => selectContact(item) }
+        <ListItem disabled={isSendedInvitation(item.phoneNumbers[0].number)} onPress={() => selectContact(item) }
           title={`${item.name}`}
           description={`${item.phoneNumbers && item.phoneNumbers[0].number}`}
           accessoryLeft={() => <Icon style={{width: 32, height: 32}} fill={'#666'} name='person'/> }
-          accessoryRight={() => renderItemIcon(item) }
+          accessoryRight={() => renderItemIcon(item)}
         />
       )
     )
@@ -172,10 +190,14 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     }
   }
   
-  const addInvitationFromContact = () => {
+  const addInvitationFromContact = () => {   
+    navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: route.params.event_id} })
     addInvitation(route.params.event_id, selectedContact)
-
-    //addInvitation(route.params.event_id, selectedContact).then(r => console.log(r))
+    .then(() => {
+      showToastr("Davet isteğiniz iletildi.", "success");
+    }).catch(e => {
+      showToastr("Ups! Bir sorun oldu. Tekrar deneyin", "error");
+    })
   }
 
   const styles = StyleSheet.create({
@@ -247,8 +269,18 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   
 
   useEffect(() => {
-    infinityIconRef.current && infinityIconRef.current.startAnimation()
-
+   
+    observeInvitation(route.params.event_id).onSnapshot(snapshot => {
+      const invl = [];
+      snapshot.docs.forEach(i =>  {
+        invl.push(i.data())
+      });
+      setInvitations(invl);
+      console.log(invl)
+    });
+    //observeInvitation
+    
+    
     ContactApi.requestPermissionsAsync().then((r => {
       if(r.status == 'granted') getContact()
     }))
@@ -277,7 +309,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
             />
         </Animated.ScrollView>
         <View>
-        <Button status='primary' onPress={addInvitationFromContact}>TAMAM</Button>
+          <Button status='primary' onPress={addInvitationFromContact}>TAMAM</Button>
         </View>
         <Animated.View
             style={[styles.header, {transform: [{translateY: headerTranslateY}]}]}>
