@@ -1,5 +1,6 @@
 import React, {useEffect, useState, useRef, useContext } from 'react'
-import { FlatList, View, StyleSheet, Animated, SafeAreaView, Dimensions} from 'react-native';
+
+import { FlatList, View, StyleSheet, Animated, SafeAreaView, Dimensions, TouchableOpacity} from 'react-native';
 import * as ContactApi from 'expo-contacts';
 import { Button, Icon, ListItem, Text, Spinner} from '@ui-kitten/components';
 import ContentLoader, { Rect, Circle } from 'react-content-loader/native';
@@ -20,6 +21,8 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   const HEADER_MIN_HEIGHT = 84;
   const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT;
   const scrollY = useRef(new Animated.Value(0)).current;
+
+  const [offset, setOffset] = useState(20);
 
   
 
@@ -85,6 +88,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   });
 
   const selectContact = (contact) => {
+    
     let _selectedContact = selectedContact;
     let isItemSelected =
       _selectedContact.filter(item => {
@@ -102,16 +106,41 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
       _selectedContact.push(contact);
     }
     setSelectContact(_selectedContact);
+   
+    console.log(contact, "SELECTED")
   }
 
-  
-  const renderItemIcon = (item) =>  {
-    if(isSendedInvitation(item.phoneNumbers[0].number)) {
+
+  class ContactListItem extends React.PureComponent {
+    render() {
       return (
-        <Button size='tiny'>Davet Edildi</Button>
+          <View style={{paddingVertical: 5, backgroundColor:'white'}}>
+            <TouchableOpacity key={this.props.item.key} onPress={() => selectContact(this.props.item) }>
+              <View style={{ backgroundColor: 'white', padding:10, flexDirection:'row',}}>
+                <View style={{alignContent:'center', alignItems:'center', alignSelf:'center'}}>
+                  <Icon style={{width: 32, height: 32}} fill={'#666'} name='person'/>
+                </View>
+                <View style={{flexDirection: 'column'}}>
+                    <Text>{this.props.item.name}</Text>
+                    <Text>{this.props.item.phoneNumbers && this.props.item.phoneNumbers[0].number}</Text>          
+                  </View>
+                <View style={{marginLeft: 'auto'}}>
+                  <RenderItemIcon item={this.props.item}></RenderItemIcon>
+                </View>
+              </View>
+            </TouchableOpacity>
+          </View>
+      )
+    }
+  }
+
+  const RenderItemIcon = (props): React.ReactElement =>  {
+    if(isSendedInvitation(props.item.phoneNumbers[0].number)) {
+      return (
+         <Button size='tiny'>Davet Edildi</Button>       
       )
     } 
-    if(isSelectedContact(item)) {
+    if(isSelectedContact(props.item)) {
       return (
         <Icon
           style={{width: 32, height: 32}}
@@ -166,23 +195,17 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
         : false;
   }
 
-  const renderItem = ({ item }) => {
-    return (
-      (
-        <ListItem disabled={isSendedInvitation(item.phoneNumbers[0].number)} onPress={() => selectContact(item) }
-          title={`${item.name}`}
-          description={`${item.phoneNumbers && item.phoneNumbers[0].number}`}
-          accessoryLeft={() => <Icon style={{width: 32, height: 32}} fill={'#666'} name='person'/> }
-          accessoryRight={() => renderItemIcon(item)}
-        />
-      )
-    )
-  };
+  const _renderItem = ({item}) => (
+    <ContactListItem item={item}
+    />
+  );
 
   const getContact = async ()  =>  {    
     if(contactList.length > 0 ) return;
     const { data } = await ContactApi.getPagedContactsAsync({
-      fields: [ContactApi.Fields.PhoneNumbers, ContactApi.Fields.FirstName, ContactApi.Fields.LastName, ContactApi.Fields.Name]})
+      fields: [ContactApi.Fields.PhoneNumbers, ContactApi.Fields.FirstName, ContactApi.Fields.LastName, ContactApi.Fields.Name],
+      // pageOffset: offset
+    })
 
     if (data.length > 0 && data.length != contactList.length) {      
       let c  =  contactList;
@@ -224,7 +247,6 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
       paddingVertical: 12,
     },
     header: {
-      position: 'absolute',
       top: 0,
       left: 0,
       right: 0,
@@ -269,17 +291,13 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   
 
   useEffect(() => {
-   
     observeInvitation(route.params.event_id).onSnapshot(snapshot => {
       const invl = [];
       snapshot.docs.forEach(i =>  {
         invl.push(i.data())
       });
       setInvitations(invl);
-      console.log(invl)
-    });
-    //observeInvitation
-    
+    });   
     
     ContactApi.requestPermissionsAsync().then((r => {
       if(r.status == 'granted') getContact()
@@ -288,48 +306,40 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
 
   return (
     <SafeAreaView style={styles.saveArea}>
-
-      {loading && <LoadingContacts></LoadingContacts>}
-
-      <Animated.ScrollView
-          contentContainerStyle={{paddingTop: HEADER_MAX_HEIGHT}}
-          scrollEventThrottle={16}
-          onScroll={Animated.event(
-            [{nativeEvent: {contentOffset: {y: scrollY}}}],
-            {useNativeDriver: true},
-          )}>
-            <FlatList
-              onMomentumScrollEnd={() => console.log("scroll end")}
-              data={contactList}
-              renderItem={(i) =>  i && renderItem(i)}
-              keyExtractor={item => item.id}
-              onEndReached={() => {
-                setLoading(false);
-              }}
+      
+        <View style={[styles.header]}>
+            <Animated.Image
+              style={[styles.headerBackground]}
+              source={require('../../assets/images/image-background.png')}
             />
-        </Animated.ScrollView>
+            <Button status='primary' accessoryLeft={InfinityIcon} style={{marginTop:HEADER_MIN_HEIGHT + 20,  alignSelf:'center'}}>ÖZEL DAVETLİLER</Button>
+        </View>
+          
+        <View style={[styles.topBar]}>
+             <Text style={styles.title}>Rehberinize Davet Gönderin</Text>
+             <Text style={styles.desc}>Rehberinizden seçim yaparak hemen davetiyenizie iletebilirsiniz.</Text> 
+        </View>
+
+        <FlatList
+          data={contactList}
+          getItemLayout={(data, index) => (
+            {length: 40, offset: 40 * index, index}
+          )}
+          renderItem={_renderItem}
+          keyExtractor={item => item.id}
+          onEndReached={() => {
+            console.log("LOAD END!!!")
+            setLoading(false);
+          }}
+        />
+         
         <View>
           <Button status='primary' onPress={addInvitationFromContact}>TAMAM</Button>
         </View>
-        <Animated.View
-            style={[styles.header, {transform: [{translateY: headerTranslateY}]}]}>
-            <Animated.Image
-              style={[styles.headerBackground,{opacity: imageOpacity,transform: [{translateY: imageTranslateY}]}]}
-              source={require('../../assets/images/image-background.png')}
-            />
-            { !loading && <Button status='primary' accessoryLeft={InfinityIcon} style={{marginTop:HEADER_MIN_HEIGHT + 20,  alignSelf:'center'}}>ÖZEL DAVETLİLER</Button> }
-          </Animated.View>
-          
-          <Animated.View
-          
-            style={[styles.topBar,{transform: [{scale: titleScale}, {translateY: titleTranslateY}]}]}>
-              
-             { !loading && <Text style={styles.title}>Rehberinize Davet Gönderin</Text>}
-             { loading && <Spinner style={{alignSelf:'center', alignItems:'center', alignContent:'center'}} status='primary'/> } 
-             { !loading &&  <Text style={styles.desc}>Rehberinizden seçim yaparak hemen davetiyenizie iletebilirsiniz.</Text> }
-             
-           
-          </Animated.View>
+
+        {/* {loading && <LoadingContacts></LoadingContacts>} */}
+    
+
     </SafeAreaView>
   )
 } 
