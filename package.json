@@ -50,6 +50,7 @@
     "react-native-toast-notification": "^1.1.2",
     "react-native-webview": "11.0.0",
     "react-refresh": "^0.9.0",
+    "recyclerlistview": "^3.0.0",
     "validate.js": "^0.13.1"
   },
   "devDependencies": {
