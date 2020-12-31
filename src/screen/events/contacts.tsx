@@ -1,5 +1,5 @@
 import React, {useEffect, useState } from 'react'
-import {  View, StyleSheet, Animated, SafeAreaView, TouchableOpacity, Dimensions} from 'react-native';
+import {  View, StyleSheet, Animated, SafeAreaView, TouchableOpacity, Dimensions, LayoutAnimation} from 'react-native';
 import * as ContactApi from 'expo-contacts';
 import { Button, Icon, Text} from '@ui-kitten/components';
 import {addInvitation, observeInvitation} from '../../services/events';
@@ -12,10 +12,12 @@ import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview
   Daha performanslı flatlist alternatifi kullanılacak
   https://snack.expo.io/@ethantran2/flipkart-reactessentials-recyclerlistview-example
   https://github.com/Insomaniacgamer/React-Native-recyclerlistview-demo
+  // SELECTED
+  https://snack.expo.io/@arunreddy10/rlv-extendedstate-demo
  */
 
  /* TODO 
-    [-] onSelect ContactItem
+    [-] onSelect ContactItem ReRender list item
     [-] Send Invitation to selected contact items
     [-] Slow rendering when fast scrolling.!
  */
@@ -74,25 +76,12 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   const [dataProvider, setDataProvider] = useState(_dataProvider.cloneWithRows([{}]))
   let _layoutProvider = new LayoutProvider(index => 0, (type, dim) => {dim.width = width; dim.height = 70;});
   
-  // const selectContact = (contact) => {
-  //   let _selectedContact = selectedContact;
-  //   let isItemSelected =
-  //     _selectedContact.filter(item => {
-  //       return item.id.includes(contact.id);
-  //     }).length > 0
-  //       ? true
-  //       : false;
-
-  //   if (isItemSelected) {
-  //     const index = _selectedContact.findIndex(
-  //       obj => obj.id === contact.id
-  //     );
-  //     _selectedContact.splice(index, 1);
-  //   } else {
-  //     _selectedContact.push(contact);
-  //   }
-  //   setSelectContact(_selectedContact);
-  // }
+  const selectContact = (contact) => {
+    let _selectedContact = selectedContact;
+    const selectedContactIndex =_selectedContact.findIndex(f => f.id == contact.id)
+    selectedContactIndex < 0 ?  _selectedContact.push(contact)  :  _selectedContact.splice(selectedContactIndex, 1);
+    setSelectContact(_selectedContact);
+  }
 
   // const addInvitationFromContact = () => {
   //   navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: route.params.event_id} })
@@ -111,7 +100,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     render() {
         return (
           <View style={{paddingVertical: 5, backgroundColor:'white'}}>
-          <TouchableOpacity key={this.props.item.id} onPress={() =>  alert('select') }>
+          <TouchableOpacity key={this.props.item.id} onPress={() => this.props.selectContact(this.props.item)}>
             <View style={{ backgroundColor: 'white', padding:10, flexDirection:'row',}}>
               <View style={{alignContent:'center', alignItems:'center', alignSelf:'center'}}>
                 <Icon style={{width: 32, height: 32}} fill={'#666'} name='person'/>
@@ -132,11 +121,8 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
 
   const  _rowRenderer = (type, item) => {
     return (
-      <ContactItem item={item}
-        onRemove={(uuid) => {
-        alert("test")
-        }}
-      />)
+      <ContactItem item={item} selectContact={selectContact}/>
+      )
   }
 
   const RenderItemIcon = (props): React.ReactElement =>  {
