@@ -48,9 +48,16 @@ export function observeEvents() {
 }
 
 /* Observing Invitations */
-export function observeInvitation(event_id) {
-  return firebase.firestore().collection(`events/${event_id}/invitations`).where('sended', '==', true);
+
+export async function getInvitations(event_id) {
+  const invitations = [];
+  const snapshot = firebase.firestore().collection(`events/${event_id}/invitations`).where('sended', '==', true).get();
+  (await snapshot).docs.forEach(r => {
+    invitations.push(r.data());
+  });
+  return invitations;
 }
+
 /* Get User Events */
 export async function getEvents()  {
     const collection = [];

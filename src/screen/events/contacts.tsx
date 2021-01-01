@@ -2,7 +2,7 @@ import React, {useEffect, useState } from 'react'
 import {  View, StyleSheet, Animated, SafeAreaView, TouchableOpacity, Dimensions, LayoutAnimation} from 'react-native';
 import * as ContactApi from 'expo-contacts';
 import { Button, Icon, Text} from '@ui-kitten/components';
-import {addInvitation, observeInvitation} from '../../services/events';
+import {addInvitation, getInvitations} from '../../services/events';
 import { showToastr } from "../../services/toastr";
 
 import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview";
@@ -69,19 +69,24 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
 
   const [invitations, setInvitations] = useState([])
   const [selectedContact, setSelectContact] = useState([]);
-  
+  const [extendedState, setExtendedState] = useState({selected: {}})
+
   // Recycler List View Provider & Layout
   const { width } = Dimensions.get("window");
   let _dataProvider = new DataProvider((r1, r2) => {  return r1 !== r2;});  
   const [dataProvider, setDataProvider] = useState(_dataProvider.cloneWithRows([{}]))
   let _layoutProvider = new LayoutProvider(index => 0, (type, dim) => {dim.width = width; dim.height = 70;});
   
-  const selectContact = (contact) => {
-    let _selectedContact = selectedContact;
-    const selectedContactIndex =_selectedContact.findIndex(f => f.id == contact.id)
-    selectedContactIndex < 0 ?  _selectedContact.push(contact)  :  _selectedContact.splice(selectedContactIndex, 1);
-    setSelectContact(_selectedContact);
-  }
+
+  const onSelectContact = index => {
+    let selectedItems = extendedState.selected;
+    if (index in selectedItems) {
+      delete selectedItems[index];
+    } else {
+      selectedItems[index] = true;
+    }
+    setExtendedState({selected: selectedItems})
+  };
 
   // const addInvitationFromContact = () => {
   //   navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: route.params.event_id} })
@@ -94,13 +99,57 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   // }
 
   class ContactItem extends React.PureComponent {
+
+    onPress = () => {
+      this.props.onSelectContact(this.props.item.id);
+    }
+
+    isSendedInvitation = (gsm) => {
+      if(!gsm) return;
+      return invitations.filter(o => {
+          return o.gsm === gsm.replace(/\s/g,'').trim().slice(-10);
+        }).length > 0
+          ? true
+          : false;
+    }
+
+
+    
     constructor(args) {
         super(args);
     }
+    
     render() {
+     
+        const selectedItems = this.props.extendedState.selected;
+        const id = this.props.item.id;
+        const isSelected = (id in selectedItems) ? true : false; 
+        const isSended = () => {
+          if(this.isSendedInvitation(this.props.item.phone)) {
+            return (
+            <Button size='tiny'>Davet Edildi</Button>
+            )
+          }
+        }
+
+        const RenderItemIcon = (props): React.ReactElement =>  {
+          if(isSelected) {
+            return (
+              <Icon
+                style={{width: 32, height: 32}}
+                fill={'#00b894'}
+                name='checkmark-outline'
+                />
+            )
+          } else {
+            isSended()
+          }
+          return null
+        }
+
         return (
           <View style={{paddingVertical: 5, backgroundColor:'white'}}>
-          <TouchableOpacity key={this.props.item.id} onPress={() => this.props.selectContact(this.props.item)}>
+          <TouchableOpacity key={this.props.item.id} onPress={() => this.onPress()}>
             <View style={{ backgroundColor: 'white', padding:10, flexDirection:'row',}}>
               <View style={{alignContent:'center', alignItems:'center', alignSelf:'center'}}>
                 <Icon style={{width: 32, height: 32}} fill={'#666'} name='person'/>
@@ -110,7 +159,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
                   <Text>{this.props.item.phone}</Text>
                 </View>
               <View style={{marginLeft: 'auto'}}>
-                <RenderItemIcon item={this.props.item}></RenderItemIcon>
+                <RenderItemIcon></RenderItemIcon>
               </View>
             </View>
           </TouchableOpacity>
@@ -119,50 +168,19 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     }
   }
 
-  const  _rowRenderer = (type, item) => {
+  const  _rowRenderer = (type, item, index, extendedState)  => {
     return (
-      <ContactItem item={item} selectContact={selectContact}/>
+      <ContactItem item={item} index={index} extendedState={extendedState} onSelectContact={onSelectContact}/>
       )
   }
 
-  const RenderItemIcon = (props): React.ReactElement =>  {
-    if(isSendedInvitation(props.item.phone)) {
-      return (
-         <Button size='tiny'>Davet Edildi</Button>
-      )
-    }
-    if(isSelectedContact(props.item)) {
-      return (
-        <Icon
-          style={{width: 32, height: 32}}
-          fill={'#00b894'}
-          name='checkmark-outline'
-          />
-      )
-    }
-    return null
-  }
+
 
   const SpecialInvitationBtnIcon = (props) => (
     <Icon {...props}  name='email-outline'  />
   )
 
-  const isSelectedContact = (item) => {
-    return selectedContact.filter(o => {
-        return o.id === item.id;
-      }).length > 0
-        ? true
-        : false;
-  }
 
-  const isSendedInvitation = (gsm) => {
-    if(!gsm) return;
-    return invitations.filter(o => {
-        return o.gsm === gsm.replace(/\s/g,'').trim().slice(-10);
-      }).length > 0
-        ? true
-        : false;
-  }
 
   const _getContact = async ()  =>  {
     const { data } = await ContactApi.getPagedContactsAsync({
@@ -184,18 +202,14 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   }
 
   useEffect(() => {
-    observeInvitation(route.params.event_id).onSnapshot(snapshot => {
-      const invl = [];
-      snapshot.docs.forEach(i =>  {
-        invl.push(i.data())
-      });
-      setInvitations(invl);
-    });
+    getInvitations(route.params.event_id).then(r => {
+      setInvitations(r)
+    })
 
     ContactApi.requestPermissionsAsync().then((r => {
       if(r.status == 'granted') _getContact()
     }))
-  }, [navigation]);
+  }, []);
 
   return (
     <SafeAreaView style={styles.saveArea}>
@@ -220,6 +234,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
               layoutProvider={_layoutProvider}
               dataProvider={dataProvider}
               rowRenderer={_rowRenderer}
+              extendedState={extendedState}
             />
       </View>
 
