@@ -1,7 +1,8 @@
-import React, {useEffect, useState } from 'react'
-import {  View, StyleSheet, Animated, SafeAreaView, TouchableOpacity, Dimensions, LayoutAnimation} from 'react-native';
+import React, {useEffect, useState} from 'react'
+import {useFocusEffect} from '@react-navigation/native'
+import {  View, StyleSheet, Image, TouchableOpacity, Dimensions, ScrollView} from 'react-native';
 import * as ContactApi from 'expo-contacts';
-import { Button, Icon, Text} from '@ui-kitten/components';
+import { Button, Divider, Icon, Text} from '@ui-kitten/components';
 import {addInvitation, getInvitations} from '../../services/events';
 import { showToastr } from "../../services/toastr";
 
@@ -12,29 +13,27 @@ import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview
   Daha performanslı flatlist alternatifi kullanılacak
   https://snack.expo.io/@ethantran2/flipkart-reactessentials-recyclerlistview-example
   https://github.com/Insomaniacgamer/React-Native-recyclerlistview-demo
-  // SELECTED
+  // SELECTED 
   https://snack.expo.io/@arunreddy10/rlv-extendedstate-demo
  */
 
  /* TODO 
-    [-] onSelect ContactItem ReRender list item
-    [-] Send Invitation to selected contact items
-    [-] Slow rendering when fast scrolling.!
+    [+] onSelect ContactItem ReRender list item
+    [+] Send Invitation to selected contact items
+    [+] Slow rendering when fast scrolling.! navite dönüştüğünde iyi görünüyor performans 
+    [-] Davet gönder işlemi events/{id}/invitation cloud function içinde dinlenebiliyor mu kontrol et.
+        üye işlemi gerçekleştiğinde push notification yapılacak !  
  */
 export const Contacts = ({ navigation, route }): React.ReactElement => {
 
   const styles = StyleSheet.create({
-    saveArea: {
-      flex: 1,
-      backgroundColor: '#eff3fb',
-    },
     header: {
       top: 0,
       left: 0,
       right: 0,
       backgroundColor: '#ef5255',
       overflow: 'hidden',
-      height: 240,
+      height: 170,
     },
     headerBackground: {
       position: 'absolute',
@@ -65,10 +64,20 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
       marginTop:0,
       padding:5
     },
+    invitedText: {
+      backgroundColor:'#00b894',
+      padding:5,
+      borderRadius:5,
+      color:'#fff'
+    }
   });
 
-  const [invitations, setInvitations] = useState([])
-    const [extendedState, setExtendedState] = useState({selected: {}, invitated:{} })
+  /* Extended state for use rececylerlistview 
+    selected: selected contact item id
+    invitated: invitated phone in array
+  */
+  const [extendedState, setExtendedState] = useState({selected: {}, invitated:[] })
+  const [contactList, setContacts] = useState([])
 
   // Recycler List View Provider & Layout
   const { width } = Dimensions.get("window");
@@ -77,6 +86,12 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   let _layoutProvider = new LayoutProvider(index => 0, (type, dim) => {dim.width = width; dim.height = 80;});
   
 
+  // Envelope Icon
+  const SpecialInvitationBtnIcon = (props) => (
+    <Icon {...props}  name='email-outline'  />
+  )
+  
+  /* onSelect Contact Item */
   const onSelectContact = index => {
     let selectedItems = extendedState.selected;
     if (index in selectedItems) {
@@ -84,54 +99,45 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     } else {
       selectedItems[index] = true;
     }
-    setExtendedState({selected: selectedItems, invitated: invitations})
+    setExtendedState({...extendedState, selected: selectedItems})
   };
 
-  // const addInvitationFromContact = () => {
-  //   navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: route.params.event_id} })
-  //   addInvitation(route.params.event_id, selectedContact)
-  //   .then(() => {
-  //     showToastr("Davet isteğiniz iletildi.", "success");
-  //   }).catch(e => {
-  //     showToastr("Ups! Bir sorun oldu. Tekrar deneyin", "error");
-  //   })
-  // }
+  /* Add Invitation  */
+  const addInvitationFromContact = () => {
+    const contacts = [];
 
+    const selectedIdx = Object.keys(extendedState.selected);
+    selectedIdx.forEach(i => contacts.push(contactList[Number(i)]));
+    
+    if(contacts.length == 0) return;
+    
+    addInvitation(route.params.event_id, contacts)
+    .then(() => {
+      navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: route.params.event_id} })
+      showToastr("Davet isteğiniz iletildi.", "success");
+    }).catch(e => {
+      showToastr("Ups! Bir sorun oldu. Tekrar deneyin", "error");
+    })
+  }
+
+  /* Contact Item PureComponent */
   class ContactItem extends React.PureComponent {
 
-    onPress = () => {
-      this.props.onSelectContact(this.props.item.id);
-    }
-
- 
-
-
+    onSelectContact = () => { this.props.onSelectContact(this.props.item.id) }
     
     constructor(args) {
         super(args);
     }
     
     render() {
-     
         const selectedItems = this.props.extendedState.selected;
         const invitedItems = this.props.extendedState.invitated;
-      
-
+        
         const id = this.props.item.id;
-        console.log(this.props.item)
-       // const gsm = this.props.item.phone.replace(/\s/g,'').trim().slice(-10)
-        //const gsm = this.props.item.phoneNumbers[0].replace(/\s/g,'').trim().slice(-10)
-        const isSelected = (id in selectedItems) ? true : false; 
-
-        // const isSended = () => {
-        //   if(!gsm) return;
-        //   return invitedItems.filter(o => {
-        //       return o.gsm === gsm.replace(/\s/g,'').trim().slice(-10);
-        //     }).length > 0
-        //       ? true
-        //       : false;        
-        // }
-
+        const gsm = this.props.item.phone && this.props.item.phone.replace(/\s/g,'').trim().slice(-10)
+        const isSelected = (id in selectedItems) ? true : false;
+        const isInvited = (invitedItems.findIndex(i => i == gsm) > -1) ? true : false;
+        
         const RenderItemIcon = (props): React.ReactElement =>  {
           if(isSelected) {
             return (
@@ -141,15 +147,17 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
                 name='checkmark-outline'
                 />
             )
-          } else {
-            // isSended() ? <Button size='tiny'>Davet Edildi</Button> : null
+          } 
+          if(isInvited) {
+            return (
+              <Text style={styles.invitedText}>Davet İletildi</Text>
+            )
           }
           return null
         }
-
         return (
           <View style={{paddingVertical: 5, backgroundColor:'white'}}>
-          <TouchableOpacity key={this.props.item.id} onPress={() => this.onPress()}>
+          <TouchableOpacity disabled={isInvited} key={this.props.item.id} onPress={() => this.onSelectContact()}>
             <View style={{ backgroundColor: 'white', padding:10, flexDirection:'row',}}>
               <View style={{alignContent:'center', alignItems:'center', alignSelf:'center'}}>
                 <Icon style={{width: 32, height: 32}} fill={'#666'} name='person'/>
@@ -163,26 +171,21 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
               </View>
             </View>
           </TouchableOpacity>
+          <Divider></Divider>
         </View>
         );
     }
   }
 
-  const  _rowRenderer = (type, item, index, extendedState)  => {
+  /* Contact Item Renderer */
+  const rowRenderer = (type, item, index, extendedState)  => {
     return (
       <ContactItem item={item} index={index} extendedState={extendedState}  onSelectContact={onSelectContact}/>
       )
   }
 
-
-
-  const SpecialInvitationBtnIcon = (props) => (
-    <Icon {...props}  name='email-outline'  />
-  )
-
-
-
-  const _getContact = async ()  =>  {
+  /* Get Async Contact in Device  */
+  const getContacts = async ()  =>  {
     const { data } = await ContactApi.getPagedContactsAsync({
       fields: [ContactApi.Fields.PhoneNumbers, ContactApi.Fields.FirstName, ContactApi.Fields.LastName, ContactApi.Fields.Name],
     })
@@ -198,42 +201,60 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
         selected: false,
       }))
       setDataProvider(_dataProvider.cloneWithRows(arr))
+      setContacts(arr);
     }
   }
 
-  useEffect(() => {
-    getInvitations(route.params.event_id).then(r => {
-      setInvitations(r)
-      setExtendedState({...extendedState, invitated: invitations});
-    })
 
-    ContactApi.requestPermissionsAsync().then((r => {
-      if(r.status == 'granted') _getContact()
-    }))
-  }, []);
+
+  useFocusEffect(
+    
+    React.useCallback(() => {
+      // Set focused screen in scrollview
+      getInvitations(route.params.event_id).then(r => {
+        const _invitedPhones = [];
+        r.forEach(i => _invitedPhones.push(i.gsm));
+        setExtendedState({...extendedState, invitated: _invitedPhones});
+      })
+      return () => {
+      };
+    }, []))
+  
+
+  useEffect(() => {
+    ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
+  }, [navigation]);
 
   return (
-    <View style={{flex:1, backgroundColor:'white'}}>
+    <View style={{flex:1}}>
+
       <View style={[styles.header]}>
-        <Animated.Image
-          style={[styles.headerBackground]}
-          source={require('../../assets/images/image-background.png')}
-        />
-        <Button status='primary' accessoryLeft={SpecialInvitationBtnIcon} style={{marginTop:105,  alignSelf:'center'}}>
-          ÖZEL DAVETLİLER</Button>
+          <Image
+            style={[styles.headerBackground]}
+            source={require('../../assets/images/image-background.png')}
+          />
+          <Button status='primary' accessoryLeft={SpecialInvitationBtnIcon} style={{marginTop:105,  alignSelf:'center'}}>
+            ÖZEL DAVETLİLER</Button>
       </View>
+
       <View style={[styles.topBar]}>
           <Text style={styles.title}>Rehberinize Davet Gönderin</Text>
           <Text style={styles.desc}>Rehberinizden seçim yaparak hemen davetiyenizie iletebilirsiniz.</Text> 
       </View>
-      <View style={{flex: 1, paddingTop: 0,flexGrow: 1, alignContent: "flex-start", justifyContent: "flex-start"}}>
-        <RecyclerListView
-              layoutProvider={_layoutProvider}
-              dataProvider={dataProvider}
-              rowRenderer={_rowRenderer}
-              extendedState={extendedState}
-            />
+
+      <ScrollView contentContainerStyle={{flex:1, backgroundColor:'white'}} style={{flex: 1, paddingTop: 0}}>
+          <RecyclerListView
+                layoutProvider={_layoutProvider}
+                dataProvider={dataProvider}
+                rowRenderer={rowRenderer}
+                extendedState={extendedState}
+              />
+      </ScrollView>
+      
+      <View>
+        <Button status='primary' onPress={addInvitationFromContact}> DAVET GÖNDER</Button>   
       </View>
+    
     </View>
   )  
 }

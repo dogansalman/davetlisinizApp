@@ -83,14 +83,13 @@ export function createEvent(event: EventModel) {
 /* Add Invitation  */
 export const addInvitation = (event_id, contacts) => {
 
-  
     const contactRef = firebase.firestore().collection(`events`).doc(event_id).collection("invitations");
     if(contacts) {
       var contactPromises = [];
 
       /// Convert contact data
       let contactList = contacts.map((el) => {
-        const numb = el.phoneNumbers[0].number.replace(/\s/g,'').trim();
+        const numb = el.phone.replace(/\s/g,'').trim();
         if(numb.length < 10) return;
         let o = Object.assign({}, {
           "gsm": numb.slice(-10),
