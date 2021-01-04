@@ -21,6 +21,7 @@ import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview
     [+] onSelect ContactItem ReRender list item
     [+] Send Invitation to selected contact items
     [+] Slow rendering when fast scrolling.! navite dönüştüğünde iyi görünüyor performans 
+    [-] route.params güncellenmiyor !
     [-] Davet gönder işlemi events/{id}/invitation cloud function içinde dinlenebiliyor mu kontrol et.
         üye işlemi gerçekleştiğinde push notification yapılacak !  
  */
@@ -208,14 +209,13 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   useFocusEffect(
    
     React.useCallback(() => {
-      console.log(route.params, navigation, "USEEFFECT")
-      alert(route.params.event_id  + " USEEFFECT");
-      scrollViewRef.current.scrollTo({ x: 0, animated: false });
+      setTimeout(() => console.log(route.params.event_id, "CONTACTS"), 1000)
+           
+      // scrollViewRef.current.scrollTo({ x: 0, animated: false });
       // Set focused screen in scrollview
       getInvitations(route.params.event_id).then(r => {
         const _invitedPhones = [];
         r.forEach(i => _invitedPhones.push(i.gsm));
-        console.log(_invitedPhones)
         setExtendedState({...extendedState, invitated: _invitedPhones});        
       })
       return () => {
@@ -225,7 +225,13 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
 
   useEffect(() => {
     
+    // const unsubscribe = navigation.addListener('focus', () => {
+    //   console.log(route.params, "ON FOCUS FIREEEE")
+    // });
+
     ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
+
+    //return unsubscribe;
   }, [navigation]);
 
   return (
