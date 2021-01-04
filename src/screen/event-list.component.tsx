@@ -151,7 +151,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
   return (    
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.container}>
         <Divider></Divider>
           <View style={{flex:1, backgroundColor:'#fff'}}>
             {(IsEmpty() && view == "davetlerim") && <AddEventButton></AddEventButton>}
@@ -162,8 +161,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
                 renderItem={renderItem}
               ></List>}
           </View>
-      </ScrollView>
-    </View>
+      </View>
   );
 };
 

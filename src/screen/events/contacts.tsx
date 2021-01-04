@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {useEffect, useState, useRef} from 'react'
 import {useFocusEffect} from '@react-navigation/native'
 import {  View, StyleSheet, Image, TouchableOpacity, Dimensions, ScrollView} from 'react-native';
 import * as ContactApi from 'expo-contacts';
@@ -84,7 +84,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   let _dataProvider = new DataProvider((r1, r2) => {  return r1 !== r2;});  
   const [dataProvider, setDataProvider] = useState(_dataProvider.cloneWithRows([{}]))
   let _layoutProvider = new LayoutProvider(index => 0, (type, dim) => {dim.width = width; dim.height = 80;});
-  
+  let scrollViewRef = useRef();  
 
   // Envelope Icon
   const SpecialInvitationBtnIcon = (props) => (
@@ -139,7 +139,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
         const isInvited = (invitedItems.findIndex(i => i == gsm) > -1) ? true : false;
         
         const RenderItemIcon = (props): React.ReactElement =>  {
-          if(isSelected) {
+          if(isSelected && !isInvited) {
             return (
               <Icon
                 style={{width: 32, height: 32}}
@@ -205,16 +205,18 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     }
   }
 
-
-
   useFocusEffect(
-    
+   
     React.useCallback(() => {
+      console.log(route.params, navigation, "USEEFFECT")
+      alert(route.params.event_id  + " USEEFFECT");
+      scrollViewRef.current.scrollTo({ x: 0, animated: false });
       // Set focused screen in scrollview
       getInvitations(route.params.event_id).then(r => {
         const _invitedPhones = [];
         r.forEach(i => _invitedPhones.push(i.gsm));
-        setExtendedState({...extendedState, invitated: _invitedPhones});
+        console.log(_invitedPhones)
+        setExtendedState({...extendedState, invitated: _invitedPhones});        
       })
       return () => {
       };
@@ -222,6 +224,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
   
 
   useEffect(() => {
+    
     ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
   }, [navigation]);
 
@@ -242,7 +245,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
           <Text style={styles.desc}>Rehberinizden seçim yaparak hemen davetiyenizie iletebilirsiniz.</Text> 
       </View>
 
-      <ScrollView contentContainerStyle={{flex:1, backgroundColor:'white'}} style={{flex: 1, paddingTop: 0}}>
+      <ScrollView ref={scrollViewRef} contentContainerStyle={{flex:1, backgroundColor:'white'}} style={{flex: 1, paddingTop: 0}}>
           <RecyclerListView
                 layoutProvider={_layoutProvider}
                 dataProvider={dataProvider}

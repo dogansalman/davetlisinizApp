@@ -41,6 +41,8 @@ export const EventDetail = ({navigation, route}): React.ReactElement => {
   const {setVisible} = useContext(LoaderContext);
 
   const onNavigateContacts = (): void => {
+    alert(eventDetail.uid + " NAVIGATE")
+    navigation.setParams({YOUR_PARAMS: "null"});
     navigation && navigation.navigate('Contacts', {event_id: eventDetail.uid});
   };
 
@@ -85,7 +87,7 @@ export const EventDetail = ({navigation, route}): React.ReactElement => {
   })
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView  style={styles.container}>
       <ImageOverlay
         style={styles.header}
         source={eventDetail.cover ? {uri: eventDetail.cover}: require('../../assets/images/image-background.png') }>
@@ -143,38 +145,13 @@ export const EventDetail = ({navigation, route}): React.ReactElement => {
       </ImageOverlay>
 
       <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-        <Text
-          style={styles.sectionLabel}
-          category='s1'>
-          {eventDetail.title}
-        </Text>
+        <Text style={styles.sectionLabel} category='s1'> {eventDetail.title} </Text>
       </View>
-      <Text
-        style={styles.profileDescription}
-        appearance='hint'>
-        {eventDetail.description}
-      </Text>
-      <Text
-        style={styles.sectionLabel}
-        category='s1'>
-        Katılanlar
-      </Text>
-      <List
-        contentContainerStyle={styles.friendsList}
-        horizontal={true}
-        data={friends}
-        renderItem={renderFriendItem}
-      />
-      <Text
-        style={styles.sectionLabel}
-        category='s1'>
-        Fotoğraflar
-      </Text>
-      <List
-        data={posts}
-        numColumns={3}
-        renderItem={renderPostItem}
-      />
+      <Text style={styles.profileDescription} appearance='hint'> {eventDetail.description} </Text>
+      <Text style={styles.sectionLabel} category='s1'> Katılanlar </Text>
+      <List contentContainerStyle={styles.friendsList} horizontal={true} data={friends} renderItem={renderFriendItem} />
+      <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>
+      <List data={posts} numColumns={3} renderItem={renderPostItem} />
     </ScrollView>
   );
 };

@@ -51,10 +51,11 @@ export function observeEvents() {
 
 export async function getInvitations(event_id) {
   const invitations = [];
-  const snapshot = firebase.firestore().collection(`events/${event_id}/invitations`).where('sended', '==', true).get();
+  const snapshot = firebase.firestore().collection(`events/${event_id}/invitations`).get();
   (await snapshot).docs.forEach(r => {
     invitations.push(r.data());
   });
+  
   return invitations;
 }
 
