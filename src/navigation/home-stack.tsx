@@ -235,6 +235,27 @@ const MapStackScreen = ({navigation}) => (
   </MapStack.Navigator>
 )
 
+
+/* Contact Screen Stack */
+const ContactsStack = createStackNavigator();
+const ContactsStackScreen = ({navigation}) => (
+  <ContactsStack.Navigator screenOptions={{
+    headerShown: false,
+    headerTitle: null,
+    headerTransparent: true,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+    ),
+    
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <ContactsStack.Screen name='Contacts' component={Contacts}></ContactsStack.Screen>
+  </ContactsStack.Navigator>
+)
+
+
 /* Google Places */
 const GooglePlaces = createStackNavigator();
 const GooglePlacesScreen = ({navigation}) => (
@@ -261,7 +282,7 @@ export const HomeNavigateStacks = (): React.ReactElement => (
     <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
-    <BottomTab.Screen name='Contacts' component={Contacts}></BottomTab.Screen>
+    <BottomTab.Screen name='Contacts' component={ContactsStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='ImageView' component={ImageViewStackScreen}></BottomTab.Screen>

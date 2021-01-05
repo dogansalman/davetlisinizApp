@@ -133,7 +133,6 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     render() {
         const selectedItems = this.props.extendedState.selected;
         const invitedItems = this.props.extendedState.invitated;
-        
         const id = this.props.item.id;
         const gsm = this.props.item.phone && this.props.item.phone.replace(/\s/g,'').trim().slice(-10)
         const isSelected = (id in selectedItems) ? true : false;
@@ -206,35 +205,18 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     }
   }
 
-  useFocusEffect(
-   
-    React.useCallback(() => {
-      setTimeout(() => console.log(route.params.event_id, "CONTACTS"), 1000)
-           
-      // scrollViewRef.current.scrollTo({ x: 0, animated: false });
-      // Set focused screen in scrollview
-      getInvitations(route.params.event_id).then(r => {
-        const _invitedPhones = [];
-        r.forEach(i => _invitedPhones.push(i.gsm));
-        setExtendedState({...extendedState, invitated: _invitedPhones});        
-      })
-      return () => {
-      };
-    }, []))
-  
-
   useEffect(() => {
-    
-    // const unsubscribe = navigation.addListener('focus', () => {
-    //   console.log(route.params, "ON FOCUS FIREEEE")
-    // });
-
+    getInvitations(route.params.event_id).then(r => {
+      const _invitedPhones = [];
+      r.forEach(i => _invitedPhones.push(i.gsm));
+      setExtendedState({...extendedState, invitated: _invitedPhones});        
+    })
     ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
 
-    //return unsubscribe;
-  }, [navigation]);
-
+  }, [route.params?.event_id]);
+  
   return (
+
     <View style={{flex:1}}>
 
       <View style={[styles.header]}>

@@ -40,9 +40,8 @@ export const EventDetail = ({navigation, route}): React.ReactElement => {
   const [eventDetail, setEventDetail] = useState(new EventModel);
   const {setVisible} = useContext(LoaderContext);
 
-  const onNavigateContacts = (): void => {
-    console.log(eventDetail.uid, " BEFORE NAVIGATE");
-    navigation && navigation.navigate('Contacts', {'event_id': eventDetail.uid });
+  const onNavigateContacts = (): void => {    
+    navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid}});
   };
 
   const onShowLocation = (): void => {
