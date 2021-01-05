@@ -1,16 +1,12 @@
-import React, {useContext} from 'react';
+import React from 'react';
 import { BottomNavigation, BottomNavigationTab, Divider } from '@ui-kitten/components';
 import { PersonIcon, LayoutIcon, BellIcon } from '../components/icons';
 import { View } from 'react-native';
-import {LoaderContext} from "../components/loader-context";
-
 
 export const HomeBottomNavigation = (props): React.ReactElement => {
-
-  
-  const context = useContext(LoaderContext)
   
   const onSelect = (index: number): void => {
+    console.log(props.state.routeNames[index]);
     if(index == props.state.index) return;
     props.navigation.navigate(props.state.routeNames[index]);
   };

@@ -21,6 +21,7 @@ import {CreateEventScreen} from '../screen/events/create-event';
 import ImageView from '../screen/image-view';
 import {PlacesAutoComplete} from '../screen/places';
 import {Contacts} from '../screen/events/contacts';
+import {Notification} from '../screen/notification';
 
 /* Home Screen Stack */
 const HomeStack = createStackNavigator();
@@ -256,6 +257,26 @@ const ContactsStackScreen = ({navigation}) => (
 )
 
 
+/* Contact Screen Stack */
+const NotificationStack = createStackNavigator();
+const NotificationStackScreen = ({navigation}) => (
+  <NotificationStack.Navigator screenOptions={{
+    headerShown: false,
+    headerTitle: null,
+    headerTransparent: true,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+    ),
+    
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <NotificationStack.Screen name='Notification' component={Notification}></ NotificationStack.Screen>
+  </NotificationStack.Navigator>
+)
+
+
 /* Google Places */
 const GooglePlaces = createStackNavigator();
 const GooglePlacesScreen = ({navigation}) => (
@@ -274,11 +295,14 @@ const GooglePlacesScreen = ({navigation}) => (
   </GooglePlaces.Navigator>
 )
 
+
+
 const BottomTab = createBottomTabNavigator();
 export const HomeNavigateStacks = (): React.ReactElement => (
   <NavigationContainer>
   <BottomTab.Navigator tabBar={props => <HomeBottomNavigation {...props} />}>
     <BottomTab.Screen name='Home'  component={HomeStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name="Notification" component={NotificationStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
