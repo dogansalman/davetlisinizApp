@@ -1,11 +1,15 @@
 {
   "expo": {
+    "notification": {
+      "icon": "./src/assets/images/notification_icon.png"
+    },
     "name": "DavetlisinizApp",
     "slug": "789861a0963cdef351b3786e1bd3d76c",
     "description": "",
     "android": {
       "package": "com.davetlisinizapp",
       "useNextNotificationsApi": true,
+      "icon": "./src/assets/images/notification_icon.png",
       "googleServicesFile": "./google-services.json",
       "config": {
         "googleMaps": {

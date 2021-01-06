@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "729248088839",
+    "firebase_url": "https://davetlisiniz.firebaseio.com",
+    "project_id": "davetlisiniz",
+    "storage_bucket": "davetlisiniz.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:729248088839:android:0234cda946ed03de5b7ba2",
+        "android_client_info": {
+          "package_name": "com.davetlisinizapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "729248088839-ft97l9fb3mmmjtpjpk3d25sc79fb3enh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkIx4yvBRoZzEVDTpVfn1GYm6xLnSvjV8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "729248088839-ft97l9fb3mmmjtpjpk3d25sc79fb3enh.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
