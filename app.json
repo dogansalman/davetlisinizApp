@@ -5,6 +5,7 @@
     "description": "",
     "android": {
       "package": "com.davetlisinizapp",
+      "useNextNotificationsApi": true,
       "googleServicesFile": "./google-services.json",
       "config": {
         "googleMaps": {

@@ -7,7 +7,7 @@ import 'firebase/firestore';
 import  * as firebaseConfig from '../../firebase-web-config.json';
 import {LoaderContext} from '../components/loader-context'
 import {UserProfileContext } from '../components/profile-context';
-
+import {registerForPushNotificationsAsync} from '../services/user-auth'
 import {observeUserProfile} from '../services/user-auth';
 
 export const AuthNavigator = (props): React.ReactElement => {
@@ -31,6 +31,7 @@ export const AuthNavigator = (props): React.ReactElement => {
       if(currentUser) {
         unsubscrineProfile = observeUserProfile().onSnapshot(r => {
           const userProfile = r.data();
+          registerForPushNotificationsAsync(firebase.auth().currentUser)
           setProfile(userProfile)
           setVerificated(userProfile.verificated)
           setloadEnd(true)
