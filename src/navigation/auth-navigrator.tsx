@@ -9,6 +9,7 @@ import {LoaderContext} from '../components/loader-context'
 import {UserProfileContext } from '../components/profile-context';
 import {getDeviceToken} from '../services/user-auth'
 import {observeUserProfile} from '../services/user-auth';
+import { async } from 'validate.js';
 
 export const AuthNavigator = (props): React.ReactElement => {
 
@@ -31,7 +32,8 @@ export const AuthNavigator = (props): React.ReactElement => {
       if(currentUser) {
 
         // Get and save device token for fcm notification
-        getDeviceToken();
+        getDeviceToken().then(console.log)
+        
 
         unsubscrineProfile = observeUserProfile().onSnapshot(r => {
           const userProfile = r.data();

@@ -3,7 +3,7 @@ import { userModel } from '../model/user-model';
 
 
 // import * as Permissions from 'expo'
-// import * as Notifications from 'expo-notifications';
+import * as Notifications from 'expo-notifications';
 
 
 const userConverter = {
@@ -256,22 +256,26 @@ https://github.com/nathvarun/React-Native-Firebase-Tutorials/tree/master/Project
 */
 
 /* Save Device Token */
-// export const saveTokenToFirestore = async (token) => {
-//   const user_id = firebase.auth().currentUser.uid;
-//   // Assume user is already signed in
-//   await firebase.firestore().collection('users').doc(user_id)
-//   .update({
-//     tokens: firebase.firestore.FieldValue.arrayUnion(token)
-//   });
-// }
+export const saveTokenToFirestore = async (token) => {
+  console.log(token)
+  const user_id = firebase.auth().currentUser.uid;
+  // Assume user is already signed in
+  await firebase.firestore().collection('users').doc(user_id)
+  .update({
+    tokens: firebase.firestore.FieldValue.arrayUnion(token)
+  });
+}
 
 // /* Get Device Token FMC */
-export const getDeviceToken = () => {
+export const getDeviceToken = async () => {
 
   //https://docs.expo.io/push-notifications/sending-notifications-custom/#how-do-i-write-my-own-apns
-  //const token = (await Notifications.getDevicePushTokenAsync()).data;
+  const {data} =  (await Notifications.getDevicePushTokenAsync())
+  
+  saveTokenToFirestore(data)
+  return data;
+
   // Yukarıda aldığın token'ı firestore a push et ve notification'u firebase cloud messaging ile test et.
   // react-native/messaging expo da implemente edilmemiş çalışmıyor. device token'ı almak için  expo-notifications
   // kullanmalısın. 
-  //messaging().getToken().then(token => console.log(token))
 }
