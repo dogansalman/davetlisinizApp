@@ -85,6 +85,7 @@ export function createEvent(event: EventModel) {
 export const addInvitation = (event_id, contacts) => {
 
     const contactRef = firebase.firestore().collection(`events`).doc(event_id).collection("invitations");
+    
     if(contacts) {
       var contactPromises = [];
 
@@ -98,6 +99,7 @@ export const addInvitation = (event_id, contacts) => {
           "fullname": el.name,
           "invitated_date": new Date()
         });
+
         return o
       });
 
@@ -111,3 +113,4 @@ export const addInvitation = (event_id, contacts) => {
       return Promise.all(contactPromises);
     }
 }
+

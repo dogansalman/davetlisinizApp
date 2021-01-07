@@ -262,7 +262,7 @@ export const saveTokenToFirestore = async (token) => {
   // Assume user is already signed in
   await firebase.firestore().collection('users').doc(user_id)
   .update({
-    tokens: firebase.firestore.FieldValue.arrayUnion(token)
+    tokens: token
   });
 }
 
@@ -275,7 +275,5 @@ export const getDeviceToken = async () => {
   saveTokenToFirestore(data)
   return data;
 
-  // Yukarıda aldığın token'ı firestore a push et ve notification'u firebase cloud messaging ile test et.
-  // react-native/messaging expo da implemente edilmemiş çalışmıyor. device token'ı almak için  expo-notifications
-  // kullanmalısın. 
+  // react-native/messaging expo da implemente edilmemiş çalışmıyor. device token'ı almak için  expo-notifications kullanmalısın. 
 }
