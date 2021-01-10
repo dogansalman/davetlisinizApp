@@ -39,6 +39,13 @@ export const observeUserProfile = () => {
   return firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).withConverter(userConverter);
 }
 
+
+/* Notification */
+export const observeUserNotification = () => {
+  return firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`);
+}
+
+
 export const logOut = () => {
   return firebase.auth().signOut()
 }

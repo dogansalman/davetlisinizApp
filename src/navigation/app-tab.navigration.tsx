@@ -6,7 +6,6 @@ import { View } from 'react-native';
 export const HomeBottomNavigation = (props): React.ReactElement => {
   
   const onSelect = (index: number): void => {
-    console.log(props.state.routeNames[index]);
     if(index == props.state.index) return;
     props.navigation.navigate(props.state.routeNames[index]);
   };

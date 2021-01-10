@@ -31,7 +31,7 @@ export const AuthNavigator = (props): React.ReactElement => {
       if(currentUser) {
 
         // Get and save device token for fcm notification
-        getDeviceToken().then(console.log)
+        getDeviceToken();
         
         unsubscrineProfile = observeUserProfile().onSnapshot(r => {
           const userProfile = r.data();
