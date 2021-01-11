@@ -45,6 +45,13 @@ export const observeUserNotification = () => {
   return firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`);
 }
 
+/* Async notifications */
+export async function  getUserNotification() {
+  const notifications = [];
+  const snapshot = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`).get();
+  (await snapshot).docs.forEach(f => { notifications.push(Object.assign(f.data(), {'id': f.id})) })
+  return notifications;
+}
 
 export const logOut = () => {
   return firebase.auth().signOut()
@@ -264,7 +271,6 @@ https://github.com/nathvarun/React-Native-Firebase-Tutorials/tree/master/Project
 
 /* Save Device Token */
 export const saveTokenToFirestore = async (token) => {
-  console.log(token)
   const user_id = firebase.auth().currentUser.uid;
   // Assume user is already signed in
   await firebase.firestore().collection('users').doc(user_id)

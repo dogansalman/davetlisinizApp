@@ -1,12 +1,20 @@
 import React, {useState} from 'react';
 import { Icon, ListItem } from '@ui-kitten/components';
 import { View, Text, FlatList} from 'react-native';
-import { observeUserNotification } from '../services/user-auth';
+import { getUserNotification} from '../services/user-auth';
 import * as firebase from 'firebase';
 
-export const Notification = (navigation) => {
-    const [notification, setNotifications] = useState([]);
 
+/*  Todo List
+    [ + ] RenderItem ı customize et ve viewed false olanları bold yap.
+    [ - ] Uzun basma ile sil seçeneği göster bildirimi sildir.
+    [ - ] clound function ile on_Read içinde viewed = true yap.
+
+*/
+
+export const Notification = (navigation) => {
+    
+    const [notification, setNotifications] = useState([]);
     const timeSince = (date) => {
         const serverDateTime = new Date(firebase.firestore.Timestamp.now().toDate());
         const seconds = Math.floor((serverDateTime - date) / 1000);
@@ -36,13 +44,11 @@ export const Notification = (navigation) => {
     }
 
     React.useEffect(() => {
-        observeUserNotification().onSnapshot(r => {
-            const _notification = [];
-            r.docs.forEach(r => {
-                _notification.push(Object.assign(r.data(), {id:r.id}));
-            });
-            setNotifications(_notification)          
-        })
+        // Not: Senkron gibi görünsede tamamen asekondur.
+        (async () => {
+            const data = await getUserNotification();
+            setNotifications(data);
+        })()
         return () => {
         };
     }, [navigation])
@@ -55,10 +61,11 @@ export const Notification = (navigation) => {
         />
     );
 
-    const renderTimeSince = (date) => {
-        const notification_date = new Date(date.seconds * 1000)        
+
+    const renderTimeSince = (item) => {
+        const notification_date = new Date(item.date.seconds * 1000)        
         return (
-            <Text style={{fontSize:10, fontWeight:'bold'}}>{timeSince(notification_date)}</Text>
+            <Text style={{fontSize:10, fontWeight: item.viewed ? 'normal' : 'bold'}}>{timeSince(notification_date)}</Text>
         );
     }
 
@@ -69,7 +76,7 @@ export const Notification = (navigation) => {
                 title={`${item.title}`}
                 description={`${item.message}`}
                 accessoryLeft={renderItemIcon}
-                accessoryRight={() => renderTimeSince(item.date)}
+                accessoryRight={() => renderTimeSince(item)}
             />
 
         )
@@ -86,3 +93,4 @@ export const Notification = (navigation) => {
       </View>
     );
 }
+
