@@ -1,11 +1,12 @@
 import React, {useState} from 'react';
-import { Icon, ListItem, Text } from '@ui-kitten/components';
-import { View, FlatList} from 'react-native';
+import { Icon, ListItem, Text, Button } from '@ui-kitten/components';
+import {TrashIcon} from '../components/icons';
+import { View, FlatList, TouchableOpacity, Dimensions, StyleSheet} from 'react-native';
 import { getUserNotification} from '../services/user-auth';
 import * as firebase from 'firebase';
 import { useFocusEffect } from '@react-navigation/native';
 import {LoadingList} from '../components/skeleton-loaders';
-
+import {Animated} from "react-native";
 
 /*  Todo List
     [ + ] RenderItem ı customize et ve viewed false olanları bold yap.
@@ -16,7 +17,19 @@ import {LoadingList} from '../components/skeleton-loaders';
 */
 
 export const Notification = (navigation) => {
+
     
+    const [ready, setReady] = useState(false);
+    const [animatedValue, setAnimatedValue] = useState(new Animated.Value(0))
+    const _start = () => {
+        Animated.timing(animatedValue, {
+            toValue: 1,
+            duration: 1000,
+            useNativeDriver: true    
+          }).start()
+      };
+    const screenWidth = Dimensions.get('screen').width;
+
     const [notification, setNotifications] = useState([]);
     const [onload, setLoad] = useState(true);
     const timeSince = (date) => {
@@ -64,6 +77,27 @@ export const Notification = (navigation) => {
         )
     }
 
+    const styles = StyleSheet.create({
+            notificationTool: {
+                transform: [
+                {
+                    translateY: animatedValue.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [-600, 0]
+                    })
+                }
+                ],
+                height: 50,
+                width: screenWidth,
+                margin: 0,
+                position:'absolute',
+                zIndex:2,
+                borderRadius: 5,
+                backgroundColor: "#ecf0f1",
+                justifyContent: 'center',
+                alignItems:'flex-end'
+        }
+    })
 
     useFocusEffect(
         React.useCallback(() => {
@@ -85,7 +119,6 @@ export const Notification = (navigation) => {
         />
     );
 
-    
 
     const renderTimeSince = (item) => {
         const notification_date = new Date(item.date.seconds * 1000)        
@@ -109,7 +142,13 @@ export const Notification = (navigation) => {
 
     return (
         <View style={{flex: 1, backgroundColor:'#fff', flexGrow:1}}>
-        <View style={{flex: 1, paddingTop:20}}>    
+            <Animated.View style={styles.notificationTool}>
+                <Button  appearance='ghost' style={{width:50, height:50}}  accessoryLeft={TrashIcon}/>
+            </Animated.View> 
+        <TouchableOpacity  onPress={_start}>
+          <Text>Start</Text>
+        </TouchableOpacity>
+        <View style={{flex: 1, paddingTop:25}}>    
             {
                 onload && <LoadingList></LoadingList>
             }
