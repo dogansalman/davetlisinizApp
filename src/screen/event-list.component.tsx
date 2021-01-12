@@ -5,18 +5,21 @@ import { ListRenderItemInfo, View, StyleSheet} from 'react-native';
 import { Button, Card, List, Text, Divider } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PlusIcon, ShareIcon } from '../components/icons';
-import { ScrollView } from 'react-native-gesture-handler';
 import { observeEvents } from '../services/events'
 import { EventModel } from 'src/model/event-model';
-import {LoaderContext} from "../components/loader-context";
-import {UserProfileContext} from '../components/profile-context';
+import { LoaderContext } from "../components/loader-context";
+import { UserProfileContext } from '../components/profile-context';
+import { LoadingCard } from '../components/skeleton-loaders';
 
 
 export const EventList = ({ navigation, route }): React.ReactElement => {
   /* Spinner global context */
   const {visible, setVisible} = useContext(LoaderContext)
-  const {profile} = useContext(UserProfileContext);
 
+  /* Skeleton loader state  */
+  const [onload, setLoad] = useState(true)
+
+  const {profile} = useContext(UserProfileContext);
 
   /* Set events state  */
   const [events, setEvents] = useState([]);  
@@ -43,6 +46,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
         collection.push(_evnts.data())
       }); 
       setEvents(collection)
+      setLoad(false)
       setVisible(false)
     });
     setVisible(false)
@@ -102,7 +106,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     )
   }
   
-  
 
   const renderItemHeader = (event: ListRenderItemInfo<EventModel>): React.ReactElement => (
     <ImageOverlay
@@ -152,15 +155,19 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   return (    
     <View style={styles.container}>
         <Divider></Divider>
-          <View style={{flex:1, backgroundColor:'#fff'}}>
+          {onload && <LoadingCard></LoadingCard>}
+          {!onload &&     <View style={{flex:1, backgroundColor:'#fff'}}>
             {(IsEmpty() && view == "davetlerim") && <AddEventButton></AddEventButton>}
             {(IsEmpty() && view == "katilimlarim") && <EmptyMessage></EmptyMessage>}
+
             { !IsEmpty()  && <List
                 contentContainerStyle={styles.listContent}
                 data={events.filter(i => i.owner_user == profile.uid)}
                 renderItem={renderItem}
               ></List>}
           </View>
+          }
+      
       </View>
   );
 };

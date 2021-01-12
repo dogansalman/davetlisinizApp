@@ -49,7 +49,13 @@ export const observeUserNotification = () => {
 export async function  getUserNotification() {
   const notifications = [];
   const snapshot = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`).get();
-  (await snapshot).docs.forEach(f => { notifications.push(Object.assign(f.data(), {'id': f.id})) })
+  (await snapshot).docs.forEach(f => { 
+    const notifiy = f.data();
+    notifications.push(Object.assign(notifiy, {'id': f.id}))
+    // set viewed 
+    f.ref.update({viewed: true})
+
+   })
   return notifications;
 }
 

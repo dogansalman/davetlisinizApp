@@ -2,6 +2,10 @@ import React from 'react'
 import ContentLoader, { Rect, Circle } from 'react-content-loader/native';
 import { Dimensions, View} from 'react-native';
 
+/*
+Docs: https://skeletonreact.com/
+
+*/
 const SkeletonContactLoader = (props): React.ReactElement => (
   <ContentLoader speed={1} style={{justifyContent:'flex-start'}} viewBox="0 0 450 465" height={450} width={Dimensions.get('screen').width} {...props}>
 
@@ -34,11 +38,11 @@ const SkeletonContactLoader = (props): React.ReactElement => (
 
   </ContentLoader>
 )
-export const LoadingContacts = (): React.ReactElement => {
+export const LoadingList = (): React.ReactElement => {
   return (
     <View style={{ 
             flex:1,
-            top:240,
+            top:40,
             position:'absolute',
             zIndex:22,
             alignItems: 'flex-start',
@@ -47,9 +51,21 @@ export const LoadingContacts = (): React.ReactElement => {
             alignContent: 'flex-start',
             backgroundColor: '#ffffff',
             width: Dimensions.get("screen").width,
-            height: Dimensions.get("screen").height - 240
+            height: Dimensions.get("screen").height - 40
           }}>
           <SkeletonContactLoader></SkeletonContactLoader>
       </View>
    )
 };
+
+export const LoadingCard = (): React.ReactElement => {
+  return (
+    <ContentLoader viewBox="0 0 500 420" height={420} width={500}>
+      <Rect x="16" y="17" rx="0" ry="0" width="360" height="200" />
+      <Circle cx="35" cy="248" r="20" />
+      <Rect x="69" y="229" rx="2" ry="2" width="275" height="15" />
+      <Rect x="69" y="253" rx="2" ry="2" width="140" height="15" />
+    </ContentLoader>
+
+  )
+}
