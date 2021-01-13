@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import { Icon, ListItem, Text, Button } from '@ui-kitten/components';
 import {TrashIcon} from '../components/icons';
-import { View, FlatList, TouchableOpacity, Dimensions, StyleSheet} from 'react-native';
+import { View, FlatList, Dimensions, StyleSheet} from 'react-native';
 import { getUserNotification} from '../services/user-auth';
 import * as firebase from 'firebase';
 import { useFocusEffect } from '@react-navigation/native';
@@ -17,16 +17,21 @@ import {Animated} from "react-native";
 */
 
 export const Notification = (navigation) => {
-
-    
-    const [ready, setReady] = useState(false);
     const [animatedValue, setAnimatedValue] = useState(new Animated.Value(0))
-    const _start = () => {
-        Animated.timing(animatedValue, {
-            toValue: 1,
-            duration: 1000,
-            useNativeDriver: true    
-          }).start()
+    const [selectedNotification, setSelectedNotification] = useState([]);
+
+    const toggleHeaderTool = () => {
+        if(selectedNotification.length > 0) {
+            console.log("Show")
+            Animated.timing(animatedValue, {
+                toValue: 1,
+                duration: 500,
+                useNativeDriver: true    
+              }).start()
+        } else {
+            console.log("Hiding")
+        }
+        
       };
     const screenWidth = Dimensions.get('screen').width;
 
@@ -93,7 +98,7 @@ export const Notification = (navigation) => {
                 position:'absolute',
                 zIndex:2,
                 borderRadius: 5,
-                backgroundColor: "#ecf0f1",
+                backgroundColor: "#fff",
                 justifyContent: 'center',
                 alignItems:'flex-end'
         }
@@ -111,14 +116,22 @@ export const Notification = (navigation) => {
         }, [navigation])
     )
 
-    const renderItemIcon = (props) => (
-        <Icon
-        style={{width: 32, height: 32}}
-        fill={'#ee5253'}
-        name='bell-outline'
-        />
-    );
+    const renderItemIcon = (id) => {
+        const isSelected = selectedNotification.find(f => f == id); 
+        return (
+            !isSelected ? <Icon style={{width: 32, height: 32}} fill={'#ee5253'} name='bell-outline'/> : <Icon style={{width: 32, height: 32}} fill={'#ee5253'} name='checkmark-outline'/>
+            
+        )
+    }
 
+    const onSelect = (id) => {
+        const idx = selectedNotification.findIndex(f => f == id);
+        const sn_ = selectedNotification;
+
+        idx < 0 ? sn_.push(id) : sn_.splice(idx, 1)
+        toggleHeaderTool();
+        setSelectedNotification(sn_);
+    }
 
     const renderTimeSince = (item) => {
         const notification_date = new Date(item.date.seconds * 1000)        
@@ -133,7 +146,9 @@ export const Notification = (navigation) => {
                 key={item.id}
                 title={`${item.title}`}
                 description={`${item.message}`}
-                accessoryLeft={renderItemIcon}
+                delayPressIn={0}
+                onPress={() => onSelect(item.id)}
+                accessoryLeft={() => renderItemIcon(item.id)}
                 accessoryRight={() => renderTimeSince(item)}
             />
 
@@ -143,12 +158,11 @@ export const Notification = (navigation) => {
     return (
         <View style={{flex: 1, backgroundColor:'#fff', flexGrow:1}}>
             <Animated.View style={styles.notificationTool}>
-                <Button  appearance='ghost' style={{width:50, height:50}}  accessoryLeft={TrashIcon}/>
+                <Button  appearance='ghost' style={{width:50, height:50}} accessoryLeft={TrashIcon}/>
             </Animated.View> 
-        <TouchableOpacity  onPress={_start}>
-          <Text>Start</Text>
-        </TouchableOpacity>
-        <View style={{flex: 1, paddingTop:25}}>    
+
+            
+        <View style={{flex: 1, paddingTop:50}}>    
             {
                 onload && <LoadingList></LoadingList>
             }

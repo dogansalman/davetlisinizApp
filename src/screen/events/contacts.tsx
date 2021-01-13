@@ -157,7 +157,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
         }
         return (
           <View style={{paddingVertical: 5, backgroundColor:'white'}}>
-          <TouchableOpacity disabled={isInvited} key={this.props.item.id} onPress={() => this.onSelectContact()}>
+          <TouchableOpacity disabled={isInvited} key={this.props.item.id} delayPressIn={0} onPress={this.onSelectContact}>
             <View style={{ backgroundColor: 'white', padding:10, flexDirection:'row',}}>
               <View style={{alignContent:'center', alignItems:'center', alignSelf:'center'}}>
                 <Icon style={{width: 32, height: 32}} fill={'#666'} name='person'/>
