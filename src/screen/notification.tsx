@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
-import { Icon, ListItem, Text, Button } from '@ui-kitten/components';
+import { Icon, ListItem, Text, Button, Divider } from '@ui-kitten/components';
 import {TrashIcon} from '../components/icons';
-import { View, FlatList, Dimensions, StyleSheet} from 'react-native';
+import { View, FlatList, Dimensions, StyleSheet, Image} from 'react-native';
 import { getUserNotification} from '../services/user-auth';
 import * as firebase from 'firebase';
 import { useFocusEffect } from '@react-navigation/native';
@@ -10,10 +10,8 @@ import {Animated} from "react-native";
 
 /*  Todo List
     [ + ] RenderItem ı customize et ve viewed false olanları bold yap.
-    [ - ] Uzun basma ile sil seçeneği göster bildirimi sildir.
+    [ + ] Seç ve seçilenleri sil. Arayüz kurgusu tamamm 
     [ + ] read yapılan doc'ları  viewed = true yap. 
-          cloud function içerisinde onRead bulunmuyor zaten bulunmaması normal geldi düşününce =)
-
 */
 
 export const Notification = (navigation) => {
@@ -21,17 +19,12 @@ export const Notification = (navigation) => {
     const [selectedNotification, setSelectedNotification] = useState([]);
 
     const toggleHeaderTool = () => {
-        if(selectedNotification.length > 0) {
-            console.log("Show")
-            Animated.timing(animatedValue, {
-                toValue: 1,
-                duration: 500,
-                useNativeDriver: true    
-              }).start()
-        } else {
-            console.log("Hiding")
-        }
-        
+        const  animationToValue = selectedNotification.length > 0 ? 1 : 0;
+        Animated.timing(animatedValue, {
+            toValue: animationToValue,
+            duration: 500,
+            useNativeDriver: true    
+          }).start()
       };
     const screenWidth = Dimensions.get('screen').width;
 
@@ -76,8 +69,17 @@ export const Notification = (navigation) => {
             alignSelf: 'center',
             backgroundColor: 'White'
           }}>
-            
-          <Text>Henüz bir bildiriminiz bulunmuyor.</Text>
+
+        <Image
+            source={require('../assets/images/no-message.png')}
+            style={{
+              width: 150,
+              height: 150,    
+            }}
+          />
+
+            <Text category='h2' style={{alignSelf:'center'}}>Bildirim Bulunamadı. </Text>
+            <Text appearance='hint' style={{paddingTop:10}}>Bir bildirim aldığınızda burada görüntüleyebilirsiniz.</Text>
           </View>
         )
     }
@@ -98,9 +100,8 @@ export const Notification = (navigation) => {
                 position:'absolute',
                 zIndex:2,
                 borderRadius: 5,
-                backgroundColor: "#fff",
-                justifyContent: 'center',
-                alignItems:'flex-end'
+                backgroundColor: "rgba(0,0,0,0)",
+                justifyContent: 'center',                
         }
     })
 
@@ -119,8 +120,7 @@ export const Notification = (navigation) => {
     const renderItemIcon = (id) => {
         const isSelected = selectedNotification.find(f => f == id); 
         return (
-            !isSelected ? <Icon style={{width: 32, height: 32}} fill={'#ee5253'} name='bell-outline'/> : <Icon style={{width: 32, height: 32}} fill={'#ee5253'} name='checkmark-outline'/>
-            
+            !isSelected ? <Icon style={{width: 32, height: 32}} fill={'#ee5253'} name='bell-outline'/> : <Icon style={{width: 32, height: 32}} fill={'#ee5253'} name='checkmark-outline'/>   
         )
     }
 
@@ -131,6 +131,7 @@ export const Notification = (navigation) => {
         idx < 0 ? sn_.push(id) : sn_.splice(idx, 1)
         toggleHeaderTool();
         setSelectedNotification(sn_);
+        console.log(selectedNotification.length)
     }
 
     const renderTimeSince = (item) => {
@@ -157,12 +158,15 @@ export const Notification = (navigation) => {
 
     return (
         <View style={{flex: 1, backgroundColor:'#fff', flexGrow:1}}>
+            <Text category='h5' style={{alignSelf:'center', paddingTop:10}}>BİLDİRİMLER</Text>
+            <Divider></Divider>
             <Animated.View style={styles.notificationTool}>
-                <Button  appearance='ghost' style={{width:50, height:50}} accessoryLeft={TrashIcon}/>
+                <View style={{ flex: 1, flexDirection: 'row', alignSelf:'flex-end'}}>
+                    <Button  appearance='ghost' style={{width:50, height:50}} accessoryLeft={TrashIcon}/>
+                </View>
             </Animated.View> 
 
-            
-        <View style={{flex: 1, paddingTop:50}}>    
+        <View style={{flex: 1, paddingTop:20}}>  
             {
                 onload && <LoadingList></LoadingList>
             }
