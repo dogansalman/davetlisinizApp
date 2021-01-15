@@ -4,6 +4,7 @@ import { userModel } from '../model/user-model';
 
 // import * as Permissions from 'expo'
 import * as Notifications from 'expo-notifications';
+import { resolvePreset } from '@babel/core';
 
 
 const userConverter = {
@@ -39,12 +40,6 @@ export const observeUserProfile = () => {
   return firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).withConverter(userConverter);
 }
 
-
-/* Notification */
-export const observeUserNotification = () => {
-  return firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`);
-}
-
 /* Async notifications */
 export async function  getUserNotification() {
   const notifications = [];
@@ -57,6 +52,17 @@ export async function  getUserNotification() {
 
    })
   return notifications;
+}
+
+/* Delete notifications */
+export const  deleteNotifications = (notifications) => {
+  const delPromises = [];
+  if(!notifications) return;
+  notifications.forEach(n => {
+    delPromises.push(firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`).doc(n).delete());
+  })
+  return Promise.all(delPromises)
+
 }
 
 export const logOut = () => {
@@ -185,7 +191,6 @@ export const reSendOTP = async () => {
   })
 }
 
-
 /* Send OTP Message */
 export const sendOTP = (phone, otp_no): any => {
   const data = { 'usercode': '8503467669', 'password': 'MERCKSAP651', 'gsmno': phone, 'message': 'Davetlimsiniz dogrulama kodunuz: ' + otp_no, 'msgheader': '8503467669' };
@@ -266,14 +271,6 @@ export const removeProfilePhoto = (): any => {
     
   
 }
-
-
-/* Expo firebase messaging desteklemeyebilir.
-expo notification için ise:
-https://github.com/nathvarun/React-Native-Firebase-Tutorials/tree/master/Project%20Files/6%20Push%20Notifications
-
-
-*/
 
 /* Save Device Token */
 export const saveTokenToFirestore = async (token) => {

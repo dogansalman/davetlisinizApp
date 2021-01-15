@@ -1,12 +1,14 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect, useContext} from 'react';
 import { Icon, ListItem, Text, Button, Divider } from '@ui-kitten/components';
 import {TrashIcon} from '../components/icons';
-import { View, FlatList, Dimensions, StyleSheet, Image} from 'react-native';
-import { getUserNotification} from '../services/user-auth';
+import { View, FlatList, Dimensions, StyleSheet, Image, Alert} from 'react-native';
+import { getUserNotification, deleteNotifications} from '../services/user-auth';
 import * as firebase from 'firebase';
 import { useFocusEffect } from '@react-navigation/native';
 import {LoadingList} from '../components/skeleton-loaders';
 import {Animated} from "react-native";
+import {LoaderContext} from '../components/loader-context';
+import { showToastr } from "../services/toastr";
 
 /*  Todo List
     [ + ] RenderItem ı customize et ve viewed false olanları bold yap.
@@ -16,20 +18,13 @@ import {Animated} from "react-native";
 
 export const Notification = (navigation) => {
     const [animatedValue, setAnimatedValue] = useState(new Animated.Value(0))
-    const [selectedNotification, setSelectedNotification] = useState([]);
-
-    const toggleHeaderTool = () => {
-        const  animationToValue = selectedNotification.length > 0 ? 1 : 0;
-        Animated.timing(animatedValue, {
-            toValue: animationToValue,
-            duration: 500,
-            useNativeDriver: true    
-          }).start()
-      };
+    const [selectedNotification, setSelectedNotification] = useState([]);    
     const screenWidth = Dimensions.get('screen').width;
-
     const [notification, setNotifications] = useState([]);
     const [onload, setLoad] = useState(true);
+    const {visible, setVisible} = useContext(LoaderContext);
+
+    /* Notification time since calculater */
     const timeSince = (date) => {
         const serverDateTime = new Date(firebase.firestore.Timestamp.now().toDate());
         const seconds = Math.floor((serverDateTime - date) / 1000);
@@ -57,28 +52,51 @@ export const Notification = (navigation) => {
         return Math.floor(seconds) + " sn.";
     
     }
+    /* Toggle header tool  */
+    const toggleHeaderTool = () => {
+        const  animationToValue = selectedNotification.length > 0 ? 1 : 0;
+        Animated.timing(animatedValue, {
+            toValue: animationToValue,
+            duration: 500,
+            useNativeDriver: true    
+          }).start()
+    };
+    /* In press in trash button */
+    const onTrash = () => {
+        Alert.alert("Onay", "İşlem iptal edilecek emin misiniz ?", [
+            {
+              text: "Hayır",
+              onPress: () => null,
+              style: "cancel"
+            }, {  
+                 text: "Tamam", onPress: () => { 
+                    /*
+                        Promise içinde state güncellenmesinde sorun var mantığını anlamak için:
+                        https://ysfaran.github.io/blog/post/0002-use-state-with-promise/
+                    */
+                    deleteNotifications(selectedNotification).then(r => {
+                        console.log(r);
+                        console.log(r, "DELETEEEE")
+                        /* Remove id in selected notifications and reset notifications */
+                        const _clnntfy = notification.filter(e => !selectedNotification.includes(e.id))
+                        setNotifications(_clnntfy);
+                        setSelectedNotification([]);
+                        toggleHeaderTool();
+                        
+                    }).catch(() => {
+                        showToastr("Beklenmedik bir sorun oldu.", "error");
+                    })
+               }
+            }
+          ]);
+          return true;
+    }
 
     const EmptyMessage = (): React.ReactElement => {
         return (
-          <View style={{
-            flex: 1,
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignContent: 'center',
-            alignItems: 'center',
-            alignSelf: 'center',
-            backgroundColor: 'White'
-          }}>
-
-        <Image
-            source={require('../assets/images/no-message.png')}
-            style={{
-              width: 150,
-              height: 150,    
-            }}
-          />
-
-            <Text category='h2' style={{alignSelf:'center'}}>Bildirim Bulunamadı. </Text>
+          <View style={styles.emptyView}>
+            <Image source={require('../assets/images/no-message.png')} style={{width: 150,height: 150}}/>
+            <Text category='h4' style={{alignSelf:'center'}}>Bildirim Bulunamadı. </Text>
             <Text appearance='hint' style={{paddingTop:10}}>Bir bildirim aldığınızda burada görüntüleyebilirsiniz.</Text>
           </View>
         )
@@ -102,20 +120,17 @@ export const Notification = (navigation) => {
                 borderRadius: 5,
                 backgroundColor: "rgba(0,0,0,0)",
                 justifyContent: 'center',                
+        },
+        emptyView: {
+            flex: 1,
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignContent: 'center',
+            alignItems: 'center',
+            alignSelf: 'center',
+            backgroundColor: '#fff'
         }
     })
-
-    useFocusEffect(
-        React.useCallback(() => {
-            setLoad(true)
-            const unsubscribe =  (async () => {
-                const data = await getUserNotification();
-                setNotifications(data);
-                setLoad(false)
-            })()
-            return () => unsubscribe;
-        }, [navigation])
-    )
 
     const renderItemIcon = (id) => {
         const isSelected = selectedNotification.find(f => f == id); 
@@ -127,11 +142,9 @@ export const Notification = (navigation) => {
     const onSelect = (id) => {
         const idx = selectedNotification.findIndex(f => f == id);
         const sn_ = selectedNotification;
-
         idx < 0 ? sn_.push(id) : sn_.splice(idx, 1)
         toggleHeaderTool();
         setSelectedNotification(sn_);
-        console.log(selectedNotification.length)
     }
 
     const renderTimeSince = (item) => {
@@ -152,9 +165,24 @@ export const Notification = (navigation) => {
                 accessoryLeft={() => renderItemIcon(item.id)}
                 accessoryRight={() => renderTimeSince(item)}
             />
-
         )
     }
+
+    useEffect(() => {
+        setLoad(true)
+        return () => {}
+    }, [navigation])
+
+    useFocusEffect(
+        React.useCallback(() => {
+            const unsubscribe =  (async () => {
+                const data = await getUserNotification();
+                setNotifications(data);
+                setLoad(false)
+            })()
+            return () => unsubscribe;
+        }, [navigation])
+    )
 
     return (
         <View style={{flex: 1, backgroundColor:'#fff', flexGrow:1}}>
@@ -162,7 +190,7 @@ export const Notification = (navigation) => {
             <Divider></Divider>
             <Animated.View style={styles.notificationTool}>
                 <View style={{ flex: 1, flexDirection: 'row', alignSelf:'flex-end'}}>
-                    <Button  appearance='ghost' style={{width:50, height:50}} accessoryLeft={TrashIcon}/>
+                    <Button onPress={onTrash} delayPressIn={0} appearance='ghost' style={{width:50, height:50}} accessoryLeft={TrashIcon}/>
                 </View>
             </Animated.View> 
 
