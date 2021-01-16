@@ -10,19 +10,13 @@ import {Animated} from "react-native";
 import {LoaderContext} from '../components/loader-context';
 import { showToastr } from "../services/toastr";
 
-/*  Todo List
-    [ + ] RenderItem ı customize et ve viewed false olanları bold yap.
-    [ + ] Seç ve seçilenleri sil. Arayüz kurgusu tamamm 
-    [ + ] read yapılan doc'ları  viewed = true yap. 
-*/
-
 export const Notification = (navigation) => {
     const [animatedValue, setAnimatedValue] = useState(new Animated.Value(0))
     const [selectedNotification, setSelectedNotification] = useState([]);    
     const screenWidth = Dimensions.get('screen').width;
     const [notification, setNotifications] = useState([]);
     const [onload, setLoad] = useState(true);
-    const {visible, setVisible} = useContext(LoaderContext);
+    const {setVisible} = useContext(LoaderContext);
 
     /* Notification time since calculater */
     const timeSince = (date) => {
@@ -57,7 +51,7 @@ export const Notification = (navigation) => {
         const  animationToValue = selectedNotification.length > 0 ? 1 : 0;
         Animated.timing(animatedValue, {
             toValue: animationToValue,
-            duration: 500,
+            duration: 300,
             useNativeDriver: true    
           }).start()
     };
@@ -70,19 +64,13 @@ export const Notification = (navigation) => {
               style: "cancel"
             }, {  
                  text: "Tamam", onPress: () => { 
-                    /*
-                        Promise içinde state güncellenmesinde sorun var mantığını anlamak için:
-                        https://ysfaran.github.io/blog/post/0002-use-state-with-promise/
-                    */
+                    setVisible(true)
                     deleteNotifications(selectedNotification).then(r => {
-                        console.log(r);
-                        console.log(r, "DELETEEEE")
                         /* Remove id in selected notifications and reset notifications */
                         const _clnntfy = notification.filter(e => !selectedNotification.includes(e.id))
                         setNotifications(_clnntfy);
-                        setSelectedNotification([]);
-                        toggleHeaderTool();
-                        
+                        setSelectedNotification([])
+                        setVisible(false)
                     }).catch(() => {
                         showToastr("Beklenmedik bir sorun oldu.", "error");
                     })
@@ -141,9 +129,8 @@ export const Notification = (navigation) => {
 
     const onSelect = (id) => {
         const idx = selectedNotification.findIndex(f => f == id);
-        const sn_ = selectedNotification;
+        const sn_ = [...selectedNotification];
         idx < 0 ? sn_.push(id) : sn_.splice(idx, 1)
-        toggleHeaderTool();
         setSelectedNotification(sn_);
     }
 
@@ -168,11 +155,19 @@ export const Notification = (navigation) => {
         )
     }
 
+    /* Show hide HeaderTool when change selectedNotification state */    
+    useEffect(() => {
+        toggleHeaderTool();
+        return () => {}
+     }, [selectedNotification])
+
+     
     useEffect(() => {
         setLoad(true)
         return () => {}
-    }, [navigation])
+    }, [navigation, ])
 
+    /* Get notification on focus screen */
     useFocusEffect(
         React.useCallback(() => {
             const unsubscribe =  (async () => {

@@ -55,13 +55,13 @@ export async function  getUserNotification() {
 }
 
 /* Delete notifications */
-export const  deleteNotifications = (notifications) => {
+export const  deleteNotifications = async (notifications) => {
   const delPromises = [];
   if(!notifications) return;
   notifications.forEach(n => {
     delPromises.push(firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`).doc(n).delete());
   })
-  return Promise.all(delPromises)
+  return await Promise.all(delPromises)
 
 }
 
