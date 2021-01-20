@@ -45,6 +45,7 @@ export const Login = (props): React.ReactElement => {
           showToastr('E-posta veya şifre bilgisi geçersiz', 'info')
           break;
         default:
+          console.log(err)
           showToastr(err.message, 'error')
       }
     }).finally(() => setVisible(false))
