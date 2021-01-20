@@ -2,17 +2,20 @@ import React, {useState, useContext, useEffect} from 'react'
 import {HomeNavigateStacks} from './home-stack'
 import SignInStack from './signin-stack'
 import {VerificationWithStack} from '../navigation/home-stack'
+
 import * as firebase from 'firebase/app';
 import 'firebase/firestore';
-import  * as firebaseConfig from '../../firebase-web-config.json';
+import * as FirebaseCore from 'expo-firebase-core';
+
 import {LoaderContext} from '../components/loader-context'
 import {UserProfileContext } from '../components/profile-context';
 import {getDeviceToken} from '../services/user-auth'
 import {observeUserProfile} from '../services/user-auth';
 
+
 export const AuthNavigator = (props): React.ReactElement => {
 
-
+  
   const {profile, setProfile} = useContext(UserProfileContext)
 
   const {setVisible} = useContext(LoaderContext);
@@ -23,11 +26,15 @@ export const AuthNavigator = (props): React.ReactElement => {
 
   useEffect(() => {
     setVisible(true)
+    
     // Init firebase
-    firebase.initializeApp(firebaseConfig);
-  
-    // Auth states
-    firebase.auth().onAuthStateChanged(currentUser => {
+    firebase.initializeApp(FirebaseCore.DEFAULT_APP_OPTIONS);
+    
+    
+
+    
+    //Auth states
+     firebase.auth().onAuthStateChanged(currentUser => {
       if(currentUser) {
 
         // Get and save device token for fcm notification
@@ -47,7 +54,7 @@ export const AuthNavigator = (props): React.ReactElement => {
         setVerificated(false);
         setloadEnd(true)
       }
-    })
+     })
   
     return () => {}
   }, [])
