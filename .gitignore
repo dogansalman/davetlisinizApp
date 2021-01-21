@@ -305,6 +305,7 @@ sketch
 # React Native Stack Base
 .expo-shared/
 .expo
+.expo/
 __generated__
 
 ### ReactNative.Android Stack ###
