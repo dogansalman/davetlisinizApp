@@ -41,7 +41,7 @@ export const EventDetail = ({navigation, route}): React.ReactElement => {
   const {setVisible} = useContext(LoaderContext);
 
   const onNavigateContacts = (): void => {    
-    navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid}});
+    navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, geoplace: eventDetail.geoplace}});
   };
 
   const onShowLocation = (): void => {

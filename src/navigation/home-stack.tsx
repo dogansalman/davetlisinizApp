@@ -22,6 +22,7 @@ import ImageView from '../screen/image-view';
 import {PlacesAutoComplete} from '../screen/places';
 import {Contacts} from '../screen/events/contacts';
 import {Notification} from '../screen/notification';
+import {InvitationPublic} from '../screen/events/invitation-public';
 
 /* Home Screen Stack */
 const HomeStack = createStackNavigator();
@@ -256,6 +257,25 @@ const ContactsStackScreen = ({navigation}) => (
   </ContactsStack.Navigator>
 )
 
+/* Public Invitation Screen Stack */
+const InvitationPublicStack = createStackNavigator();
+const InvitationPublicStackScreen = ({navigation}) => (
+  <InvitationPublicStack.Navigator screenOptions={{
+    headerShown: false,
+    headerTitle: null,
+    headerTransparent: true,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+    ),
+    
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <InvitationPublicStack.Screen name='InvitationPublic' component={InvitationPublic}></InvitationPublicStack.Screen>
+  </InvitationPublicStack.Navigator>
+)
+
 
 /* Contact Screen Stack */
 const NotificationStack = createStackNavigator();
@@ -306,6 +326,7 @@ export const HomeNavigateStacks = (): React.ReactElement => (
     <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='InvitationPublic' component={InvitationPublicStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='Contacts' component={ContactsStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>

@@ -103,6 +103,11 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     setExtendedState({...extendedState, selected: selectedItems})
   };
 
+  /* Navigate open to regional invitation */
+  const onNavigatePublicInvitation = (): void => {    
+    navigation && navigation.navigate('InvitationPublic', {screen: 'InvitationPublic',  params: {event_id: route.params.event_id, geoplace: route.params.geoplace}});
+  };
+
   /* Add Invitation  */
   const addInvitationFromContact = () => {
     const contacts = [];
@@ -224,7 +229,7 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
             style={[styles.headerBackground]}
             source={require('../../assets/images/image-background.png')}
           />
-          <Button status='primary' accessoryLeft={SpecialInvitationBtnIcon} style={{marginTop:105,  alignSelf:'center'}}>
+          <Button status='primary' delayPressIn={0} accessoryLeft={SpecialInvitationBtnIcon} onPress={onNavigatePublicInvitation} style={{marginTop:105,  alignSelf:'center'}}>
             ÖZEL DAVETLİLER</Button>
       </View>
 

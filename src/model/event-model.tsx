@@ -13,6 +13,14 @@ class LatLng {
    ) { }
 }
 
+class Geoplace {
+    constructor(
+     public province: string = "",
+     public district: string = "",
+     public formatted_address: string = "",
+    ) { }
+ }
+
 export class EventModel {
     constructor(
         public title: string = '',
@@ -27,6 +35,7 @@ export class EventModel {
         public eventPersons: EventPersonModel[] = [],
         public guests:[] = [],
         public uid: String = "",
+        public geoplace: Geoplace = new Geoplace(),
         public getShortTitle = () => { return title.length > 30 ?  title.substring(0, 30) : title },
         public getShortDesc = () => { return description.length > 120 ?  description.substring(0, 120) : description }
     ) {  }
