@@ -38,7 +38,7 @@ const eventConverter = {
          data.eventPersons,
          data.guests,
          snapshot.id,
-         data.geoplace
+         data.geoplace || null
         )
   }
 }

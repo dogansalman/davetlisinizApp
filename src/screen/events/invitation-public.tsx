@@ -1,5 +1,4 @@
-import React, {useContext, useState} from 'react'
-import {useFocusEffect} from '@react-navigation/native'
+import React, {useContext, useEffect, useState} from 'react'
 import {View, Image, StyleSheet} from 'react-native';
 import {LoaderContext} from '../../components/loader-context'
 import {Text} from '@ui-kitten/components';
@@ -21,18 +20,18 @@ export const InvitationPublic = ({navigation, route}): React.ReactElement => {
     )
   }
 
-  useFocusEffect(
-    React.useCallback(() => {
-      console.log("onfocus")
-      // set address and eventId from route params
-      setEventId(route.params.event_id)
-      setGeoplace(route.params.geoplace)
 
-    }, [])
-  )
+  useEffect(() => {
+     // set address and eventId from route params
+     setEventId(route.params.event_id)
+     setGeoplace(route.params.geoplace)
+
+     console.log(route.params);
+    return () => {};
+  },[route.params?.event_id, route.params?.geoplace])
  
   return(
-    <Text>Lorem ipsum sit amet {eventId} -  {geoplace.province}</Text>
+    <Text>Lorem ipsum sit amet {eventId} -</Text>
   )
   
 }
