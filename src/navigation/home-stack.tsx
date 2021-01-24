@@ -23,6 +23,7 @@ import {PlacesAutoComplete} from '../screen/places';
 import {Contacts} from '../screen/events/contacts';
 import {Notification} from '../screen/notification';
 import {InvitationPublic} from '../screen/events/invitation-public';
+import {PublicInvitationPlace} from '../screen/auth-user/public-invitation-place';
 
 /* Home Screen Stack */
 const HomeStack = createStackNavigator();
@@ -276,6 +277,26 @@ const InvitationPublicStackScreen = ({navigation}) => (
   </InvitationPublicStack.Navigator>
 )
 
+/* Public Invitation Places Screen Stack */
+const PublicInvitationPlaceStack = createStackNavigator();
+const PublicInvitationPlaceStackScreen = ({navigation}) => (
+  <PublicInvitationPlaceStack.Navigator screenOptions={{
+    headerShown: false,
+    headerTitle: null,
+    headerTransparent: true,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+    headerLeft: () => (
+      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+    ),
+    
+    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+  }}>
+    <PublicInvitationPlaceStack.Screen name='PublicInvitationPlace' component={PublicInvitationPlace}></PublicInvitationPlaceStack.Screen>
+  </PublicInvitationPlaceStack.Navigator>
+)
+
+
 
 /* Contact Screen Stack */
 const NotificationStack = createStackNavigator();
@@ -327,6 +348,8 @@ export const HomeNavigateStacks = (): React.ReactElement => (
     <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='InvitationPublic' component={InvitationPublicStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='PublicInvitationPlace' component={PublicInvitationPlaceStackScreen}></BottomTab.Screen>
+    
     <BottomTab.Screen name='Contacts' component={ContactsStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>

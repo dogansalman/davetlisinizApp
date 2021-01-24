@@ -30,7 +30,8 @@ const userConverter = {
       data.email,
       data.phone,
       data.verificated,
-      data.id
+      data.id,
+      data.public_to_invitation
     )
   }
 }
@@ -282,7 +283,7 @@ export const saveTokenToFirestore = async (token) => {
   });
 }
 
-// /* Get Device Token FMC */
+/* Get Device Token FMC */
 export const getDeviceToken = async () => {
 
   //https://docs.expo.io/push-notifications/sending-notifications-custom/#how-do-i-write-my-own-apns
@@ -292,4 +293,9 @@ export const getDeviceToken = async () => {
   return data;
 
   // react-native/messaging expo da implemente edilmemiş çalışmıyor. device token'ı almak için  expo-notifications kullanmalısın. 
+}
+
+/* Set Allowed Invitation Places */
+export const setPublicPermissionPlace = (province, district) => {
+  return firebase.firestore().collection(`public/${province}/${district || province}`).doc(firebase.auth().currentUser.uid).set({});
 }

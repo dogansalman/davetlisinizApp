@@ -10,6 +10,7 @@ export class userModel {
     public phone: string = '',
     public verificated: Boolean = false,
     public uid: string = '',
+    public public_to_invitation: boolean = false,
     public getFullName = () => {
       return firstname + " " + lastname;
     }

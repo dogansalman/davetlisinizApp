@@ -1,11 +1,15 @@
-import React, {useContext, useEffect} from "react";
+import React, {useContext} from "react";""
 import { ScrollView, StyleSheet } from "react-native";
 import { Layout, Divider, Toggle } from "@ui-kitten/components";
 import { Setting } from "../../components/settings-section.component";
 import * as firebase from 'firebase'
 import {showToastr} from '../../services/toastr'
+import {UserProfileContext } from '../../components/profile-context';
 
 export const Settings = (props): React.ReactElement => {
+  
+  const {profile} = useContext(UserProfileContext);
+  
   /* Logout */
   const onLogoutButtonPress = (): void => {
     firebase.auth().signOut().then(r => {
@@ -13,8 +17,6 @@ export const Settings = (props): React.ReactElement => {
       showToastr('Oturumunuz kapatılamadı! ', 'error')
     })
   }
-
-  useEffect(() => { }, [])
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
@@ -28,6 +30,7 @@ export const Settings = (props): React.ReactElement => {
         <Setting style={[styles.setting, styles.section]}hint="Bildirimleri Aç">
           <Toggle />
         </Setting>
+        {profile.public_to_invitation && <Setting style={styles.setting}  hint="Özel Davetli Bölge İzinleri" onPress={() => props.navigation.navigate('PublicInvitationPlace')}></Setting>}
         <Setting style={styles.setting} hint="Oturumu Kapat" onPress={onLogoutButtonPress} />
       </Layout>
     </ScrollView>

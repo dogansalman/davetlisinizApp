@@ -53,6 +53,10 @@ export const EmailIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='email-outline'></Icon>
 )
 
+export const PeopleIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='people-outline'></Icon>
+)
+
 export const HomeIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='home-outline'></Icon>
 )
