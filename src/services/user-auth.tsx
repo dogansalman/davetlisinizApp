@@ -321,6 +321,7 @@ export async function  getUserAllowedPlaces() {
   (await snapshot).docs.forEach(f => { 
     const place = f.data();
     places.push(Object.assign(place, {'id': f.id}))
+    console.log(place);
    })
   return places;
 }
