@@ -170,15 +170,6 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     return () => toggleHeaderTool
   }, [selectedPlaces])
 
-  // useEffect(() => {
-  //   setLoad(true)
-  //   // on focus clear search text
-  //   const unsubscribe = navigation.addListener('focus', () => {
-      
-  //   })
-  //   return unsubscribe;
-  // }, [navigation])
-
   /* Get notification on focus screen */
   useFocusEffect(
     React.useCallback(() => {
@@ -200,30 +191,24 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
         </View>
       </Animated.View>
 
+
       <GooglePlacesAutocomplete
         ref={placesRef}
         placeholder='Konum Arayın (Örnek: İstanbul)'
-        minLength={2} // minimum length of text to search
-        // autoFocus={true}
-        returnKeyType={'search'} // Can be left out for default return key https://facebook.github.io/react-native/docs/textinput.html#returnkeytype
-        keyboardAppearance={'light'} // Can be left out for default keyboardAppearance https://facebook.github.io/react-native/docs/textinput.html#keyboardappearance
+        minLength={2} 
+        returnKeyType={'search'} 
+        keyboardAppearance={'light'} 
         fetchDetails={true}
-        renderDescription={row => row.description} // custom description render
+        renderDescription={row => row.description}
         onPress={(data, details = null) => { onSelectPlace(details) }}
         enablePoweredByContainer={false}
         getDefaultValue={() => ''}
         query={{
-          // available options: https://developers.google.com/places/web-service/autocomplete
           key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
-          language: 'tr', // language of the results
-          types: '(regions)', // default: 'geocode'
+          language: 'tr', 
+          types: '(regions)',
           components: 'country:tr',
         }}
-
-        // textInputProps={{
-        //   ref: (textInput) => {   setTimeout(() => textInput && textInput.focus(), 100);},
-        // }}
-
         styles={{
           textInputContainer: {
             backgroundColor: '#fff',
@@ -238,7 +223,6 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
             color: '#1faadb'
           }
         }}
-
         currentLocation={false} // Will add a 'Current location' button at the top of the predefined places list
         nearbyPlacesAPI='GoogleReverseGeocoding' // Which API to use: GoogleReverseGeocoding or GooglePlacesSearch
         renderRow={(item) => {
@@ -247,10 +231,8 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
             <Text>{item.description}</Text>
           )
         }}
-        filterReverseGeocodingByTypes={['locality', 'administrative_area_level_3']} // filter the reverse geocoding results by types - ['locality', 'administrative_area_level_3'] if you want to display only cities
-        //predefinedPlaces={[homePlace, workPlace]}
-
-        debounce={100} // debounce the requests in ms. Set to 0 to remove debounce. By default 0ms.
+        filterReverseGeocodingByTypes={['locality', 'administrative_area_level_3']} 
+        debounce={100}
       />
 
       {
