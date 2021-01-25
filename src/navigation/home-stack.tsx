@@ -281,7 +281,7 @@ const InvitationPublicStackScreen = ({navigation}) => (
 const PublicInvitationPlaceStack = createStackNavigator();
 const PublicInvitationPlaceStackScreen = ({navigation}) => (
   <PublicInvitationPlaceStack.Navigator screenOptions={{
-    headerShown: false,
+    headerShown: true,
     headerTitle: null,
     headerTransparent: true,
     headerTintColor: '#666',

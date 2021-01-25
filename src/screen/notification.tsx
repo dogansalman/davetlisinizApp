@@ -165,7 +165,7 @@ export const Notification = (navigation) => {
     useEffect(() => {
         setLoad(true)
         return () => {}
-    }, [navigation, ])
+    }, [navigation])
 
     /* Get notification on focus screen */
     useFocusEffect(

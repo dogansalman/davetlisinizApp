@@ -296,6 +296,32 @@ export const getDeviceToken = async () => {
 }
 
 /* Set Allowed Invitation Places */
-export const setPublicPermissionPlace = (province, district) => {
-  return firebase.firestore().collection(`public/${province}/${district || province}`).doc(firebase.auth().currentUser.uid).set({});
+export const setPublicPermissionPlace = async (province, district, fullname) => {
+  return  await firebase.firestore().collection(`public/${province}/${district || province}`).doc(firebase.auth().currentUser.uid).set({
+    fullname: fullname,
+    created_at: firebase.firestore.FieldValue.serverTimestamp(),
+  }).then(() => {
+
+    const allowedPlacesRef = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/allowed_invitation_places/`);
+
+    allowedPlacesRef.doc(province).get().then(r => {
+      if(r.exists) {
+        allowedPlacesRef.doc(province).update({district: firebase.firestore.FieldValue.arrayUnion(district)})
+      } else {
+        allowedPlacesRef.doc(province).set({district: firebase.firestore.FieldValue.arrayUnion(district || province)})
+      }
+    })
+  })
 }
+
+/* Get Async Allowed Invitation Places */
+export async function  getUserAllowedPlaces() {
+  const places = [];
+  const snapshot = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/allowed_invitation_places`).get();
+  (await snapshot).docs.forEach(f => { 
+    const place = f.data();
+    places.push(Object.assign(place, {'id': f.id}))
+   })
+  return places;
+}
+
