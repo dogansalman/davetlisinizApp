@@ -25,7 +25,6 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
 
 
   const [animatedHeight, setAnimatedHeight] = useState(new Animated.Value(0))
-  const [expanded, setExpanded] = useState(false);
   const [geoplaceViewHeight, setGeoplaceViewHeight] = useState(0);
   const animationDuration = 500;
 
@@ -38,13 +37,19 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     }).start()
   }
 
+
+  /* TODO
+    Mutlaka nasıl çalıştığını öğren !
+    Docs: https://avarekodcu.com/konu/24/react-native-animasyonlar-animated-api
+  */
   
   const interpolatedHeight = animatedHeight.interpolate({
-      inputRange: [0, 100],
-      outputRange: ["0%", "100%"]
+    inputRange: [0, 1],
+    outputRange: [10, 20]
   })
 
 
+  /* Get geoplace from result */
   const getAddrFromGeoResult = (type, result, field) => {
     let fieldValue = null;
     result.find(f => {
@@ -54,17 +59,19 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     return fieldValue;
   }
 
+  /* Empty list place message */
   const EmptyMessage = (): React.ReactElement => {
     return (
       <View style={styles.emptyView}>
         <Image source={require('../../assets/images/no-message.png')} style={{ width: 150, height: 150 }} />
-        <Text category='h4' style={{ alignSelf: 'center' }}>Bildirim Bulunamadı. </Text>
-        <Text appearance='hint' style={{ paddingTop: 10 }}>Bir bildirim aldığınızda burada görüntüleyebilirsiniz.</Text>
+        <Text category='h4' style={{ alignSelf: 'center' }}> Konum Bulunmuyor. </Text>
+        <Text appearance='hint' style={{ paddingTop: 10, alignSelf:'center', textAlign:'center'}}>Seçtiğiniz bölgeden gelebilecek davetlere açık olduğunuzu belirtebilirsiniz.</Text>
       </View>
     )
   }
-
-  const toggleHeaderTool = () => {
+  
+  /* Toggle button container animated view */
+  const toggleTrashContainer = () => {
     const animationToValue = selectedPlaces.length > 0 ? 1 : 0;
     Animated.timing(animatedValue, {
       toValue: animationToValue,
@@ -97,21 +104,23 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
 
   }
 
+  
   const renderItemIcon = (id) => {
     const isSelected = selectedPlaces.find(f => f == id);
     return (
       isSelected ? <Icon style={{ width: 32, height: 32 }} fill={'#ee5253'} name='checkmark-outline' /> : null
     )
-
   }
 
-  const onSelect = (id) => {
+  /* Press place item  */
+  const onPressSelectPlace = (id) => {
     const idx = selectedPlaces.findIndex(f => f == id);
     const sn_ = [...selectedPlaces];
     idx < 0 ? sn_.push(id) : sn_.splice(idx, 1)
     setSelectedPlace(sn_);
   }
 
+  /* Render and sub render place item Province & District */
   const renderItem = ({item}) => {
     let districts = [];
     if( item.district) {
@@ -123,7 +132,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
               title={`${row}`}
               delayPressIn={0}
               style={{paddingLeft:30, height:50}}
-              onPress={() => onSelect(row)}
+              onPress={() => onPressSelectPlace(row)}
               accessoryRight={() => renderItemIcon(row)}
             />
           )
@@ -138,7 +147,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
           title={`${item.id}`}
           delayPressIn={0}
           style={{height:50}}
-          onPress={() => onSelect(item.id)}
+          onPress={() => onPressSelectPlace(item.id)}
           accessoryRight={() => renderItemIcon(item.id)}
         />
 
@@ -147,7 +156,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     )
   }
 
-  /* In press in trash button */
+  /* Press in trash button */
   const onTrash = () => {
     Alert.alert("Onay", "İşlem iptal edilecek emin misiniz ?", [
       {
@@ -172,24 +181,29 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     return true;
   }
 
-
-
-
   /* Show hide HeaderTool when change selectedNotification state */
   useEffect(() => {
-    toggleHeaderTool();
-    return () => toggleHeaderTool
+    toggleTrashContainer();
+    return () => toggleTrashContainer
   }, [selectedPlaces])
 
   /* Get notification on focus screen */
   useFocusEffect(
     React.useCallback(() => {
       const unsubscribe = (async () => {
-        toggleDropdown(10)
+        // Clear selected geoplace when focus screen
+        setSelectedPlace([]);
+        // Toggle close search place view
+        toggleDropdown(7)
+        
+        // Get geoplaces
         const data = await getUserAllowedPlaces();
         setPlaces(data);
         setLoad(false)
+        
+        // Clear geoplace search input value
         placesRef.current.setAddressText("");
+
       })()
       return () => unsubscribe;
     }, [navigation])
@@ -208,10 +222,10 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     },
     container: {
       backgroundColor: '#fff',
-      paddingTop: 50,
+      paddingTop: 0,
       flex: 1
     },
-    notificationTool: {
+    deleteContainer: {
       transform: [
         {
           translateY: animatedValue.interpolate({
@@ -228,17 +242,6 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
       borderRadius: 5,
       backgroundColor: "rgba(0,0,0,0)",
       justifyContent: 'center'
-    },
-    geoplaceContainer: {
-      width: screenWidth,
-      height:80,
-      margin: 0,
-      top:60,
-      position: 'absolute',
-      zIndex: 2,
-      borderRadius: 5,
-      backgroundColor: "#fff",
-      justifyContent: 'center'
     }
   })
 
@@ -248,7 +251,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
 
       { onload && <LoadingList top={60}></LoadingList>}
 
-      <Animated.View style={styles.notificationTool}>
+      <Animated.View style={styles.deleteContainer}>
         <View style={{ flex: 1, flexDirection: 'row', alignSelf: 'flex-end' }}>
           <Button onPress={onTrash} delayPressIn={0} appearance='ghost' style={{ width: 50, height: 50 }} accessoryLeft={TrashIcon} />
         </View>
@@ -286,8 +289,8 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
               color: '#1faadb'
             }
           }}
-          currentLocation={false} // Will add a 'Current location' button at the top of the predefined places list
-          nearbyPlacesAPI='GoogleReverseGeocoding' // Which API to use: GoogleReverseGeocoding or GooglePlacesSearch
+          currentLocation={false}
+          nearbyPlacesAPI='GoogleReverseGeocoding'
           renderRow={(item) => {
             item.structured_formatting
             return (
@@ -304,15 +307,15 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
                 toggleDropdown(100);
               } 
 
-              if(placesRef.current.getAddressText().length == 0 && geoplaceViewHeight != 10) {
-                setGeoplaceViewHeight(10);
-                toggleDropdown(10);
+              if(placesRef.current.getAddressText().length == 0 && geoplaceViewHeight != 7) {
+                setGeoplaceViewHeight(7);
+                toggleDropdown(7);
               } 
 
             }
           }}
         />
-      <Divider></Divider>
+        <Divider></Divider>
       </Animated.View>
 
       {

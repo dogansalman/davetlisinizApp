@@ -281,16 +281,16 @@ const InvitationPublicStackScreen = ({navigation}) => (
 const PublicInvitationPlaceStack = createStackNavigator();
 const PublicInvitationPlaceStackScreen = ({navigation}) => (
   <PublicInvitationPlaceStack.Navigator screenOptions={{
-    headerShown: true,
+    headerShown: false,
     headerTitle: null,
     headerTransparent: true,
     headerTintColor: '#666',
     headerPressColorAndroid: '#666',
-    headerLeft: () => (
-      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
-    ),
+    // headerLeft: () => (
+    //   <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+    // ),
     
-    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+   // headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
     <PublicInvitationPlaceStack.Screen name='PublicInvitationPlace' component={PublicInvitationPlace}></PublicInvitationPlaceStack.Screen>
   </PublicInvitationPlaceStack.Navigator>
