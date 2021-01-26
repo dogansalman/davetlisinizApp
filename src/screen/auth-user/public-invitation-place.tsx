@@ -26,32 +26,18 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
 
   const [animatedHeight, setAnimatedHeight] = useState(new Animated.Value(0))
   const [expanded, setExpanded] = useState(false);
-  const { height, width } = Dimensions.get('window');
-  const animationDuration = 200;
+  const [geoplaceViewHeight, setGeoplaceViewHeight] = useState(0);
+  const animationDuration = 500;
 
   const toggleDropdown = (toVal) => {
-    if (expanded == true) {
-        Animated.timing(animatedHeight, {
-            toValue: toVal,
-            duration: animationDuration,
-            useNativeDriver: false
-        }).start()
-        setTimeout(() => {
-            setExpanded(!expanded)
-        }, animationDuration)
-    } else {
-        setExpanded(!expanded)
-        // expand dropdown
-        Animated.timing(animatedHeight, {
-            toValue: toVal,
-            duration: animationDuration,
-            useNativeDriver: false
-        }).start()
-    }
-}
+    Animated.timing(animatedHeight, {
+        toValue: toVal,
+        duration: animationDuration,
+        easing: Easing.linear,
+        useNativeDriver: false
+    }).start()
+  }
 
-
-  const [searchHeight, setSearchHeight] = useState(new Animated.Value(80));
   
   const interpolatedHeight = animatedHeight.interpolate({
       inputRange: [0, 100],
@@ -187,15 +173,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
   }
 
 
-  const toggleGeoplaceScreen = () => {
-    
-    const txt = placesRef.current?.getAddressText()
-    Animated.timing(searchHeight, {
-      toValue: txt ?  Dimensions.get('window').height : 80,
-      duration: 300,
-      useNativeDriver: true
-    }).start();
-  };
+
 
   /* Show hide HeaderTool when change selectedNotification state */
   useEffect(() => {
@@ -276,7 +254,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
         </View>
       </Animated.View>
 
-      <Animated.View style={[{ height: interpolatedHeight }]}>
+      <Animated.View style={[{ height: interpolatedHeight , backgroundColor:'#fff'}]}>
         <GooglePlacesAutocomplete
           ref={placesRef}
           placeholder='Konum Arayın (Örnek: İstanbul)'
@@ -320,14 +298,23 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
           debounce={100}
           textInputProps={{
             onTextInput: () => {
-              toggleDropdown(100);
-              //toggleGeoplaceScreen();
+
+              if(placesRef.current.getAddressText().length > 0 && geoplaceViewHeight != 100) {
+                setGeoplaceViewHeight(100);
+                toggleDropdown(100);
+              } 
+
+              if(placesRef.current.getAddressText().length == 0 && geoplaceViewHeight != 10) {
+                setGeoplaceViewHeight(10);
+                toggleDropdown(10);
+              } 
+
             }
           }}
         />
+      <Divider></Divider>
       </Animated.View>
 
-    
       {
         places.length == 0 ? <EmptyMessage></EmptyMessage> : <FlatList
           data={places}
