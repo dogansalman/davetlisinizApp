@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState, useRef } from 'react'
-import { View, Image, StyleSheet, Dimensions, FlatList, Alert, Easing, SafeAreaView, Animated} from 'react-native';
+import { View, Image, StyleSheet, Dimensions, FlatList, Alert, Easing, SafeAreaView, Animated, PointPropType} from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { LoaderContext } from '../../components/loader-context'
 import { Text, ListItem, Icon, Divider, Button } from '@ui-kitten/components';
@@ -81,31 +81,46 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     setVisible(true);
     const province = getAddrFromGeoResult('administrative_area_level_1', location.address_components, 'long_name');
     const district = getAddrFromGeoResult('administrative_area_level_2', location.address_components, 'long_name');
-
-   
-   
+    
     if (!profile.public_to_invitation) return;
-
+    
     (async () => {
       try {
         await setPublicPermissionPlace(province, district, profile.getFullName());
-        showToastr('Davete açık konum güncellendi', 'success')
-        const data = await getUserAllowedPlaces();
-        console.log(data);
-        setPlaces(data);
-        placesRef.current.setAddressText('');
+        
+        const p = places;
+        console.log(p.length, "PLEN")
+        if(p.length == 0) {
+          p.push({"district": [province || district],"id": province})
+        } else {
+          console.log("PLACES ELSE")
+          const d =  {
+            "district": [
+              "Çorlu",
+              "Süleymanpaşa",
+            ],
+            "id": "Tekirdağ",
+          };
+          
+          const exist_province = p.find(i => i.id == province);
+          if(exist_province) Object.assign(exist_province.district, district || province);
+          //TODO: 
+          if(!exist_province) p.push(d);
+        }
+        setPlaces(p);
+        
+        //placesRef.current.setAddressText('');
         setVisible(false);
-
+        showToastr('Davete açık konum güncellendi', 'success')
       } catch (err) {
         showToastr(err, 'error')
         setVisible(false);
-        placesRef.current.setAddressText("");
+        //placesRef.current.setAddressText("");
       }
     })();
 
   }
 
-  
   const renderItemIcon = (id) => {
     const isSelected = selectedPlaces.find(f => f == id);
     return (
@@ -186,7 +201,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
   useEffect(() => {
     toggleTrashContainer();
     return () => toggleTrashContainer
-  }, [selectedPlaces])
+  }, [selectedPlaces, places])
 
   /* Get notification on focus screen */
   useFocusEffect(
@@ -209,7 +224,6 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
       return () => unsubscribe;
     }, [navigation])
   )
-
 
   const styles = StyleSheet.create({
     emptyView: {
@@ -246,7 +260,6 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     }
   })
 
-
   return (
     <SafeAreaView style={styles.container}>
 
@@ -258,7 +271,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
         </View>
       </Animated.View>
 
-      <Animated.View style={[{ height: interpolatedHeight , backgroundColor:'#fff'}]}>
+      <Animated.View style={[{ height: interpolatedHeight , backgroundColor:'#666'}]}>
         <GooglePlacesAutocomplete
           ref={placesRef}
           placeholder='Konum Arayın (Örnek: İstanbul)'
@@ -298,7 +311,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
               <Text>{item.description}</Text>
             )
           }}
-          filterReverseGeocodingByTypes={['locality', 'administrative_area_level_3']} 
+          filterReverseGeocodingByTypes={['locality', 'administrative_area_level_2']} 
           debounce={100}
           textInputProps={{
             onFocus: () => {toggleDropdown(100)},
@@ -322,9 +335,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
           ListEmptyComponent={EmptyMessage}
         />
       }
-
     </SafeAreaView>
   )
-
 }
 
