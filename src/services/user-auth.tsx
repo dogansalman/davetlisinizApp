@@ -306,7 +306,8 @@ export const setPublicPermissionPlace = async (province, district, fullname) => 
 
     allowedPlacesRef.doc(province).get().then(r => {
       if(r.exists) {
-        allowedPlacesRef.doc(province).update({district: firebase.firestore.FieldValue.arrayUnion(district)})
+        // Add district in province if exist district
+        if(district) allowedPlacesRef.doc(province).update({district: firebase.firestore.FieldValue.arrayUnion(district)})
       } else {
         allowedPlacesRef.doc(province).set({district: firebase.firestore.FieldValue.arrayUnion(district || province)})
       }

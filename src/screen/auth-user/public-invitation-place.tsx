@@ -21,12 +21,8 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
   const [places, setPlaces] = useState([]);
   const [selectedPlaces, setSelectedPlace] = useState([]);
   const deviceWidth = Dimensions.get("window").width;
-
-
-
   const [animatedHeight, setAnimatedHeight] = useState(new Animated.Value(0))
-  const [geoplaceViewHeight, setGeoplaceViewHeight] = useState(0);
-  const animationDuration = 500;
+  const animationDuration = 300;
 
   const toggleDropdown = (toVal) => {
     Animated.timing(animatedHeight, {
@@ -86,13 +82,18 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     const province = getAddrFromGeoResult('administrative_area_level_1', location.address_components, 'long_name');
     const district = getAddrFromGeoResult('administrative_area_level_2', location.address_components, 'long_name');
 
+   
+   
     if (!profile.public_to_invitation) return;
 
     (async () => {
       try {
         await setPublicPermissionPlace(province, district, profile.getFullName());
         showToastr('Davete açık konum güncellendi', 'success')
-        placesRef.current.setAddressText("");
+        const data = await getUserAllowedPlaces();
+        console.log(data);
+        setPlaces(data);
+        placesRef.current.setAddressText('');
         setVisible(false);
 
       } catch (err) {
@@ -300,24 +301,19 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
           filterReverseGeocodingByTypes={['locality', 'administrative_area_level_3']} 
           debounce={100}
           textInputProps={{
+            onFocus: () => {toggleDropdown(100)},
+            onBlur: () => { toggleDropdown(7)},
             onTextInput: () => {
-
-              if(placesRef.current.getAddressText().length > 0 && geoplaceViewHeight != 100) {
-                setGeoplaceViewHeight(100);
-                toggleDropdown(100);
-              } 
-
-              if(placesRef.current.getAddressText().length == 0 && geoplaceViewHeight != 7) {
-                setGeoplaceViewHeight(7);
+              if(placesRef.current.getAddressText().length == 0) {
                 toggleDropdown(7);
-              } 
-
+              } else {
+                toggleDropdown(100);
+              }
             }
           }}
         />
         <Divider></Divider>
       </Animated.View>
-
       {
         places.length == 0 ? <EmptyMessage></EmptyMessage> : <FlatList
           data={places}
