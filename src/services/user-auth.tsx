@@ -268,9 +268,6 @@ export const removeProfilePhoto = (): any => {
   return new Promise((resolve, reject) => {
     firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`).update({photo: ''}).then(() => resolve(true)).catch(err => reject(err))
   })
-  
-    
-  
 }
 
 /* Save Device Token */
@@ -326,3 +323,7 @@ export async function  getUserAllowedPlaces() {
   return places;
 }
 
+/* Delete public geoplace */
+export async function deleteAllowedPlace(geoplace) {
+  // TODO
+}

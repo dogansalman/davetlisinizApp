@@ -79,60 +79,70 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
   /* onPress places item */
   const onSelectPlace = (location) => {
     setVisible(true);
+
+    // Get location name from geocoding api results
     const province = getAddrFromGeoResult('administrative_area_level_1', location.address_components, 'long_name');
     const district = getAddrFromGeoResult('administrative_area_level_2', location.address_components, 'long_name');
     
+    // if user profile not set public_to_invitation 
     if (!profile.public_to_invitation) return;
     
     (async () => {
       try {
+        // add to allowed geoplace to fstore
         await setPublicPermissionPlace(province, district, profile.getFullName());
-        
+
         const p = places;
-        console.log(p.length, "PLEN")
-        if(p.length == 0) {
-          p.push({"district": [province || district],"id": province})
+        // check exist geoplace 
+        const exist_province = p.find(i => i.id == province);
+        if(exist_province) {
+          // check exist distinct in province
+          const exist_district = exist_province.district.find(f => f == province || f == district);
+          // add district to exist province
+          if(!exist_district) exist_province.district.push(district || province)
         } else {
-          console.log("PLACES ELSE")
-          const d =  {
-            "district": [
-              "Çorlu",
-              "Süleymanpaşa",
-            ],
-            "id": "Tekirdağ",
-          };
-          
-          const exist_province = p.find(i => i.id == province);
-          if(exist_province) Object.assign(exist_province.district, district || province);
-          //TODO: 
-          if(!exist_province) p.push(d);
-        }
+          // add new province, district to places
+          p.push({id: province, district: [district || province]});
+        };
+        // rerender list update state
         setPlaces(p);
-        
-        //placesRef.current.setAddressText('');
         setVisible(false);
         showToastr('Davete açık konum güncellendi', 'success')
       } catch (err) {
         showToastr(err, 'error')
         setVisible(false);
-        //placesRef.current.setAddressText("");
       }
     })();
 
   }
 
-  const renderItemIcon = (id) => {
-    const isSelected = selectedPlaces.find(f => f == id);
+  const renderItemIcon = (item, id) => {
+    const isSelected = selectedPlaces.find(f => f.province == item.id && f.district == id);
     return (
       isSelected ? <Icon style={{ width: 32, height: 32 }} fill={'#ee5253'} name='checkmark-outline' /> : null
     )
   }
 
   /* Press place item  */
-  const onPressSelectPlace = (id) => {
-    const idx = selectedPlaces.findIndex(f => f == id);
-    const sn_ = [...selectedPlaces];
-    idx < 0 ? sn_.push(id) : sn_.splice(idx, 1)
+  const onPressSelectPlace = (item, selectedPlace) => {
+    
+    const idx = selectedPlaces.findIndex(f => f.province == item.id && f.district == selectedPlace);
+    let sn_ = [...selectedPlaces];
+
+    const province = places.find(f => f.id == selectedPlace);
+    
+    if(province) {      
+      province.district.forEach(d => {
+        const existPlaceIdx = selectedPlaces.findIndex(f => f.province == selectedPlace);
+        if(existPlaceIdx < 0) {
+          sn_.push({province: selectedPlace, district: d})
+        } else {
+          sn_ = sn_.filter(i => i.province != selectedPlace);
+        }
+      })
+    }
+    
+    idx < 0 ? sn_.push({province: item.id, district: selectedPlace}) : sn_.splice(idx, 1)
     setSelectedPlace(sn_);
   }
 
@@ -148,8 +158,8 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
               title={`${row}`}
               delayPressIn={0}
               style={{paddingLeft:30, height:50}}
-              onPress={() => onPressSelectPlace(row)}
-              accessoryRight={() => renderItemIcon(row)}
+              onPress={() => onPressSelectPlace(item, row)}
+              accessoryRight={() => renderItemIcon(item, row)}
             />
           )
         }
@@ -163,7 +173,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
           title={`${item.id}`}
           delayPressIn={0}
           style={{height:50}}
-          onPress={() => onPressSelectPlace(item.id)}
+          onPress={() => onPressSelectPlace(item, item.id)}
           accessoryRight={() => renderItemIcon(item.id)}
         />
 
@@ -181,16 +191,38 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
         style: "cancel"
       }, {
         text: "Tamam", onPress: () => {
-          //setVisible(true)
-          //deleteNotifications(selectedNotification).then(r => {
-          /* Remove id in selected notifications and reset notifications */
-          const _clnntfy = places.filter(e => !selectedPlaces.includes(e.id))
-          setPlaces(_clnntfy);
+
+          //////////////////////////// TODO 
+          console.log(selectedPlaces);
+
+
+          // get provinces if exists
+          const removedPlacesPath = [];
+          let _places = places;
+          
+
+          selectedPlaces.forEach(p => {
+            const is_province = _places.find(f => f.id == p);
+            // if selected place is the province
+            if(is_province) {
+              _places = _places.filter(f => f.id != p);
+              removedPlacesPath.push({province: p});
+            } else {
+              _places.forEach(f => {
+                // get province id   
+                var province_ = f.district.find(i => i == p);
+                f.district = f.district.filter(d => d != p);
+                // if the province is not selected to remove a place
+                if(province_ && !removedPlacesPath.includes(f.id)) {
+                  removedPlacesPath.push({province: f.id, district: p})
+                } 
+              })
+            }
+          })
+          
+        
+          setPlaces(_places);
           setSelectedPlace([])
-          //    setVisible(false)
-          // }).catch(() => {
-          //     showToastr("Beklenmedik bir sorun oldu.", "error");
-          // })
         }
       }
     ]);
