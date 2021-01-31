@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState, useRef } from 'react'
-import { View, Image, StyleSheet, Dimensions, FlatList, Alert, Easing, SafeAreaView, Animated, PointPropType} from 'react-native';
+import { View, Image, StyleSheet, Dimensions, FlatList, Alert, Easing, SafeAreaView, Animated, BackHandler} from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { LoaderContext } from '../../components/loader-context'
 import { Text, ListItem, Icon, Divider, Button } from '@ui-kitten/components';
@@ -22,21 +22,27 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
   const [selectedPlaces, setSelectedPlace] = useState([]);
   const deviceWidth = Dimensions.get("window").width;
   const [animatedHeight, setAnimatedHeight] = useState(new Animated.Value(0))
-  const animationDuration = 300;
+  const [isCollapseSearchInput, setCollapseSearchInput] = useState(false);
 
-  const toggleDropdown = (toVal) => {
+  const toggleHeightPlaceList = (toVal) => {
     Animated.timing(animatedHeight, {
         toValue: toVal,
-        duration: animationDuration,
+        duration: 400,
         easing: Easing.linear,
         useNativeDriver: false
-    }).start()
+    }).start();
   }
 
 
   /* TODO
     Mutlaka nasıl çalıştığını öğren !
     Docs: https://avarekodcu.com/konu/24/react-native-animasyonlar-animated-api
+
+    TODO: İl ilçe seçimi işlemi ilk kurguda hata yapıldığı ve hatalı kurgunun üzerine devam edildiği için 
+          oldukça karmaşık oldu. daha sonra yeniden iyileştirilmesi gerekebilir.
+          Geoplace ile uyumlu olarak province/district olarak kayıt tutulmakta aynı zamanda eğer seçim  
+          bir il(Merkez) ise il bilgiside ilçelerin tutulduğu district dizisine eklenmekte
+
   */
   
   const interpolatedHeight = animatedHeight.interpolate({
@@ -44,6 +50,15 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     outputRange: [10, 20]
   })
 
+  /* Native Back Action Handling */
+  const backAction = () => {
+    if(isCollapseSearchInput && placesRef.current.getAddressText().length == 0) {
+      toggleHeightPlaceList(7);
+      setCollapseSearchInput(false);
+      return true;
+    }
+  };
+    
 
   /* Get geoplace from result */
   const getAddrFromGeoResult = (type, result, field) => {
@@ -124,26 +139,29 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
   }
 
   /* Press place item  */
-  const onPressSelectPlace = (item, selectedPlace) => {
-    
+  const onPressSelectPlace = (item, selectedPlace) => {    
     const idx = selectedPlaces.findIndex(f => f.province == item.id && f.district == selectedPlace);
     let sn_ = [...selectedPlaces];
 
     const province = places.find(f => f.id == selectedPlace);
     
-    if(province) {      
-      province.district.forEach(d => {
+    if(province) {
+      province.district.forEach(d => { 
         const existPlaceIdx = selectedPlaces.findIndex(f => f.province == selectedPlace);
+        
         if(existPlaceIdx < 0) {
           sn_.push({province: selectedPlace, district: d})
         } else {
           sn_ = sn_.filter(i => i.province != selectedPlace);
         }
       })
+    } else {
+      idx < 0 ? sn_.push({province: item.id, district: selectedPlace}) : sn_.splice(idx, 1)
     }
     
-    idx < 0 ? sn_.push({province: item.id, district: selectedPlace}) : sn_.splice(idx, 1)
+    
     setSelectedPlace(sn_);
+    
   }
 
   /* Render and sub render place item Province & District */
@@ -174,7 +192,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
           delayPressIn={0}
           style={{height:50}}
           onPress={() => onPressSelectPlace(item, item.id)}
-          accessoryRight={() => renderItemIcon(item.id)}
+          accessoryRight={() => renderItemIcon(item, item.id )}
         />
 
         {districts}
@@ -191,37 +209,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
         style: "cancel"
       }, {
         text: "Tamam", onPress: () => {
-
-          //////////////////////////// TODO 
-          console.log(selectedPlaces);
-
-
-          // get provinces if exists
-          const removedPlacesPath = [];
-          let _places = places;
-          
-
-          selectedPlaces.forEach(p => {
-            const is_province = _places.find(f => f.id == p);
-            // if selected place is the province
-            if(is_province) {
-              _places = _places.filter(f => f.id != p);
-              removedPlacesPath.push({province: p});
-            } else {
-              _places.forEach(f => {
-                // get province id   
-                var province_ = f.district.find(i => i == p);
-                f.district = f.district.filter(d => d != p);
-                // if the province is not selected to remove a place
-                if(province_ && !removedPlacesPath.includes(f.id)) {
-                  removedPlacesPath.push({province: f.id, district: p})
-                } 
-              })
-            }
-          })
-          
-        
-          setPlaces(_places);
+          console.log(selectedPlaces)
           setSelectedPlace([])
         }
       }
@@ -235,6 +223,13 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     return () => toggleTrashContainer
   }, [selectedPlaces, places])
 
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      backAction
+    );
+    return () => backHandler.remove();
+  }, [isCollapseSearchInput])
   /* Get notification on focus screen */
   useFocusEffect(
     React.useCallback(() => {
@@ -242,7 +237,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
         // Clear selected geoplace when focus screen
         setSelectedPlace([]);
         // Toggle close search place view
-        toggleDropdown(7)
+        toggleHeightPlaceList(7)
         
         // Get geoplaces
         const data = await getUserAllowedPlaces();
@@ -338,7 +333,8 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
           currentLocation={false}
           nearbyPlacesAPI='GoogleReverseGeocoding'
           renderRow={(item) => {
-            item.structured_formatting
+            console.log(item)
+            
             return (
               <Text>{item.description}</Text>
             )
@@ -346,13 +342,19 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
           filterReverseGeocodingByTypes={['locality', 'administrative_area_level_2']} 
           debounce={100}
           textInputProps={{
-            onFocus: () => {toggleDropdown(100)},
-            onBlur: () => { toggleDropdown(7)},
+            onFocus: () => {
+              toggleHeightPlaceList(100);
+              setCollapseSearchInput(true);
+            },
+            onBlur: () => { 
+              toggleHeightPlaceList(7);
+              setCollapseSearchInput(true);
+             },
             onTextInput: () => {
               if(placesRef.current.getAddressText().length == 0) {
-                toggleDropdown(7);
+                toggleHeightPlaceList(7);
               } else {
-                toggleDropdown(100);
+                toggleHeightPlaceList(100);
               }
             }
           }}
@@ -370,4 +372,3 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     </SafeAreaView>
   )
 }
-
