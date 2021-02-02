@@ -1,6 +1,7 @@
 import React, {useContext, useEffect, useState} from 'react'
 import {View, Image, StyleSheet} from 'react-native';
 import {LoaderContext} from '../../components/loader-context'
+import {getPublicUser} from '../../services/events';
 import {Text} from '@ui-kitten/components';
 
 
@@ -25,13 +26,16 @@ export const InvitationPublic = ({navigation, route}): React.ReactElement => {
      // set address and eventId from route params
      setEventId(route.params.event_id)
      setGeoplace(route.params.geoplace)
-
-     console.log(route.params);
+     
+     getPublicUser(route.params.geoplace.province, route.params.geoplace.district)
+     .then(r => {
+      r.docs.map(f => console.log(f.data()))
+     });
     return () => {};
   },[route.params?.event_id, route.params?.geoplace])
  
   return(
-    <Text>Lorem ipsum sit amet {eventId} -</Text>
+    <Text>Lorem ipsum sit amet {eventId} </Text>
   )
   
 }

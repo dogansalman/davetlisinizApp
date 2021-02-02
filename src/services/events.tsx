@@ -115,3 +115,7 @@ export const addInvitation = (event_id, contacts) => {
     }
 }
 
+
+export const getPublicUser = (province, district) => {
+  return firebase.firestore().collection(`public/${province}/${district}`).get()
+}
