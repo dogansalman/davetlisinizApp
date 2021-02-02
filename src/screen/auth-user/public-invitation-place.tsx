@@ -53,7 +53,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
   /* Native Back Action Handling */
   const backAction = () => {
     if(isCollapseSearchInput && placesRef.current.getAddressText().length == 0) {
-      toggleHeightPlaceList(7);
+      toggleHeightPlaceList(4);
       setCollapseSearchInput(false);
       return true;
     }
@@ -237,7 +237,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
         // Clear selected geoplace when focus screen
         setSelectedPlace([]);
         // Toggle close search place view
-        toggleHeightPlaceList(7)
+        toggleHeightPlaceList(4)
         
         // Get geoplaces
         const data = await getUserAllowedPlaces();
@@ -298,7 +298,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
         </View>
       </Animated.View>
 
-      <Animated.View style={[{ height: interpolatedHeight , backgroundColor:'#666'}]}>
+      <Animated.View style={[{ height: interpolatedHeight , backgroundColor:'#f0f4f7'}]}>
         <GooglePlacesAutocomplete
           ref={placesRef}
           placeholder='Konum Arayın (Örnek: İstanbul)'
@@ -347,12 +347,12 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
               setCollapseSearchInput(true);
             },
             onBlur: () => { 
-              toggleHeightPlaceList(7);
+              toggleHeightPlaceList(4);
               setCollapseSearchInput(true);
              },
             onTextInput: () => {
               if(placesRef.current.getAddressText().length == 0) {
-                toggleHeightPlaceList(7);
+                toggleHeightPlaceList(4);
               } else {
                 toggleHeightPlaceList(100);
               }
