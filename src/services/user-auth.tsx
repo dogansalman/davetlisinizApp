@@ -293,10 +293,11 @@ export const getDeviceToken = async () => {
 }
 
 /* Set Allowed Invitation Places */
-export const setPublicPermissionPlace = async (province, district, fullname) => {
+export const setPublicPermissionPlace = async (province, district, fullname, photo) => {
   return  await firebase.firestore().collection(`public/${province}/${district || province}`).doc(firebase.auth().currentUser.uid).set({
     fullname: fullname,
     created_at: firebase.firestore.FieldValue.serverTimestamp(),
+    photo: photo
   }).then(() => {
 
     const allowedPlacesRef = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/allowed_invitation_places/`);

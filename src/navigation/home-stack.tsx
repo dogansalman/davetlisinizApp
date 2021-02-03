@@ -262,7 +262,7 @@ const ContactsStackScreen = ({navigation}) => (
 const InvitationPublicStack = createStackNavigator();
 const InvitationPublicStackScreen = ({navigation}) => (
   <InvitationPublicStack.Navigator screenOptions={{
-    headerShown: false,
+    headerShown: true,
     headerTitle: null,
     headerTransparent: true,
     headerTintColor: '#666',

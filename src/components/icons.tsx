@@ -168,6 +168,10 @@ export const TrashIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='trash'/>
 );
 
+export const CheckMarkIconCircle = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='checkmark-circle-2-outline'/>
+);
+
 export const AssetAuthIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} pack='app' name='auth'/>
 );

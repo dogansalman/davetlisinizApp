@@ -27,7 +27,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
   const toggleHeightPlaceList = (toVal) => {
     Animated.timing(animatedHeight, {
         toValue: toVal,
-        duration: 400,
+        duration: 200,
         easing: Easing.linear,
         useNativeDriver: false
     }).start();
@@ -105,7 +105,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     (async () => {
       try {
         // add to allowed geoplace to fstore
-        await setPublicPermissionPlace(province, district, profile.getFullName());
+        await setPublicPermissionPlace(province, district, profile.getFullName(), profile.photo);
 
         const p = places;
         // check exist geoplace 
@@ -332,9 +332,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
           }}
           currentLocation={false}
           nearbyPlacesAPI='GoogleReverseGeocoding'
-          renderRow={(item) => {
-            console.log(item)
-            
+          renderRow={(item) => {            
             return (
               <Text>{item.description}</Text>
             )
