@@ -41,10 +41,7 @@ const SkeletonContactLoader = (props): React.ReactElement => (
 export const LoadingList = (props): React.ReactElement => {
   return (
     <View style={{ 
-            flex:1,
             top: props.top || 40,
-            position:'absolute',
-            zIndex:22,
             alignItems: 'flex-start',
             alignSelf: 'flex-start',
             justifyContent: 'flex-start',

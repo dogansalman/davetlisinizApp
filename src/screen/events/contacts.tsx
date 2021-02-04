@@ -1,5 +1,4 @@
 import React, {useEffect, useState, useRef} from 'react'
-import {useFocusEffect} from '@react-navigation/native'
 import {  View, StyleSheet, Image, TouchableOpacity, Dimensions, ScrollView} from 'react-native';
 import * as ContactApi from 'expo-contacts';
 import { Button, Divider, Icon, Text} from '@ui-kitten/components';

@@ -115,7 +115,14 @@ export const addInvitation = (event_id, contacts) => {
     }
 }
 
+/* Get public user in geoplace */
+export const getPublicUser = async (province, district) => {
+  const publicUser = [];
+  const snapshot = firebase.firestore().collection(`public/${province}/${district}`).get();
+  (await snapshot).docs.forEach(f => { 
+    const user = f.data();
+    publicUser.push(Object.assign(user, {'id': f.id}))
+   })
+   return publicUser;
 
-export const getPublicUser = (province, district) => {
-  return firebase.firestore().collection(`public/${province}/${district}`).get()
 }

@@ -2,10 +2,14 @@ import * as React from 'react'
 import { NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator, HeaderBackground } from '@react-navigation/stack'
 import {HomeBottomNavigation} from './app-tab.navigration'
-import {Button, Icon} from '@ui-kitten/components';
+import {Button, Icon, IconElement} from '@ui-kitten/components';
 
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {MenuIcon, LeftBackButton, CloseIcon, SettingForkIcon} from '../components/icons';
+const whiteBackArrowButton = (): IconElement => (
+  <Icon fill={'#fff'}  style={{width: 20, height:20}} name='arrow-back-outline'></Icon>
+)
+
 
 /* Screens */
 import Home from '../screen/home'
@@ -265,13 +269,13 @@ const InvitationPublicStackScreen = ({navigation}) => (
     headerShown: true,
     headerTitle: null,
     headerTransparent: true,
-    headerTintColor: '#666',
-    headerPressColorAndroid: '#666',
+    headerTintColor: '#fff',
+    headerPressColorAndroid: '#fff',
     headerLeft: () => (
-      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()}></Button>
+      <Button appearance='ghost'  status='basic'   size='giant' accessoryLeft={whiteBackArrowButton} onPress={() => navigation.goBack()}></Button>
     ),
     
-    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+    headerBackImage: () => <Icon fill={'#fff'} name='arrow-forward-outline'/>,
   }}>
     <InvitationPublicStack.Screen name='InvitationPublic' component={InvitationPublic}></InvitationPublicStack.Screen>
   </InvitationPublicStack.Navigator>
