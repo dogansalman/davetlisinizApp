@@ -105,7 +105,7 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
     (async () => {
       try {
         // add to allowed geoplace to fstore
-        await setPublicPermissionPlace(province, district, profile.getFullName(), profile.photo);
+        await setPublicPermissionPlace(province, district, profile.getFullName(), profile.photo, profile.phone);
 
         const p = places;
         // check exist geoplace 

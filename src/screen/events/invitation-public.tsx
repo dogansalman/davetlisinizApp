@@ -6,6 +6,9 @@ import { Icon, ListItem, Text, Button, Divider } from '@ui-kitten/components';
 import { Avatar } from '@ui-kitten/components';
 import {LoadingList} from '../../components/skeleton-loaders';
 import { useFocusEffect } from '@react-navigation/native';
+import { showToastr } from "../../services/toastr";
+import {addInvitation, getInvitations} from '../../services/events';
+import { firestore } from 'firebase';
 
 export const InvitationPublic = (props): React.ReactElement => {
   const {setVisible} = useContext(LoaderContext);
@@ -22,7 +25,22 @@ export const InvitationPublic = (props): React.ReactElement => {
         onPress: () => null,
         style: "cancel"
       }, {  
-           text: "Tamam", onPress: () => { console.log(item, 'OKE') }
+           text: "Tamam", onPress: () => { 
+            console.log(item);
+            /* get user current gsm */
+            const invitedUser = [{
+              name: item.fullname,
+              phone: item.phone
+            }]
+            addInvitation(eventId, invitedUser)
+            .then(() => {
+              // navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: route.params.event_id} })
+              showToastr("Davet isteğiniz iletildi.", "success");
+            }).catch(e => {
+              showToastr("Ups! Bir sorun oldu. Tekrar deneyin", "error");
+            })
+            
+            }
       }]);
   }
   

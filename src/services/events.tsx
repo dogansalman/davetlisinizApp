@@ -98,7 +98,7 @@ export const addInvitation = (event_id, contacts) => {
           "gsm": numb.slice(-10),
           "sended": false,
           "fullname": el.name,
-          "invitated_date": new Date()
+          "invitated_date": firebase.firestore.Timestamp.now().toDate()
         });
 
         return o
