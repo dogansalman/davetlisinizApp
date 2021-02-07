@@ -276,7 +276,7 @@ export const saveTokenToFirestore = async (token) => {
   // Assume user is already signed in
   await firebase.firestore().collection('users').doc(user_id)
   .update({
-    tokens: token
+    token: token
   });
 }
 
