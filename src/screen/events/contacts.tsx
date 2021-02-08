@@ -66,8 +66,9 @@ export const Contacts = ({ navigation, route }): React.ReactElement => {
     },
     invitedText: {
       backgroundColor:'#00b894',
-      padding:5,
-      borderRadius:5,
+      padding:4,
+      borderRadius:4,
+      fontSize:11,
       color:'#fff'
     }
   });

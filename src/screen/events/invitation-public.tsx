@@ -1,14 +1,14 @@
 import React, {useContext, useEffect, useState} from 'react'
 import {View, Image, StyleSheet, SafeAreaView, FlatList, Alert} from 'react-native';
-import {LoaderContext} from '../../components/loader-context'
-import {getPublicUser} from '../../services/events';
+import { LoaderContext } from '../../components/loader-context'
+import { getPublicUser } from '../../services/events';
 import { Icon, ListItem, Text, Button, Divider } from '@ui-kitten/components';
 import { Avatar } from '@ui-kitten/components';
-import {LoadingList} from '../../components/skeleton-loaders';
+import { LoadingList } from '../../components/skeleton-loaders';
 import { useFocusEffect } from '@react-navigation/native';
 import { showToastr } from "../../services/toastr";
-import {addInvitation, getInvitations} from '../../services/events';
-import { firestore } from 'firebase';
+import { addInvitation, getInvitations } from '../../services/events';
+
 
 export const InvitationPublic = (props): React.ReactElement => {
   const {setVisible} = useContext(LoaderContext);
@@ -16,7 +16,7 @@ export const InvitationPublic = (props): React.ReactElement => {
   const [publicUsers, setPublicUsers] = useState([]);
   const [eventId, setEventId] = useState(0);
   const [onload, setLoad] = useState(true)
-
+  const [extendedState, setExtendedState] = useState([])
 
   const InviteUser = (item) => {
     Alert.alert("Onay", "Davet göndermek istediğinize emin misiniz ?", [
@@ -63,12 +63,14 @@ export const InvitationPublic = (props): React.ReactElement => {
     )
   }
 
-  // const renderItemIcon = (id) => {
-  //   const isSelected = selectedNotification.find(f => f == id); 
-  //   return (
-  //       !isSelected ? <Icon style={{width: 32, height: 32}} fill={'#ee5253'} name='bell-outline'/> : <Icon style={{width: 32, height: 32}} fill={'#ee5253'} name='checkmark-circle-2-outline'/>   
-  //   )
-  // }
+  const renderItemIcon = (phone) => {
+    const isSelected = extendedState .find(f => f == phone)
+    return (
+        isSelected && <Text style={styles.invitedText} category='s2'> Davet Edildi</Text>
+    )
+
+    // <Button size='tiny'>Davet Edildi</Button> 
+  }
 
 
   const AvatarIcon = (props): React.ReactElement => {
@@ -83,13 +85,14 @@ export const InvitationPublic = (props): React.ReactElement => {
   const renderItem = ({ item }) => {
     return (
         <ListItem
+            disabled={true}
             key={item.id}
             title={`${item.fullname}`}
             description={`${geoplace.province} / ${geoplace.district}`}
             delayPressIn={0}
             onPress={() => InviteUser(item)}
             accessoryLeft={() => <AvatarIcon item={item}></AvatarIcon> }
-            //accessoryRight={() => renderTimeSince(item)}
+            accessoryRight={() =>  renderItemIcon(item.phone) }
         />
     )
   }
@@ -105,14 +108,20 @@ export const InvitationPublic = (props): React.ReactElement => {
     React.useCallback(() => {
         setLoad(true)
         const unsubscribe =  (async () => {
+
+            getInvitations(props.route.params.event_id).then(r => {
+              const _invitedPhones = [];
+              r.forEach(i => _invitedPhones.push(i.gsm));
+              setExtendedState(_invitedPhones);        
+            })
+
             setEventId(props.route.params.event_id)
             setGeoplace(props.route.params.geoplace)
             const data = await getPublicUser(props.route.params.geoplace.province, props.route.params.geoplace.district);
             setPublicUsers(data);
             setLoad(false)
-            console.log('LOADING:', onload)
         })()
-        return () => unsubscribe;
+        return () => {};
     }, [props.navigation, props.route.params?.event_id, props.route.params?.geoplace])
   )  
 
@@ -139,6 +148,7 @@ export const InvitationPublic = (props): React.ReactElement => {
          !onload && publicUsers.length > 0 ?  <FlatList
            data={publicUsers}
            renderItem={renderItem}
+           extraData={extendedState}
            keyExtractor={item => item.id}
        /> : <EmptyMessage></EmptyMessage>
       }
@@ -218,5 +228,12 @@ const styles = StyleSheet.create({
       fontSize: 14,
       marginTop:0,
       padding:5
+    },
+    invitedText: {
+      backgroundColor:'#00b894',
+      padding:4,
+      borderRadius:4,
+      fontSize:11,
+      color:'#fff'
     }
 })
