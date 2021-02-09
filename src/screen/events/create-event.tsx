@@ -164,7 +164,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
 
   /* Save Button Press  */
   const onDoneButtonPress = (navigation): void => {
-    contextLoader.setVisible({ visible: true })
+    contextLoader.setVisible(true)
     Validation([
       { title: eventModel.title },
       { description: eventModel.description },
@@ -239,7 +239,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
       })
       .catch(err => {
         showToastr(err, 'error');
-        contextLoader.setVisible({ visible: false})
+        contextLoader.setVisible(false)
       })
   };
 

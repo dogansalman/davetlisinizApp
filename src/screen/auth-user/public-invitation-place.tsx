@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState, useRef } from 'react'
 import { View, Image, StyleSheet, Dimensions, FlatList, Alert, Easing, SafeAreaView, Animated, BackHandler} from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { LoaderContext } from '../../components/loader-context'
-import { Text, ListItem, Icon, Divider, Button } from '@ui-kitten/components';
+import { Text, ListItem, Icon, Divider, Button, IconElement } from '@ui-kitten/components';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { setPublicPermissionPlace, getUserAllowedPlaces } from '../../services/user-auth';
 import { UserProfileContext } from '../../components/profile-context';
@@ -23,6 +23,10 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
   const deviceWidth = Dimensions.get("window").width;
   const [animatedHeight, setAnimatedHeight] = useState(new Animated.Value(0))
   const [isCollapseSearchInput, setCollapseSearchInput] = useState(false);
+
+  const whiteBackArrowButton = (): IconElement => (
+    <Icon fill={'#8f9bb3'}  style={{width: 25, height:25}} name='arrow-back-outline'></Icon>
+  )
 
   const toggleHeightPlaceList = (toVal) => {
     Animated.timing(animatedHeight, {
@@ -298,67 +302,83 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
         </View>
       </Animated.View>
 
-      <Animated.View style={[{ height: interpolatedHeight , backgroundColor:'#f0f4f7'}]}>
-        <GooglePlacesAutocomplete
-          ref={placesRef}
-          placeholder='Konum Arayın (Örnek: İstanbul)'
-          minLength={2} 
-          returnKeyType={'search'} 
-          keyboardAppearance={'light'} 
-          fetchDetails={true}
-          renderDescription={row => row.description}
-          onPress={(data, details = null) => { onSelectPlace(details) }}
-          enablePoweredByContainer={false}
-          getDefaultValue={() => ''}
-          query={{
-            key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
-            language: 'tr', 
-            types: '(regions)',
-            components: 'country:tr',
-          }}
-          styles={{
-            textInputContainer: {
-              backgroundColor: '#fff',
-            },
-            row: {
-              width: deviceWidth
-            },
-            description: {
-              fontWeight: 'bold'
-            },
-            predefinedPlacesDescription: {
-              color: '#1faadb'
-            }
-          }}
-          currentLocation={false}
-          nearbyPlacesAPI='GoogleReverseGeocoding'
-          renderRow={(item) => {            
-            return (
-              <Text>{item.description}</Text>
-            )
-          }}
-          filterReverseGeocodingByTypes={['locality', 'administrative_area_level_2']} 
-          debounce={100}
-          textInputProps={{
-            onFocus: () => {
-              toggleHeightPlaceList(100);
-              setCollapseSearchInput(true);
-            },
-            onBlur: () => { 
-              toggleHeightPlaceList(4);
-              setCollapseSearchInput(true);
-             },
-            onTextInput: () => {
-              if(placesRef.current.getAddressText().length == 0) {
-                toggleHeightPlaceList(4);
-              } else {
-                toggleHeightPlaceList(100);
+      <View style={{flexDirection:'row'}}>
+        <View style={{flex:1, width:60, height:100, alignContent:'center', alignItems:'center', alignSelf:'center', position:'absolute', backgroundColor:'#fff', zIndex:20, paddingLeft:14, paddingTop:48}}>
+           <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={whiteBackArrowButton} onPress={() => navigation.goBack()}></Button>
+        </View>
+    
+        <Animated.View style={[{flex:1, height: interpolatedHeight, backgroundColor:'#fff', position:'absolute', zIndex:19}]}>
+          <GooglePlacesAutocomplete
+            ref={placesRef}
+            placeholder='Konum Arayın (Örnek: İstanbul)'
+            minLength={2} 
+            returnKeyType={'search'} 
+            keyboardAppearance={'light'} 
+            fetchDetails={true}
+            renderDescription={row => row.description}
+            onPress={(data, details = null) => { onSelectPlace(details) }}
+            enablePoweredByContainer={false}
+            getDefaultValue={() => ''}
+            query={{
+              key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
+              language: 'tr', 
+              types: '(regions)',
+              components: 'country:tr',
+            }}
+            styles={{
+
+              textInputContainer: {
+                backgroundColor: '#fff',
+                marginLeft:60,
+                height:60,
+                alignSelf:'center',
+                alignItems:'center',
+                alignContent:'center'
+              },
+              row: {
+                width: deviceWidth
+              },
+              description: {
+                fontWeight: 'bold'
+              },
+              predefinedPlacesDescription: {
+                color: '#1faadb'
               }
-            }
-          }}
-        />
-        <Divider></Divider>
-      </Animated.View>
+            }}
+            currentLocation={false}
+            nearbyPlacesAPI='GoogleReverseGeocoding'
+            renderRow={(item) => {            
+              return (
+                <Text>{item.description}</Text>
+              )
+            }}
+            filterReverseGeocodingByTypes={['locality', 'administrative_area_level_2']} 
+            debounce={100}
+            textInputProps={{
+              onFocus: () => {
+                toggleHeightPlaceList(100);
+                setCollapseSearchInput(true);
+              },
+              onBlur: () => { 
+                toggleHeightPlaceList(4);
+                setCollapseSearchInput(true);
+              },
+              onTextInput: () => {
+                if(placesRef.current.getAddressText().length == 0) {
+                  toggleHeightPlaceList(4);
+                } else {
+                  toggleHeightPlaceList(100);
+                }
+              }
+            }}
+          />
+       
+        </Animated.View>
+      </View>
+ 
+      <Divider style={{marginTop:60}}></Divider>
+
+     
       {
         places.length == 0 ? <EmptyMessage></EmptyMessage> : <FlatList
           data={places}

@@ -75,6 +75,6 @@ export function Validation(fields_validation) {
               reject(r[0])
             } 
         })
-        resolve();
+        resolve(true);
     })
   }

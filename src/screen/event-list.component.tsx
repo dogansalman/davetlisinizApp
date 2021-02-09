@@ -89,6 +89,15 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       </View>
     );
   }
+
+  /* Return Profile Image Src */
+  const coverPhoto = (cover) => {
+    if(cover && cover) {
+      return {uri: cover}
+    }
+    return require('../assets/images/default.png');
+  }
+
   const EmptyMessage = (): React.ReactElement => {
     return (
       <View style={{
@@ -109,8 +118,12 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
   const renderItemHeader = (event: ListRenderItemInfo<EventModel>): React.ReactElement => (
     <ImageOverlay
-      style={styles.itemHeader}
-      source={event.item.cover ?  {uri: event.item.cover} : null}>
+      resizeMode={event.item.cover ? 'cover': 'center'}
+      style={[
+        styles.itemHeader,
+        {overlayColor: event.item.cover ? 'rgba(0, 0, 0, 0.45)': 'rgba(0, 0, 0, 0.20)'},
+      ]}
+      source={coverPhoto(event.item.cover)}>
       <Text
         style={styles.itemTitle}
         category='h4'
@@ -194,13 +207,13 @@ const styles = StyleSheet.create({
   item: {
     marginVertical: 8,
   },
-
   itemHeader: {
     minHeight: 220,
   },
   itemTitle: {
     position: 'absolute',
     left: 24,
+    fontSize:22,
     bottom: 24,
   },
   itemDescription: {
@@ -220,6 +233,7 @@ const styles = StyleSheet.create({
   iconButton: {
     paddingHorizontal: 0,
   }
+
 });
 
 
