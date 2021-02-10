@@ -504,7 +504,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
                 Gelin, Damat ve yakınlarını davetinize ekleyebilirsiniz. Eklediğiniz kişiler, katılımcılarınız tarafından görüntülenebilir.
             </Text>
 
-              <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={() => personModalRef && personModalRef.current.addNewPerson()} appearance='filled' size='small' status='primary'>
+              <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={() => personModalRef && personModalRef.current.addNewPerson()} appearance='filled' size='medium' status='primary'>
                 Davet Sahibi veya Yakını Ekle
               </Button>
             </View>

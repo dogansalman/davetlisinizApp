@@ -44,7 +44,7 @@ export default class Gmap extends React.Component {
           </Button>
           <MapView style={[styles.mapStyle, {height: this.props.height}]}
             ref={(ref) => { mapRef = ref }}
-            onPress={(e) => this.addMarker(e)}
+            onPress={(e) => this.props.setLatLng(e)}
             initialRegion={initialLatLng}
           >
         {this.props.marker && <Marker draggable={true} onDragEnd={(e) => this.props.setLatLng(e)} coordinate={this.props.marker}/>} 
