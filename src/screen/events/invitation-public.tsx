@@ -137,7 +137,7 @@ export const InvitationPublic = (props): React.ReactElement => {
 
       <View style={[styles.topBar]}>
           <Text style={[styles.locationText, {marginTop:30}]}>{geoplace?.province} / {geoplace?.district}</Text>
-          <Text style={[styles.title, {marginTop:30}]}>Konumu İçin Tüm Davte Açık Kullanıcılar</Text>
+          <Text style={[styles.title, {marginTop:30}]}>Konumu İçin Tüm Davete Açık Kullanıcılar</Text>
           <Text style={[styles.desc, {marginTop:10}]}>Davetin gerçekleşeceği konumda tüm davetlere katılabilen özel kullanıcılara davet gönderebilirsiniz. 
           </Text> 
       </View>       
