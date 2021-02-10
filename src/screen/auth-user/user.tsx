@@ -160,6 +160,7 @@ const User = (props): React.ReactElement => {
           <Button
             style={styles.profileButton}
             accessoryLeft={PlusOutLineIcon}
+            delayPressIn={0}
             onPress={() => onCreateEventButtonPress()}
           >
             DAVET OLUŞTUR
@@ -168,6 +169,7 @@ const User = (props): React.ReactElement => {
             appearance='outline'
             style={styles.profileButton}
             accessoryLeft={PersonIcon}
+            delayPressIn={0}
             onPress={() => onUserDetailButtonPress()}>
             HESABIM
             </Button>

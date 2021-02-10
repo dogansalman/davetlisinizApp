@@ -1,23 +1,10 @@
-import React, {useState, useContext} from "react";
-import {
-  ScrollView,
-  View,
-  StyleSheet,
-  Dimensions,
-  Animated,
-  Platform,
-  TouchableOpacity
-} from "react-native";
-import {
-  Button,
-  Card,
-  Divider,
-  Text,
-} from "@ui-kitten/components";
+import React, { useState, useContext } from "react";
+import { ScrollView, View, StyleSheet, Dimensions, Animated, Platform, TouchableOpacity, SafeAreaView } from "react-native";
+import { Button, Card, Divider, Text} from "@ui-kitten/components";
 import { PersonInList } from './components/event-person-list';
 import MapView, { Marker } from 'react-native-maps';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import {LoaderContext} from "../../components/loader-context";
+import { LoaderContext } from "../../components/loader-context";
 import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
@@ -26,10 +13,10 @@ import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIco
 import Gmap, { getMapRef, initialLatLng } from '../../components/map-component';
 import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from './components/event-person-modal';
-import {EventModel} from '../../model/event-model'
-import {InfoLabel} from '../../components/info-label.component';
-import {createEvent} from '../../services/events';
-import {uploadImage} from '../../services/storage';
+import { EventModel } from '../../model/event-model'
+import { InfoLabel } from '../../components/info-label.component';
+import { createEvent } from '../../services/events';
+import { uploadImage } from '../../services/storage';
 import * as firebase from 'firebase'
 import EventCoverPhoto from './components/event-cover-photo'
 
@@ -362,7 +349,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
 
  
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       {/* Üst Buttonlar */}
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
         <Button
@@ -583,7 +570,10 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
           </View>
         </View>
       </Animated.ScrollView>
-    </View>
+    
+    
+    </SafeAreaView>
+
   );
   
 }
