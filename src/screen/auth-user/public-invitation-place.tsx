@@ -4,7 +4,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { LoaderContext } from '../../components/loader-context'
 import { Text, ListItem, Icon, Divider, Button, IconElement } from '@ui-kitten/components';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
-import { setPublicPermissionPlace, getUserAllowedPlaces } from '../../services/user-auth';
+import { setPublicPermissionPlace, getUserAllowedPlaces, deleteAllowedPlace } from '../../services/user-auth';
 import { UserProfileContext } from '../../components/profile-context';
 import { showToastr } from '../../services/toastr'
 import { TrashIcon } from '../../components/icons';
@@ -213,8 +213,25 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
         style: "cancel"
       }, {
         text: "Tamam", onPress: () => {
-          console.log(selectedPlaces)
-          setSelectedPlace([])
+          setVisible(true);
+
+
+       
+          deleteAllowedPlace(selectedPlaces).then(() => {
+            (async () => {
+              setSelectedPlace([]);
+              const data = await getUserAllowedPlaces();
+              console.log(data);
+              setPlaces(data);
+              setVisible(false);
+              showToastr("Bilgileriniz güncellendi", "success");
+      
+            })()
+          }).catch(() => {
+            showToastr("Bir sorun oluştu", "error");
+            setVisible(false);
+          })
+          
         }
       }
     ]);

@@ -26,7 +26,6 @@ export const InvitationPublic = (props): React.ReactElement => {
         style: "cancel"
       }, {  
            text: "Tamam", onPress: () => { 
-            console.log(item);
             /* get user current gsm */
             const invitedUser = [{
               name: item.fullname,

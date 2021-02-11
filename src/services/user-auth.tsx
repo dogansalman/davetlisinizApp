@@ -327,5 +327,17 @@ export async function  getUserAllowedPlaces() {
 
 /* Delete public geoplace */
 export async function deleteAllowedPlace(geoplace) {
-  // TODO
+  if(!geoplace) return;
+  const deleteAllowedPlace = [];
+  geoplace.forEach(gp => {
+    const del_ = firebase.firestore().collection('users')
+    .doc(firebase.auth().currentUser.uid)
+    .collection('allowed_invitation_places')
+    .doc(gp.province)
+    .update({'district': firebase.firestore.FieldValue.arrayRemove(gp.district)});
+
+    deleteAllowedPlace.push(del_);
+    
+  });
+  return await Promise.all(deleteAllowedPlace);
 }
