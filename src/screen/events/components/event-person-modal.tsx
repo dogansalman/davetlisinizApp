@@ -16,6 +16,9 @@ export default class EventPersonModal extends React.Component {
     this.setState({ showModal: visible });
   };
 
+
+
+
   /* Native Back Action Handling */
   backAction = () => {
     Alert.alert("Onay", "İşlem iptal edilecek emin misiniz ?", [
@@ -69,7 +72,22 @@ export default class EventPersonModal extends React.Component {
   }
 
   setIBAN = (value) => {
-    this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: value } })
+    // TODO IBAN MASK
+    // https://jsfiddle.net/69z2wepo/98924/
+
+    console.log(value)
+    let string = value.replace(/-/g, "");
+    var regex = /^([^\s]{3})([^\s]{2})([^\s]{4})$/g;
+    var match = regex.exec(string);
+    if (match) {
+      match.shift();
+      string = match.join("-")
+    }
+    console.log()
+
+    this.setState({ssn: string});
+
+    this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: string } })
   }
 
   constructor(props) {
@@ -79,7 +97,8 @@ export default class EventPersonModal extends React.Component {
       selectedPerson: this.props.selectedPerson,
       eventPersons: this.props.eventPersons,
       selectedIndex: this.props.selectedIndex,
-      has_bank_account: this.props.selectedPerson && this.props.selectedPerson.iban ? true : false
+      has_bank_account: this.props.selectedPerson && this.props.selectedPerson.iban ? true : false,
+      ssn: ""
     };
   }
 
