@@ -77,6 +77,7 @@ export const TextField = (props): React.ReactElement => {
         onChangeText={props.onChangeText}
         onBlur={() => run_validate(props.val)}
         value={props.value}
+        maxLength={props.maxlen}
         disabled={props.disabled}
         />
         {!!err_msg && <Text style={{color:'red'}}>{err_msg}</Text>}

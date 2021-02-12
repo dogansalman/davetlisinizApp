@@ -72,22 +72,11 @@ export default class EventPersonModal extends React.Component {
   }
 
   setIBAN = (value) => {
-    // TODO IBAN MASK
-    // https://jsfiddle.net/69z2wepo/98924/
-
-    console.log(value)
-    let string = value.replace(/-/g, "");
-    var regex = /^([^\s]{3})([^\s]{2})([^\s]{4})$/g;
-    var match = regex.exec(string);
-    if (match) {
-      match.shift();
-      string = match.join("-")
-    }
-    console.log()
-
-    this.setState({ssn: string});
-
-    this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: string } })
+    // TODO numeric ve boşluk için regex pattern uygula ayrıca iban için display format ı 
+    const a = value.replace(/(.{4})/g, '$1 ');
+    //"TR- 320010009999901234567890"
+    console.log(a)
+    this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: value} })
   }
 
   constructor(props) {
@@ -98,7 +87,6 @@ export default class EventPersonModal extends React.Component {
       eventPersons: this.props.eventPersons,
       selectedIndex: this.props.selectedIndex,
       has_bank_account: this.props.selectedPerson && this.props.selectedPerson.iban ? true : false,
-      ssn: ""
     };
   }
 
