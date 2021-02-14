@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, ScrollView, StyleSheet, Dimensions, Alert, Modal } from 'react-native'
-import { Button, Text, Toggle } from '@ui-kitten/components';
+import { Button, Text, Toggle, Input } from '@ui-kitten/components';
 import { TextField } from '../../../components/textfield'
 import { KeyboardView } from '../../../components/keyboard-view';
 import { CloseXIcon } from '../../../components/icons'
@@ -15,9 +15,6 @@ export default class EventPersonModal extends React.Component {
   setPersonModalShow = (visible) => {
     this.setState({ showModal: visible });
   };
-
-
-
 
   /* Native Back Action Handling */
   backAction = () => {
@@ -72,11 +69,25 @@ export default class EventPersonModal extends React.Component {
   }
 
   setIBAN = (value) => {
-    // TODO numeric ve boşluk için regex pattern uygula ayrıca iban için display format ı 
-    const a = value.replace(/(.{4})/g, '$1 ');
+    // TODO input keyboard type number oldu maxLenght değerini maskeleme den sonra ekle. boşluk karakterlerini hesaba katmak gerekiyor.
+    // TR33 0006 1005 1978 6457 8413 26 Pattern uygula
+    const _value =  value.replace(/\s/g, "");
+    
+    if(_value.length == 24) return;
+
+
+    if(!Number.isNaN(Number(_value))) {
+      const iban  = value.replace(/\s/g, "").replace(/(.{4})/g, '$1 ');
+      this.setState({iban: iban});
+    }
+    
+    
+
+    //const a = value.replace(/(.{4})/g, '$1 ');
     //"TR- 320010009999901234567890"
-    console.log(a)
-    this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: value} })
+  
+
+    //this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: value} })
   }
 
   constructor(props) {
@@ -86,6 +97,7 @@ export default class EventPersonModal extends React.Component {
       selectedPerson: this.props.selectedPerson,
       eventPersons: this.props.eventPersons,
       selectedIndex: this.props.selectedIndex,
+      iban: this.props.selectedPerson && this.props.selectedPerson ?  this.props.selectedPerson.iban : '',
       has_bank_account: this.props.selectedPerson && this.props.selectedPerson.iban ? true : false,
     };
   }
@@ -145,13 +157,13 @@ export default class EventPersonModal extends React.Component {
 
 
                 {this.state.has_bank_account &&  <View style={{flexDirection:'column'}}>
-                  <TextField
+                  <Input
                     label={"IBAN"}
-                    validate={''}
                     placeholder={'TR33000 61005 1978 6457 8413 26'}
-                    val={this.state.selectedPerson && this.state.selectedPerson.iban}
-                    value={this.state.selectedPerson && this.state.selectedPerson.iban}
+                    value={this.state.iban}
+                    keyboardType='number-pad'
                     onChangeText={value => this.setIBAN(value)}
+                    maxLength={31}
                     autoCapitalize={'words'} />
                   </View>}
                 <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>  
@@ -165,8 +177,6 @@ export default class EventPersonModal extends React.Component {
     )
   }
 }
-
-
 
 const styles = StyleSheet.create(
   {
