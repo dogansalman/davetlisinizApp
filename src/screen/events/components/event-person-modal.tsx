@@ -9,6 +9,15 @@ import ProfileAvatarPhotoPicker from './profile-avatar-picker.component';
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 
+
+
+/* TODO
+ Function component'e çevirilecek. PersonelList ile birlikte çalıştığı için sorun yaşanıyor.
+ Function component'i ref olarak bir başka component'ın içine props olarak gönderemiyoruz.
+ Sorun olmaz çözülmeyecek birşey değil ancak bir çok yeri yeniden düşünmek gerekiyor.
+*/
+
+
 export default class EventPersonModal extends React.Component { 
   
   /* Toggle Modal  */
@@ -31,6 +40,11 @@ export default class EventPersonModal extends React.Component {
 
   /* Validation EventPerson */
   validateEventPerson = () => {
+    
+    if(this.state.has_bank_account) {
+      if(!this.state.selectedPerson.iban || !this.validIban(this.state.selectedPerson.iban)) return true;
+    }
+
     return (!this.state.selectedPerson || !this.state.selectedPerson.firstName || !this.state.selectedPerson.lastName || !this.state.selectedPerson.relative)
   }
 
@@ -68,26 +82,23 @@ export default class EventPersonModal extends React.Component {
     this.setState({ 'has_bank_account': hasBankAccount })
   }
 
+  validIban = (iban) => {
+    return iban.replace(/\s/g, '').match(/^(TR)\d{24}/g)
+  }
+
+  formatIban = (iban) => {
+    if(!iban) return;
+    iban = iban.toUpperCase();
+    let regex1 = /[^\dA-Z]/g;
+    let regex2 = /(.{4})/g;
+    return iban.replace(regex1, '').replace(regex2, '$1 ').trim();
+  };
+
   setIBAN = (value) => {
-    // TODO input keyboard type number oldu maxLenght değerini maskeleme den sonra ekle. boşluk karakterlerini hesaba katmak gerekiyor.
-    // TR33 0006 1005 1978 6457 8413 26 Pattern uygula
-    const _value =  value.replace(/\s/g, "");
-    
-    if(_value.length == 24) return;
-
-
-    if(!Number.isNaN(Number(_value))) {
-      const iban  = value.replace(/\s/g, "").replace(/(.{4})/g, '$1 ');
-      this.setState({iban: iban});
-    }
-    
-    
-
-    //const a = value.replace(/(.{4})/g, '$1 ');
-    //"TR- 320010009999901234567890"
-  
-
-    //this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: value} })
+    const _value = "TR" + value.replace(/\s/g, "").substr(2)
+    const formattedIban = this.formatIban(_value);
+    this.setState({iban: formattedIban});
+    this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: formattedIban} })
   }
 
   constructor(props) {
@@ -97,7 +108,7 @@ export default class EventPersonModal extends React.Component {
       selectedPerson: this.props.selectedPerson,
       eventPersons: this.props.eventPersons,
       selectedIndex: this.props.selectedIndex,
-      iban: this.props.selectedPerson && this.props.selectedPerson ?  this.props.selectedPerson.iban : '',
+      iban: this.props.selectedPerson && this.props.selectedPerson ?  this.props.selectedPerson.iban : 'TR',
       has_bank_account: this.props.selectedPerson && this.props.selectedPerson.iban ? true : false,
     };
   }
@@ -163,7 +174,8 @@ export default class EventPersonModal extends React.Component {
                     value={this.state.iban}
                     keyboardType='number-pad'
                     onChangeText={value => this.setIBAN(value)}
-                    maxLength={31}
+                    maxLength={32}
+                    editable={false}
                     autoCapitalize={'words'} />
                   </View>}
                 <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>  
