@@ -74,6 +74,7 @@ export default class EventPersonModal extends React.Component {
     this.setPersonModalShow(true);
     this.setState({ 'selectedPerson': '' })
     this.setState({ 'selectedIndex': -1 })
+    this.setState({ 'iban': '' })
     this.setState({ '': -1 })
     this.setState({ 'has_bank_account': false })
   }

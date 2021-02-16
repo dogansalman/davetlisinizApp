@@ -72,6 +72,8 @@ export const TextField = (props): React.ReactElement => {
         style={props.formInput}
         textStyle={props.textStyle}
         keyboardType={props.keyboardType}
+        autoCorrect={false}
+        autoCapitalize={props.autoCapitalize || 'none'}
         secureTextEntry={props.secureTextEntry}
         label={props.label}
         onChangeText={props.onChangeText}

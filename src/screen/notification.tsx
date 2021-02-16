@@ -181,8 +181,6 @@ export const Notification = (navigation) => {
 
     return (
         <View style={{flex: 1, backgroundColor:'#fff', flexGrow:1}}>
-            <Text category='h5' style={{alignSelf:'center', paddingTop:10}}>BİLDİRİMLER</Text>
-            <Divider></Divider>
             <Animated.View style={styles.notificationTool}>
                 <View style={{ flex: 1, flexDirection: 'row', alignSelf:'flex-end'}}>
                     <Button onPress={onTrash} delayPressIn={0} appearance='ghost' style={{width:50, height:50}} accessoryLeft={TrashIcon}/>

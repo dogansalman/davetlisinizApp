@@ -38,10 +38,10 @@ const renderItem = (info: ListRenderItemInfo<EventPersonModel>, props, index) =>
     accessoryRight={() => removeEventPersonButton(props, index)}
     onPress={() => {
       if(props.disableEdit) return;
-      props.modalRef.setState({selectedPerson: info.item})
-      props.modalRef.setState({eventPersons: props.eventPersons})
-      props.modalRef.setState({selectedIndex: index})
-      props.modalRef.setPersonModalShow(true);
+      props.modalRef.current.setState({selectedPerson: info.item})
+      props.modalRef.current.setState({eventPersons: props.eventPersons})
+      props.modalRef.current.setState({selectedIndex: index})
+      props.modalRef.current.setPersonModalShow(true);
     }}
   />
   )
@@ -50,7 +50,7 @@ const renderItem = (info: ListRenderItemInfo<EventPersonModel>, props, index) =>
 /* Person List ReactElement */
 export const PersonInList = (props): React.ReactElement => {
     return (
-      <View style={{ height: 'auto', flex: 0 }}  >
+      <View style={{ height: 'auto', flex: 0 }}>
         <List
             data={props.eventPersons.length && props.eventPersons ? props.eventPersons: []}
             renderItem={(i) => renderItem(i, props, i.index)}

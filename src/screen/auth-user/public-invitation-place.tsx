@@ -221,7 +221,6 @@ export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement
             (async () => {
               setSelectedPlace([]);
               const data = await getUserAllowedPlaces();
-              console.log(data);
               setPlaces(data);
               setVisible(false);
               showToastr("Bilgileriniz güncellendi", "success");

@@ -436,10 +436,11 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
               style={{ paddingTop: 0, paddingBottom: 0, textAlignVertical: "top", alignItem: 'top' }}
               validate={'required'}
               val={eventModel.description}
+              autoCapitalize={'none'}
               value={eventModel.description}
               placeholder={'Organizasyon detayındaki görünmesini istediğiniz açıklama metni'}
               onChangeText={value => setEvent({...eventModel, 'description': value })}
-              autoCapitalize={'words'} />
+               />
 
             <TouchableOpacity onPress={() => showDatepicker('date')} activeOpacity={1}>
               <TextField
@@ -449,7 +450,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
                 val={eventModel.date}
                 value={formatDate(eventModel.date)}
                 disabled={true}
-                autoCapitalize={'words'} />
+             />
             </TouchableOpacity>
 
             <TouchableOpacity onPress={() => showTimepicker('start_time')} activeOpacity={1}>
@@ -460,7 +461,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
                 val={eventModel.start_time}
                 value={formatDate(eventModel.start_time, false)}
                 disabled={true}
-                autoCapitalize={'words'} />
+                />
             </TouchableOpacity>
 
             <TouchableOpacity onPress={() => showTimepicker('end_time')} activeOpacity={1}>
@@ -471,7 +472,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
                 disabled={true}
                 val={eventModel.end_time}
                 value={formatDate(eventModel.end_time, false)}
-                autoCapitalize={'words'} />
+                />
             </TouchableOpacity>
 
             {showDateDialog && (
