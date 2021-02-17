@@ -39,15 +39,16 @@ export default class Gmap extends React.Component {
           <Button style={styles.searchCoordButton}
             appearance="ghost"
             accessoryRight={SearchIcon}
+            delayPressIn={0}
             onPress={this.props.onPressPlaces}
-            status="basic">
-          </Button>
+            status="basic"/>
+            
           <MapView style={[styles.mapStyle, {height: this.props.height}]}
             ref={(ref) => { mapRef = ref }}
             onPress={(e) => this.props.setLatLng(e)}
             initialRegion={initialLatLng}
           >
-        {this.props.marker && <Marker draggable={true} onDragEnd={(e) => this.props.setLatLng(e)} coordinate={this.props.marker}/>} 
+          {this.props.marker && <Marker draggable={true} onDragEnd={(e) => this.props.setLatLng(e)} coordinate={this.props.marker}/>} 
          
          </MapView>
       </View>

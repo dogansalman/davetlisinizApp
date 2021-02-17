@@ -145,7 +145,7 @@ export const CreateEventScreen = (props) =>  {
   }
 
   /* Navigate to Places Screen  */
-  const onPressPlaces = () => {
+  const onPressPlaces = () => {    
     props.navigation.navigate("Places", { screen: "Places", params: { latlng: eventModel.latlng,  setLatLng: setLatLng} })
   }
 
