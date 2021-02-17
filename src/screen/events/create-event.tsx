@@ -22,7 +22,7 @@ import EventCoverPhoto from './components/event-cover-photo'
 
 
 
-export const CreateEventScreen = (props):  React.ReactElement =>  {
+export const CreateEventScreen = (props) =>  {
   
   const deviceWidth = Dimensions.get("window").width;
   const deviceHeight = Dimensions.get("window").height;
@@ -369,12 +369,10 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
           
       </View>
 
-      <Animated.ScrollView
-        keyboardShouldPersistTaps='always'
+      <ScrollView
         horizontal={true}
         pagingEnabled={true}
         showsHorizontalScrollIndicator={true}
-        contentContainerStyle={{}}
         persistentScrollbar={true}
         onMomentumScrollEnd={_onMomentumScrollEnd}
         ref={scrollViewRef}
@@ -570,9 +568,7 @@ export const CreateEventScreen = (props):  React.ReactElement =>  {
             <Button onPress={() => onDoneButtonPress(props.navigation)}>TAMAM</Button>
           </View>
         </View>
-      </Animated.ScrollView>
-    
-    
+      </ScrollView>
     </SafeAreaView>
 
   );

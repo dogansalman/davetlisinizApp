@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react'
-import { Dimensions, View, Text } from 'react-native';
+import { Dimensions, View } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { Divider } from '@ui-kitten/components'
 
@@ -7,7 +7,7 @@ import { Divider } from '@ui-kitten/components'
   https://github.com/FaridSafi/react-native-google-places-autocomplete
 */
 
-export const PlacesAutoComplete = ({navigation, route}): React.ReactElement => {
+export const PlacesAutoComplete = ({navigation, route}) => {
   let placesRef = React.useRef();
   const deviceWidth = Dimensions.get("window").width;
 

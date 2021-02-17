@@ -1,12 +1,10 @@
 import React, {useEffect, useState} from 'react';
-import { StyleSheet, Dimensions, View, Text } from 'react-native';
+import { StyleSheet, Dimensions, View } from 'react-native';
 import {Button} from '@ui-kitten/components';
 import MapView, {Marker} from 'react-native-maps';
 import {CloseXIcon} from '../../components/icons';
 
-export const Maps = ({navigation, route}): React.ReactElement => {
-
-  
+export const Maps = ({navigation, route}) => {
 
   let mapRef = React.useRef();  
   const [region, setRegion] = useState(null);
