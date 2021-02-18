@@ -24,7 +24,7 @@ import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview
     [-] Davet gönder işlemi events/{id}/invitation cloud function içinde dinlenebiliyor mu kontrol et.
         üye işlemi gerçekleştiğinde push notification yapılacak !  
  */
-export const Contacts = ({ navigation, route }): React.ReactElement => {
+export const Contacts = ({ navigation, route }) => {
 
   const styles = StyleSheet.create({
     header: {

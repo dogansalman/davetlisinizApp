@@ -33,7 +33,7 @@ const posts: Post[] = [
   Post.plant1(),
 ];
 
-export const EventDetail = ({navigation, route}): React.ReactElement => {
+export const EventDetail = ({navigation, route}) => {
 
   const styles = useStyleSheet(themedStyle);
   const {profile} = useContext(UserProfileContext);

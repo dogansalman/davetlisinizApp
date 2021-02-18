@@ -10,7 +10,7 @@ import { showToastr } from "../../services/toastr";
 import { addInvitation, getInvitations } from '../../services/events';
 
 
-export const InvitationPublic = (props): React.ReactElement => {
+export const InvitationPublic = (props) => {
   const {setVisible} = useContext(LoaderContext);
   const [geoplace, setGeoplace] = useState(null);
   const [publicUsers, setPublicUsers] = useState([]);
