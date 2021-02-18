@@ -16,7 +16,7 @@ import  {UserProfileContext}  from '../../components/profile-context'
 
 
 
-export const UserDetail = (props): React.ReactElement => {
+export const UserDetail = (props) => {
 
   const {setVisible} = useContext(LoaderContext)
   const { profile, setProfile } = useContext(UserProfileContext);

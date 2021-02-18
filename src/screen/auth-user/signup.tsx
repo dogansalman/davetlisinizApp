@@ -11,7 +11,7 @@ import {SingUp, validateEmail, validatePhone, sendOTP} from '../../services/user
 import {showToastr} from '../../services/toastr';
 
 
-export const SingUpScreen = (props): React.ReactElement => {
+export const SingUpScreen = (props) => {
 
   const {setVisible} = useContext(LoaderContext);
   const [firstname, setFirstName] = useState(null);

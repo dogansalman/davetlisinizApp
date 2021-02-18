@@ -9,7 +9,7 @@ import {Validation} from '../../components/validation';
 import {showToastr} from '../../services/toastr'
 import {changePhone} from '../../services/user-auth';
 
-export const ChangePhoneScreen = (): React.ReactElement => {
+export const ChangePhoneScreen = () => {
   const {setVisible} = useContext(LoaderContext)
   const [phone, setPhone] = useState(null)
 

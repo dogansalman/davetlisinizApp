@@ -8,7 +8,7 @@ import * as firebase from 'firebase';
 import {showToastr} from '../../services/toastr';
 import {LoaderContext} from '../../components/loader-context';
 
-export const Login = (props): React.ReactElement => {
+export const Login = (props) => {
 
   const onSignUpButtonPress = (props): void => {
     props.navigation.navigate('Signup')

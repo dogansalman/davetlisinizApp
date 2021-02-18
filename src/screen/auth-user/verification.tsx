@@ -13,7 +13,7 @@ import { showToastr } from "../../services/toastr";
 import {LoaderContext} from "../../components/loader-context";
 
 
-const Verification = (props): React.ReactElement => {
+const Verification = (props) => {
   const {setVisible} = useContext(LoaderContext);
   const [verification_code, setVerificationCode] = useState(null)
 

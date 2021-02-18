@@ -10,7 +10,7 @@ import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import {changePass} from '../../services/user-auth';
 
-export const ChangePassScreen = (props): React.ReactElement => {
+export const ChangePassScreen = (props) => {
 
   const [password, setPassword] = useState('')
   const [reply_password, setReplyPassword] = useState('');

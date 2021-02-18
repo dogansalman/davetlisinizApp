@@ -99,7 +99,7 @@ const styles = StyleSheet.create(
   }
 );
 
-const User = (props): React.ReactElement => {
+const User = (props) => {
   const {profile} = useContext(UserProfileContext);
   const [user, setUser] = useState(new userModel());
 

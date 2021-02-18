@@ -10,7 +10,7 @@ import { showToastr } from '../../services/toastr'
 import { TrashIcon } from '../../components/icons';
 import { LoadingList } from '../../components/skeleton-loaders';
 
-export const PublicInvitationPlace = ({ navigation, route }): React.ReactElement => {
+export const PublicInvitationPlace = ({ navigation, route }) => {
 
   let placesRef = useRef();
   const { setVisible } = useContext(LoaderContext);

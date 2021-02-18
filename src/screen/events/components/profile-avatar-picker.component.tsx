@@ -1,61 +1,49 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { StyleSheet, View} from 'react-native';
 import { Button} from '@ui-kitten/components';
 import * as ImagePicker from 'expo-image-picker';
 import {ProfileAvatar} from '../../../components/profile-avatar.component'
 import {CameraOutlineIcon} from '../../../components/icons';
 
+export const ProfileAvatarPhotoPicker = (props) => {
+  const [eventPerson, setEventPerson] = useState(props.eventPerson)
 
-export default class ProfileAvatarPhotoPicker extends React.Component {
-
-  constructor(props) {
-    super(props)
-    this.state = {
-      eventPerson: props.eventPerson
-    }    
-  }
-
-  renderPhotoButton = (): React.ReactElement => (
+  const renderPhotoButton = (): React.ReactElement => (
     <Button
       style={styles.editAvatarButton}
       status='basic'
       accessoryLeft={CameraOutlineIcon}
-      onPress={this.onChooseImagePress}
+      onPress={onChooseImagePress}
     />
   );
 
-  onChooseImagePress = async () => {
-    //let result = await ImagePicker.launchCameraAsync();
-
+  const onChooseImagePress = async () => {
     // From libary
     let result = await ImagePicker.launchImageLibraryAsync();
     if (!result.cancelled) {
-      this.props.setPhoto(result.uri);
-      this.setState({eventPerson: {...this.state.eventPerson, photo: result.uri }})
+      props.setPhoto(result.uri);
+      setEventPerson({...eventPerson, photo: result.uri})
     }
   }
 
   /* Return Profile Image Src */
-  profileImage = () => {
-    if(this.state.eventPerson.photo) {
-      return {uri: this.state.eventPerson.photo}
+  const profileImage = () => {
+    if(eventPerson.photo) {
+      return {uri: eventPerson.photo}
     }
     return require('../../../assets/images/profile-photo.jpg');
   }
 
-  render() {
-    return(
-      <View style={styles.container}>
-          <ProfileAvatar
-            style={styles.photo}
-            source={this.profileImage()}
-            editButton={this.renderPhotoButton}
-          />
-      </View>
-    )
-  }
+  return(
+    <View style={styles.container}>
+        <ProfileAvatar
+          style={styles.photo}
+          source={profileImage()}
+          editButton={renderPhotoButton}
+        />
+    </View>
+  )
 }  
-
 
 /* Styles */
 const styles = StyleSheet.create({
@@ -78,3 +66,5 @@ const styles = StyleSheet.create({
     borderRadius: 24,
   }
 })
+
+export default ProfileAvatarPhotoPicker;

@@ -6,7 +6,7 @@ import * as firebase from 'firebase'
 import {showToastr} from '../../services/toastr'
 import {UserProfileContext } from '../../components/profile-context';
 
-export const Settings = (props): React.ReactElement => {
+export const Settings = (props) => {
   
   const {profile} = useContext(UserProfileContext);
   
