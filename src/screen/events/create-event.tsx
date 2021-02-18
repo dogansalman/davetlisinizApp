@@ -374,6 +374,8 @@ export const CreateEventScreen = (props) =>  {
         pagingEnabled={true}
         showsHorizontalScrollIndicator={true}
         persistentScrollbar={true}
+        keyboardShouldPersistTaps='handled'
+        nestedScrollEnabled={true}
         onMomentumScrollEnd={_onMomentumScrollEnd}
         ref={scrollViewRef}
         indicatorStyle={"black"}
@@ -412,7 +414,8 @@ export const CreateEventScreen = (props) =>  {
         </View>
 
         {/* Information */}
-        <ScrollView>
+        <ScrollView
+        >
           <View>
           <EventCoverPhoto ref={coverPhotoRef} setCoverPhoto={_setCoverPhoto} eventModel={eventModel}></EventCoverPhoto>
           </View>
