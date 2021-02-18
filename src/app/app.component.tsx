@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
 import { EvaIconsPack } from '@ui-kitten/eva-icons';
@@ -20,7 +20,7 @@ import { LogBox } from 'react-native';
  * Will warn because container view is ScrollView that contains 3 List components inside.
  * Better workaround depends on the user needs.
  */
-LogBox.ignoreLogs(['VirtualizedLists should never be nested inside plain ScrollViews', 'Setting a timer', 'Non-serializable values were found in the navigation state', 'Setting a timer', 'Remote debugger']);
+LogBox.ignoreLogs(['VirtualizedLists should never be nested inside plain ScrollViews', 'Setting a timer', 'Non-serializable values were found in the navigation state. Check:', 'Setting a timer', 'Remote debugger']);
 
 
 const loadingTasks: Task[] = [

@@ -10,7 +10,7 @@ import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { EventTypes } from "../../model/event-types";
 import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, LeftBackButton, ArrowForwardIconOutline, PlusOutLineIcon } from '../../components/icons';
-import Gmap, { getMapRef, initialLatLng } from '../../components/map-component';
+import {Gmap, getMapRef, initialLatLng } from '../../components/map-component';
 import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from './components/event-person-modal';
 import { EventModel } from '../../model/event-model'
@@ -146,7 +146,7 @@ export const CreateEventScreen = (props) =>  {
 
   /* Navigate to Places Screen  */
   const onPressPlaces = () => {    
-    props.navigation.navigate("Places", { screen: "Places", params: { latlng: eventModel.latlng,  setLatLng: setLatLng} })
+    props.navigation.navigate("Places", { screen: "Places", params: { 'latlng': eventModel.latlng,  'setLatLng': setLatLng} })
   }
 
   /* Save Button Press  */

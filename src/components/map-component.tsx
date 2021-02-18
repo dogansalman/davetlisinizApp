@@ -1,9 +1,10 @@
 import React from 'react';
 import MapView, {Marker} from 'react-native-maps';
 import {Button} from '@ui-kitten/components';
-import { StyleSheet, View, Dimensions } from 'react-native';
+import { StyleSheet, View, Dimensions, Platform } from 'react-native';
 import { SearchIcon } from '../components/icons';
 
+let mapRef = React.createRef();
 
 export function getMapRef() {
   return mapRef;
@@ -16,47 +17,29 @@ export const initialLatLng = {
   longitudeDelta: 7
 }
 
-let marker = Object.assign({}, initialLatLng);
-let mapRef = React.createRef();
 
-export default class Gmap extends React.Component {
+export const  Gmap = (props) =>  {
 
-  constructor(props) {
-    super(props)
-  }
-
-  componentDidMount() {  }
-
-  addMarker = (e) => {
-    this.setState({marker: e.nativeEvent.coordinate})
-    marker = e.nativeEvent.coordinate;
-  }
-
-  render() {
-    
-    return (
-      <View style={styles.container}>
-          <Button style={styles.searchCoordButton}
-            appearance="ghost"
-            accessoryRight={SearchIcon}
-            delayPressIn={0}
-            onPress={this.props.onPressPlaces}
-            status="basic"/>
-            
-          <MapView style={[styles.mapStyle, {height: this.props.height}]}
-            ref={(ref) => { mapRef = ref }}
-            onPress={(e) => this.props.setLatLng(e)}
-            initialRegion={initialLatLng}
-          >
-          {this.props.marker && <Marker draggable={true} onDragEnd={(e) => this.props.setLatLng(e)} coordinate={this.props.marker}/>} 
-         
-         </MapView>
-      </View>
-    )
-  }
+  return (
+    <View style={styles.container}>
+        <Button style={styles.searchCoordButton}
+          appearance="ghost"
+          accessoryRight={SearchIcon}
+          delayPressIn={0}
+          onPress={props.onPressPlaces}
+          status="basic"/>
+          
+        <MapView style={[styles.mapStyle, {height: props.height}]}
+          ref={(ref) => { mapRef = ref }}
+          onPress={(e) => props.setLatLng(e)}
+          initialRegion={initialLatLng}
+        >
+        {props.marker && <Marker draggable={true} onDragEnd={(e) => props.setLatLng(e)} coordinate={props.marker}/>} 
+       
+       </MapView>
+    </View>
+  )
 }
-
-
 
 const styles = StyleSheet.create({
   container: {
