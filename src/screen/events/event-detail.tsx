@@ -1,16 +1,15 @@
 import React, {useContext, useEffect, useState} from 'react';
 import { ImageBackground, ListRenderItemInfo, ScrollView, View} from 'react-native';
-import { Avatar, Button, List, StyleService, Text, useStyleSheet } from '@ui-kitten/components';
+import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
-import { PersonAddIcon,  MapPinIcon } from '../../components/icons';
+import { PersonAddIcon,  MapPinIcon,  } from '../../components/icons';
 import { Post, Profile } from '../../model/data-event';
 import { getEvent } from '../../services/events';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
 import {LoaderContext} from "../../components/loader-context";
-
 
 const friends: Profile[] = [
   Profile.jenAustin(),
@@ -47,6 +46,10 @@ export const EventDetail = ({navigation, route}) => {
   const onShowLocation = (): void => {
     navigation && navigation.navigate('Map', {screen: 'Map',  params: {latlng: eventDetail.latlng}});
   };
+
+  const LeftBackButton = (): IconElement => (
+    <Icon style={{width: 25, height: 25}} fill={'#fff'} name='arrow-back-outline'/>
+  )
 
 
   const renderFriendItem = (info: ListRenderItemInfo<Profile>): React.ReactElement => (
@@ -89,6 +92,8 @@ export const EventDetail = ({navigation, route}) => {
       <ImageOverlay
         style={styles.header}
         source={eventDetail.cover ? {uri: eventDetail.cover}: require('../../assets/images/image-background.png') }>
+        <Button delayPressIn={0} style={{position:'absolute', top:20, zIndex:10, left:20}} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
+        
         <Avatar
           style={styles.profileAvatar}
           source={profile.photo ? {uri: profile.photo}: require('../../assets/images/profile-photo.jpg')}
