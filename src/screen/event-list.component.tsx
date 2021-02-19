@@ -133,6 +133,10 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     </ImageOverlay>
   );
 
+  const onNavigateContacts = (eventDetail): void => {    
+    navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, geoplace: eventDetail.geoplace}});
+  };
+
   const renderItemFooter = (): React.ReactElement => (
     <View style={styles.itemFooter}>
       <View style={styles.itemReactionsContainer}>
@@ -145,8 +149,9 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       <Button
         style={styles.itemAddButton}
         appearance='ghost'
+        onPress={onNavigateContacts}
         accessoryRight={PlusIcon}>
-        Davet Gönder
+        Davet Gönders
       </Button>
     </View>
   );
