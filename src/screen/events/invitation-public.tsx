@@ -107,17 +107,18 @@ export const InvitationPublic = (props) => {
     React.useCallback(() => {
         setLoad(true)
         const unsubscribe =  (async () => {
+            if(props.route.params.event_id) {
+              getInvitations(props.route.params.event_id).then(r => {
+                const _invitedPhones = [];
+                r.forEach(i => _invitedPhones.push(i.gsm));
+                setExtendedState(_invitedPhones);        
+              })
 
-            getInvitations(props.route.params.event_id).then(r => {
-              const _invitedPhones = [];
-              r.forEach(i => _invitedPhones.push(i.gsm));
-              setExtendedState(_invitedPhones);        
-            })
-
-            setEventId(props.route.params.event_id)
-            setGeoplace(props.route.params.geoplace)
-            const data = await getPublicUser(props.route.params.geoplace.province, props.route.params.geoplace.district);
-            setPublicUsers(data);
+              setEventId(props.route.params.event_id)
+              setGeoplace(props.route.params.geoplace)
+              const data = await getPublicUser(props.route.params.geoplace.province, props.route.params.geoplace.district);
+              setPublicUsers(data);
+            }
             setLoad(false)
         })()
         return () => {};

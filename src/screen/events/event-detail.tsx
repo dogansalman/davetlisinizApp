@@ -5,7 +5,7 @@ import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon,  } from '../../components/icons';
 import { Post, Profile } from '../../model/data-event';
-import { getEvent } from '../../services/events';
+import { getEvent, attendanceEvent } from '../../services/events';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
@@ -37,7 +37,9 @@ export const EventDetail = ({navigation, route}) => {
   const styles = useStyleSheet(themedStyle);
   const {profile} = useContext(UserProfileContext);
   const [eventDetail, setEventDetail] = useState(new EventModel);
+  const [isAttendance, setAttendance] = useState(true);
   const {setVisible} = useContext(LoaderContext);
+  
 
   const onNavigateContacts = (): void => {    
     navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, geoplace: eventDetail.geoplace}});
@@ -71,13 +73,23 @@ export const EventDetail = ({navigation, route}) => {
   );
 
   useEffect(() => {
+
     if(!route.params || !route.params.uid) {
       showToastr('Davete ulaşılamadı.', 'error')
       navigation.goBack()
     }
 
     const unsubscribe = navigation.addListener('focus', () => {
+
       getEvent(route.params.uid).then(r => {
+
+        // Is Invited User
+        if(r.data().owner_user != profile.uid) {
+          attendanceEvent(route.params.uid).get().then(c => {
+            setAttendance(c.data().attendance);
+          })
+        }
+
         setEventDetail(r.data());
         setVisible(false)
       })
@@ -119,6 +131,14 @@ export const EventDetail = ({navigation, route}) => {
             onPress={onNavigateContacts}>
             DAVET GÖNDER
           </Button> }
+
+          {eventDetail.owner_user != profile.uid && !isAttendance &&  <Button
+            style={styles.profileButton}
+            accessoryLeft={PersonAddIcon}
+            >
+            DAVETE KATIL
+          </Button> }
+
      
           <Button
             style={styles.profileButton}
@@ -153,8 +173,10 @@ export const EventDetail = ({navigation, route}) => {
       <Text style={styles.profileDescription} appearance='hint'> {eventDetail.description} </Text>
       <Text style={styles.sectionLabel} category='s1'> Katılanlar </Text>
       <List contentContainerStyle={styles.friendsList} horizontal={true} data={friends} renderItem={renderFriendItem} />
-      <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>
-      <List data={posts} numColumns={3} renderItem={renderPostItem} />
+      
+
+      { eventDetail.owner_user != profile.uid && isAttendance &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
+      { eventDetail.owner_user != profile.uid && isAttendance &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
     </ScrollView>
   );
 };

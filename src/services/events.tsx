@@ -45,11 +45,23 @@ const eventConverter = {
 
 /* Observing Events */
 export function observeEvents() {
-  return firebase.firestore().collection('events').withConverter(eventConverter).where('owner_user', '==', firebase.auth().currentUser.uid);
+  return firebase.firestore().collection('events').withConverter(eventConverter)
+  .where('owner_user', '==', firebase.auth().currentUser.uid);
+}
+
+
+
+
+/* Observing Events */
+export const observeInvitedEvents = (invitedIdList) => {
+  return firebase.firestore().collection('events').withConverter(eventConverter).where(firebase.firestore.FieldPath.documentId(), 'in', invitedIdList);
+}
+
+export const  getInvitedEventId = () => {
+   return firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).collection('invitations');  
 }
 
 /* Observing Invitations */
-
 export async function getInvitations(event_id) {
   const invitations = [];
   const snapshot = firebase.firestore().collection(`events/${event_id}/invitations`).get();
@@ -80,6 +92,11 @@ export function createEvent(event: EventModel) {
       doc.withConverter(eventConverter)
       .set(event).then((r) => resolve(doc.id)).catch((er) => reject(er))
     })    
+}
+
+/* Get event attendance */
+export const attendanceEvent = (eventId) => {
+  return firebase.firestore().collection(`users`).doc(firebase.auth().currentUser.uid).collection("invitations").doc(eventId)
 }
 
 /* Add Invitation  */

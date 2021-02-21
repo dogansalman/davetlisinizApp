@@ -5,7 +5,7 @@ import { ListRenderItemInfo, View, StyleSheet} from 'react-native';
 import { Button, Card, List, Text, Divider } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PlusIcon, ShareIcon } from '../components/icons';
-import { observeEvents } from '../services/events'
+import { observeEvents, getInvitedEventId, observeInvitedEvents } from '../services/events'
 import { EventModel } from 'src/model/event-model';
 import { LoaderContext } from "../components/loader-context";
 import { UserProfileContext } from '../components/profile-context';
@@ -38,20 +38,36 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     }, []))
   
   React.useEffect(() => {
+
     // Listening events for auth user.
     observeEvents().onSnapshot(snapshot => {
+
       // create events and set state
       const collection = [];
       snapshot.docs.forEach(_evnts =>  {
         collection.push(_evnts.data())
       }); 
-      setEvents(collection)
+      
+      setEvents(collection);
       setLoad(false)
       setVisible(false)
     });
+
+    // Listening invited events
+    getInvitedEventId().onSnapshot(r => {
+      const invitedEventId = [];
+      r.docs.forEach(r => invitedEventId.push(r.id));
+      
+      observeInvitedEvents(invitedEventId).onSnapshot(e => {
+        const collection = events;
+        e.docs.forEach(m => {
+          collection.push(m.data());
+        })
+        setEvents(collection);
+      })
+    })
     setVisible(false)
   }, []);
-
 
   const OnPressEventOrganizationCard = (id): void => {
     setVisible(true)
@@ -67,7 +83,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       return events.filter(i => i.owner_user == profile.uid).length == 0
     } 
     if(view == "katilimlarim") {
-      return events.filter(i => i.owner_user == "").length == 0
+      return events.filter(i => i.owner_user != profile.uid).length == 0
     } 
   }
 
@@ -115,6 +131,9 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     )
   }
   
+  const onNavigateContacts = (eventDetail): void => {    
+    navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, geoplace: eventDetail.geoplace}});
+  };
 
   const renderItemHeader = (event: ListRenderItemInfo<EventModel>): React.ReactElement => (
     <ImageOverlay
@@ -133,11 +152,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     </ImageOverlay>
   );
 
-  const onNavigateContacts = (eventDetail): void => {    
-    navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, geoplace: eventDetail.geoplace}});
-  };
-
-  const renderItemFooter = (): React.ReactElement => (
+  const renderItemFooter = (event: ListRenderItemInfo<EventModel>): React.ReactElement => (
     <View style={styles.itemFooter}>
       <View style={styles.itemReactionsContainer}>
         <Button
@@ -146,22 +161,23 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
           status='basic'
           accessoryRight={ShareIcon}/>
       </View>
-      <Button
+      {
+        event.item.owner_user == profile.uid && <Button
         style={styles.itemAddButton}
         appearance='ghost'
         onPress={onNavigateContacts}
         accessoryRight={PlusIcon}>
         Davet Gönders
       </Button>
+      }
     </View>
   );
 
   const renderItem = (info: ListRenderItemInfo<EventModel>): React.ReactElement => (
-     
     !IsEmpty() && <Card delayPressIn={0} onPress={() => OnPressEventOrganizationCard(info.item.uid)}
           style={styles.item}
           header={() => renderItemHeader(info)}
-          footer={renderItemFooter}>
+          footer={() => renderItemFooter(info)}>
       <Text
         style={styles.itemDescription}
         category='s1'>
@@ -180,7 +196,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
             { !IsEmpty()  && <List
                 contentContainerStyle={styles.listContent}
-                data={events.filter(i => i.owner_user == profile.uid)}
+                data={view == 'katilimlarim' ? events.filter(i => i.owner_user != profile.uid) : events.filter(i => i.owner_user != profile.uid)}
                 renderItem={renderItem}
               ></List>}
           </View>
