@@ -57,7 +57,7 @@ export const observeInvitedEvents = (invitedIdList) => {
   return firebase.firestore().collection('events').withConverter(eventConverter).where(firebase.firestore.FieldPath.documentId(), 'in', invitedIdList);
 }
 
-export const  getInvitedEventId = () => {
+export const getInvitedEventId = () => {
    return firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).collection('invitations');  
 }
 
@@ -96,6 +96,7 @@ export function createEvent(event: EventModel) {
 
 /* Get event attendance */
 export const attendanceEvent = (eventId) => {
+
   return firebase.firestore().collection(`users`).doc(firebase.auth().currentUser.uid).collection("invitations").doc(eventId)
 }
 

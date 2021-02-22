@@ -24,6 +24,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   /* Set events state  */
   const [events, setEvents] = useState([]);  
   
+  const [invitedEventsId, setInvitedEventsId] = useState([])
   
   /* Set current focused scrollview */
   const [view, setView] = useState(null);
@@ -56,9 +57,11 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     // Listening invited events
     getInvitedEventId().onSnapshot(r => {
       const invitedEventId = [];
-      r.docs.forEach(r => invitedEventId.push(r.id));
-      
-      observeInvitedEvents(invitedEventId).onSnapshot(e => {
+      r.docs.forEach(r => invitedEventId.push({id: r.id, attendance: r.data().attendance}));
+      setInvitedEventsId(invitedEventId);
+
+      const invited_event_id_arr = invitedEventId.map(i => i.id);
+      observeInvitedEvents(invited_event_id_arr).onSnapshot(e => {
         const collection = events;
         e.docs.forEach(m => {
           collection.push(m.data());
@@ -104,6 +107,10 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       </Button>
       </View>
     );
+  }
+
+  const isAttendanceEvent = (eventId) => {
+    return invitedEventsId.find(i => i.id == eventId).attendance || false
   }
 
   /* Return Profile Image Src */
@@ -161,13 +168,21 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
           status='basic'
           accessoryRight={ShareIcon}/>
       </View>
+
+      {!isAttendanceEvent(event.item.uid) && <Button
+        style={styles.itemAddButton}
+        appearance='ghost'
+        onPress={() => alert("KATIL")}
+        accessoryRight={PlusIcon}>
+        Katıl
+      </Button>}
       {
         event.item.owner_user == profile.uid && <Button
         style={styles.itemAddButton}
         appearance='ghost'
         onPress={onNavigateContacts}
         accessoryRight={PlusIcon}>
-        Davet Gönders
+        Davet Gönder
       </Button>
       }
     </View>
