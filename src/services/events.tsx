@@ -43,26 +43,23 @@ const eventConverter = {
   }
 }
 
-/* Observing Events */
-export function observeEvents() {
+/* Observing events */
+export const observeEvents = () => {
   return firebase.firestore().collection('events').withConverter(eventConverter)
   .where('owner_user', '==', firebase.auth().currentUser.uid);
 }
 
-
-
-
-/* Observing Events */
+/* Observing events */
 export const observeInvitedEvents = (invitedIdList) => {
   return firebase.firestore().collection('events').withConverter(eventConverter).where(firebase.firestore.FieldPath.documentId(), 'in', invitedIdList);
 }
-
+/* Get invitations in users document  */
 export const getInvitedEventId = () => {
    return firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).collection('invitations');  
 }
 
-/* Observing Invitations */
-export async function getInvitations(event_id) {
+/* Observing invitations in event document */
+export const getInvitations  = async (event_id) =>  {
   const invitations = [];
   const snapshot = firebase.firestore().collection(`events/${event_id}/invitations`).get();
   (await snapshot).docs.forEach(r => {
@@ -72,21 +69,22 @@ export async function getInvitations(event_id) {
   return invitations;
 }
 
-/* Get User Events */
-export async function getEvents()  {
+/* Get user events */
+export const getEvents = async () => {
     const collection = [];
     const snapshot = firebase.firestore().collection('events').withConverter(eventConverter).where('owner_user', '==', firebase.auth().currentUser.uid).get();
     (await snapshot).docs.forEach(f => collection.push(f.data()))
     return collection;
 }
 
-/* Get Event Detail */
-export function getEvent(id)  {
-  return firebase.firestore().collection('events').doc(id).withConverter(eventConverter).get()
+/* Get event detail */
+export const  getEvent = async (id) =>   {
+  const eventDetail = await firebase.firestore().collection('events').doc(id).withConverter(eventConverter).get();
+  return  eventDetail.data();
 }
 
-/* Create Event  */
-export function createEvent(event: EventModel) {
+/* Create event  */
+export const createEvent = (event: EventModel) => {
     return new Promise((resolve, reject) => {
       const doc = firebase.firestore().collection('events').doc();
       doc.withConverter(eventConverter)
@@ -95,12 +93,19 @@ export function createEvent(event: EventModel) {
 }
 
 /* Get event attendance */
-export const attendanceEvent = (eventId) => {
-
-  return firebase.firestore().collection(`users`).doc(firebase.auth().currentUser.uid).collection("invitations").doc(eventId)
+export const attendanceEvent = async (eventId) => {
+  const attendance = await firebase.firestore().collection(`users`).doc(firebase.auth().currentUser.uid).collection("invitations").doc(eventId).get();
+  return attendance.data();
 }
 
-/* Add Invitation  */
+/* Attendance to event */
+export const attendanceToEvent = (eventId) => {
+  return firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/invitations`).doc(eventId).update({
+    attendance: true
+  })
+}
+
+/* Add invitation  */
 export const addInvitation = (event_id, contacts) => {
 
     const contactRef = firebase.firestore().collection(`events`).doc(event_id).collection("invitations");

@@ -1,11 +1,11 @@
 import React, {useContext, useEffect, useState} from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, View} from 'react-native';
+import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert} from 'react-native';
 import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon,  } from '../../components/icons';
 import { Post, Profile } from '../../model/data-event';
-import { getEvent, attendanceEvent } from '../../services/events';
+import { getEvent, attendanceEvent, attendanceToEvent } from '../../services/events';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
@@ -53,6 +53,26 @@ export const EventDetail = ({navigation, route}) => {
     <Icon style={{width: 25, height: 25}} fill={'#fff'} name='arrow-back-outline'/>
   )
 
+  const attendaceEvent = () => {
+    Alert.alert("Onay", "Davete katılmak üzeresiniz ?", [
+      {
+        text: "Hayır",
+        onPress: () => null,
+        style: "cancel"
+      },
+      { 
+        text: "Tamam",
+        onPress: () => { 
+          setVisible(true);
+          attendanceToEvent(eventDetail.uid).then(() => {
+            setVisible(false);
+            showToastr("Davete katıldınız", 'success');
+            setAttendance(true);
+          }).catch((err) => showToastr("Üzgünüm bir sorun oluştu.", 'error'))
+      }}
+    ]);
+  }
+
 
   const renderFriendItem = (info: ListRenderItemInfo<Profile>): React.ReactElement => (
     <View style={styles.friendItem}>
@@ -81,18 +101,18 @@ export const EventDetail = ({navigation, route}) => {
 
     const unsubscribe = navigation.addListener('focus', () => {
 
-      getEvent(route.params.uid).then(r => {
-
-        // Is Invited User
-        if(r.data().owner_user != profile.uid) {
-          attendanceEvent(route.params.uid).get().then(c => {
-            setAttendance(c.data().attendance);
-          })
+      (async () => {
+        const detail = await getEvent(route.params.uid);
+     
+        if(detail.owner_user != profile.uid) {
+          const invitationAttendance = await attendanceEvent(route.params.uid);
+          setAttendance(invitationAttendance.attendance);
         }
 
-        setEventDetail(r.data());
+        setEventDetail(detail);
         setVisible(false)
-      })
+      })();
+   
     });
 
     // Return the function to unsubscribe from the event so it gets removed on unmount
@@ -120,7 +140,7 @@ export const EventDetail = ({navigation, route}) => {
           <Text
             style={[styles.title, {fontSize:18}]}
             status='control'>
-            {eventDetail.getShortTitle()}...
+            {eventDetail?.getShortTitle()}...
           </Text>
         </View>
 
@@ -135,6 +155,7 @@ export const EventDetail = ({navigation, route}) => {
           {eventDetail.owner_user != profile.uid && !isAttendance &&  <Button
             style={styles.profileButton}
             accessoryLeft={PersonAddIcon}
+            onPress={attendaceEvent}
             >
             DAVETE KATIL
           </Button> }

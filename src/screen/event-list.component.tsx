@@ -1,20 +1,41 @@
 import React, {useState, useContext} from 'react';
 import {PlusOutLineIcon} from '../components/icons';
 import {useFocusEffect} from '@react-navigation/native'
-import { ListRenderItemInfo, View, StyleSheet} from 'react-native';
+import { ListRenderItemInfo, View, StyleSheet, Alert} from 'react-native';
 import { Button, Card, List, Text, Divider } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PlusIcon, ShareIcon } from '../components/icons';
-import { observeEvents, getInvitedEventId, observeInvitedEvents } from '../services/events'
+import { observeEvents, getInvitedEventId, observeInvitedEvents, attendanceToEvent} from '../services/events'
 import { EventModel } from 'src/model/event-model';
 import { LoaderContext } from "../components/loader-context";
 import { UserProfileContext } from '../components/profile-context';
 import { LoadingCard } from '../components/skeleton-loaders';
-
+import { showToastr } from "../services/toastr";
 
 export const EventList = ({ navigation, route }): React.ReactElement => {
   /* Spinner global context */
-  const {visible, setVisible} = useContext(LoaderContext)
+  const {setVisible} = useContext(LoaderContext)
+
+
+
+  const attendaceEvent = (eventId) => {
+    Alert.alert("Onay", "Davete katılmak üzeresiniz ?", [
+      {
+        text: "Hayır",
+        onPress: () => null,
+        style: "cancel"
+      },
+      { 
+        text: "Tamam",
+        onPress: () => { 
+          setVisible(true);
+          attendanceToEvent(eventId).then(() => {
+            setVisible(false);
+            showToastr("Davete katıldınız", 'success');
+          }).catch((err) => showToastr("Üzgünüm bir sorun oluştu.", 'error'))
+      }}
+    ]);
+  }
 
   /* Skeleton loader state  */
   const [onload, setLoad] = useState(true)
@@ -172,7 +193,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       {!isAttendanceEvent(event.item.uid) && <Button
         style={styles.itemAddButton}
         appearance='ghost'
-        onPress={() => alert("KATIL")}
+        onPress={() => attendaceEvent(event.item.uid)}
         accessoryRight={PlusIcon}>
         Katıl
       </Button>}

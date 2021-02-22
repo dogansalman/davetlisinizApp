@@ -121,7 +121,7 @@ export const InvitationPublic = (props) => {
             }
             setLoad(false)
         })()
-        return () => {};
+        return () => unsubscribe;
     }, [props.navigation, props.route.params?.event_id, props.route.params?.geoplace])
   )  
 
