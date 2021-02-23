@@ -5,7 +5,7 @@ import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon,  } from '../../components/icons';
 import { Post } from '../../model/data-event';
-import { getEvent, attendanceEvent, attendanceToEvent } from '../../services/events';
+import { getEvent, attendanceEvent, attendanceToEvent, getAttendancesInEvent } from '../../services/events';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
@@ -93,6 +93,12 @@ export const EventDetail = ({navigation, route}) => {
           setAttendance(invitationAttendance.attendance);
         }
 
+
+        getAttendancesInEvent(route.params.uid).onSnapshot(r => {
+          const collection = [];
+          r.docs.forEach(f => collection.push(f.data()));
+          setAttendaces(collection);
+        })
         setEventDetail(detail);
         setVisible(false)
       })();

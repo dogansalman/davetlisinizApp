@@ -105,6 +105,11 @@ export const attendanceToEvent = (eventId) => {
   })
 }
 
+/* Get attendances  */
+export const getAttendancesInEvent = (eventId) => {
+  return firebase.firestore().collection('events').doc(eventId).collection('attendances');
+}
+
 /* Add invitation  */
 export const addInvitation = (event_id, contacts) => {
 
