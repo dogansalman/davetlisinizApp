@@ -4,21 +4,15 @@ import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElem
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon,  } from '../../components/icons';
-import { Post, Profile } from '../../model/data-event';
+import { Post } from '../../model/data-event';
 import { getEvent, attendanceEvent, attendanceToEvent } from '../../services/events';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
 import {LoaderContext} from "../../components/loader-context";
+import EventAttendaces from './components/event-attendaces';
 
-const friends: Profile[] = [
-  Profile.jenAustin(),
-  Profile.jenniferGreen(),
-  Profile.helenKuper(),
-  Profile.jenAustin(),
-  Profile.jenniferGreen(),
-  Profile.helenKuper(),
-];
+
 
 const posts: Post[] = [
   Post.plant1(),
@@ -39,7 +33,7 @@ export const EventDetail = ({navigation, route}) => {
   const [eventDetail, setEventDetail] = useState(new EventModel);
   const [isAttendance, setAttendance] = useState(true);
   const {setVisible} = useContext(LoaderContext);
-  
+  const [attendaces, setAttendaces] = useState([ {'firstName': 'Doğan'}, {'firstName': 'Doğan1'} , {'firstName': 'Doğan1'}, {'firstName': 'Doğan1'}, {'firstName': 'Doğan1'}, {'firstName': 'Doğan1'}, {'firstName': 'Doğan1'}])
 
   const onNavigateContacts = (): void => {    
     navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, geoplace: eventDetail.geoplace}});
@@ -73,18 +67,7 @@ export const EventDetail = ({navigation, route}) => {
     ]);
   }
 
-
-  const renderFriendItem = (info: ListRenderItemInfo<Profile>): React.ReactElement => (
-    <View style={styles.friendItem}>
-      <Avatar source={info.item.photo}/>
-      <Text
-        style={styles.friendName}
-        category='c2'>
-        {info.item.firstName}
-      </Text>
-    </View>
-  );
-
+  /* Todo Image List component yapilacak */
   const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => (
     <ImageBackground
       style={styles.postItem}
@@ -94,13 +77,14 @@ export const EventDetail = ({navigation, route}) => {
 
   useEffect(() => {
 
+    // Todo events/id/attendaces/... den katılımcılar obserable olarak listelenip state set edilecek.
+
     if(!route.params || !route.params.uid) {
       showToastr('Davete ulaşılamadı.', 'error')
       navigation.goBack()
     }
 
     const unsubscribe = navigation.addListener('focus', () => {
-
       (async () => {
         const detail = await getEvent(route.params.uid);
      
@@ -193,8 +177,8 @@ export const EventDetail = ({navigation, route}) => {
       </View>
       <Text style={styles.profileDescription} appearance='hint'> {eventDetail.description} </Text>
       <Text style={styles.sectionLabel} category='s1'> Katılanlar </Text>
-      <List contentContainerStyle={styles.friendsList} horizontal={true} data={friends} renderItem={renderFriendItem} />
-      
+
+      <EventAttendaces attendances={attendaces}></EventAttendaces>
 
       { eventDetail.owner_user != profile.uid && isAttendance &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
       { eventDetail.owner_user != profile.uid && isAttendance &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
