@@ -2,15 +2,15 @@ import React from 'react';
 import {View, StyleSheet, Image} from 'react-native';
 import {List, Avatar, Text} from '@ui-kitten/components';
 
-export const EventAttendaces = (props) => {
+export const EventAttendances = (props) => {
 
   const renderAttendaceItem = (info): React.ReactElement => (
     <View style={styles.friendItem}>
-      <Avatar    source={info.photo ? {uri: info.photo}: require('../../../assets/images/profile-photo.jpg')}/>
+      <Avatar    source={info.item.photo ? {uri: info.item.photo}: require('../../../assets/images/profile-photo.jpg')}/>
       <Text
         style={styles.friendName}
         category='c2'>
-        {info.item.firstName}
+        {info.item.name}
       </Text>
     </View>
   );
@@ -54,4 +54,4 @@ const styles = StyleSheet.create({
 
 });
 
-export default EventAttendaces
+export default EventAttendances

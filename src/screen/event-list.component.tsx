@@ -65,11 +65,10 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     observeEvents().onSnapshot(snapshot => {
 
       // create events and set state
-      const collection = [];
+      const collection = events;
       snapshot.docs.forEach(_evnts =>  {
         collection.push(_evnts.data())
       }); 
-      
       setEvents(collection);
       setLoad(false)
       setVisible(false)
@@ -104,6 +103,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
   const IsEmpty = () => {
     if(view == "davetlerim") {
+      console.log(events.filter(i => i.owner_user == profile.uid).length, "MIKTAR")
       return events.filter(i => i.owner_user == profile.uid).length == 0
     } 
     if(view == "katilimlarim") {
@@ -131,7 +131,11 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   }
 
   const isAttendanceEvent = (eventId) => {
-    return invitedEventsId.find(i => i.id == eventId).attendance || false
+    // TODO  Fix  undefined is not an object (evaluating 'invitedEventsId.find
+    
+    //if(!invitedEventsId || invitedEventsId.length == 0)  return false;
+    //return invitedEventsId.find(i => i.id == eventId).attendance || false
+    return false;
   }
 
   /* Return Profile Image Src */
@@ -232,7 +236,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
             { !IsEmpty()  && <List
                 contentContainerStyle={styles.listContent}
-                data={view == 'katilimlarim' ? events.filter(i => i.owner_user != profile.uid) : events.filter(i => i.owner_user != profile.uid)}
+                data={view == 'katilimlarim' ? events.filter(i => i.owner_user != profile.uid) : events.filter(i => i.owner_user == profile.uid)}
                 renderItem={renderItem}
               ></List>}
           </View>
@@ -269,9 +273,10 @@ const styles = StyleSheet.create({
   },
   itemTitle: {
     position: 'absolute',
-    left: 24,
+    left: 12,
+    right: 12,
     fontSize:22,
-    bottom: 24,
+    bottom: 12,
   },
   itemDescription: {
     marginHorizontal: -8,

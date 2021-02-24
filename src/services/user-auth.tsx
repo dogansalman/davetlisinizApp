@@ -41,6 +41,12 @@ export const observeUserProfile = () => {
   return firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).withConverter(userConverter);
 }
 
+/* Get user  */
+export const getUser = async (userId) => {
+  const user =  await firebase.firestore().collection('users').doc(userId).withConverter(userConverter).get();
+  return user.data();
+}
+
 /* Async notifications */
 export async function  getUserNotification() {
   const notifications = [];

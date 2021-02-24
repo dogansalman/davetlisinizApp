@@ -5,12 +5,13 @@ import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon,  } from '../../components/icons';
 import { Post } from '../../model/data-event';
-import { getEvent, attendanceEvent, attendanceToEvent, getAttendancesInEvent } from '../../services/events';
+import { getEvent, attendanceEvent, attendanceToEvent, getAttendances } from '../../services/events';
+import { getUser } from '../../services/user-auth';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
 import {LoaderContext} from "../../components/loader-context";
-import EventAttendaces from './components/event-attendaces';
+import EventAttendances from './components/event-attendaces';
 
 
 
@@ -33,7 +34,9 @@ export const EventDetail = ({navigation, route}) => {
   const [eventDetail, setEventDetail] = useState(new EventModel);
   const [isAttendance, setAttendance] = useState(true);
   const {setVisible} = useContext(LoaderContext);
-  const [attendaces, setAttendaces] = useState([ {'firstName': 'Doğan'}, {'firstName': 'Doğan1'} , {'firstName': 'Doğan1'}, {'firstName': 'Doğan1'}, {'firstName': 'Doğan1'}, {'firstName': 'Doğan1'}, {'firstName': 'Doğan1'}])
+  const [attendances, setAttendances] = useState([])
+  const [eventOwner, setEventOwner] = useState(null);
+
 
   const onNavigateContacts = (): void => {    
     navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, geoplace: eventDetail.geoplace}});
@@ -77,8 +80,6 @@ export const EventDetail = ({navigation, route}) => {
 
   useEffect(() => {
 
-    // Todo events/id/attendaces/... den katılımcılar obserable olarak listelenip state set edilecek.
-
     if(!route.params || !route.params.uid) {
       showToastr('Davete ulaşılamadı.', 'error')
       navigation.goBack()
@@ -87,18 +88,19 @@ export const EventDetail = ({navigation, route}) => {
     const unsubscribe = navigation.addListener('focus', () => {
       (async () => {
         const detail = await getEvent(route.params.uid);
-     
+
         if(detail.owner_user != profile.uid) {
           const invitationAttendance = await attendanceEvent(route.params.uid);
+          const ownerProfile = await getUser(detail.owner_user);
+          setEventOwner(ownerProfile);
           setAttendance(invitationAttendance.attendance);
+        } else {
+          setEventOwner(profile);
         }
-
-
-        getAttendancesInEvent(route.params.uid).onSnapshot(r => {
-          const collection = [];
-          r.docs.forEach(f => collection.push(f.data()));
-          setAttendaces(collection);
-        })
+        
+        /* Get attendances profiles  */
+        const _attendances = await getAttendances(route.params.uid);
+        setAttendances(_attendances);
         setEventDetail(detail);
         setVisible(false)
       })();
@@ -113,18 +115,18 @@ export const EventDetail = ({navigation, route}) => {
     <ScrollView  style={styles.container}>
       <ImageOverlay
         style={styles.header}
-        source={eventDetail.cover ? {uri: eventDetail.cover}: require('../../assets/images/image-background.png') }>
+        source={eventDetail?.cover ? {uri: eventDetail.cover}: require('../../assets/images/image-background.png') }>
         <Button delayPressIn={0} style={{position:'absolute', top:20, zIndex:10, left:20}} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
         
         <Avatar
           style={styles.profileAvatar}
-          source={profile.photo ? {uri: profile.photo}: require('../../assets/images/profile-photo.jpg')}
+          source={eventOwner?.photo ? {uri: eventOwner.photo}: require('../../assets/images/profile-photo.jpg')}
         />
         <Text
           style={styles.profileName}
           category='h5'
           status='control'>
-          {profile.getFullName()}
+          {eventOwner?.getFullName()}
         </Text>
         <View style={styles.locationContainer}>
           <Text
@@ -168,7 +170,7 @@ export const EventDetail = ({navigation, route}) => {
           <ProfileSocial
             style={styles.profileSocial}
             hint='Katılımcı'
-            value={`${0}`}
+            value={`${attendances.length}`}
           />
           <ProfileSocial
             style={styles.profileSocial}
@@ -184,7 +186,7 @@ export const EventDetail = ({navigation, route}) => {
       <Text style={styles.profileDescription} appearance='hint'> {eventDetail.description} </Text>
       <Text style={styles.sectionLabel} category='s1'> Katılanlar </Text>
 
-      <EventAttendaces attendances={attendaces}></EventAttendaces>
+      <EventAttendances attendances={attendances}></EventAttendances>
 
       { eventDetail.owner_user != profile.uid && isAttendance &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
       { eventDetail.owner_user != profile.uid && isAttendance &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}

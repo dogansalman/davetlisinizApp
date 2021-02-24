@@ -26,20 +26,22 @@ const eventConverter = {
     /* Burada veri derlenirken belki bir işlem yapabiliriz. 
     */
       const data = snapshot.data(options);
+    
       return new EventModel(data.title,
-         data.event_type, 
-         data.description, 
-         data.date, 
-         data.cover, 
-         data.start_time, 
-         data.end_time, 
-         data.latlng,
-         data.owner_user,
-         data.eventPersons,
-         data.guests,
-         snapshot.id,
-         data.geoplace || null
-        )
+        data.event_type, 
+        data.description, 
+        data.date, 
+        data.cover, 
+        data.start_time, 
+        data.end_time, 
+        data.latlng,
+        data.owner_user,
+        data.eventPersons,
+        data.guests,
+        snapshot.id,
+        data.geoplace || null,
+       )
+     
   }
 }
 
@@ -80,6 +82,8 @@ export const getEvents = async () => {
 /* Get event detail */
 export const  getEvent = async (id) =>   {
   const eventDetail = await firebase.firestore().collection('events').doc(id).withConverter(eventConverter).get();
+  const eventOwner = await firebase.firestore().collection('users').doc(eventDetail.data().owner_user).get();
+
   return  eventDetail.data();
 }
 
@@ -106,8 +110,13 @@ export const attendanceToEvent = (eventId) => {
 }
 
 /* Get attendances  */
-export const getAttendancesInEvent = (eventId) => {
-  return firebase.firestore().collection('events').doc(eventId).collection('attendances');
+export const getAttendances = async (eventId) => {
+  const attendance = await firebase.firestore().collection('events').doc(eventId).collection('attendances').get();
+  const attendaceArr = [];
+  attendance.docs.forEach(a => {
+    attendaceArr.push(a.data());
+  })
+  return attendaceArr
 }
 
 /* Add invitation  */
