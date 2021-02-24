@@ -1,4 +1,4 @@
-import React, {useState, useContext} from 'react';
+import React, {useState, useContext, useEffect} from 'react';
 import {PlusOutLineIcon} from '../components/icons';
 import {useFocusEffect} from '@react-navigation/native'
 import { ListRenderItemInfo, View, StyleSheet, Alert} from 'react-native';
@@ -15,8 +15,19 @@ import { showToastr } from "../services/toastr";
 export const EventList = ({ navigation, route }): React.ReactElement => {
   /* Spinner global context */
   const {setVisible} = useContext(LoaderContext)
-
-
+  /* Skeleton loader state  */
+  const [onload, setLoad] = useState(true)
+  // Current user profile
+  const {profile} = useContext(UserProfileContext);
+  /* Set events state  */
+  const [events, setEvents] = useState([]);
+  // Invited event id list
+  const [invitedEventsId, setInvitedEventsId] = useState([])
+  // Attendanced event id list
+  const [attendancedEventId, setAttendancedEventId] = useState([])
+  /* Set current focused scrollview */
+  const [view, setView] = useState(null);
+  
 
   const attendaceEvent = (eventId) => {
     Alert.alert("Onay", "Davete katılmak üzeresiniz ?", [
@@ -37,19 +48,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     ]);
   }
 
-  /* Skeleton loader state  */
-  const [onload, setLoad] = useState(true)
-
-  const {profile} = useContext(UserProfileContext);
-
-  /* Set events state  */
-  const [events, setEvents] = useState([]);  
-  
-  const [invitedEventsId, setInvitedEventsId] = useState([])
-  
-  /* Set current focused scrollview */
-  const [view, setView] = useState(null);
-  
   useFocusEffect(
     
     React.useCallback(() => {
@@ -59,11 +57,25 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       };
     }, []))
   
-  React.useEffect(() => {
+  useEffect(() => {
+
+    // Listening invited events
+    getInvitedEventId().onSnapshot(r => {
+      const invitedEventId = [];
+      const attendancedEvents = [];
+      r.docs.forEach(r => {
+        // Add attendance invited event id
+        if(r.data().attendance) attendancedEvents.push(r.id); 
+        // add invited event id 
+        invitedEventId.push(r.id)
+      });
+      // set id state
+      setInvitedEventsId(invitedEventId);
+      setAttendancedEventId(attendancedEvents);
+    })
 
     // Listening events for auth user.
     observeEvents().onSnapshot(snapshot => {
-
       // create events and set state
       const collection = events;
       snapshot.docs.forEach(_evnts =>  {
@@ -74,23 +86,20 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       setVisible(false)
     });
 
-    // Listening invited events
-    getInvitedEventId().onSnapshot(r => {
-      const invitedEventId = [];
-      r.docs.forEach(r => invitedEventId.push({id: r.id, attendance: r.data().attendance}));
-      setInvitedEventsId(invitedEventId);
+    setVisible(false)
+  }, [navigation]);
 
-      const invited_event_id_arr = invitedEventId.map(i => i.id);
-      observeInvitedEvents(invited_event_id_arr).onSnapshot(e => {
+  /* Listening invited event id */
+  useEffect(() => {
+    if(invitedEventsId && invitedEventsId.length > 0) {
+      observeInvitedEvents(invitedEventsId).onSnapshot(e => {
         const collection = events;
-        e.docs.forEach(m => {
-          collection.push(m.data());
-        })
+        e.docs.forEach(m => { collection.push(m.data())})
         setEvents(collection);
       })
-    })
-    setVisible(false)
-  }, []);
+    }
+    return () => {}
+  }, [invitedEventsId])
 
   const OnPressEventOrganizationCard = (id): void => {
     setVisible(true)
@@ -103,7 +112,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
   const IsEmpty = () => {
     if(view == "davetlerim") {
-      console.log(events.filter(i => i.owner_user == profile.uid).length, "MIKTAR")
       return events.filter(i => i.owner_user == profile.uid).length == 0
     } 
     if(view == "katilimlarim") {
@@ -131,11 +139,10 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   }
 
   const isAttendanceEvent = (eventId) => {
-    // TODO  Fix  undefined is not an object (evaluating 'invitedEventsId.find
+
     
-    //if(!invitedEventsId || invitedEventsId.length == 0)  return false;
-    //return invitedEventsId.find(i => i.id == eventId).attendance || false
-    return false;
+    console.log(attendancedEventId, "test")
+    return attendancedEventId.includes(eventId);
   }
 
   /* Return Profile Image Src */
@@ -194,13 +201,13 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
           accessoryRight={ShareIcon}/>
       </View>
 
-      {!isAttendanceEvent(event.item.uid) && <Button
+      {(!isAttendanceEvent(event.item.uid) && event.item.owner_user != profile.uid)  && <Button
         style={styles.itemAddButton}
         appearance='ghost'
         onPress={() => attendaceEvent(event.item.uid)}
         accessoryRight={PlusIcon}>
         Katıl
-      </Button>}
+      </Button> }
       {
         event.item.owner_user == profile.uid && <Button
         style={styles.itemAddButton}
