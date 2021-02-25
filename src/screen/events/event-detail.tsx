@@ -5,7 +5,7 @@ import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon,  } from '../../components/icons';
 import { Post } from '../../model/data-event';
-import { getEvent, attendanceEvent, attendanceToEvent, getAttendances } from '../../services/events';
+import { getEvent, getInvitedEvents, attendanceToEvent, getAttendances, getAttendancedUsers } from '../../services/events';
 import { getUser } from '../../services/user-auth';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
@@ -88,22 +88,28 @@ export const EventDetail = ({navigation, route}) => {
     const unsubscribe = navigation.addListener('focus', () => {
       (async () => {
         const detail = await getEvent(route.params.uid);
-
         if(detail.owner_user != profile.uid) {
-          const invitationAttendance = await attendanceEvent(route.params.uid);
+          const invitationAttendance = await getInvitedEvents(route.params.uid);
           const ownerProfile = await getUser(detail.owner_user);
           setEventOwner(ownerProfile);
           setAttendance(invitationAttendance.attendance);
         } else {
           setEventOwner(profile);
         }
-        
-        /* Get attendances profiles  */
-        const _attendances = await getAttendances(route.params.uid);
-        setAttendances(_attendances);
         setEventDetail(detail);
         setVisible(false)
       })();
+
+
+      // listening attendanced user in to event
+      getAttendancedUsers(route.params.uid).onSnapshot(f => {
+        const _attendancedArr = [];
+        f.docs.forEach(i => {
+          _attendancedArr.push(i.data())
+        })
+        setAttendances(_attendancedArr);
+      })
+
    
     });
 

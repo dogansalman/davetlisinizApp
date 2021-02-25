@@ -82,8 +82,6 @@ export const getEvents = async () => {
 /* Get event detail */
 export const  getEvent = async (id) =>   {
   const eventDetail = await firebase.firestore().collection('events').doc(id).withConverter(eventConverter).get();
-  const eventOwner = await firebase.firestore().collection('users').doc(eventDetail.data().owner_user).get();
-
   return  eventDetail.data();
 }
 
@@ -97,9 +95,14 @@ export const createEvent = (event: EventModel) => {
 }
 
 /* Get event attendance */
-export const attendanceEvent = async (eventId) => {
+export const getInvitedEvents = async (eventId) => {
   const attendance = await firebase.firestore().collection(`users`).doc(firebase.auth().currentUser.uid).collection("invitations").doc(eventId).get();
   return attendance.data();
+}
+
+/* Get event attendanced user */
+export const getAttendancedUsers = (eventId) => {
+  return firebase.firestore().collection(`events`).doc(eventId).collection("attendances").where('attendance', '==', true)  
 }
 
 /* Attendance to event */

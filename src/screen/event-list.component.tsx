@@ -139,9 +139,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   }
 
   const isAttendanceEvent = (eventId) => {
-
-    
-    console.log(attendancedEventId, "test")
     return attendancedEventId.includes(eventId);
   }
 
