@@ -27,14 +27,13 @@ const openPersonDetail = (props, index, person) => {
 
 /* Person List ReactElement */
 export const PersonInList = (props): React.ReactElement => {
-
     return  props.eventPersons.length > 0 ?  props.eventPersons.map((item, index) => 
     <TouchableOpacity disabled={props.disableEdit} key={index} onPress={() => openPersonDetail(props, index, item)} >
     <View style={{ height: 'auto', marginTop:10, flex: 1, flexDirection:'row' }}>
-        <View>
+        <View style={{}}>
           <Avatar source={profileImage(item)} />
         </View>
-        <View style={{paddingLeft:5, alignSelf:'center'}}>
+        <View style={{paddingLeft:5}}>
           <Text>{item.fullName || (item.firstName + " " + item.lastName)}</Text>
           <Text style={{fontWeight:'bold'}} category='label'>{item.relative}</Text>
         </View>

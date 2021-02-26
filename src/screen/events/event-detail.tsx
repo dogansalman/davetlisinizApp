@@ -205,19 +205,19 @@ export const EventDetail = ({navigation, route}) => {
       { eventDetail.owner_user != profile.uid && isAttendance &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
       { eventDetail.owner_user != profile.uid && isAttendance &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
 
-      <Modal  visible={showPersonModal}  animationType={'fade'} presentationStyle={'fullScreen'}>
+      <Modal visible={showPersonModal} animationType={'fade'} presentationStyle={'fullScreen'}>
           <View style={styles.modalView}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
               <Text style={styles.headerText}> DAVET SAHİPLERİ</Text>
               <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={togglePersonModal} status="basic"></Button>
             </View>
           </View>
-          <View style={{flex:1}}>
+          <View style={{flex:1, paddingLeft:20}}>
               <PersonInList disableEdit={true} eventPersons={eventDetail.eventPersons}></PersonInList>
           </View>
       </Modal>
     </ScrollView>
-
+  
   );
 };
 
