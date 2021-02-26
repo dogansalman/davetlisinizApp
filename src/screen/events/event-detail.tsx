@@ -1,18 +1,18 @@
 import React, {useContext, useEffect, useState} from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert} from 'react-native';
+import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Dimensions, Modal} from 'react-native';
 import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
-import { PersonAddIcon,  MapPinIcon,  } from '../../components/icons';
+import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon } from '../../components/icons';
 import { Post } from '../../model/data-event';
-import { getEvent, getInvitedEvents, attendanceToEvent, getAttendances, getAttendancedUsers } from '../../services/events';
+import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers } from '../../services/events';
 import { getUser } from '../../services/user-auth';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
 import {LoaderContext} from "../../components/loader-context";
 import EventAttendances from './components/event-attendaces';
-
+import {PersonInList} from './components/event-person-list';
 
 
 const posts: Post[] = [
@@ -36,7 +36,12 @@ export const EventDetail = ({navigation, route}) => {
   const {setVisible} = useContext(LoaderContext);
   const [attendances, setAttendances] = useState([])
   const [eventOwner, setEventOwner] = useState(null);
+  const [showPersonModal, setShowPersonModal] = useState(false) ;
 
+  /* Todo organizasyona eklenen 'eventperson' i listele*/ 
+  const togglePersonModal = () => {
+    setShowPersonModal(!showPersonModal)
+  }
 
   const onNavigateContacts = (): void => {    
     navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, geoplace: eventDetail.geoplace}});
@@ -123,7 +128,7 @@ export const EventDetail = ({navigation, route}) => {
         style={styles.header}
         source={eventDetail?.cover ? {uri: eventDetail.cover}: require('../../assets/images/image-background.png') }>
         <Button delayPressIn={0} style={{position:'absolute', top:20, zIndex:10, left:20}} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
-        
+        <Button delayPressIn={0} onPress={togglePersonModal} style={{position:'absolute', top:20, zIndex:10, right:20}} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
         <Avatar
           style={styles.profileAvatar}
           source={eventOwner?.photo ? {uri: eventOwner.photo}: require('../../assets/images/profile-photo.jpg')}
@@ -168,11 +173,13 @@ export const EventDetail = ({navigation, route}) => {
           </Button>
         </View>
         <View style={styles.socialsContainer}>
+          
           <ProfileSocial
             style={styles.profileSocial}
-            hint='Davetli'
+            hint='Medya'
             value={`${0}`}
           />
+          
           <ProfileSocial
             style={styles.profileSocial}
             hint='Katılımcı'
@@ -189,14 +196,28 @@ export const EventDetail = ({navigation, route}) => {
       <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
         <Text style={styles.sectionLabel} category='s1'> {eventDetail.title} </Text>
       </View>
+      
       <Text style={styles.profileDescription} appearance='hint'> {eventDetail.description} </Text>
+      
       <Text style={styles.sectionLabel} category='s1'> Katılanlar </Text>
 
       <EventAttendances attendances={attendances}></EventAttendances>
-
       { eventDetail.owner_user != profile.uid && isAttendance &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
       { eventDetail.owner_user != profile.uid && isAttendance &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
+
+      <Modal  visible={showPersonModal}  animationType={'fade'} presentationStyle={'fullScreen'}>
+          <View style={styles.modalView}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
+              <Text style={styles.headerText}> DAVET SAHİPLERİ</Text>
+              <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={togglePersonModal} status="basic"></Button>
+            </View>
+          </View>
+          <View style={{flex:1}}>
+              <PersonInList disableEdit={true} eventPersons={eventDetail.eventPersons}></PersonInList>
+          </View>
+      </Modal>
     </ScrollView>
+
   );
 };
 
@@ -204,6 +225,25 @@ const themedStyle = StyleService.create({
   container: {
     flex: 1,
     backgroundColor: 'background-basic-color-2',
+  },
+  headerText: {
+    fontSize: 16,
+    color: "#666",
+    alignSelf: 'center',
+  },
+  modalView: {
+    margin: 10,
+    backgroundColor: "white",
+    borderRadius: 10,
+    padding: 15,
+    alignItems: "stretch",
+    shadowColor: "#000",
+
+  },
+  centeredView: {
+    flex: 1, 
+    alignItems: 'center',
+    justifyContent: 'center'
   },
   header: {
     paddingVertical: 24,

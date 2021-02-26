@@ -35,7 +35,7 @@ export const PersonInList = (props): React.ReactElement => {
           <Avatar source={profileImage(item)} />
         </View>
         <View style={{paddingLeft:5, alignSelf:'center'}}>
-          <Text>{item.fullName}</Text>
+          <Text>{item.fullName || (item.firstName + " " + item.lastName)}</Text>
           <Text style={{fontWeight:'bold'}} category='label'>{item.relative}</Text>
         </View>
          {!props.disableEdit &&  <View style={{marginLeft: 'auto', alignSelf:'center'}}>
