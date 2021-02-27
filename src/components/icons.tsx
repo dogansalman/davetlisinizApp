@@ -49,6 +49,10 @@ export const EditIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='edit-2-outline'></Icon>
 )
 
+export const BankIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} width={20} height={20} name='credit-card-outline'></Icon>
+)
+
 export const EmailIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='email-outline'></Icon>
 )

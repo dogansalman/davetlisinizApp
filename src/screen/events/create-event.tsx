@@ -1,5 +1,6 @@
-import React, { useState, useContext } from "react";
-import { ScrollView, View, StyleSheet, Dimensions, Animated, Platform, TouchableOpacity, SafeAreaView } from "react-native";
+import React, { useState, useContext} from "react";
+import { ScrollView, View, StyleSheet, Dimensions, Platform, TouchableOpacity, SafeAreaView } from "react-native";
+import {useFocusEffect} from '@react-navigation/native'
 import { Button, Card, Divider, Text} from "@ui-kitten/components";
 import { PersonInList } from './components/event-person-list';
 import MapView, { Marker } from 'react-native-maps';
@@ -39,8 +40,17 @@ export const CreateEventScreen = (props) =>  {
   const [key, setKey] = useState('')
   const [dateValue, setDateValue] = useState(new Date())
   const [viewIndex, setViewIndex] = useState(0)
+  const [doneButtonClicked, setDoneButtonClick] = useState(false)
   const [eventModel, setEvent] = useState(new EventModel())
 
+
+  useFocusEffect(
+    React.useCallback(() => {
+      // Set focused screen in scrollview
+      setDoneButtonClick(false)
+      return () => {
+      };
+    }, []))
 
   /* On Datepicker Change Value */
   const onChangePickerValue = (event, selectedDate) => {
@@ -152,6 +162,7 @@ export const CreateEventScreen = (props) =>  {
   /* Save Button Press  */
   const onDoneButtonPress = (navigation): void => {
     contextLoader.setVisible(true)
+    setDoneButtonClick(true)
     Validation([
       { title: eventModel.title },
       { description: eventModel.description },
@@ -221,6 +232,7 @@ export const CreateEventScreen = (props) =>  {
 
           // Route to home
           navigation.navigate('Home');
+
        
         })  
       })

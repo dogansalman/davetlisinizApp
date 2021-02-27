@@ -1,7 +1,7 @@
 import React from 'react';
 import {View, TouchableOpacity} from 'react-native';
-import {CloseXIcon} from '../../../components/icons';
-import { Avatar, Button, Text} from '@ui-kitten/components';
+import {CloseXIcon, BankIcon} from '../../../components/icons';
+import { Avatar, Button, Text, Icon} from '@ui-kitten/components';
 
 /* Remove Event Person Button Press  */
 const RemoveEventPersonButton = (props): React.ReactElement => (
@@ -28,18 +28,30 @@ const openPersonDetail = (props, index, person) => {
 /* Person List ReactElement */
 export const PersonInList = (props): React.ReactElement => {
     return  props.eventPersons.length > 0 ?  props.eventPersons.map((item, index) => 
-    <TouchableOpacity disabled={props.disableEdit} key={index} onPress={() => openPersonDetail(props, index, item)} >
-    <View style={{ height: 'auto', marginTop:10, flex: 1, flexDirection:'row' }}>
-        <View style={{}}>
+    <TouchableOpacity style={{flexDirection:'column', justifyContent:'flex-start' }} disabled={props.disableEdit} key={index} onPress={() => openPersonDetail(props, index, item)} >
+    <View style={{ height: 'auto', marginTop:20, justifyContent:'flex-start', flexDirection:'row' }}>
+        <View>
           <Avatar source={profileImage(item)} />
         </View>
         <View style={{paddingLeft:5}}>
           <Text>{item.fullName || (item.firstName + " " + item.lastName)}</Text>
           <Text style={{fontWeight:'bold'}} category='label'>{item.relative}</Text>
+          
+          <View style={{justifyContent:'flex-start', flexDirection:'row'}}>
+            <View>
+              <BankIcon  width={20} height={20} fill={'#999'} name='credit-card-outline'></BankIcon>
+            </View>
+            <View>
+              <Text style={{fontWeight:'bold'}} category='label'> {item?.iban} </Text>         
+            </View>
+          </View>
+    
+      
+        
         </View>
          {!props.disableEdit &&  <View style={{marginLeft: 'auto', alignSelf:'center'}}>
           <RemoveEventPersonButton removePerson={props.removeEventPerson} item={item} index={index}></RemoveEventPersonButton>
-        </View>}        
+        </View>}
     </View>
     </TouchableOpacity>
     ) : null

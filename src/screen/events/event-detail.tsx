@@ -40,6 +40,7 @@ export const EventDetail = ({navigation, route}) => {
 
   /* Todo organizasyona eklenen 'eventperson' i listele*/ 
   const togglePersonModal = () => {
+    console.log(eventDetail.eventPersons)
     setShowPersonModal(!showPersonModal)
   }
 
@@ -212,12 +213,12 @@ export const EventDetail = ({navigation, route}) => {
               <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={togglePersonModal} status="basic"></Button>
             </View>
           </View>
-          <View style={{flex:1, paddingLeft:20}}>
+          <View style={{flex:1, paddingLeft:20,  backgroundColor:'#f9f9f9'}}>
+            
               <PersonInList disableEdit={true} eventPersons={eventDetail.eventPersons}></PersonInList>
           </View>
       </Modal>
     </ScrollView>
-  
   );
 };
 
