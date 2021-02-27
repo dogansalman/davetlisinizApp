@@ -55,7 +55,8 @@
     "recyclerlistview": "^3.0.0",
     "validate.js": "^0.13.1",
     "expo-notifications": "~0.8.2",
-    "expo-linear-gradient": "~8.4.0"
+    "expo-linear-gradient": "~8.4.0",
+    "expo-clipboard": "~1.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.6.2",

@@ -161,6 +161,7 @@ export const CreateEventScreen = (props) =>  {
 
   /* Save Button Press  */
   const onDoneButtonPress = (navigation): void => {
+
     contextLoader.setVisible(true)
     setDoneButtonClick(true)
     Validation([
@@ -196,19 +197,14 @@ export const CreateEventScreen = (props) =>  {
               uploadImage(p.photo, `${event_id}/person`)
               .then(r => {
                 r.ref.getDownloadURL().then(url_ => {
-                  // Delete array firestore
-                  ref_.update({
-                    'eventPersons': firebase.firestore.FieldValue.delete()
-                  }).then(() => {
-                    // Add eventPerson with full photo url
-                    ref_.update({
-                      'eventPersons': firebase.firestore.FieldValue.arrayUnion(...[{
-                        firstName: p.firstName,
-                        lastName: p.lastName,
-                        photo: url_,
-                        relative: p.relative
-                      }])
-                    })
+                   // Add eventPerson with full photo url
+                   ref_.update({
+                    'eventPersons': firebase.firestore.FieldValue.arrayUnion(...[{
+                      firstName: p.firstName,
+                      lastName: p.lastName,
+                      photo: url_,
+                      relative: p.relative
+                    }])
                   })
                 })
               })

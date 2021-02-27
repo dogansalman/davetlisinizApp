@@ -1,12 +1,19 @@
 import React from 'react';
 import {View, TouchableOpacity} from 'react-native';
 import {CloseXIcon, BankIcon} from '../../../components/icons';
-import { Avatar, Button, Text, Icon} from '@ui-kitten/components';
+import { Avatar, Button, Text} from '@ui-kitten/components';
+import Clipboard from 'expo-clipboard';
+
+
 
 /* Remove Event Person Button Press  */
 const RemoveEventPersonButton = (props): React.ReactElement => (
   <Button size='small'  accessoryLeft={CloseXIcon} onPress={() => props.removePerson(props.index)}></Button>
 );
+
+const copyToClipboard = (str) => {
+  Clipboard.setString(str);
+}
 
 /* Get Profile Image  */
 const profileImage = (info) => {
@@ -25,6 +32,24 @@ const openPersonDetail = (props, index, person) => {
     props.modalRef.current.setPersonModalShow(true);
 }
 
+const IbanView = (props): React.ReactElement => {
+  if(props.iban) {
+    return (
+      <TouchableOpacity delayPressIn={0} onPress={() => copyToClipboard(props.iban)}>
+        <View style={{justifyContent:'flex-start', flexDirection:'row'}}>
+          <View>
+            <BankIcon  width={20} height={20} fill={'#666'} name='credit-card-outline'></BankIcon>
+          </View>
+          <View>
+            <Text style={{fontWeight:'bold'}} category='label'> {props.iban} </Text>         
+          </View>
+        </View>
+      </TouchableOpacity>
+    )
+  }
+  return (null)
+}
+
 /* Person List ReactElement */
 export const PersonInList = (props): React.ReactElement => {
     return  props.eventPersons.length > 0 ?  props.eventPersons.map((item, index) => 
@@ -37,14 +62,7 @@ export const PersonInList = (props): React.ReactElement => {
           <Text>{item.fullName || (item.firstName + " " + item.lastName)}</Text>
           <Text style={{fontWeight:'bold'}} category='label'>{item.relative}</Text>
           
-          <View style={{justifyContent:'flex-start', flexDirection:'row'}}>
-            <View>
-              <BankIcon  width={20} height={20} fill={'#999'} name='credit-card-outline'></BankIcon>
-            </View>
-            <View>
-              <Text style={{fontWeight:'bold'}} category='label'> {item?.iban} </Text>         
-            </View>
-          </View>
+          <IbanView iban={item?.iban}></IbanView>
     
       
         
