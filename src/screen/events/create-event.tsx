@@ -21,8 +21,6 @@ import { uploadImage } from '../../services/storage';
 import * as firebase from 'firebase'
 import EventCoverPhoto from './components/event-cover-photo'
 
-
-
 export const CreateEventScreen = (props) =>  {
   
   const deviceWidth = Dimensions.get("window").width;
@@ -203,7 +201,8 @@ export const CreateEventScreen = (props) =>  {
                       firstName: p.firstName,
                       lastName: p.lastName,
                       photo: url_,
-                      relative: p.relative
+                      relative: p.relative,
+                      iban: p.iban
                     }])
                   })
                 })
