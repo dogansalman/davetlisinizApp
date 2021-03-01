@@ -28,6 +28,7 @@ export class EventModel {
         public description: string = '',
         public date: Date = new Date(),
         public cover: string = '',
+        public cover_thumbnail = '',
         public start_time : Date = new Date(),
         public end_time: Date = new Date(),
         public latlng: LatLng = new LatLng(),

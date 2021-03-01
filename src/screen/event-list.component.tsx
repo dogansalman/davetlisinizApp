@@ -59,25 +59,27 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   
   useEffect(() => {
 
+    // Todo katılım dinlediğimizde bir sorun oluyor kurguda bir yanlış var.
+    
     // Listening invited events
-    getInvitedEventId().onSnapshot(r => {
-      const invitedEventId = [];
-      const attendancedEvents = [];
-      r.docs.forEach(r => {
-        // Add attendance invited event id
-        if(r.data().attendance) attendancedEvents.push(r.id); 
-        // add invited event id 
-        invitedEventId.push(r.id)
-      });
-      // set id state
-      setInvitedEventsId(invitedEventId);
-      setAttendancedEventId(attendancedEvents);
-    })
+    // getInvitedEventId().onSnapshot(r => {
+    //   const invitedEventId = [];
+    //   const attendancedEvents = [];
+    //   r.docs.forEach(r => {
+    //     // Add attendance invited event id
+    //     if(r.data().attendance) attendancedEvents.push(r.id); 
+    //     // add invited event id 
+    //     invitedEventId.push(r.id)
+    //   });
+    //   // set id state
+    //   setInvitedEventsId(invitedEventId);
+    //   setAttendancedEventId(attendancedEvents);
+    // })
 
     // Listening events for auth user.
     observeEvents().onSnapshot(snapshot => {
       // create events and set state
-      const collection = events;
+      const collection = [];
       snapshot.docs.forEach(_evnts =>  {
         collection.push(_evnts.data())
       }); 
@@ -173,12 +175,12 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
   const renderItemHeader = (event: ListRenderItemInfo<EventModel>): React.ReactElement => (
     <ImageOverlay
-      resizeMode={event.item.cover ? 'cover': 'center'}
+      resizeMode={event.item.cover_thumbnail ? 'cover': 'center'}
       style={[
         styles.itemHeader,
-        {overlayColor: event.item.cover ? 'rgba(0, 0, 0, 0.45)': 'rgba(0, 0, 0, 0.20)'},
+        {overlayColor: event.item.cover_thumbnail ? 'rgba(0, 0, 0, 0.45)': 'rgba(0, 0, 0, 0.20)'},
       ]}
-      source={coverPhoto(event.item.cover)}>
+      source={coverPhoto(event.item.cover_thumbnail)}>
       <Text
         style={styles.itemTitle}
         category='h4'

@@ -4,8 +4,6 @@ import {CloseXIcon, BankIcon} from '../../../components/icons';
 import { Avatar, Button, Text} from '@ui-kitten/components';
 import Clipboard from 'expo-clipboard';
 
-
-
 /* Remove Event Person Button Press  */
 const RemoveEventPersonButton = (props): React.ReactElement => (
   <Button size='small'  accessoryLeft={CloseXIcon} onPress={() => props.removePerson(props.index)}></Button>
@@ -61,11 +59,7 @@ export const PersonInList = (props): React.ReactElement => {
         <View style={{paddingLeft:5}}>
           <Text>{item.fullName || (item.firstName + " " + item.lastName)}</Text>
           <Text style={{fontWeight:'bold'}} category='label'>{item.relative}</Text>
-          
           <IbanView iban={item?.iban}></IbanView>
-    
-      
-        
         </View>
          {!props.disableEdit &&  <View style={{marginLeft: 'auto', alignSelf:'center'}}>
           <RemoveEventPersonButton removePerson={props.removeEventPerson} item={item} index={index}></RemoveEventPersonButton>

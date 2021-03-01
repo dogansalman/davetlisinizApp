@@ -126,7 +126,7 @@ export const EventDetail = ({navigation, route}) => {
     <ScrollView  style={styles.container}>
       <ImageOverlay
         style={styles.header}
-        source={eventDetail?.cover ? {uri: eventDetail.cover}: require('../../assets/images/image-background.png') }>
+        source={eventDetail?.cover ? {uri: eventDetail.cover_thumbnail}: require('../../assets/images/image-background.png') }>
         <Button delayPressIn={0} style={{position:'absolute', top:20, zIndex:10, left:20}} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
         <Button delayPressIn={0} onPress={togglePersonModal} style={{position:'absolute', top:20, zIndex:10, right:20}} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
         <Avatar

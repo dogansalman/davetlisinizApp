@@ -15,7 +15,7 @@ const eventConverter = {
             date: event.date,
             event_type: event.event_type,
             latlng: Object.assign({}, event.latlng),
-            //eventPersons: event.eventPersons.map(i => Object.assign({}, i)),
+            eventPersons: event.eventPersons.map(i => Object.assign({}, i)),
             owner_user: event.owner_user,
             guests: event.guests,
             }
@@ -32,6 +32,7 @@ const eventConverter = {
         data.description, 
         data.date, 
         data.cover, 
+        data.cover_thumbnail,
         data.start_time, 
         data.end_time, 
         data.latlng,

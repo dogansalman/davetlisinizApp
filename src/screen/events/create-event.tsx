@@ -172,6 +172,7 @@ export const CreateEventScreen = (props) =>  {
       { required: eventModel.eventPersons }
     ])
       .then(() => {
+        
         createEvent(eventModel)
         .then((event_id) => {
           // Create event ref
@@ -179,33 +180,27 @@ export const CreateEventScreen = (props) =>  {
 
           /* Upload & Update eventModel cover photo */
           if(eventModel.cover) {
-            uploadImage(eventModel.cover, `${event_id}/cover`)
-            .then(r => {
-              r.ref.getDownloadURL().then(url_ => {
-                ref_.update({
-                  'cover': url_
-                });
-              })
-            })
+            uploadImage(eventModel.cover, `${event_id}/cover`);
           }
           
           /* Upload & Update event person photo Url */
           eventModel.eventPersons.forEach(p => {
             if(p.photo) {
-              uploadImage(p.photo, `${event_id}/person`)
+              uploadImage(p.photo, `${event_id}/person/${p.uid}`)
               .then(r => {
-                r.ref.getDownloadURL().then(url_ => {
-                   // Add eventPerson with full photo url
-                   ref_.update({
-                    'eventPersons': firebase.firestore.FieldValue.arrayUnion(...[{
-                      firstName: p.firstName,
-                      lastName: p.lastName,
-                      photo: url_,
-                      relative: p.relative,
-                      iban: p.iban
-                    }])
-                  })
-                })
+  
+                // r.ref.getDownloadURL().then(url_ => {
+                //    // Add eventPerson with full photo url
+                //    ref_.update({
+                //     'eventPersons': firebase.firestore.FieldValue.arrayUnion(...[{
+                //       firstName: p.firstName,
+                //       lastName: p.lastName,
+                //       photo: url_,
+                //       relative: p.relative,
+                //       iban: p.iban
+                //     }])
+                //   })
+                // })
               })
             }
           })
