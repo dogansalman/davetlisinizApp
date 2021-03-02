@@ -8,7 +8,8 @@ export class EventPersonModel {
         public photo: string = '',
         public relative: string = '',
         public iban: string = '',
-        public uid: string = uuidv4()
+        public uid: string = uuidv4(),
+        public photo_thumbnail: string = ''
         ) {
         }
 

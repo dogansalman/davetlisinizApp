@@ -16,7 +16,7 @@ const copyToClipboard = (str) => {
 /* Get Profile Image  */
 const profileImage = (info) => {
   if(info.photo) {
-    return {uri: info.photo}
+    return {uri: info.photo_thumbnail || info.photo}
   }
   return require('../../../assets/images/profile-photo.jpg');
 }
