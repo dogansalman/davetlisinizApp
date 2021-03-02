@@ -21,6 +21,8 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   const {profile} = useContext(UserProfileContext);
   /* Set events state  */
   const [events, setEvents] = useState([]);
+  /* Set invited events */
+  const [invitedEvents, setInvitedEvents] = useState([]);
   // Invited event id list
   const [invitedEventsId, setInvitedEventsId] = useState([])
   // Attendanced event id list
@@ -62,19 +64,19 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     // Todo katılım dinlediğimizde bir sorun oluyor kurguda bir yanlış var.
     
     // Listening invited events
-    // getInvitedEventId().onSnapshot(r => {
-    //   const invitedEventId = [];
-    //   const attendancedEvents = [];
-    //   r.docs.forEach(r => {
-    //     // Add attendance invited event id
-    //     if(r.data().attendance) attendancedEvents.push(r.id); 
-    //     // add invited event id 
-    //     invitedEventId.push(r.id)
-    //   });
-    //   // set id state
-    //   setInvitedEventsId(invitedEventId);
-    //   setAttendancedEventId(attendancedEvents);
-    // })
+    getInvitedEventId().onSnapshot(r => {
+      const invitedEventId = [];
+      const attendancedEvents = [];
+      r.docs.forEach(r => {
+        // Add attendance invited event id
+        if(r.data().attendance) attendancedEvents.push(r.id); 
+        // add invited event id 
+        invitedEventId.push(r.id)
+      });
+      // set id state
+      setInvitedEventsId(invitedEventId);
+      setAttendancedEventId(attendancedEvents);
+    })
 
     // Listening events for auth user.
     observeEvents().onSnapshot(snapshot => {
@@ -95,9 +97,9 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   useEffect(() => {
     if(invitedEventsId && invitedEventsId.length > 0) {
       observeInvitedEvents(invitedEventsId).onSnapshot(e => {
-        const collection = events;
-        e.docs.forEach(m => { collection.push(m.data())})
-        setEvents(collection);
+        const collection = []
+        e.docs.forEach(m => { collection.push(m.data())})        
+        setInvitedEvents(collection);
       })
     }
     return () => {}
@@ -117,7 +119,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       return events.filter(i => i.owner_user == profile.uid).length == 0
     } 
     if(view == "katilimlarim") {
-      return events.filter(i => i.owner_user != profile.uid).length == 0
+      return invitedEvents.length == 0;
     } 
   }
 
@@ -169,7 +171,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     )
   }
   
-  const onNavigateContacts = (eventDetail): void => {    
+  const onNavigateContacts = (eventDetail): void => {
     navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, geoplace: eventDetail.geoplace}});
   };
 
@@ -211,7 +213,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
         event.item.owner_user == profile.uid && <Button
         style={styles.itemAddButton}
         appearance='ghost'
-        onPress={onNavigateContacts}
+        onPress={() => onNavigateContacts(event.item)}
         accessoryRight={PlusIcon}>
         Davet Gönder
       </Button>
@@ -242,7 +244,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
             { !IsEmpty()  && <List
                 contentContainerStyle={styles.listContent}
-                data={view == 'katilimlarim' ? events.filter(i => i.owner_user != profile.uid) : events.filter(i => i.owner_user == profile.uid)}
+                data={view == 'katilimlarim' ? invitedEvents : events}
                 renderItem={renderItem}
               ></List>}
           </View>
