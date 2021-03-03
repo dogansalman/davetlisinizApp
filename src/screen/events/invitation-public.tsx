@@ -65,10 +65,9 @@ export const InvitationPublic = (props) => {
   const renderItemIcon = (phone) => {
     const isSelected = extendedState .find(f => f == phone)
     return (
-        isSelected && <Text style={styles.invitedText} category='s2'> Davet Edildi</Text>
+        isSelected ? <Text style={styles.invitedText} category='s2'> Davet Edildi</Text> : null
     )
-
-    // <Button size='tiny'>Davet Edildi</Button> 
+   
   }
 
 
@@ -84,7 +83,6 @@ export const InvitationPublic = (props) => {
   const renderItem = ({ item }) => {
     return (
         <ListItem
-            disabled={true}
             key={item.id}
             title={`${item.fullname}`}
             description={`${geoplace.province} / ${geoplace.district}`}

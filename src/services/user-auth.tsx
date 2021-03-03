@@ -94,7 +94,8 @@ export const SingUp = (email, password, firstname, lastname, gsm): any => {
           otp_no: GenerateOTP(),
           otp_last_validity: last_valid_time,
           photo: null,
-          verificated: false
+          verificated: false,
+          public_to_invitation: false
         };
         firebase.firestore().collection('users').doc(response.user.uid).set(user)
           .then((r) => resolve(user))
