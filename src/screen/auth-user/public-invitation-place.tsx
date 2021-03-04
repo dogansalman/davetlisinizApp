@@ -318,12 +318,12 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
         </View>
       </Animated.View>
 
-      <View style={{flexDirection:'row'}}>
-        <View style={{flex:1, width:60, height:100, alignContent:'center', alignItems:'center', alignSelf:'center', position:'absolute', backgroundColor:'#fff', zIndex:20, paddingLeft:14, paddingTop:48}}>
+      <View style={{flexDirection:'row', height:0, }}>
+        <View style={{flex:1, width:60, height:120, alignContent:'center', alignItems:'center', alignSelf:'center', position:'absolute', backgroundColor:'#f5f6fa', zIndex:2, paddingLeft:14, paddingTop:60}}>
            <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={whiteBackArrowButton} onPress={() => navigation.goBack()}></Button>
         </View>
     
-        <Animated.View style={[{flex:1, height: interpolatedHeight, backgroundColor:'#fff', position:'absolute', zIndex:19}]}>
+        <Animated.View style={[{flex:1, height: interpolatedHeight, backgroundColor:'#fff', position:'absolute', zIndex:1}]}>
           <GooglePlacesAutocomplete
             ref={placesRef}
             placeholder='Konum Arayın (Örnek: İstanbul)'
@@ -344,16 +344,16 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
             styles={{
 
               textInputContainer: {
-                backgroundColor: '#fff',
+                backgroundColor: '#f5f6fa',
                 marginLeft:60,
                 height:60,
-                //width: deviceWidth -100,
+                width: deviceWidth,
                 alignSelf:'center',
                 alignItems:'center',
                 alignContent:'center',
               },
               row: {
-                //width: deviceWidth
+                width: deviceWidth
               },
               description: {
                 fontWeight: 'bold'
@@ -392,12 +392,10 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
        
         </Animated.View>
       </View>
- 
-      {/* <Divider style={{marginTop:60}}></Divider> */}
 
-     
       {
-        places.length == 0 ? <EmptyMessage></EmptyMessage> : <FlatList
+         <FlatList
+         style={{paddingTop:70}}
           data={places}
           renderItem={renderItem}
           keyExtractor={item => item.id}

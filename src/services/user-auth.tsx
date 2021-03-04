@@ -343,7 +343,11 @@ export async function deleteAllowedPlace(geoplace) {
     .doc(gp.province)
     .update({'district': firebase.firestore.FieldValue.arrayRemove(gp.district)});
 
+    const del_public_place = firebase.firestore().collection('public').doc(gp.province)
+    .collection(gp.district).doc(firebase.auth().currentUser.uid).delete();
+
     deleteAllowedPlace.push(del_);
+    deleteAllowedPlace.push(del_public_place);
     
   });
   return await Promise.all(deleteAllowedPlace);
