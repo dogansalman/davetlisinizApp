@@ -202,8 +202,8 @@ export const EventDetail = ({navigation, route}) => {
       <Text style={styles.sectionLabel} category='s1'> Katılanlar </Text>
 
       <EventAttendances attendances={attendances}></EventAttendances>
-      { eventDetail.owner_user != profile.uid && isAttendance &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
-      { eventDetail.owner_user != profile.uid && isAttendance &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
+      { (eventDetail.owner_user == profile.uid || isAttendance) &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
+      { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
 
       <Modal visible={showPersonModal} animationType={'fade'} presentationStyle={'fullScreen'}>
           <View style={styles.modalView}>

@@ -300,7 +300,7 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
       width: screenWidth,
       margin: 0,
       position: 'absolute',
-      zIndex: 2,
+      zIndex: 10,
       borderRadius: 5,
       backgroundColor: "rgba(0,0,0,0)",
       justifyContent: 'center'
@@ -347,12 +347,13 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
                 backgroundColor: '#fff',
                 marginLeft:60,
                 height:60,
+                //width: deviceWidth -100,
                 alignSelf:'center',
                 alignItems:'center',
-                alignContent:'center'
+                alignContent:'center',
               },
               row: {
-                width: deviceWidth
+                //width: deviceWidth
               },
               description: {
                 fontWeight: 'bold'
@@ -392,7 +393,7 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
         </Animated.View>
       </View>
  
-      <Divider style={{marginTop:60}}></Divider>
+      {/* <Divider style={{marginTop:60}}></Divider> */}
 
      
       {
