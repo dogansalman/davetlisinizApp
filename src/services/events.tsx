@@ -52,6 +52,12 @@ export const observeEvents = () => {
   .where('owner_user', '==', firebase.auth().currentUser.uid);
 }
 
+/* Get geoplace */
+export const getEventGeoplace = async (event_id) => {
+  const ref_ = await firebase.firestore().collection('events').doc(event_id).get();
+  return ref_.data().geoplace
+}
+
 /* Observing events */
 export const observeInvitedEvents = (invitedIdList) => {
   return firebase.firestore().collection('events').withConverter(eventConverter).where(firebase.firestore.FieldPath.documentId(), 'in', invitedIdList);

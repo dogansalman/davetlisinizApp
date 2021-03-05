@@ -2,7 +2,7 @@ import React, {useEffect, useState, useRef} from 'react'
 import {  View, StyleSheet, Image, TouchableOpacity, Dimensions, ScrollView} from 'react-native';
 import * as ContactApi from 'expo-contacts';
 import { Button, Divider, Icon, Text} from '@ui-kitten/components';
-import {addInvitation, getInvitations} from '../../services/events';
+import {addInvitation, getInvitations, getEventGeoplace} from '../../services/events';
 import { showToastr } from "../../services/toastr";
 
 import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview";
@@ -105,7 +105,19 @@ export const Contacts = ({ navigation, route }) => {
 
   /* Navigate open to regional invitation */
   const onNavigatePublicInvitation = (): void => {    
-    navigation && navigation.navigate('InvitationPublic', {screen: 'InvitationPublic',  params: {event_id: route.params.event_id, geoplace: route.params.geoplace}});
+   
+    (async () => {
+      /* Davet oluştuğunda cloud function ile koordinat bilgisinden il/ilçe bilgisi firestore'a kayıt ediliyor bu işlem gerçekleşene kadar bir süre ilanın il ilçesi henüz tanımlanmamış oluyor bu nedenle aşağıdaki kontrol eklenmiştir. */
+      const geoplace = await getEventGeoplace(route.params.event_id);
+      if(!geoplace.province || !geoplace.district) {
+        showToastr('Konum bilgisi bulunamadı', 'info');
+        return;
+      }
+
+      navigation && navigation.navigate('InvitationPublic', {screen: 'InvitationPublic',  params: {event_id: route.params.event_id, geoplace: route.params.geoplace}});
+
+    })()
+    
   };
 
   /* Add Invitation  */
