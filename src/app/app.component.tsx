@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
 import { EvaIconsPack } from '@ui-kitten/eva-icons';
@@ -13,9 +13,9 @@ import Toast from 'react-native-toast-message';
 import { LoaderProvider } from '../components/loader-context';
 import {SpinnerLoader} from '../components/spinnerloader';
 import {UserProfileProvider} from '../components/profile-context';
-import NetInfo from '@react-native-community/netinfo';
 import { LogBox } from 'react-native';
-import { showToastr } from '../services/toastr';
+
+
 /*
  * Will warn because container view is ScrollView that contains 3 List components inside.
  * Better workaround depends on the user needs.
@@ -39,21 +39,7 @@ const loadingTasks: Task[] = [
 ];
 
 export const App = (): React.ReactElement => {
-  
-  /* Listening network connection  */
-  useEffect(() => {
-      const unsubscribe = NetInfo.addEventListener(state => {
-          console.log("Connection type", state.type);
-          console.log("Is connected?", state.isConnected);
-          setTimeout(()=> {
-            showToastr('Bağlantınızı kontrol ediniz.', 'info');
-          }, 2000)
-          
-      });
-      return unsubscribe();
-  }, []);
 
-  
   return (    
     <React.Fragment>
       <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>
