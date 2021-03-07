@@ -109,7 +109,7 @@ export const Contacts = ({ navigation, route }) => {
     (async () => {
       /* Davet oluştuğunda cloud function ile koordinat bilgisinden il/ilçe bilgisi firestore'a kayıt ediliyor bu işlem gerçekleşene kadar bir süre ilanın il ilçesi henüz tanımlanmamış oluyor bu nedenle aşağıdaki kontrol eklenmiştir. */
       const geoplace = await getEventGeoplace(route.params.event_id);
-      if(!geoplace.province || !geoplace.district) {
+      if(!geoplace || !geoplace.province || !geoplace.district) {
         showToastr('Konum bilgisi bulunamadı', 'info');
         return;
       }
