@@ -1,7 +1,7 @@
 import React, {useState, useContext, useEffect} from 'react';
 import {PlusOutLineIcon} from '../components/icons';
 import {useFocusEffect} from '@react-navigation/native'
-import { ListRenderItemInfo, View, StyleSheet, Alert} from 'react-native';
+import { ListRenderItemInfo, View, StyleSheet, Alert, Pressable, Image} from 'react-native';
 import { Button, Card, List, Text, Divider } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PlusIcon, ShareIcon } from '../components/icons';
@@ -60,9 +60,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     }, []))
   
   useEffect(() => {
-
-    // Todo katılım dinlediğimizde bir sorun oluyor kurguda bir yanlış var.
-    
     // Listening invited events
     getInvitedEventId().onSnapshot(r => {
       const invitedEventId = [];
@@ -123,21 +120,17 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     } 
   }
 
+  
   const AddEventButton = (): React.ReactElement  => {
     return (
-
-      <View style={{
-        flex: 1,
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignContent: 'center',
-        alignItems: 'center',
-        alignSelf: 'center',
-        backgroundColor: 'White'
-      }}>
-        <Button accessoryLeft={PlusOutLineIcon}  onPress={onCreateEventButtonPress} size='giant'  appearance='outline' status='primary'>
-        DAVET OLUŞTUR
-      </Button>
+      <View style={styles.addEventView}>
+        <Pressable 
+        style={({ pressed }) => [ {backgroundColor: pressed  ? '#FC6F70'  : '#EE5253'}, styles.addEventPressable]}
+        onPress={onCreateEventButtonPress}>
+          <Text style={{alignSelf:'center'}}> 
+            <PlusOutLineIcon fill={'#fff'} width={40} height={40}></PlusOutLineIcon>
+          </Text>
+        </Pressable>
       </View>
     );
   }
@@ -154,19 +147,12 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     return require('../assets/images/default.png');
   }
 
-  const EmptyMessage = (): React.ReactElement => {
+  const EmptyMessage = (props): React.ReactElement => {
     return (
-      <View style={{
-        flex: 1,
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignContent: 'center',
-        alignItems: 'center',
-        alignSelf: 'center',
-        backgroundColor: 'White'
-      }}>
-        
-      <Text>Bir Katılımınız Bulunamadı.</Text>
+      <View style={styles.emptyContainer}>
+        <Image style={{width:175, height:150}} source={require('../assets/images/empty.png')}></Image>
+        <Text style={{marginTop:25}} appearance='hint'  category='h5'>{props.message}</Text>
+        {props.smallText && <Text category='p2' appearance='hint' style={{marginTop:10}}>{props.smallText}</Text>}
       </View>
     )
   }
@@ -239,8 +225,11 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
         <Divider></Divider>
           {onload && <LoadingCard></LoadingCard>}
           {!onload &&     <View style={{flex:1, backgroundColor:'#fff'}}>
+            
+            {IsEmpty() && <EmptyMessage smallText={view == 'davetlerim' ? 'Hemen yeni bir davet oluşturabilirsiniz!' : ''} message={view == 'davetlerim' ? 'DAVET BULUNMUYOR.' : 'Katılım Bulunmuyor.'}></EmptyMessage>}
+            
             {(IsEmpty() && view == "davetlerim") && <AddEventButton></AddEventButton>}
-            {(IsEmpty() && view == "katilimlarim") && <EmptyMessage></EmptyMessage>}
+            {/* {(IsEmpty() && view == "katilimlarim") && <EmptyMessage></EmptyMessage>} */}
 
             { !IsEmpty()  && <List
                 contentContainerStyle={styles.listContent}
@@ -255,7 +244,29 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 };
 
 const styles = StyleSheet.create({
-
+  emptyContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    backgroundColor: '#fff'
+  },
+  addEventView: {
+    flex: 1,
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
+    alignSelf: 'flex-end',
+    marginRight:20,
+    marginBottom:20,
+  },
+  addEventPressable: {
+    width:60, 
+    height:60, 
+    borderRadius:60, 
+    justifyContent:'center'
+  },
   addButton: {
     marginHorizontal: 16,
     marginVertical: 24,

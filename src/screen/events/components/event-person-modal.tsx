@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, ScrollView, StyleSheet, Dimensions, Alert, Modal } from 'react-native'
+import { View, ScrollView, StyleSheet, Dimensions, Alert } from 'react-native'
 import { Button, Text, Toggle, Input } from '@ui-kitten/components';
 import { TextField } from '../../../components/textfield'
 import { KeyboardView } from '../../../components/keyboard-view';
@@ -8,7 +8,7 @@ import { EventPersonModel } from '../../../model/event-person-model';
 import ProfileAvatarPhotoPicker from './profile-avatar-picker.component';
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
-
+import Modal from 'react-native-modal';
 
 
 /* TODO
@@ -117,10 +117,14 @@ export default class EventPersonModal extends React.Component {
   render() {
     return (
       <Modal
-      visible={this.state.showModal}
-      animationType={'slide'}
-      presentationStyle={'fullScreen'}
-      onRequestClose={() => this.backAction()}
+      coverScreen={true}
+      isVisible={this.state.showModal}
+      backdropColor={'#dfe6e9'}
+      backdropOpacity={1}
+      onSwipeComplete={() => this.setPersonModalShow(false)}
+      swipeDirection={['down']}
+      style={{justifyContent: 'flex-end', margin: 0}}
+      onBackButtonPress={() => this.backAction()}
       >
       <KeyboardView>
         <ScrollView>

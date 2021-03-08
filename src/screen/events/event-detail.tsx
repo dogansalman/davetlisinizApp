@@ -54,7 +54,6 @@ export const EventDetail = ({navigation, route}) => {
   };
 
   const onShowLocation = (): void => {
-
     navigation && navigation.navigate('Map', {screen: 'Map',  params: {latlng: eventDetail.latlng}});
   };
 
@@ -214,15 +213,12 @@ export const EventDetail = ({navigation, route}) => {
       { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
 
       <Modal isVisible={showPersonModal}      
-          backdropColor={'red'}
+          backdropColor={'#dfe6e9'}
           backdropOpacity={1}
-          animationIn={'zoomInDown'}
-          animationOut={'zoomOutUp'}
-          animationInTiming={1000}
-          animationOutTiming={1000}
-          backdropTransitionInTiming={1000}
-          backdropTransitionOutTiming={1000}
-           presentationStyle={'fullScreen'}>
+          coverScreen={true}
+          onSwipeComplete={togglePersonModal}
+          swipeDirection={['down']}
+          style={{justifyContent: 'flex-end', margin: 0}}>
           <View style={styles.modalView}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
               <Text style={styles.headerText}> DAVET SAHİPLERİ</Text>

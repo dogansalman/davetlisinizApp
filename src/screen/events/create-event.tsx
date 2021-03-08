@@ -187,21 +187,7 @@ export const CreateEventScreen = (props) =>  {
           eventModel.eventPersons.forEach(p => {
             if(p.photo) {
               uploadImage(p.photo, `${event_id}/person/${p.uid}`)
-              .then(r => {
-  
-                // r.ref.getDownloadURL().then(url_ => {
-                //    // Add eventPerson with full photo url
-                //    ref_.update({
-                //     'eventPersons': firebase.firestore.FieldValue.arrayUnion(...[{
-                //       firstName: p.firstName,
-                //       lastName: p.lastName,
-                //       photo: url_,
-                //       relative: p.relative,
-                //       iban: p.iban
-                //     }])
-                //   })
-                // })
-              })
+              .catch(() => showToastr('Bir sorun oluştu.', 'error'))
             }
           })
 
