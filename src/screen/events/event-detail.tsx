@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useState} from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Dimensions, Modal} from 'react-native';
+import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Dimensions} from 'react-native';
 import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
@@ -13,7 +13,7 @@ import { showToastr } from "../../services/toastr";
 import {LoaderContext} from "../../components/loader-context";
 import EventAttendances from './components/event-attendaces';
 import {PersonInList} from './components/event-person-list';
-
+import Modal from 'react-native-modal';
 
 const posts: Post[] = [
   Post.plant1(),
@@ -29,6 +29,12 @@ const posts: Post[] = [
 
 export const EventDetail = ({navigation, route}) => {
 
+  /* TODO 
+  Modal component güncellendi.
+  https://github.com/react-native-modal/react-native-modal
+  https://snack.expo.io/@kulack/react-native-modal-example
+  
+  */
   const styles = useStyleSheet(themedStyle);
   const {profile} = useContext(UserProfileContext);
   const [eventDetail, setEventDetail] = useState(new EventModel);
@@ -48,6 +54,7 @@ export const EventDetail = ({navigation, route}) => {
   };
 
   const onShowLocation = (): void => {
+
     navigation && navigation.navigate('Map', {screen: 'Map',  params: {latlng: eventDetail.latlng}});
   };
 
@@ -206,7 +213,16 @@ export const EventDetail = ({navigation, route}) => {
       { (eventDetail.owner_user == profile.uid || isAttendance) &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
       { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
 
-      <Modal visible={showPersonModal} animationType={'fade'} presentationStyle={'fullScreen'}>
+      <Modal isVisible={showPersonModal}      
+          backdropColor={'red'}
+          backdropOpacity={1}
+          animationIn={'zoomInDown'}
+          animationOut={'zoomOutUp'}
+          animationInTiming={1000}
+          animationOutTiming={1000}
+          backdropTransitionInTiming={1000}
+          backdropTransitionOutTiming={1000}
+           presentationStyle={'fullScreen'}>
           <View style={styles.modalView}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
               <Text style={styles.headerText}> DAVET SAHİPLERİ</Text>
