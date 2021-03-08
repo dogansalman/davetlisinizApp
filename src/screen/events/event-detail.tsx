@@ -65,8 +65,9 @@ export const EventDetail = ({navigation, route}) => {
       { 
         text: "Tamam",
         onPress: () => { 
+         
           setVisible(true);
-          attendanceToEvent(eventDetail.uid).then(() => {
+          attendanceToEvent(eventDetail.uid, profile).then(() => {
             setVisible(false);
             showToastr("Davete katıldınız", 'success');
             setAttendance(true);

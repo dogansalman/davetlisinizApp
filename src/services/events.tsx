@@ -88,7 +88,7 @@ export const getEvents = async () => {
 
 /* Get event detail */
 export const  getEvent = async (id) =>   {
-  const eventDetail = await firebase.firestore().collection('events').doc(id).withConverter(eventConverter).get();
+  const eventDetail = await  firebase.firestore().collection('events').doc(id).withConverter(eventConverter).get();
   return  eventDetail.data();
 }
 
@@ -113,10 +113,19 @@ export const getAttendancedUsers = (eventId) => {
 }
 
 /* Attendance to event */
-export const attendanceToEvent = (eventId) => {
-  return firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/invitations`).doc(eventId).update({
+export const attendanceToEvent = (eventId, user) => {
+  const promises = [];
+  promises.push( firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/invitations`).doc(eventId).update({
     attendance: true
-  })
+  }))
+  promises.push( firebase.firestore().collection('events').doc(eventId).collection('attendances').doc(firebase.auth().currentUser.uid).set({
+    name:  user.getFullName(),
+    photo: user.photo,
+    date: firebase.firestore.FieldValue.serverTimestamp(),
+    attendance: true
+  }))
+  return Promise.all(promises)
+
 }
 
 /* Get attendances  */
