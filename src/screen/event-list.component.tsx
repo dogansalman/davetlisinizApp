@@ -1,10 +1,9 @@
 import React, {useState, useContext, useEffect} from 'react';
-import {PlusOutLineIcon} from '../components/icons';
 import {useFocusEffect} from '@react-navigation/native'
 import { ListRenderItemInfo, View, StyleSheet, Alert, Pressable, Image} from 'react-native';
-import { Button, Card, List, Text, Divider } from '@ui-kitten/components';
+import { Button, Card, List, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
-import { PlusIcon, ShareIcon } from '../components/icons';
+import { PlusIcon, ShareIcon, PlusOutLineIcon } from '../components/icons';
 import { observeEvents, getInvitedEventId, observeInvitedEvents, attendanceToEvent} from '../services/events'
 import { EventModel } from 'src/model/event-model';
 import { LoaderContext } from "../components/loader-context";
@@ -123,15 +122,13 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   
   const AddEventButton = (): React.ReactElement  => {
     return (
-      <View style={styles.addEventView}>
-        <Pressable 
-        style={({ pressed }) => [ {backgroundColor: pressed  ? '#FC6F70'  : '#EE5253'}, styles.addEventPressable]}
-        onPress={onCreateEventButtonPress}>
-          <Text style={{alignSelf:'center'}}> 
-            <PlusOutLineIcon fill={'#fff'} width={40} height={40}></PlusOutLineIcon>
-          </Text>
-        </Pressable>
-      </View>
+      <Pressable 
+      style={({ pressed }) => [ {backgroundColor: pressed  ? '#FFA8A8'  : '#EE5253'}, styles.addEventPressable]}
+      onPress={onCreateEventButtonPress}>
+        <Text style={{alignSelf:'center'}}> 
+          <PlusOutLineIcon fill={'#fff'} width={40} height={40}></PlusOutLineIcon>
+        </Text>
+      </Pressable>
     );
   }
 
@@ -151,8 +148,8 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     return (
       <View style={styles.emptyContainer}>
         <Image style={{width:175, height:150}} source={require('../assets/images/empty.png')}></Image>
-        <Text style={{marginTop:25}} appearance='hint'  category='h5'>{props.message}</Text>
-        {props.smallText && <Text category='p2' appearance='hint' style={{marginTop:10}}>{props.smallText}</Text>}
+        <Text style={{padding:20,  textAlign:'center'}} appearance='hint'  category='h5'>{props.message}</Text>
+        {props.smallText && <Text category='p2' appearance='hint' style={{ padding:10, textAlign:'center'}}>{props.smallText}</Text>}
       </View>
     )
   }
@@ -222,14 +219,13 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
   return (    
     <View style={styles.container}>
-        <Divider></Divider>
+
           {onload && <LoadingCard></LoadingCard>}
           {!onload &&     <View style={{flex:1, backgroundColor:'#fff'}}>
             
-            {IsEmpty() && <EmptyMessage smallText={view == 'davetlerim' ? 'Hemen yeni bir davet oluşturabilirsiniz!' : ''} message={view == 'davetlerim' ? 'DAVET BULUNMUYOR.' : 'Katılım Bulunmuyor.'}></EmptyMessage>}
+            {IsEmpty() && <EmptyMessage smallText={view == 'davetlerim' ? 'Hemen yeni bir davet oluşturabilirsiniz!' : 'Henüz bir katılımınız bulunmuyor. Yeni bir davet olduğunda size bildireceğiz.'} message={view == 'davetlerim' ? 'Henüz Davet Bulunmuyor.' : 'Henüz Katılım Bulunmuyor.'}></EmptyMessage>}
             
             {(IsEmpty() && view == "davetlerim") && <AddEventButton></AddEventButton>}
-            {/* {(IsEmpty() && view == "katilimlarim") && <EmptyMessage></EmptyMessage>} */}
 
             { !IsEmpty()  && <List
                 contentContainerStyle={styles.listContent}
@@ -238,7 +234,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
               ></List>}
           </View>
           }
-      
       </View>
   );
 };
@@ -265,7 +260,10 @@ const styles = StyleSheet.create({
     width:60, 
     height:60, 
     borderRadius:60, 
-    justifyContent:'center'
+    marginRight:20,
+    marginBottom:20,
+    justifyContent:'center',
+    alignSelf:'flex-end'
   },
   addButton: {
     marginHorizontal: 16,

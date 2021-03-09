@@ -83,9 +83,9 @@ export const Notification = (navigation) => {
     const EmptyMessage = (): React.ReactElement => {
         return (
           <View style={styles.emptyView}>
-            <Image source={require('../assets/images/no-message.png')} style={{width: 150,height: 150}}/>
-            <Text category='h4' style={{alignSelf:'center'}}>Bildirim Bulunamadı. </Text>
-            <Text appearance='hint' style={{paddingTop:10}}>Bir bildirim aldığınızda burada görüntüleyebilirsiniz.</Text>
+            <Image source={require('../assets/images/empty.png')} style={{width: 175,height: 150}}/>
+            <Text category='h4' appearance='hint' style={{alignSelf:'center'}}>Bildirim Bulunamadı. </Text>
+            <Text appearance='hint' category='p2' style={{paddingTop:10}}>Bir bildirim aldığınızda burada görüntüleyebilirsiniz.</Text>
           </View>
         )
     }
