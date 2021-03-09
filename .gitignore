@@ -306,7 +306,10 @@ sketch
 .expo-shared/
 .expo
 .expo/
+.expo/packager-info.json
 __generated__
+settings.json
+packager-info.json
 
 ### ReactNative.Android Stack ###
 # Built application files
