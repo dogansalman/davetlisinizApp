@@ -1,9 +1,9 @@
 import React, {useContext, useEffect, useState} from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Dimensions} from 'react-native';
+import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable, Dimensions} from 'react-native';
 import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
-import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon } from '../../components/icons';
+import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon, PlusOutLineIcon } from '../../components/icons';
 import { Post } from '../../model/data-event';
 import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers } from '../../services/events';
 import { getUser } from '../../services/user-auth';
@@ -27,6 +27,8 @@ const posts: Post[] = [
   Post.plant1(),
 ];
 
+const {width, height} = Dimensions.get('screen')
+
 export const EventDetail = ({navigation, route}) => {
 
   /* TODO 
@@ -43,6 +45,19 @@ export const EventDetail = ({navigation, route}) => {
   const [attendances, setAttendances] = useState([])
   const [eventOwner, setEventOwner] = useState(null);
   const [showPersonModal, setShowPersonModal] = useState(false) ;
+
+
+  const AddPostMedia = (): React.ReactElement  => {
+    return (
+      <Pressable 
+      style={({ pressed }) => [ {backgroundColor: pressed  ? '#FFA8A8'  : '#EE5253'}, styles.addPostMedia]}
+      onPress={() => {}}>
+        <Text style={{alignSelf:'center'}}> 
+          <PlusOutLineIcon fill={'#fff'} width={20} height={20}></PlusOutLineIcon>
+        </Text>
+      </Pressable>
+    );
+  }
 
   /* Todo organizasyona eklenen 'eventperson' i listele*/ 
   const togglePersonModal = () => {
@@ -130,107 +145,113 @@ export const EventDetail = ({navigation, route}) => {
   })
 
   return (
-    <ScrollView  style={styles.container}>
-      <ImageOverlay
-        style={styles.header}
-        source={eventDetail?.cover ? {uri: eventDetail.cover_thumbnail}: require('../../assets/images/image-background.png') }>
-        <Button delayPressIn={0} style={{position:'absolute', top:20, zIndex:10, left:20}} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
-        <Button delayPressIn={0} onPress={togglePersonModal} style={{position:'absolute', top:20, zIndex:10, right:20}} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
-        <Avatar
-          style={styles.profileAvatar}
-          source={eventOwner?.photo ? {uri: eventOwner.photo}: require('../../assets/images/profile-photo.jpg')}
-        />
-        <Text
-          style={styles.profileName}
-          category='h5'
-          status='control'>
-          {eventOwner?.getFullName()}
-        </Text>
-        <View style={styles.locationContainer}>
+    <View style={{flex:1}}>
+      <ScrollView  style={styles.container}>
+        <ImageOverlay
+          style={styles.header}
+          source={eventDetail?.cover ? {uri: eventDetail.cover_thumbnail}: require('../../assets/images/image-background.png') }>
+          <Button delayPressIn={0} style={{position:'absolute', top:20, zIndex:10, left:20}} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
+          <Button delayPressIn={0} onPress={togglePersonModal} style={{position:'absolute', top:20, zIndex:10, right:20}} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
+          <Avatar
+            style={styles.profileAvatar}
+            source={eventOwner?.photo ? {uri: eventOwner.photo}: require('../../assets/images/profile-photo.jpg')}
+          />
           <Text
-            style={[styles.title, {fontSize:18}]}
+            style={styles.profileName}
+            category='h5'
             status='control'>
-            {eventDetail?.getShortTitle()}...
+            {eventOwner?.getFullName()}
           </Text>
-        </View>
-
-        <View style={styles.profileButtonsContainer}>
-          {eventDetail.owner_user == profile.uid &&  <Button
-            style={styles.profileButton}
-            accessoryLeft={PersonAddIcon}
-            onPress={onNavigateContacts}>
-            DAVET GÖNDER
-          </Button> }
-
-          {eventDetail.owner_user != profile.uid && !isAttendance &&  <Button
-            style={styles.profileButton}
-            accessoryLeft={PersonAddIcon}
-            onPress={attendaceEvent}
-            >
-            DAVETE KATIL
-          </Button> }
-
-     
-          <Button
-            style={styles.profileButton}
-            status='control'
-            accessoryLeft={MapPinIcon}
-            onPress={onShowLocation}>
-            KONUM
-          </Button>
-        </View>
-        <View style={styles.socialsContainer}>
-          
-          <ProfileSocial
-            style={styles.profileSocial}
-            hint='Medya'
-            value={`${0}`}
-          />
-          
-          <ProfileSocial
-            style={styles.profileSocial}
-            hint='Katılımcı'
-            value={`${attendances.length}`}
-          />
-          <ProfileSocial
-            style={styles.profileSocial}
-            hint='Davet Tipi'
-            value={eventDetail.event_type}
-          />
-        </View>
-      </ImageOverlay>
-
-      <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-        <Text style={styles.sectionLabel} category='s1'> {eventDetail.title} </Text>
-      </View>
-      
-      <Text style={styles.profileDescription} appearance='hint'> {eventDetail.description} </Text>
-      
-      <Text style={styles.sectionLabel} category='s1'> Katılanlar </Text>
-
-      <EventAttendances attendances={attendances}></EventAttendances>
-      { (eventDetail.owner_user == profile.uid || isAttendance) &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
-      { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
-
-      <Modal isVisible={showPersonModal}      
-          backdropColor={'#dfe6e9'}
-          backdropOpacity={1}
-          coverScreen={true}
-          onSwipeComplete={togglePersonModal}
-          swipeDirection={['down']}
-          style={{justifyContent: 'flex-end', margin: 0}}>
-          <View style={styles.modalView}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
-              <Text style={styles.headerText}> DAVET SAHİPLERİ</Text>
-              <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={togglePersonModal} status="basic"></Button>
-            </View>
+          <View style={styles.locationContainer}>
+            <Text
+              style={[styles.title, {fontSize:18}]}
+              status='control'>
+              {eventDetail?.getShortTitle()}...
+            </Text>
           </View>
-          <View style={{flex:1, paddingLeft:20,  backgroundColor:'#fff'}}>
+
+          <View style={styles.profileButtonsContainer}>
+            {eventDetail.owner_user == profile.uid &&  <Button
+              style={styles.profileButton}
+              accessoryLeft={PersonAddIcon}
+              onPress={onNavigateContacts}>
+              DAVET GÖNDER
+            </Button> }
+
+            {eventDetail.owner_user != profile.uid && !isAttendance &&  <Button
+              style={styles.profileButton}
+              accessoryLeft={PersonAddIcon}
+              onPress={attendaceEvent}
+              >
+              DAVETE KATIL
+            </Button> }
+
+      
+            <Button
+              style={styles.profileButton}
+              status='control'
+              accessoryLeft={MapPinIcon}
+              onPress={onShowLocation}>
+              KONUM
+            </Button>
+          </View>
+          <View style={styles.socialsContainer}>
             
-              <PersonInList disableEdit={true} eventPersons={eventDetail.eventPersons}></PersonInList>
+            <ProfileSocial
+              style={styles.profileSocial}
+              hint='Medya'
+              value={`${0}`}
+            />
+            
+            <ProfileSocial
+              style={styles.profileSocial}
+              hint='Katılımcı'
+              value={`${attendances.length}`}
+            />
+            <ProfileSocial
+              style={styles.profileSocial}
+              hint='Davet Tipi'
+              value={eventDetail.event_type}
+            />
           </View>
-      </Modal>
-    </ScrollView>
+        </ImageOverlay>
+
+        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
+          <Text style={styles.sectionLabel} category='s1'> {eventDetail.title} </Text>
+        </View>
+        
+        <Text style={styles.profileDescription} appearance='hint'> {eventDetail.description} </Text>
+        
+        <Text style={styles.sectionLabel} category='s1'> Katılanlar </Text>
+
+        <EventAttendances attendances={attendances}></EventAttendances>
+        
+        { (eventDetail.owner_user == profile.uid || isAttendance) &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
+        { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
+      
+        <Modal isVisible={showPersonModal}      
+            backdropColor={'#dfe6e9'}
+            backdropOpacity={1}
+            coverScreen={true}
+            onSwipeComplete={togglePersonModal}
+            swipeDirection={['down']}
+            style={{justifyContent: 'flex-end', margin: 0}}>
+            <View style={styles.modalView}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
+                <Text style={styles.headerText}> DAVET SAHİPLERİ</Text>
+                <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={togglePersonModal} status="basic"></Button>
+              </View>
+            </View>
+            <View style={{flex:1, paddingLeft:20,  backgroundColor:'#fff'}}>
+              
+                <PersonInList disableEdit={true} eventPersons={eventDetail.eventPersons}></PersonInList>
+            </View>
+        </Modal>
+      </ScrollView>
+      <View style={{backgroundColor:'transparent', position:'absolute', bottom:10, alignSelf:'center'}}>
+          <AddPostMedia></AddPostMedia>
+      </View>
+    </View>
   );
 };
 
@@ -324,5 +345,11 @@ const themedStyle = StyleService.create({
   },
   mapIcon: {
     color: 'white'
-  }
+  },
+  addPostMedia: {
+    width:50, 
+    height:50, 
+    borderRadius:40, 
+    justifyContent:'center'
+  },
 });
