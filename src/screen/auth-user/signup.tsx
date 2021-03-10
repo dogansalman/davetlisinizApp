@@ -3,7 +3,7 @@ import { View, StyleSheet} from 'react-native';
 import { Button, CheckBox, Divider, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { TextField } from '../../components/textfield';
-import {ArrowForwardIconOutline, FacebookIcon, GoogleIcon, TwitterIcon } from '../../components/icons';
+import {ArrowForwardIconOutline } from '../../components/icons';
 import {KeyboardView} from '../../components/keyboard-view';
 import {LoaderContext} from '../../components/loader-context';
 import {Validation} from '../../components/validation';
@@ -106,44 +106,7 @@ export const SingUpScreen = (props) => {
           </Button>
         </View>
       </ImageOverlay>
-      <View style={styles.socialAuthContainer}>
-        <Text style={styles.socialAuthHintText}>
-          Sosyal hesabınız ile oturum açın
-        </Text>
-        <View style={styles.socialAuthButtonsContainer}>
-          <Button
-            appearance='ghost'
-            size='giant'
-            status='basic'
-            accessoryRight={GoogleIcon}
-          />
-          <Button
-            appearance='ghost'
-            size='giant'
-            status='basic'
-            accessoryRight={FacebookIcon}
-          />
-          <Button
-            appearance='ghost'
-            size='giant'
-            status='basic'
-            accessoryRight={TwitterIcon}
-          />
-        </View>
-      </View>
-      <View style={styles.orContainer}>
-        <Divider style={styles.divider}/>
-        <Text
-          style={styles.orLabel}
-          category='h5'>
-          VEYA
-        </Text>
-        <Divider style={styles.divider}/>
-      </View>
-      <Text
-        style={styles.emailSignLabel}>
-        Yeni Hesap Oluştur
-      </Text>
+
       <View style={[styles.container, styles.formContainer]}>
         <TextField
         label={"AD"}
@@ -206,13 +169,17 @@ export const SingUpScreen = (props) => {
           Bir hesap oluşturarak, Davetlimsiniz kullanım sözleşmesini ve gizlilik politikasını kabul ediyorum.
         </CheckBox>
       </View>
-      <Button
-        disabled={!tersm_accepted}
-        style={styles.signUpButton}
-        size='large'
-        onPress={onSignUpButtonPress}>
-        KAYIT
-      </Button>
+    
+      <View>
+        <Button
+          disabled={!tersm_accepted}
+          style={styles.signUpButton}
+          size='large'
+          onPress={onSignUpButtonPress}>
+          KAYIT
+        </Button>
+      </View>
+      
     </KeyboardView>
   );
 }
@@ -223,7 +190,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
   },
   headerContainer: {
-    minHeight: 216,
+    minHeight: 150,
     paddingHorizontal: 16,
     paddingTop: 24,
     paddingBottom: 44,

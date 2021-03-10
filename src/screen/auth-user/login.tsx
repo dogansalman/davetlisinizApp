@@ -2,7 +2,7 @@ import React, {useEffect, useState, useContext} from 'react';
 import {StyleSheet, View, Image } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
 import {ImageOverlay} from '../../components/image-overlay.component';
-import {ArrowForwardIcon, FacebookIcon, GoogleIcon, TwitterIcon } from '../../components/icons';
+import {ArrowForwardIcon, FacebookIcon } from '../../components/icons';
 import {KeyboardView} from '../../components/keyboard-view';
 import * as firebase from 'firebase';
 import {showToastr} from '../../services/toastr';
@@ -100,38 +100,9 @@ export const Login = (props) => {
           />
         </View>
 
-        <Button
-          size='medium'
-          onPress={() => onSignInButtonPress()}>
-          OTURUM AÇ
-        </Button>
-        <View style={styles.socialAuthContainer}>
-          <Text
-            style={styles.socialAuthHintText}
-            status='control'>
-            Sosyal hesaplarınız ile kayıt olun
-          </Text>
-          <View style={styles.socialAuthButtonsContainer}>
-            <Button
-              appearance='ghost'
-              size='giant'
-              status='control'
-              accessoryLeft= {GoogleIcon}
-            />
-            <Button
-              appearance='ghost'
-              size='giant'
-              status='control'
-              accessoryLeft={FacebookIcon}
-            />
-            <Button
-              appearance='ghost'
-              size='giant'
-              status='control'
-              accessoryLeft={TwitterIcon}
-            />
-          </View>
-        </View>
+        <Button size='medium' onPress={() => onSignInButtonPress()}> OTURUM AÇ </Button>
+        <Button size='medium' style={styles.facebookLogin} accessoryLeft={FacebookIcon}> FACEBOOK İLE OTURUM AÇ </Button>
+
       </ImageOverlay>
     </KeyboardView>
  
@@ -193,6 +164,11 @@ const styles = StyleSheet.create({
   logoText: {
   color:'#ffffff',
   fontSize:22
+  },
+  facebookLogin: {
+    marginTop:20,
+    backgroundColor:'#3b5998',
+    borderColor:'#3b5998'
   }
 });
 

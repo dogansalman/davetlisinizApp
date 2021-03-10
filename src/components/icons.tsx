@@ -85,6 +85,10 @@ export const ColorPaletteIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='color-palette-outline'/>
 );
 
+export const FolderIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='folder-outline'/>
+);
+
 export const PlusOutLineIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='plus-outline'/>
 );

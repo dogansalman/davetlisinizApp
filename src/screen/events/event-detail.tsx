@@ -3,7 +3,7 @@ import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable
 import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
-import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon, PlusOutLineIcon, CameraIcon, GridIcon} from '../../components/icons';
+import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon, PlusOutLineIcon, CameraIcon, FolderIcon} from '../../components/icons';
 import { Post } from '../../model/data-event';
 import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers } from '../../services/events';
 import { getUser } from '../../services/user-auth';
@@ -67,7 +67,7 @@ export const EventDetail = ({navigation, route}) => {
           </View>
 
           <View style={{flexDirection:'column', justifyContent:'space-between'}}>
-            <Button delayPressIn={0} size='large' status='basic' accessoryLeft={GridIcon}  appearance='ghost'> GALERİ </Button>
+            <Button delayPressIn={0} size='large' status='basic' accessoryLeft={FolderIcon}  appearance='ghost'> GALERİ </Button>
           </View>
         
         
