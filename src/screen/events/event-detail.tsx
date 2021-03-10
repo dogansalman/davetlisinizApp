@@ -1,9 +1,9 @@
 import React, {useContext, useEffect, useState} from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable, Dimensions} from 'react-native';
+import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable} from 'react-native';
 import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
-import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon, PlusOutLineIcon } from '../../components/icons';
+import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon, PlusOutLineIcon, CameraIcon, GridIcon} from '../../components/icons';
 import { Post } from '../../model/data-event';
 import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers } from '../../services/events';
 import { getUser } from '../../services/user-auth';
@@ -14,6 +14,8 @@ import {LoaderContext} from "../../components/loader-context";
 import EventAttendances from './components/event-attendaces';
 import {PersonInList} from './components/event-person-list';
 import Modal from 'react-native-modal';
+import DefaultModalContent from '../../components/default-bottom-modal'
+
 
 const posts: Post[] = [
   Post.plant1(),
@@ -27,7 +29,10 @@ const posts: Post[] = [
   Post.plant1(),
 ];
 
-const {width, height} = Dimensions.get('screen')
+
+
+
+
 
 export const EventDetail = ({navigation, route}) => {
 
@@ -44,14 +49,39 @@ export const EventDetail = ({navigation, route}) => {
   const {setVisible} = useContext(LoaderContext);
   const [attendances, setAttendances] = useState([])
   const [eventOwner, setEventOwner] = useState(null);
-  const [showPersonModal, setShowPersonModal] = useState(false) ;
+  const [showPersonModal, setShowPersonModal] = useState(false);
+  const [postImgSelection, setPostImgSelection] = useState(false);
 
+  const BottomHalfModal = (): React.ReactElement<any> => {
+    return (
+      <Modal
+        testID={'modal'}
+        isVisible={postImgSelection}
+        onSwipeComplete={ () => setPostImgSelection(false)}
+        swipeDirection={['down']}
+        style={{justifyContent: 'flex-end', margin: 0}}>
+        <DefaultModalContent header='Medya kaynağı seçiniz' onPress={() => setPostImgSelection(false)}>
 
+          <View style={{flexDirection:'column', justifyContent:'space-between'}}>
+            <Button delayPressIn={0} size='large' status='basic' accessoryLeft={CameraIcon} appearance='ghost'> KAMERA </Button>
+          </View>
+
+          <View style={{flexDirection:'column', justifyContent:'space-between'}}>
+            <Button delayPressIn={0} size='large' status='basic' accessoryLeft={GridIcon}  appearance='ghost'> GALERİ </Button>
+          </View>
+        
+        
+        </DefaultModalContent>
+        
+        
+      </Modal>
+    );
+  }
   const AddPostMedia = (): React.ReactElement  => {
     return (
       <Pressable 
       style={({ pressed }) => [ {backgroundColor: pressed  ? '#FFA8A8'  : '#EE5253'}, styles.addPostMedia]}
-      onPress={() => {}}>
+      onPress={() => setPostImgSelection(true)}>
         <Text style={{alignSelf:'center'}}> 
           <PlusOutLineIcon fill={'#fff'} width={20} height={20}></PlusOutLineIcon>
         </Text>
@@ -251,6 +281,7 @@ export const EventDetail = ({navigation, route}) => {
       <View style={{backgroundColor:'transparent', position:'absolute', bottom:10, alignSelf:'center'}}>
           <AddPostMedia></AddPostMedia>
       </View>
+      <BottomHalfModal></BottomHalfModal>
     </View>
   );
 };
