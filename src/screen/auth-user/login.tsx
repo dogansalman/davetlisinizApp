@@ -1,5 +1,5 @@
 import React, {useEffect, useState, useContext} from 'react';
-import {StyleSheet, View, Image } from 'react-native';
+import {StyleSheet, View, Image, Pressable } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
 import {ImageOverlay} from '../../components/image-overlay.component';
 import {ArrowForwardIcon, FacebookIcon } from '../../components/icons';
@@ -12,6 +12,9 @@ export const Login = (props) => {
 
   const onSignUpButtonPress = (props): void => {
     props.navigation.navigate('Signup')
+  };
+  const onForgotPassButtonPress = (): void => {
+    props.navigation.navigate('Forgot')
   };
 
   const {setVisible} = useContext(LoaderContext);
@@ -103,7 +106,10 @@ export const Login = (props) => {
         <Button size='medium' onPress={() => onSignInButtonPress()}> OTURUM AÇ </Button>
         <Button size='medium' style={styles.facebookLogin} accessoryLeft={FacebookIcon}> FACEBOOK İLE OTURUM AÇ </Button>
         <View style={styles.forgotPassworContainer}>
-          <Text style={styles.forgotPasswordText}>Şifremi unuttum</Text>
+          <Pressable onPress={onForgotPassButtonPress}>
+            <Text style={styles.forgotPasswordText}>Şifremi unuttum</Text>
+          </Pressable>
+         
         </View>
       </ImageOverlay>
     </KeyboardView>

@@ -1,6 +1,6 @@
 import React, {useState, useContext} from 'react';
 import { View, StyleSheet} from 'react-native';
-import { Button, CheckBox, Divider, Text } from '@ui-kitten/components';
+import { Button, CheckBox, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { TextField } from '../../components/textfield';
 import {ArrowForwardIconOutline } from '../../components/icons';
@@ -102,7 +102,7 @@ export const SingUpScreen = (props) => {
             size='giant'
             accessoryLeft={ArrowForwardIconOutline}
             onPress={() => onSignInButtonPress(props.navigation)}>
-            Giriş
+            OTURUM AÇ
           </Button>
         </View>
       </ImageOverlay>

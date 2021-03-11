@@ -3,6 +3,7 @@ import {NavigationContainer} from '@react-navigation/native'
 import {createStackNavigator} from '@react-navigation/stack'
 import Login from '../screen/auth-user/login'
 import SingUpScreen from '../screen/auth-user/signup';
+import ForgotPassScreen from '../screen/auth-user/forgot-pass';
 import {Icon} from '@ui-kitten/components';
 
 
@@ -32,6 +33,19 @@ const SignUpStackScreen = ({navigation}) => (
   </SignUpStack.Navigator>
 )
 
+/* Forgot Passoword Screen Stack Options */
+const ForgotPassStack = createStackNavigator();
+const ForgotPassStackScreen = ({navigation}) => (
+  <ForgotPassStack.Navigator screenOptions={{
+    headerShown: false,
+    headerTitle: null,
+  }}>
+    <ForgotPassStack.Screen name='Forgot' component={ForgotPassScreen}></ForgotPassStack.Screen>
+  </ForgotPassStack.Navigator>
+)
+
+
+
 
 
 export default function SignOutStack() {
@@ -40,6 +54,7 @@ export default function SignOutStack() {
       <Stack.Navigator headerMode="none">
         <Stack.Screen name="Login" component={LoginStackScreen} />
         <Stack.Screen name="Signup" component={SignUpStackScreen} />
+        <Stack.Screen name="Forgot" component={ForgotPassStackScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   )
