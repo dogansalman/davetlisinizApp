@@ -102,7 +102,9 @@ export const Login = (props) => {
 
         <Button size='medium' onPress={() => onSignInButtonPress()}> OTURUM AÇ </Button>
         <Button size='medium' style={styles.facebookLogin} accessoryLeft={FacebookIcon}> FACEBOOK İLE OTURUM AÇ </Button>
-
+        <View style={styles.forgotPassworContainer}>
+          <Text style={styles.forgotPasswordText}>Şifremi unuttum</Text>
+        </View>
       </ImageOverlay>
     </KeyboardView>
  
@@ -123,13 +125,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 24,
   },
-  socialAuthContainer: {
-    marginTop: 48,
-  },
-  evaButton: {
-    maxWidth: 72,
-    paddingHorizontal: 0,
-  },
   formContainer: {
     flex: 1,
     alignItems: 'center',
@@ -145,13 +140,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row-reverse',
     paddingHorizontal: 0,
   },
-  socialAuthButtonsContainer: {
+  forgotPassworContainer: {
     flexDirection: 'row',
     justifyContent: 'space-evenly',
   },
-  socialAuthHintText: {
+  forgotPasswordText: {
     alignSelf: 'center',
-    marginBottom: 16
+    marginBottom: 16,
+    marginTop:16,
+    color:'#fff'
   },
   logoContainer: {
     alignItems: 'center',
@@ -160,10 +157,6 @@ const styles = StyleSheet.create({
   logo: {
     width:100,
     height:100
-  },
-  logoText: {
-  color:'#ffffff',
-  fontSize:22
   },
   facebookLogin: {
     marginTop:20,
