@@ -79,13 +79,14 @@ export const EventDetail = ({navigation, route}) => {
   }
   const AddPostMedia = (): React.ReactElement  => {
     return (
-      <Pressable 
-      style={({ pressed }) => [ {backgroundColor: pressed  ? '#FFA8A8'  : '#EE5253'}, styles.addPostMedia]}
-      onPress={() => setPostImgSelection(true)}>
-        <Text style={{alignSelf:'center'}}> 
-          <PlusOutLineIcon fill={'#fff'} width={20} height={20}></PlusOutLineIcon>
-        </Text>
-      </Pressable>
+      <View style={{backgroundColor:'transparent', position:'absolute', bottom:10, alignSelf:'center'}}> 
+          <Pressable style={({ pressed }) => [ {backgroundColor: pressed  ? '#FFA8A8'  : '#EE5253'}, styles.addPostMedia]}
+          onPress={() => setPostImgSelection(true)}>
+            <Text style={{alignSelf:'center'}}> 
+              <PlusOutLineIcon fill={'#fff'} width={20} height={20}></PlusOutLineIcon>
+            </Text>
+          </Pressable>
+      </View> 
     );
   }
 
@@ -166,8 +167,7 @@ export const EventDetail = ({navigation, route}) => {
         })
         setAttendances(_attendancedArr);
       })
-
-   
+         
     });
 
     // Return the function to unsubscribe from the event so it gets removed on unmount
@@ -273,14 +273,11 @@ export const EventDetail = ({navigation, route}) => {
               </View>
             </View>
             <View style={{flex:1, paddingLeft:20,  backgroundColor:'#fff'}}>
-              
                 <PersonInList disableEdit={true} eventPersons={eventDetail.eventPersons}></PersonInList>
             </View>
         </Modal>
       </ScrollView>
-      <View style={{backgroundColor:'transparent', position:'absolute', bottom:10, alignSelf:'center'}}>
-          <AddPostMedia></AddPostMedia>
-      </View>
+      {(eventDetail.owner_user == profile.uid || isAttendance) && <AddPostMedia></AddPostMedia>}
       <BottomHalfModal></BottomHalfModal>
     </View>
   );
