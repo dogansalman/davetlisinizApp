@@ -50,10 +50,10 @@ export const InvitationPublic = (props) => {
   const EmptyMessage = (): React.ReactElement => {
   
     return (
-      <View style={styles.emptyView}>
-        <Image source={require('../../assets/images/no-message.png')} style={{width: 150,height: 150}}/>
-        <Text category='h4' style={{alignSelf:'center', alignContent:'center', textAlign:'center'}}>{geoplace?.province} / {geoplace?.district} </Text>
-        <Text appearance='hint' style={{paddingTop:10}}> bölgesinde davete açık kişi bulunamadı!</Text>
+       !onload && <View style={styles.emptyView}>
+        <Image source={require('../../assets/images/empty.png')} style={{width: 130,height: 100, marginBottom:20}}/>
+        <Text category='h4' style={styles.locationName}>{geoplace?.province} / {geoplace?.district} </Text>
+        <Text appearance='hint' style={styles.locationTint}> bölgesinde davete açık kişi bulunamadı!</Text>
         <Button  delayPressIn={0} style={styles.backButton} onPress={goBack}  size='small'>GERİ DÖN</Button>
         
         <Divider></Divider>
@@ -125,25 +125,18 @@ export const InvitationPublic = (props) => {
 
   return (
     <SafeAreaView style={[styles.container]}>
-        
-      <View style={[styles.header]}>
-          <Image
-            style={[styles.headerBackground]}
-            source={require('../../assets/images/image-background.png')}
-          />
-      </View>
 
-      <View style={[styles.topBar]}>
-          <Text style={[styles.locationText, {marginTop:30}]}>{geoplace?.province} / {geoplace?.district}</Text>
-          <Text style={[styles.title, {marginTop:30}]}>Konumu İçin Tüm Davete Açık Kullanıcılar</Text>
+     { !onload && <View style={[styles.topBar, {justifyContent:'center', padding:20}]}>
+          <Text style={[styles.locationText, {marginTop:40}]}>{geoplace?.province} / {geoplace?.district}</Text>
           <Text style={[styles.desc, {marginTop:10}]}>Davetin gerçekleşeceği konumda tüm davetlere katılabilen özel kullanıcılara davet gönderebilirsiniz. 
           </Text> 
-      </View>       
+      </View>       }
       
       { onload && <LoadingList></LoadingList> }
 
       {
          !onload && publicUsers.length > 0 ?  <FlatList
+           style={{marginTop:50}}
            data={publicUsers}
            renderItem={renderItem}
            extraData={extendedState}
@@ -189,7 +182,7 @@ const styles = StyleSheet.create({
       right: 0,
       backgroundColor: '#ef5255',
       overflow: 'hidden',
-      height: 340,
+      height: 200,
     },
     headerBackground: {
       position: 'absolute',
@@ -233,5 +226,11 @@ const styles = StyleSheet.create({
       borderRadius:4,
       fontSize:11,
       color:'#fff'
+    },
+    locationName: {
+      alignSelf:'center', alignContent:'center', textAlign:'center'
+    },
+    locationTint: {
+      paddingTop:10
     }
 })

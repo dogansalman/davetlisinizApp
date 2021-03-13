@@ -1,10 +1,11 @@
-import React, {useEffect, useState, useRef} from 'react'
-import {  View, StyleSheet, Image, TouchableOpacity, Dimensions, ScrollView} from 'react-native';
+import React, {useEffect, useState} from 'react'
+import {  View, StyleSheet, TouchableOpacity, Dimensions, TextInput} from 'react-native';
 import * as ContactApi from 'expo-contacts';
 import { Button, Divider, Icon, Text} from '@ui-kitten/components';
 import {addInvitation, getInvitations, getEventGeoplace} from '../../services/events';
+import {LeftBackButton, RegisterIcon} from '../../components/icons';
 import { showToastr } from "../../services/toastr";
-
+import {LoadingList} from '../../components/skeleton-loaders';
 import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview";
 
 /* Docs
@@ -70,7 +71,23 @@ export const Contacts = ({ navigation, route }) => {
       borderRadius:4,
       fontSize:11,
       color:'#fff'
-    }
+    },
+    searchInput: {
+      backgroundColor: '#FCFCFC',
+      height: 50,
+      fontSize: 14,
+      padding: 10,
+      color: '#666',
+      borderBottomWidth: 0.5,
+      borderBottomColor: '#E3E3E3'
+    },
+    searchInputContainer: {
+      height:50,
+      flexDirection:'row', 
+      borderBottomColor:'#E3E3E3', 
+      borderBottomWidth:0.5, 
+      justifyContent:'space-between'
+      }
   });
 
   /* Extended state for use rececylerlistview 
@@ -79,18 +96,17 @@ export const Contacts = ({ navigation, route }) => {
   */
   const [extendedState, setExtendedState] = useState({selected: {}, invitated:[] })
   const [contactList, setContacts] = useState([])
+  const [loading, setLoading] =  useState(true);
 
   // Recycler List View Provider & Layout
   const { width } = Dimensions.get("window");
   let _dataProvider = new DataProvider((r1, r2) => {  return r1 !== r2;});  
   const [dataProvider, setDataProvider] = useState(_dataProvider.cloneWithRows([{}]))
   let _layoutProvider = new LayoutProvider(index => 0, (type, dim) => {dim.width = width; dim.height = 80;});
-  let scrollViewRef = useRef();  
 
-  // Envelope Icon
-  const SpecialInvitationBtnIcon = (props) => (
-    <Icon {...props}  name='email-outline'  />
-  )
+  const onBackPress = () => {
+    navigation.goBack();
+  }
   
   /* onSelect Contact Item */
   const onSelectContact = index => {
@@ -158,11 +174,7 @@ export const Contacts = ({ navigation, route }) => {
         const RenderItemIcon = (props): React.ReactElement =>  {
           if(isSelected && !isInvited) {
             return (
-              <Icon
-                style={{width: 32, height: 32}}
-                fill={'#00b894'}
-                name='checkmark-outline'
-                />
+              <Icon style={{width: 32, height: 32}} fill={'#00b894'} name='checkmark-outline'/>
             )
           } 
           if(isInvited) {
@@ -201,6 +213,38 @@ export const Contacts = ({ navigation, route }) => {
       )
   }
 
+  /* Convert turkish chars  */
+  const trToEnChars = (str) => {
+    return str.replace('Ğ','g')
+        .replace('Ü','u')
+        .replace('Ş','s')
+        .replace('I','i')
+        .replace('İ','i')
+        .replace('Ö','o')
+        .replace('Ç','c')
+        .replace('ğ','g')
+ 		    .replace('ü','u')
+        .replace('ş','s')
+        .replace('ı','i')
+        .replace('ö','o')
+        .replace('ç','c');
+  };
+
+  /* onSearch value changed */
+  const searchContacts = value => {
+    /* search and filter contact item */
+    let filteredContacts = contactList.filter(contact  => {
+      let contactLowercase = trToEnChars(contact.name).toLowerCase()
+      let searchTermLowercase = trToEnChars(value).toLowerCase();
+      return contactLowercase.indexOf(searchTermLowercase) > -1;
+
+    });
+
+    if(filteredContacts && filteredContacts.length > 0) {
+      setDataProvider(_dataProvider.cloneWithRows(filteredContacts))
+    } 
+  };
+
   /* Get Async Contact in Device  */
   const getContacts = async ()  =>  {
     const { data } = await ContactApi.getPagedContactsAsync({
@@ -219,6 +263,7 @@ export const Contacts = ({ navigation, route }) => {
       }))
       setDataProvider(_dataProvider.cloneWithRows(arr))
       setContacts(arr);
+      setLoading(false);
     }
   }
 
@@ -229,38 +274,45 @@ export const Contacts = ({ navigation, route }) => {
       setExtendedState({...extendedState, invitated: _invitedPhones});        
     })
     ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
-
+    
   }, [route.params?.event_id]);
   
   return (
 
     <View style={{flex:1}}>
-
-      <View style={[styles.header]}>
-          <Image
-            style={[styles.headerBackground]}
-            source={require('../../assets/images/image-background.png')}
-          />
-          <Button status='primary' delayPressIn={0} accessoryLeft={SpecialInvitationBtnIcon} onPress={onNavigatePublicInvitation} style={{marginTop:105,  alignSelf:'center'}}>
-            ÖZEL DAVETLİLER</Button>
+      <View style={{flex:1, backgroundColor:'#fff'}}>
+      <View style={styles.searchInputContainer}>
+        <View>
+          <Button appearance='ghost' status='basic' style={{borderRadius:0}} onPress={onBackPress} accessoryLeft={LeftBackButton}></Button>   
+        </View>
+        <View style={{flex:1}}>
+          <TextInput
+              placeholder="Arama"
+              placeholderTextColor="#666"
+              style={styles.searchInput}
+              onChangeText={value => searchContacts(value)}
+            />
+        </View>
+        <View>
+          <Button onPress={onNavigatePublicInvitation} delayPressIn={0} appearance='ghost' status='basic' style={{borderRadius:0}} accessoryLeft={RegisterIcon}></Button>   
+        </View>
+    
       </View>
-
-      <View style={[styles.topBar]}>
-          <Text style={styles.title}>Rehberinize Davet Gönderin</Text>
-          <Text style={styles.desc}>Rehberinizden seçim yaparak hemen davetiyenizie iletebilirsiniz.</Text> 
-      </View>
-
-      <ScrollView ref={scrollViewRef} contentContainerStyle={{flex:1, backgroundColor:'white'}} style={{flex: 1, paddingTop: 0}}>
-          <RecyclerListView
-                layoutProvider={_layoutProvider}
-                dataProvider={dataProvider}
-                rowRenderer={rowRenderer}
-                extendedState={extendedState}
-              />
-      </ScrollView>
       
+
+        { loading && <View style={{height:200}}>
+          <LoadingList></LoadingList>
+        </View>}
+        
+        <RecyclerListView
+          layoutProvider={_layoutProvider}
+          dataProvider={dataProvider}
+          rowRenderer={rowRenderer}
+          extendedState={extendedState}  />
+      </View>
+
       <View>
-        <Button status='primary' onPress={addInvitationFromContact}> DAVET GÖNDER</Button>   
+        <Button status='primary' style={{borderRadius:0}} onPress={addInvitationFromContact}> DAVET GÖNDER</Button>   
       </View>
     
     </View>

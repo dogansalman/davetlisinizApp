@@ -21,7 +21,7 @@ export const HomeBottomNavigation = (props): React.ReactElement => {
           selectedIndex={props.state.index}
           onSelect={onSelect}>
             <BottomNavigationTab
-                title='Davetlimsiniz'
+                title='Davetlerim'
                 icon={LayoutIcon}
             />
             <BottomNavigationTab
