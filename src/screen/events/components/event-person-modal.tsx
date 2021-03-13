@@ -168,7 +168,7 @@ export default class EventPersonModal extends React.Component {
                   autoCapitalize={'words'} />
 
                 <Toggle style={{justifyContent: 'flex-start', marginTop:15, marginBottom:15}} checked={this.state.has_bank_account} onChange={this.setBankAccount}>
-                  Hesap Bilgisi Ekle
+                  Banka Hesap Bilgisi Ekle
                 </Toggle>
 
 
