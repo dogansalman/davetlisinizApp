@@ -14,6 +14,7 @@ import { Post } from '../../model/data-profile';
 import {LoaderContext} from '../../components/loader-context';
 import {UserProfileContext} from '../../components/profile-context';
 import { userModel } from '../../model/user-model';
+import ImageManipulation from '../../components/image-manipulation';
 
 const plantPosts: Post[] = [
   Post.plant1(),
@@ -208,7 +209,7 @@ const User = (props) => {
         data={[...stylePosts, ...stylePosts]}
         renderItem={renderPostItem}
       />
-
+    <ImageManipulation></ImageManipulation>
     </ScrollView>
   )  
 }
