@@ -1,9 +1,9 @@
 import React, {useContext, useEffect, useState} from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable} from 'react-native';
+import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert} from 'react-native';
 import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
-import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon, PlusOutLineIcon, CameraIcon, FolderIcon} from '../../components/icons';
+import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon } from '../../components/icons';
 import { Post } from '../../model/data-event';
 import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers } from '../../services/events';
 import { getUser } from '../../services/user-auth';
@@ -14,7 +14,8 @@ import {LoaderContext} from "../../components/loader-context";
 import EventAttendances from './components/event-attendaces';
 import {PersonInList} from './components/event-person-list';
 import Modal from 'react-native-modal';
-import DefaultModalContent from '../../components/default-bottom-modal'
+import { useActionSheet } from '@expo/react-native-action-sheet'
+import ShowActionSheetButton from '../../components/actionsheet-button'
 
 
 const posts: Post[] = [
@@ -35,7 +36,7 @@ const posts: Post[] = [
 
 
 export const EventDetail = ({navigation, route}) => {
-
+  const { showActionSheetWithOptions } = useActionSheet();
   /* TODO 
   Modal component güncellendi.
   https://github.com/react-native-modal/react-native-modal
@@ -50,42 +51,21 @@ export const EventDetail = ({navigation, route}) => {
   const [attendances, setAttendances] = useState([])
   const [eventOwner, setEventOwner] = useState(null);
   const [showPersonModal, setShowPersonModal] = useState(false);
-  const [postImgSelection, setPostImgSelection] = useState(false);
 
-  const BottomHalfModal = (): React.ReactElement<any> => {
-    return (
-      <Modal
-        testID={'modal'}
-        isVisible={postImgSelection}
-        onSwipeComplete={ () => setPostImgSelection(false)}
-        swipeDirection={['down']}
-        style={{justifyContent: 'flex-end', margin: 0}}>
-        <DefaultModalContent header='Medya kaynağı seçiniz' onPress={() => setPostImgSelection(false)}>
 
-          <View style={{flexDirection:'column', justifyContent:'space-between'}}>
-            <Button delayPressIn={0} size='large' status='basic' accessoryLeft={CameraIcon} appearance='ghost'> KAMERA </Button>
-          </View>
-
-          <View style={{flexDirection:'column', justifyContent:'space-between'}}>
-            <Button delayPressIn={0} size='large' status='basic' accessoryLeft={FolderIcon}  appearance='ghost'> GALERİ </Button>
-          </View>
-        
-        
-        </DefaultModalContent>
-        
-        
-      </Modal>
-    );
-  }
   const AddPostMedia = (): React.ReactElement  => {
+
+   
     return (
       <View style={{backgroundColor:'transparent', position:'absolute', bottom:10, alignSelf:'center'}}> 
-          <Pressable style={({ pressed }) => [ {backgroundColor: pressed  ? '#FFA8A8'  : '#EE5253'}, styles.addPostMedia]}
-          onPress={() => setPostImgSelection(true)}>
-            <Text style={{alignSelf:'center'}}> 
-              <PlusOutLineIcon fill={'#fff'} width={20} height={20}></PlusOutLineIcon>
-            </Text>
-          </Pressable>
+        <ShowActionSheetButton
+          withIcons
+          btnIcon='circle-with-plus'
+          optionList={['Kamera', 'Galeri']}
+          iconList={['camera-enhance', 'folder-open']}
+          onSelection={(e) => console.log(e)}
+          showActionSheetWithOptions={showActionSheetWithOptions}
+        />
       </View> 
     );
   }
@@ -176,6 +156,7 @@ export const EventDetail = ({navigation, route}) => {
 
   return (
     <View style={{flex:1}}>
+      
       <ScrollView  style={styles.container}>
         <ImageOverlay
           style={styles.header}
@@ -278,7 +259,7 @@ export const EventDetail = ({navigation, route}) => {
         </Modal>
       </ScrollView>
       {(eventDetail.owner_user == profile.uid || isAttendance) && <AddPostMedia></AddPostMedia>}
-      <BottomHalfModal></BottomHalfModal>
+
     </View>
   );
 };

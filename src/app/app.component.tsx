@@ -14,6 +14,7 @@ import { LoaderProvider } from '../components/loader-context';
 import {SpinnerLoader} from '../components/spinnerloader';
 import {UserProfileProvider} from '../components/profile-context';
 import { LogBox } from 'react-native';
+import { ActionSheetProvider } from '@expo/react-native-action-sheet'
 
 
 /*
@@ -44,6 +45,7 @@ export const App = (): React.ReactElement => {
     <React.Fragment>
       <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>
       <ApplicationProvider {...eva} theme={{...eva.light, ...appTheme}}>
+      <ActionSheetProvider>
         <SafeAreaProvider>
             <StatusBar></StatusBar>
             <UserProfileProvider>
@@ -54,6 +56,7 @@ export const App = (): React.ReactElement => {
               </UserProfileProvider>
             <Toast ref={(ref) => Toast.setRef(ref)} />
         </SafeAreaProvider>
+        </ActionSheetProvider>
       </ApplicationProvider>
     </React.Fragment>
   );
