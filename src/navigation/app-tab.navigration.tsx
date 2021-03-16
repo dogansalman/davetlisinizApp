@@ -1,10 +1,10 @@
 import React from 'react';
 import { BottomNavigation, BottomNavigationTab, Divider } from '@ui-kitten/components';
-import { PersonIcon, LayoutIcon, BellIcon } from '../components/icons';
+import { PersonIcon, LayoutIcon, BellIcon} from '../components/icons';
 import { View } from 'react-native';
 
 export const HomeBottomNavigation = (props): React.ReactElement => {
-  
+
   const onSelect = (index: number): void => {
     if(index == props.state.index) return;
     props.navigation.navigate(props.state.routeNames[index]);
@@ -17,7 +17,7 @@ export const HomeBottomNavigation = (props): React.ReactElement => {
       <View>
           <Divider/>
           <BottomNavigation
-          indicatorStyle={{backgroundColor: '#EE5253', height: 5}}
+          indicatorStyle={{backgroundColor: '#EE5253', height: 2}}
           selectedIndex={props.state.index}
           onSelect={onSelect}>
             <BottomNavigationTab

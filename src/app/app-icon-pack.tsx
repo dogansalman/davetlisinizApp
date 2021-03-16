@@ -13,6 +13,6 @@ const IconProvider = (source: ImageRequireSource) => ({
 export const AppIconsPack = {
   name: 'app',
   icons: {
-    //'wedding-icon': IconProvider(require('../assets/images/xxx.png')),
+    'logo-icon': IconProvider(require('../assets/images/app-logo.svg')),
   }
 };
