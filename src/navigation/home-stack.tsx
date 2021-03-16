@@ -25,6 +25,24 @@ import {Contacts} from '../screen/events/contacts';
 import {Notification} from '../screen/notification';
 import {InvitationPublic} from '../screen/events/invitation-public';
 import {PublicInvitationPlace} from '../screen/auth-user/public-invitation-place';
+import {IntoScreen} from '../screen/into';
+
+
+/* Into Sceen Stack */
+const IntoStack = createStackNavigator();
+const IntoStackScreen = ({navigation}) => (
+  <IntoStack.Navigator screenOptions={{
+    headerShown: true,
+    headerTitle: null,
+    headerTransparent: true,
+    headerTintColor: '#fff',
+    headerPressColorAndroid: '#fff',
+  }}>
+    <IntoStack.Screen name='Into' component={IntoScreen}></IntoStack.Screen>
+  </IntoStack.Navigator>
+)
+
+
 
 /* Home Screen Stack */
 const HomeStack = createStackNavigator();
@@ -350,7 +368,6 @@ export const HomeNavigateStacks = (): React.ReactElement => (
     <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='InvitationPublic' component={InvitationPublicStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='PublicInvitationPlace' component={PublicInvitationPlaceStackScreen}></BottomTab.Screen>
-    
     <BottomTab.Screen name='Contacts' component={ContactsStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='Verification' component={VerificationStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='ChangePhone' component={ChangePhoneStackScreen}></BottomTab.Screen>
@@ -372,6 +389,15 @@ export const VerificationWithStack = (): React.ReactElement => (
       <VerificationStacks.Screen name="Verification" component={VerificationStackScreen} />
       <VerificationStacks.Screen name="ChangePhone" component={ChangePhoneStackScreen} />
     </VerificationStacks.Navigator>
+  </NavigationContainer>
+)
+
+const IntroStacks = createStackNavigator()
+export const IntroWithStack = (): React.ReactElement => (
+  <NavigationContainer>
+    <IntroStacks.Navigator headerMode="none">
+      <IntroStacks.Screen name="Intro" component={IntoStackScreen} />
+    </IntroStacks.Navigator>
   </NavigationContainer>
 )
 

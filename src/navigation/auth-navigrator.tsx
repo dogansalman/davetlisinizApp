@@ -1,7 +1,7 @@
 import React, {useState, useContext, useEffect} from 'react'
 import {HomeNavigateStacks} from './home-stack'
 import SignInStack from './signin-stack'
-import {VerificationWithStack} from '../navigation/home-stack'
+import {VerificationWithStack, IntroWithStack} from '../navigation/home-stack'
 
 import * as firebase from 'firebase/app';
 import 'firebase/firestore';
@@ -64,7 +64,7 @@ export const AuthNavigator = (props): React.ReactElement => {
     const isVerified =  verificated;
 
     if(loadEnd) {
-      
+      return (<IntroWithStack></IntroWithStack>)
       if(isLoggedIn && isVerified) {
         return (<HomeNavigateStacks />)
       }  else {
