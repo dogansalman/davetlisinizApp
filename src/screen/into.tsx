@@ -1,8 +1,8 @@
-import React, {useContext} from 'react'
+import React, {useState, useRef, useContext, useEffect} from 'react'
 import { ScrollView, StyleSheet, SafeAreaView, View, Dimensions, Image } from 'react-native'
 import { Text, Button, Icon, IconElement } from '@ui-kitten/components';
-import {LoaderContext} from "../components/loader-context";
-
+import { LoaderContext } from "../components/loader-context";
+import AsyncStorage from '@react-native-async-storage/async-storage';  
 
 const { width, height } = Dimensions.get('screen');
 const styles = StyleSheet.create({
@@ -24,33 +24,80 @@ const styles = StyleSheet.create({
     }
 })
 
-const LeftBackButton = (): IconElement => (
-    <Icon style={{width: 25, height: 25}} fill={'#666'} name='arrow-ios-back-outline'/>
-  )
 
-export const IntoScreen = () => {
-    const {setVisible} = useContext(LoaderContext);
-    setVisible(false)
+export const IntoScreen = (props) => {
+    const [viewIndex, setViewIndex] = useState(0)
+    let scrollViewRef = useRef();
+    const contextLoader = useContext(LoaderContext);
+    
+
+    useEffect(() => {
+        contextLoader.setVisible(false)
+        return () => {}
+    }, [])
+
+
+    
+   
+
+    const skipToLogin = async () => {
+        try {
+          await AsyncStorage.setItem("@app_launched2", "launched")
+          props.navigation.navigate('Login')
+        } catch (e) {
+          // saving error
+        }
+      }
+
+    /* ScrollView Scrolling End Event */
+    const _onMomentumScrollEnd = ({ nativeEvent }: any) => {
+        // Set ScrollView View Index
+        const index = Math.round(nativeEvent.contentOffset.x / width);
+        setViewIndex(index)
+    }
+
+    /* On ScrollView Change Scroll */
+    const onScrollChange = (index, is_back = false) => {
+        const changedIndex = is_back ? viewIndex - index : viewIndex + index
+
+        if (changedIndex < 0 || changedIndex >= 3) {
+            skipToLogin()
+        }
+        setViewIndex(changedIndex)
+        scrollViewRef.current.scrollTo({ x: changedIndex * width, animated: true });
+    };
+
+    const LeftBackButton = (): IconElement => (
+        <Icon style={{width: 25, height: 25}} fill={'#666'} name='arrow-ios-back-outline'/>
+    )
+
     return (
         <SafeAreaView style={styles.container}>
             <View style={{flexDirection:'row', justifyContent:'space-between', marginTop:5}}>
-                <Button delayPressIn={0} appearance="ghost" accessoryLeft={LeftBackButton} status="basic"></Button>
-                <Button delayPressIn={0} appearance="ghost"  status="basic">Geç</Button>
+                <View>
+                    {viewIndex > 0 && <Button delayPressIn={0} onPress={() => onScrollChange(1, true)} appearance="ghost" accessoryLeft={LeftBackButton} status="basic"></Button>}
+                </View>
+                <View>
+                    <Button onPress={skipToLogin} delayPressIn={0} appearance="ghost"  status="basic">Geç</Button>
+                </View>
+                
             </View>
             <ScrollView
                 horizontal={true}
                 pagingEnabled={true}
+                onMomentumScrollEnd={_onMomentumScrollEnd}
+                ref={scrollViewRef}
                 showsHorizontalScrollIndicator={true}>
                 <View style={styles.inView}>
                     <Image style={{width: 200, height: 200 }} source={require('../assets/images/intro-1.gif')}></Image>
-                    <Text style={styles.inText} category='h3'>Lorem ipsum sit amet1</Text>
+                    <Text style={styles.inText} category='h1'>Merhaba !</Text>
                     <Text style={styles.inText} category='p2'>
                     lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
                     </Text>
                 </View>
 
                 <View style={styles.inView}>
-                    <Text style={styles.inText} category='h3'>Lorem ipsum sit amet1</Text>
+                    <Text style={styles.inText} category='h1'>Yeni Nesil...</Text>
                     <Text style={styles.inText} category='p2'>
                     lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
                     </Text>
@@ -59,7 +106,7 @@ export const IntoScreen = () => {
 
                 <View style={styles.inView}>
                     <Image style={{width: 200, height: 200 }} source={require('../assets/images/intro-3.gif')}></Image>
-                    <Text style={styles.inText} category='h3'>Lorem ipsum sit amet1</Text>
+                    <Text style={styles.inText} category='h1'>PAYLAŞIN !</Text>
                     <Text style={styles.inText} category='p2'>
                     lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
                     </Text>
@@ -67,12 +114,9 @@ export const IntoScreen = () => {
 
             </ScrollView>
             <View style={{marginTop:10, borderRadius:0,  shadowRadius:0, borderTopEndRadius:0}}>
-                <Button  status='primary'>İleri</Button>
+                <Button  delayPressIn={0}  onPress={() => onScrollChange(1)} status='primary'>{viewIndex == 2 ? 'BAŞLA' : 'İLERİ'}</Button>
             </View>   
             
         </SafeAreaView>
     )
-
-
-
 }

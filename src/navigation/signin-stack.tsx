@@ -1,13 +1,28 @@
-import * as React from 'react'
+import React, {useEffect} from 'react'
 import {NavigationContainer} from '@react-navigation/native'
 import {createStackNavigator} from '@react-navigation/stack'
 import Login from '../screen/auth-user/login'
 import SingUpScreen from '../screen/auth-user/signup';
 import ForgotPassScreen from '../screen/auth-user/forgot-pass';
+import {IntoScreen} from '../screen/into';
 import {Icon} from '@ui-kitten/components';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';  
 
 const Stack = createStackNavigator()
+
+/* Into Sceen Stack */
+const IntoStack = createStackNavigator();
+const IntoStackScreen = ({navigation}) => (
+  <IntoStack.Navigator screenOptions={{
+    headerShown: true,
+    headerTitle: null,
+    headerTransparent: true,
+    headerTintColor: '#fff',
+    headerPressColorAndroid: '#fff',
+  }}>
+    <IntoStack.Screen name='Into' component={IntoScreen}></IntoStack.Screen>
+  </IntoStack.Navigator>
+)
 
 /* Login Screen Stack Options */
 const LoginStack = createStackNavigator();
@@ -44,18 +59,33 @@ const ForgotPassStackScreen = ({navigation}) => (
   </ForgotPassStack.Navigator>
 )
 
-
-
-
-
 export default function SignOutStack() {
-  return (
-    <NavigationContainer>
-      <Stack.Navigator headerMode="none">
-        <Stack.Screen name="Login" component={LoginStackScreen} />
-        <Stack.Screen name="Signup" component={SignUpStackScreen} />
-        <Stack.Screen name="Forgot" component={ForgotPassStackScreen} />
-      </Stack.Navigator>
-    </NavigationContainer>
-  )
+
+  const [showInto, setShowIntro] = React.useState(false);
+  const [loaded, setLoaded] = React.useState(false);
+
+  useEffect(() => {
+    AsyncStorage.getItem("@app_launched2").then(launched => {
+      setShowIntro(launched ? false : true)
+      setLoaded(true)
+    })
+  }, [])
+
+  const renderStacksConditional = () => {
+    return (
+      <NavigationContainer>
+        <Stack.Navigator initialRouteName={showInto ? 'Intro': 'Login'}  headerMode="none">
+          <Stack.Screen name="Intro" component={IntoStackScreen} />
+          <Stack.Screen name="Login" component={LoginStackScreen} />
+          <Stack.Screen name="Signup" component={SignUpStackScreen} />
+          <Stack.Screen name="Forgot" component={ForgotPassStackScreen} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    )
+  }
+
+  return(
+    loaded && renderStacksConditional()
+   )
+  
 }

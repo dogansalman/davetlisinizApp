@@ -209,7 +209,7 @@ const User = (props) => {
         data={[...stylePosts, ...stylePosts]}
         renderItem={renderPostItem}
       />
-    <ImageManipulation></ImageManipulation>
+    {/* <ImageManipulation></ImageManipulation> */}
     </ScrollView>
   )  
 }

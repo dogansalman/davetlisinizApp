@@ -1,23 +1,18 @@
 import React, {useState, useContext, useEffect} from 'react'
 import {HomeNavigateStacks} from './home-stack'
 import SignInStack from './signin-stack'
-import {VerificationWithStack, IntroWithStack} from '../navigation/home-stack'
-
+import {VerificationWithStack} from '../navigation/home-stack'
 import * as firebase from 'firebase/app';
 import 'firebase/firestore';
 import * as FirebaseCore from 'expo-firebase-core';
-
 import {LoaderContext} from '../components/loader-context'
 import {UserProfileContext } from '../components/profile-context';
 import {getDeviceToken} from '../services/user-auth'
 import {observeUserProfile} from '../services/user-auth';
 
-
 export const AuthNavigator = (props): React.ReactElement => {
-
-  
+ 
   const {profile, setProfile} = useContext(UserProfileContext)
-
   const {setVisible} = useContext(LoaderContext);
 
   let unsubscrineProfile;
@@ -30,9 +25,7 @@ export const AuthNavigator = (props): React.ReactElement => {
     // Init firebase
     firebase.initializeApp(FirebaseCore.DEFAULT_APP_OPTIONS);
     
-    
 
-    
     //Auth states
      firebase.auth().onAuthStateChanged(currentUser => {
       if(currentUser) {
@@ -59,22 +52,23 @@ export const AuthNavigator = (props): React.ReactElement => {
     return () => {}
   }, [])
 
+ 
   const renderStacksConditional = () => {
     const isLoggedIn = profile;
     const isVerified =  verificated;
 
     if(loadEnd) {
-      return (<IntroWithStack></IntroWithStack>)
       if(isLoggedIn && isVerified) {
         return (<HomeNavigateStacks />)
-      }  else {
+      } 
+      else {
         if(isLoggedIn && !isVerified) {
           return (<VerificationWithStack  />)
         } 
       } 
       if(!isLoggedIn) {
         return (<SignInStack />)
-      } 
+      }
     } else {
       return null;
     }
@@ -83,5 +77,4 @@ export const AuthNavigator = (props): React.ReactElement => {
   return(
      renderStacksConditional()
   )
-
 }
