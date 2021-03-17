@@ -37,12 +37,9 @@ export const IntoScreen = (props) => {
     }, [])
 
 
-    
-   
-
     const skipToLogin = async () => {
         try {
-          await AsyncStorage.setItem("@app_launched2", "launched")
+          await AsyncStorage.setItem("@has_launched", "launched")
           props.navigation.navigate('Login')
         } catch (e) {
           // saving error

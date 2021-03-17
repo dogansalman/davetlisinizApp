@@ -1,13 +1,13 @@
 import React, {useState, useContext, useCallback} from 'react';
-import { View, StyleSheet, Linking} from 'react-native';
+import { View, StyleSheet, Linking, SafeAreaView} from 'react-native';
 import {KeyboardView} from '../../components/keyboard-view';
 import {LoaderContext} from '../../components/loader-context';
 import {showToastr} from '../../services/toastr';
 import { Button, Input, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import {ArrowForwardIconOutline } from '../../components/icons';
-
-
+import {forgotPassword} from '../../services/user-auth';
+import {isValidEmail} from '../../components/textfield';
 
 export const ForgotPassScreen = (props) => {
 
@@ -39,11 +39,24 @@ export const ForgotPassScreen = (props) => {
     
   };
 
-  const onSendPassEmail = () => { }
+  const onSendPassEmail = () => {
+    const is_invalid_email = isValidEmail(email);
+    if(is_invalid_email) {
+      showToastr(is_invalid_email[0],'error');
+      return;
+    }
+    setVisible(true)
+     forgotPassword(email).then(r => {
+       setEmail('');
+      showToastr('Şifre yenileme iletisi gönderildi.','success');
+     }).catch(er => {
+      showToastr('E-posta adresi bulunamadı.','error');
+     }).finally(() => setVisible(false))
+   }
 
   return (
-    <KeyboardView>
-      <ImageOverlay style={styles.container} source={require('../../assets/images/image-background.png')}>
+    <KeyboardView style={styles.containerBackground}>
+      {/* <ImageOverlay style={styles.container} source={require('../../assets/images/image-background.png')}> */}
         <View style={styles.forgotContainer}>
           <Text
             style={styles.forgotLabel}
@@ -71,7 +84,7 @@ export const ForgotPassScreen = (props) => {
           <Text style={styles.innerText}>Lütfen e-posta adresinizi belirtiniz.</Text>
         </View>
 
-        <Input label='E-POSTA' placeholder='Email' status='control' onChangeText={(value => setEmail(value))}/>
+        <Input  autoCapitalize='none' autoCorrect={false} value={email} autoCompleteType='email' label='E-POSTA' placeholder='Email' status='control' onChangeText={(value => setEmail(value))}/>
         <Button style={styles.signUpButton} size='large' onPress={onSendPassEmail}> TAMAM </Button>
       </View>
 
@@ -80,17 +93,24 @@ export const ForgotPassScreen = (props) => {
         <OpenURLButton url={"http://www.google.com"}>Hesap Yardım</OpenURLButton>
       </View>
 
-      </ImageOverlay>
+      {/* </ImageOverlay> */}
     </KeyboardView>
   )
 }
 
 /* Styles */
 const styles = StyleSheet.create({
+  containerBackground: {
+    flex: 1,
+    backgroundColor: '#1D1D1D',
+    paddingVertical: 24,
+    paddingHorizontal: 16,
+    flexDirection: 'column',
+  },
   container: {
     flex: 1,
     paddingVertical: 24,
-    paddingHorizontal: 16,
+    paddingHorizontal: 16
   },
   forgotContainer: {
     flexDirection: 'row',

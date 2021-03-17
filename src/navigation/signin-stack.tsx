@@ -65,7 +65,7 @@ export default function SignOutStack() {
   const [loaded, setLoaded] = React.useState(false);
 
   useEffect(() => {
-    AsyncStorage.getItem("@app_launched2").then(launched => {
+    AsyncStorage.getItem("@has_launched").then(launched => {
       setShowIntro(launched ? false : true)
       setLoaded(true)
     })

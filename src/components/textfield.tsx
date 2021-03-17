@@ -3,43 +3,45 @@ import { View, Text } from 'react-native'
 import { Input} from '@ui-kitten/components';
 import validate from 'validate.js';
 
+const validation_rules = {
+  gsm: {
+      presence: {message: 'numarası zorunludur.'},
+      format: {
+        pattern: /^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/,
+        message: function(value, attribute, validatorOptions, attributes, globalOptions) {
+          return validate.format("^%{num} geçerli bir gsm numarası değil.", {
+            num: value
+          });
+        }
+      }
+    },
+  email: {
+      presence: {
+          message: '^E-posta adresi gerekli.'
+      }, 
+      email:  { 
+          message: '^E-posta adresi geçersiz.'
+      }
+  },
+  required: {
+    presence: {
+        message: '^Boş bırakılmamalıdır.'
+    }
+  },
+  password: {
+    presence: {
+        message: '^Boş bırakılmamalıdır.'
+    },
+    length: {
+      minimum: 6,
+      tooShort: '^needs to have %{count} words or more'
+    }
+  }
+}
+
 export const TextField = (props): React.ReactElement => {
 
-    const validation_rules = {
-        gsm: {
-            presence: {message: 'numarası zorunludur.'},
-            format: {
-              pattern: /^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/,
-              message: function(value, attribute, validatorOptions, attributes, globalOptions) {
-                return validate.format("^%{num} geçerli bir gsm numarası değil.", {
-                  num: value
-                });
-              }
-            }
-          },
-        email: {
-            presence: {
-                message: '^E-posta adresi gerekli.'
-            }, 
-            email:  { 
-                message: '^E-posta adresi geçersiz.'
-            }
-        },
-        required: {
-          presence: {
-              message: '^Boş bırakılmamalıdır.'
-          }
-        },
-        password: {
-          presence: {
-              message: '^Boş bırakılmamalıdır.'
-          },
-          length: {
-            minimum: 6,
-            tooShort: '^needs to have %{count} words or more'
-          }
-        }
-    }
+
     const [err_msg, setErrMsg] = useState('');
 
     const run_validate = (value) => {
@@ -85,4 +87,9 @@ export const TextField = (props): React.ReactElement => {
         {!!err_msg && <Text style={{color:'red'}}>{err_msg}</Text>}
       </View>
     )
+}
+
+export const isValidEmail = (value) => {
+  const r =  validate({email: value}, validation_rules) || []
+  return r.email;
 }

@@ -352,3 +352,8 @@ export async function deleteAllowedPlace(geoplace) {
   });
   return await Promise.all(deleteAllowedPlace);
 }
+
+/* Forgot password */
+export const forgotPassword = (email) => {
+  return firebase.auth().sendPasswordResetEmail(email)
+}

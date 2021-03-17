@@ -103,8 +103,8 @@ export const Login = (props) => {
           />
         </View>
 
-        <Button size='medium' onPress={() => onSignInButtonPress()}> OTURUM AÇ </Button>
-        <Button size='medium' style={styles.facebookLogin} accessoryLeft={FacebookIcon}> FACEBOOK İLE OTURUM AÇ </Button>
+        <Button size='large' onPress={() => onSignInButtonPress()}> OTURUM AÇ </Button>
+        <Button size='large' style={styles.facebookLogin} accessoryLeft={FacebookIcon}> FACEBOOK İLE OTURUM AÇ </Button>
         <View style={styles.forgotPassworContainer}>
           <Pressable onPress={onForgotPassButtonPress}>
             <Text style={styles.forgotPasswordText}>Şifremi unuttum</Text>
