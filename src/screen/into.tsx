@@ -21,6 +21,17 @@ const styles = StyleSheet.create({
     },
     inText: {
         marginTop:20
+    },
+    indicatorContainer: {
+        flexDirection:'row',
+        justifyContent:'center'
+    },
+    indicatorStyle: {
+        height:20,
+        width:20, 
+        marginRight:10, 
+        marginBottom:20, 
+        borderRadius:20
     }
 })
 
@@ -39,7 +50,7 @@ export const IntoScreen = (props) => {
 
     const skipToLogin = async () => {
         try {
-          await AsyncStorage.setItem("@has_launched", "launched")
+          await AsyncStorage.setItem("@applaunched", "launched")
           props.navigation.navigate('Login')
         } catch (e) {
           // saving error
@@ -68,14 +79,27 @@ export const IntoScreen = (props) => {
         <Icon style={{width: 25, height: 25}} fill={'#666'} name='arrow-ios-back-outline'/>
     )
 
+    /* Bottom custom indicator */
+    const BottomIndicator = (): React.ReactElement => {
+        const activeColor = '#EE5253';
+        const color = '#ffa29b';
+        return (
+            <View style={styles.indicatorContainer}>
+                <View style={[styles.indicatorStyle, {backgroundColor: viewIndex == 0 ? activeColor : color}]}></View>
+                <View style={[styles.indicatorStyle, {backgroundColor: viewIndex == 1 ? activeColor : color}]}></View>
+                <View style={[styles.indicatorStyle, {backgroundColor: viewIndex == 2 ? activeColor : color}]}></View>
+            </View>
+        )
+    }
+
     return (
         <SafeAreaView style={styles.container}>
-            <View style={{flexDirection:'row', justifyContent:'space-between', marginTop:5}}>
+            <View style={{flexDirection:'row', justifyContent:'space-between', marginTop:5, height:60}}>
                 <View>
                     {viewIndex > 0 && <Button delayPressIn={0} onPress={() => onScrollChange(1, true)} appearance="ghost" accessoryLeft={LeftBackButton} status="basic"></Button>}
                 </View>
                 <View>
-                    <Button onPress={skipToLogin} delayPressIn={0} appearance="ghost"  status="basic">Geç</Button>
+                    <Button onPress={skipToLogin} delayPressIn={0} appearance="primary" style={{margin:10}} size='tiny'>Atla</Button>
                 </View>
                 
             </View>
@@ -84,19 +108,25 @@ export const IntoScreen = (props) => {
                 pagingEnabled={true}
                 onMomentumScrollEnd={_onMomentumScrollEnd}
                 ref={scrollViewRef}
-                showsHorizontalScrollIndicator={true}>
+                showsHorizontalScrollIndicator={false}>
                 <View style={styles.inView}>
                     <Image style={{width: 200, height: 200 }} source={require('../assets/images/intro-1.gif')}></Image>
-                    <Text style={styles.inText} category='h1'>Merhaba !</Text>
-                    <Text style={styles.inText} category='p2'>
-                    lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
+                    <Text style={styles.inText} category='h2'>DAVET OLUŞTURUN</Text>
+                    <Text style={styles.inText} category='p1'>
+                        Hemen davetinizi oluşturabilir ve yakınlarınızı haberdar edebilirsiniz.
+                    </Text>
+                    <Text style={styles.inText} category='p1'>
+                        lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
                     </Text>
                 </View>
 
                 <View style={styles.inView}>
-                    <Text style={styles.inText} category='h1'>Yeni Nesil...</Text>
+                    <Text style={styles.inText} category='h1'>DAVET EDİN!</Text>
                     <Text style={styles.inText} category='p2'>
                     lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
+                    </Text>
+                    <Text style={styles.inText} category='p2'>
+                        sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
                     </Text>
                     <Image style={{width: 250, height: 250 }} source={require('../assets/images/intro-2.gif')}></Image>             
                 </View>
@@ -111,7 +141,8 @@ export const IntoScreen = (props) => {
 
             </ScrollView>
             <View style={{marginTop:10, borderRadius:0,  shadowRadius:0, borderTopEndRadius:0}}>
-                <Button  delayPressIn={0}  onPress={() => onScrollChange(1)} status='primary'>{viewIndex == 2 ? 'BAŞLA' : 'İLERİ'}</Button>
+                <BottomIndicator></BottomIndicator>
+                {/* <Button  delayPressIn={0}  onPress={() => onScrollChange(1)} status='primary'>{viewIndex == 2 ? 'BAŞLA' : 'İLERİ'}</Button> */}
             </View>   
             
         </SafeAreaView>
