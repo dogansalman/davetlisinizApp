@@ -13,7 +13,7 @@ import { validateEmail, updateProfile, removeProfilePhoto} from '../../services/
 import * as ImagePicker from 'expo-image-picker';
 import {uploadImage} from '../../services/storage';
 import  {UserProfileContext}  from '../../components/profile-context'
-
+import ImageManipulation from '../../components/image-manipulation';
 
 
 export const UserDetail = (props) => {
@@ -21,6 +21,9 @@ export const UserDetail = (props) => {
   const {setVisible} = useContext(LoaderContext)
   const { profile, setProfile } = useContext(UserProfileContext);
   const [user, setUser] = useState(null);
+
+  const [isVisibleEditor, setVisibleEditor] = useState(false);
+  const [uri, setUri] = useState('https://i.pinimg.com/originals/39/42/a1/3942a180299d5b9587c2aa8e09d91ecf.jpg');
 
   const renderPhotoButton = (): React.ReactElement => (
     <Button
@@ -36,25 +39,27 @@ export const UserDetail = (props) => {
       // From libary
       let result = await ImagePicker.launchImageLibraryAsync();
       if (!result.cancelled) {
+    
         setVisible(true)
         let ref_ = firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid);
+        setUri(result.uri)
+        setVisibleEditor(true)
+        // uploadImage(result.uri, `users/${firebase.auth().currentUser.uid}/profile`)
+        //   .then(r => {
+        //     r.ref.getDownloadURL()
+        //     .then(url_ => {
+        //       ref_.update({  'photo': url_ }).then(() => { 
+        //         setVisible(false)
+               
+        //         let u = user;
+        //         u.photo = url_;
+        //         setUser(u);
+        //         setProfile(user);
+        //         showToastr('Bilgileriniz güncellendi.', 'success');
+        //       });
 
-        uploadImage(result.uri, `users/${firebase.auth().currentUser.uid}/profile`)
-          .then(r => {
-            r.ref.getDownloadURL()
-            .then(url_ => {
-              ref_.update({  'photo': url_ }).then(() => { 
-                setVisible(false)
-                // TODO global context value değişmiyor (user screen içinde)
-                let u = user;
-                u.photo = url_;
-                setUser(u);
-                setProfile(user);
-                showToastr('Bilgileriniz güncellendi.', 'success');
-              });
-
-            }).catch(() => setVisible(false))
-          })
+        //     }).catch(() => setVisible(false))
+        //   })
       }
   }
 
@@ -181,6 +186,17 @@ export const UserDetail = (props) => {
           TAMAM
           </Button>
       </View>
+    
+      {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
+       onSelection={(e) => { 
+         
+          console.log(e, "resized IMG");
+         setVisibleEditor(false);
+
+         // TODO set avatar images source  and  uploading resized image to cloud
+         
+         setVisible(false)
+        }} ></ImageManipulation>}
     </KeyboardView>
   );
 }

@@ -27,11 +27,11 @@ const styles = StyleSheet.create({
         justifyContent:'center'
     },
     indicatorStyle: {
-        height:20,
-        width:20, 
+        height:17,
+        width:17, 
         marginRight:10, 
         marginBottom:20, 
-        borderRadius:20
+        borderRadius:17
     }
 })
 
