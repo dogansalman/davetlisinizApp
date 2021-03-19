@@ -23,7 +23,7 @@ export const UserDetail = (props) => {
   const [user, setUser] = useState(null);
 
   const [isVisibleEditor, setVisibleEditor] = useState(false);
-  const [uri, setUri] = useState('https://i.pinimg.com/originals/39/42/a1/3942a180299d5b9587c2aa8e09d91ecf.jpg');
+  const [uri, setUri] = useState('');
 
   const renderPhotoButton = (): React.ReactElement => (
     <Button
@@ -35,15 +35,36 @@ export const UserDetail = (props) => {
     />
   );
 
+
+  /* Upload image to cloud */
+  const imageToCloud = (src) => {
+    let ref_ = firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid);
+    uploadImage(src, `users/${firebase.auth().currentUser.uid}/profile`)
+      .then(r => {
+        r.ref.getDownloadURL()
+        .then(url_ => {
+          ref_.update({  'photo': url_ }).then(() => { 
+            setVisible(false)
+            
+            let u = user;
+            u.photo = url_;
+            setUser(u);
+            setProfile(user);
+            showToastr('Bilgileriniz güncellendi.', 'success');
+          });
+
+        }).catch(() => setVisible(false))
+      })
+  }
+
   const onChooseImagePress = async () => {    
       // From libary
       let result = await ImagePicker.launchImageLibraryAsync();
       if (!result.cancelled) {
-    
-        setVisible(true)
-        let ref_ = firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid);
         setUri(result.uri)
+        setVisible(true)
         setVisibleEditor(true)
+
         // uploadImage(result.uri, `users/${firebase.auth().currentUser.uid}/profile`)
         //   .then(r => {
         //     r.ref.getDownloadURL()
@@ -63,9 +84,10 @@ export const UserDetail = (props) => {
       }
   }
 
-  const removePPhoto = () => {
+  const removePhoto = () => {
     setVisible(true);
     removeProfilePhoto().then(() => {
+      setUri('')
       setUser({ ...user, photo: null})
       setVisible(false);
     }).catch((err) => {
@@ -73,11 +95,12 @@ export const UserDetail = (props) => {
       setVisible(true)
     })
   }
+
   const RemoveProfilePhotoButton = (): React.ReactElement => {
     if(user && user.photo) 
     {
       return (
-        <Button accessoryLeft={TrashIcon} appearance='ghost' onPress={() => removePPhoto()} size='small' status='basic'>
+        <Button accessoryLeft={TrashIcon} appearance='ghost' onPress={removePhoto} size='small' status='basic'>
         Fotoğrafı Kaldır
         </Button>
       )
@@ -86,8 +109,10 @@ export const UserDetail = (props) => {
   }
 
 
-    /* Return Profile Image Src */
+  /* Return profile image src */
   const profileImage = () => {
+    if(uri) return {uri: uri};
+
     if(user && user.photo) {
       return {uri: user.photo}
     }
@@ -116,8 +141,19 @@ export const UserDetail = (props) => {
       })
   };
 
+  /* Url changed when updated to user profile */
   useEffect(() => {
-    // Get and set global user provided value
+    if(uri) {
+      let u = user;
+      u.photo = {uri: uri};
+      setUser(u);
+    }
+    return () => {}
+  }, [uri])
+
+
+  /* Get and set global user provided value */
+  useEffect(() => {
     if(!user) {
       const _user =  profile
       setUser(_user)
@@ -189,14 +225,15 @@ export const UserDetail = (props) => {
     
       {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
        onSelection={(e) => { 
-         
-          console.log(e, "resized IMG");
-         setVisibleEditor(false);
+          setVisibleEditor(false);
+          setVisible(false);
+          showToastr('Bilgileriniz güncellendi.', 'success');
+          
+          // upload to cloud 
+          imageToCloud(e)
 
-         // TODO set avatar images source  and  uploading resized image to cloud
-         
-         setVisible(false)
-        }} ></ImageManipulation>}
+        }}
+        onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
     </KeyboardView>
   );
 }
