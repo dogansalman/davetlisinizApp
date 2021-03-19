@@ -28,6 +28,7 @@ export const ImageManipulation = (props): React.ReactElement<Props> => {
         <ImageBackground resizeMode="contain" style={styles.imageCoverBackground} source={{ uri }}>
 
             <ImageManipulator
+                btnTexts={{crop: 'Kes', rotate:'Döndür', done:'Tamam', processing: 'Bekleyin'}}
                 photo={{ uri }}
                 isVisible={isVisible}
                 onPictureChoosed={({ uri: uriM }) => {
