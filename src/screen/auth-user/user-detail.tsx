@@ -50,7 +50,6 @@ export const UserDetail = (props) => {
             u.photo = url_;
             setUser(u);
             setProfile(user);
-            showToastr('Bilgileriniz güncellendi.', 'success');
           });
 
         }).catch(() => setVisible(false))
@@ -64,23 +63,6 @@ export const UserDetail = (props) => {
         setUri(result.uri)
         setVisible(true)
         setVisibleEditor(true)
-
-        // uploadImage(result.uri, `users/${firebase.auth().currentUser.uid}/profile`)
-        //   .then(r => {
-        //     r.ref.getDownloadURL()
-        //     .then(url_ => {
-        //       ref_.update({  'photo': url_ }).then(() => { 
-        //         setVisible(false)
-               
-        //         let u = user;
-        //         u.photo = url_;
-        //         setUser(u);
-        //         setProfile(user);
-        //         showToastr('Bilgileriniz güncellendi.', 'success');
-        //       });
-
-        //     }).catch(() => setVisible(false))
-        //   })
       }
   }
 

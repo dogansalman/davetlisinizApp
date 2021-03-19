@@ -96,12 +96,11 @@ export const IntoScreen = (props) => {
         <SafeAreaView style={styles.container}>
             <View style={{flexDirection:'row', justifyContent:'space-between', marginTop:5, height:60}}>
                 <View>
-                    {viewIndex > 0 && <Button delayPressIn={0} onPress={() => onScrollChange(1, true)} appearance="ghost" accessoryLeft={LeftBackButton} status="basic"></Button>}
+                    {viewIndex > 0 && <Button delayPressIn={0} onPress={() => onScrollChange(1, true)} style={{margin:5}} appearance="ghost" size='medium' accessoryLeft={LeftBackButton} status="basic"></Button>}
                 </View>
                 <View>
-                    <Button onPress={skipToLogin} delayPressIn={0} appearance="primary" style={{margin:10}} size='tiny'>Atla</Button>
+                    <Button onPress={skipToLogin} delayPressIn={0} status='basic' appearance="ghost" style={{margin:5}} size='medium'>Atla</Button>
                 </View>
-                
             </View>
             <ScrollView
                 horizontal={true}
@@ -122,10 +121,10 @@ export const IntoScreen = (props) => {
 
                 <View style={styles.inView}>
                     <Text style={styles.inText} category='h1'>DAVET EDİN!</Text>
-                    <Text style={styles.inText} category='p2'>
+                    <Text style={styles.inText} category='p1'>
                     lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
                     </Text>
-                    <Text style={styles.inText} category='p2'>
+                    <Text style={styles.inText} category='p1'>
                         sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
                     </Text>
                     <Image style={{width: 250, height: 250 }} source={require('../assets/images/intro-2.gif')}></Image>             
@@ -134,15 +133,20 @@ export const IntoScreen = (props) => {
                 <View style={styles.inView}>
                     <Image style={{width: 200, height: 200 }} source={require('../assets/images/intro-3.gif')}></Image>
                     <Text style={styles.inText} category='h1'>PAYLAŞIN !</Text>
-                    <Text style={styles.inText} category='p2'>
+                    <Text style={styles.inText} category='p1'>
+                    lorem ipsum dolor sit amet, consetetur sadipscing elitr, 
+                    </Text>
+                    <Text style={styles.inText} category='p1'>
                     lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
                     </Text>
+
+                     <Button style={{marginTop:20}} delayPressIn={0}  onPress={skipToLogin} status='primary'>HEMEN KAYIT OL</Button>
                 </View>
 
             </ScrollView>
             <View style={{marginTop:10, borderRadius:0,  shadowRadius:0, borderTopEndRadius:0}}>
                 <BottomIndicator></BottomIndicator>
-                {/* <Button  delayPressIn={0}  onPress={() => onScrollChange(1)} status='primary'>{viewIndex == 2 ? 'BAŞLA' : 'İLERİ'}</Button> */}
+               
             </View>   
             
         </SafeAreaView>
