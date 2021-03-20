@@ -1,4 +1,4 @@
-import React, { useState, useContext} from "react";
+import React, { useState, useContext, useEffect} from "react";
 import { ScrollView, View, StyleSheet, Dimensions, Platform, TouchableOpacity, SafeAreaView } from "react-native";
 import {useFocusEffect} from '@react-navigation/native'
 import { Button, Card, Divider, Text} from "@ui-kitten/components";
@@ -20,6 +20,7 @@ import { createEvent } from '../../services/events';
 import { uploadImage } from '../../services/storage';
 import * as firebase from 'firebase'
 import EventCoverPhoto from './components/event-cover-photo'
+import ImageManipulation from '../../components/image-manipulation';
 
 export const CreateEventScreen = (props) =>  {
   
@@ -41,6 +42,10 @@ export const CreateEventScreen = (props) =>  {
   const [doneButtonClicked, setDoneButtonClick] = useState(false)
   const [eventModel, setEvent] = useState(new EventModel())
 
+  
+  const [isVisibleEditor, setVisibleEditor] = useState(false);
+  const [uri, setUri] = useState('');
+
 
   useFocusEffect(
     React.useCallback(() => {
@@ -49,6 +54,12 @@ export const CreateEventScreen = (props) =>  {
       return () => {
       };
     }, []))
+
+
+  useEffect(() => {
+    console.log(uri, "URI")
+
+  }, [uri])
 
   /* On Datepicker Change Value */
   const onChangePickerValue = (event, selectedDate) => {
@@ -249,6 +260,8 @@ export const CreateEventScreen = (props) =>  {
   /* Change Cover Photo */
   const _setCoverPhoto = (uri) => {
     setEvent({...eventModel, cover: uri })
+    setUri(uri);
+    setVisibleEditor(true)
   }
 
   /* Clear EventModel State */
@@ -340,19 +353,9 @@ export const CreateEventScreen = (props) =>  {
     <SafeAreaView style={styles.container}>
       {/* Üst Buttonlar */}
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
-        <Button
-          appearance="ghost"
-          accessoryLeft={LeftBackButton}
-          onPress={() => onScrollChange(1, true)}
-          status="basic">
-        </Button>
+        <Button appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => onScrollChange(1, true)} status="basic"> </Button>
         {
-          viewIndex < 3 && <Button
-          appearance="ghost"
-          accessoryRight={ArrowForwardIconOutline}
-          onPress={() => onScrollChange(1)}
-          status="basic">
-        </Button>
+          viewIndex < 3 && <Button appearance="ghost" accessoryRight={ArrowForwardIconOutline} onPress={() => onScrollChange(1)} status="basic"> </Button>
         }
           
       </View>
@@ -560,6 +563,12 @@ export const CreateEventScreen = (props) =>  {
           </View>
         </View>
       </ScrollView>
+    
+      {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
+       onSelection={(e) => { 
+          setVisibleEditor(false);
+        }}
+        onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
     </SafeAreaView>
 
   );
