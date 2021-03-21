@@ -1,12 +1,16 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import { StyleSheet, View} from 'react-native';
 import { Button} from '@ui-kitten/components';
 import * as ImagePicker from 'expo-image-picker';
 import {ProfileAvatar} from '../../../components/profile-avatar.component'
 import {CameraOutlineIcon} from '../../../components/icons';
+import ImageManipulation from '../../../components/image-manipulation';
 
 export const ProfileAvatarPhotoPicker = (props) => {
   const [eventPerson, setEventPerson] = useState(props.eventPerson)
+  const [isVisibleEditor, setVisibleEditor] = useState(false);
+  const [uri, setUri] = useState('');
+  
 
   const renderPhotoButton = (): React.ReactElement => (
     <Button
@@ -21,8 +25,8 @@ export const ProfileAvatarPhotoPicker = (props) => {
     // From libary
     let result = await ImagePicker.launchImageLibraryAsync();
     if (!result.cancelled) {
-      props.setPhoto(result.uri);
-      setEventPerson({...eventPerson, photo: result.uri})
+      setUri(result.uri);
+      setVisibleEditor(true)      
     }
   }
 
@@ -34,8 +38,24 @@ export const ProfileAvatarPhotoPicker = (props) => {
     return require('../../../assets/images/profile-photo.jpg');
   }
 
-  return(
+
+  useEffect(() => {
+    
+    if(uri) {
+      props.setPhoto(uri);
+      setEventPerson({...eventPerson, photo: uri})
+    }
+    
+    
+    return () => {}
+  }, [uri])
+
+  return( 
     <View style={styles.container}>
+      {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
+    onSelection={(e) => { setVisibleEditor(false);}}
+     onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
+
         <ProfileAvatar
           style={styles.photo}
           source={profileImage()}

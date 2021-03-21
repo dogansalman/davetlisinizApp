@@ -122,7 +122,7 @@ export default class EventPersonModal extends React.Component {
       backdropColor={'#dfe6e9'}
       backdropOpacity={1}
       onSwipeComplete={() => this.setPersonModalShow(false)}
-      swipeDirection={['down']}
+      // swipeDirection={['down']}
       style={{justifyContent: 'flex-end', margin: 0}}
       onBackButtonPress={() => this.backAction()}
       >
@@ -132,12 +132,7 @@ export default class EventPersonModal extends React.Component {
               <View style={styles.modalView}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
                   <Text style={styles.headerText}> DAMAT/GELİN/YAKIN EKLE</Text>
-                  <Button
-                    appearance="ghost"
-                    accessoryRight={CloseXIcon}
-                    onPress={() => this.backAction()}
-                    status="basic">
-                  </Button>
+                  <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={() => this.backAction()} status="basic"></Button>
                 </View>
                 <ProfileAvatarPhotoPicker setPhoto={this.setPhoto} eventPerson={this.state.selectedPerson}></ProfileAvatarPhotoPicker>
                 <TextField

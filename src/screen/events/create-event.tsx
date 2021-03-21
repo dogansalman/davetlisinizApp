@@ -57,8 +57,7 @@ export const CreateEventScreen = (props) =>  {
 
 
   useEffect(() => {
-    console.log(uri, "URI")
-
+    setEvent({...eventModel, cover: uri })
   }, [uri])
 
   /* On Datepicker Change Value */
@@ -170,9 +169,9 @@ export const CreateEventScreen = (props) =>  {
 
   /* Save Button Press  */
   const onDoneButtonPress = (navigation): void => {
-
-    contextLoader.setVisible(true)
     setDoneButtonClick(true)
+    contextLoader.setVisible(true)
+    
     Validation([
       { title: eventModel.title },
       { description: eventModel.description },
@@ -220,11 +219,14 @@ export const CreateEventScreen = (props) =>  {
           // Route to home
           navigation.navigate('Home');
 
+          setDoneButtonClick(false);
+
        
         })  
       })
       .catch(err => {
         showToastr(err, 'error');
+        setDoneButtonClick(false);
         contextLoader.setVisible(false)
       })
   };
@@ -259,9 +261,8 @@ export const CreateEventScreen = (props) =>  {
 
   /* Change Cover Photo */
   const _setCoverPhoto = (uri) => {
-    setEvent({...eventModel, cover: uri })
     setUri(uri);
-    setVisibleEditor(true)
+    if(uri) setVisibleEditor(true)
   }
 
   /* Clear EventModel State */
@@ -490,7 +491,7 @@ export const CreateEventScreen = (props) =>  {
             </View>
 
             <PersonInList modalRef={personModalRef} removeEventPerson={removeNewEventPerson} eventPersons={eventModel.eventPersons}></PersonInList>
-            <EventPersonModal addEventPersonPress={addNewEventPerson} updateEventPerson={updateEventPerson} eventPersons={eventModel.eventPersons} ref={personModalRef} show={false} ></EventPersonModal>
+            <EventPersonModal setUri={setUri}  addEventPersonPress={addNewEventPerson} updateEventPerson={updateEventPerson} eventPersons={eventModel.eventPersons} ref={personModalRef} show={false} ></EventPersonModal>
           </View>
         </ScrollView>
 
@@ -559,7 +560,7 @@ export const CreateEventScreen = (props) =>  {
             </View>
           </ScrollView>
           <View style={{ flex: .2, bottom: 0 }}>
-            <Button onPress={() => onDoneButtonPress(props.navigation)}>TAMAM</Button>
+            <Button disabled={doneButtonClicked} onPress={() => onDoneButtonPress(props.navigation)}>TAMAM</Button>
           </View>
         </View>
       </ScrollView>
