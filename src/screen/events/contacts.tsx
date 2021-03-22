@@ -8,6 +8,7 @@ import { showToastr } from "../../services/toastr";
 import {LoadingList} from '../../components/skeleton-loaders';
 import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview";
 import { UserProfileContext } from '../../components/profile-context';
+import { useFocusEffect } from '@react-navigation/native';
 
 /* Docs
   https://docs.expo.io/versions/latest/sdk/contacts/
@@ -99,7 +100,8 @@ export const Contacts = ({ navigation, route }) => {
   const [contactList, setContacts] = useState([])
   const [loading, setLoading] =  useState(true);
   const { profile } = useContext(UserProfileContext);
-  
+  const [searchTxt, setSearchTxt] =  useState('');
+
   // Recycler List View Provider & Layout
   const { width } = Dimensions.get("window");
   let _dataProvider = new DataProvider((r1, r2) => {  return r1 !== r2;});  
@@ -279,6 +281,20 @@ export const Contacts = ({ navigation, route }) => {
     
   }, [route.params?.event_id]);
   
+  useFocusEffect(
+    React.useCallback(() => {
+      setSearchTxt('');
+      setExtendedState({...extendedState, selected: {}});  
+      return () => {};
+    }, [])
+  );
+  useEffect(() => {
+    if(!searchTxt && (contactList && contactList.length > 0)) {
+      setDataProvider(_dataProvider.cloneWithRows(contactList));
+    }
+    return () => {}
+  }, [searchTxt])
+
   return (
 
     <View style={{flex:1}}>
@@ -291,8 +307,12 @@ export const Contacts = ({ navigation, route }) => {
           <TextInput
               placeholder="Arama"
               placeholderTextColor="#666"
+              value={searchTxt}
               style={styles.searchInput}
-              onChangeText={value => searchContacts(value)}
+              onChangeText={value => {
+                setSearchTxt(value)
+                searchContacts(value)
+              }}
             />
         </View>
         <View>
