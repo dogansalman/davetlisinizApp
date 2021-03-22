@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {useEffect, useState, useContext} from 'react'
 import {  View, StyleSheet, TouchableOpacity, Dimensions, TextInput} from 'react-native';
 import * as ContactApi from 'expo-contacts';
 import { Button, Divider, Icon, Text} from '@ui-kitten/components';
@@ -7,6 +7,7 @@ import {LeftBackButton, RegisterIcon} from '../../components/icons';
 import { showToastr } from "../../services/toastr";
 import {LoadingList} from '../../components/skeleton-loaders';
 import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview";
+import { UserProfileContext } from '../../components/profile-context';
 
 /* Docs
   https://docs.expo.io/versions/latest/sdk/contacts/
@@ -97,7 +98,8 @@ export const Contacts = ({ navigation, route }) => {
   const [extendedState, setExtendedState] = useState({selected: {}, invitated:[] })
   const [contactList, setContacts] = useState([])
   const [loading, setLoading] =  useState(true);
-
+  const { profile } = useContext(UserProfileContext);
+  
   // Recycler List View Provider & Layout
   const { width } = Dimensions.get("window");
   let _dataProvider = new DataProvider((r1, r2) => {  return r1 !== r2;});  
@@ -145,7 +147,7 @@ export const Contacts = ({ navigation, route }) => {
     
     if(contacts.length == 0) return;
     
-    addInvitation(route.params.event_id, contacts)
+    addInvitation(route.params.event_id, contacts, profile.phone)
     .then(() => {
       navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: route.params.event_id} })
       showToastr("Davet isteğiniz iletildi.", "success");
