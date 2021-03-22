@@ -139,7 +139,9 @@ export const getAttendances = async (eventId) => {
 }
 
 /* Add invitation  */
-export const addInvitation = (event_id, contacts) => {
+export const addInvitation = (event_id, contacts, auth_user_phone) => {
+
+    
 
     const contactRef = firebase.firestore().collection(`events`).doc(event_id).collection("invitations");
     
@@ -148,10 +150,18 @@ export const addInvitation = (event_id, contacts) => {
 
       /// Convert contact data
       let contactList = contacts.map((el) => {
-        const numb = el.phone.replace(/\s/g,'').trim();
+        let numb = el.phone.replace(/\s/g,'').trim();
+        
+        // phone number lenght is not valid
         if(numb.length < 10) return;
+
+        numb = numb.slice(-10);
+
+        // If invited phone number equals to current user phone
+        if(auth_user_phone == numb) return;
+        
         let o = Object.assign({}, {
-          "gsm": numb.slice(-10),
+          "gsm": numb,
           "sended": false,
           "fullname": el.name,
           "invitated_date": firebase.firestore.Timestamp.now().toDate()
