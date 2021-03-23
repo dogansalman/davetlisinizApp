@@ -24,7 +24,6 @@ export const UserDetail = (props) => {
 
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
-
   const renderPhotoButton = (): React.ReactElement => (
     <Button
       style={styles.photoButton}
@@ -61,7 +60,6 @@ export const UserDetail = (props) => {
       let result = await ImagePicker.launchImageLibraryAsync();
       if (!result.cancelled) {
         setUri(result.uri)
-        setVisible(true)
         setVisibleEditor(true)
       }
   }
@@ -69,7 +67,6 @@ export const UserDetail = (props) => {
   const removePhoto = () => {
     setVisible(true);
     removeProfilePhoto().then(() => {
-      setUri('')
       setUser({ ...user, photo: null})
       setVisible(false);
     }).catch((err) => {
@@ -93,6 +90,7 @@ export const UserDetail = (props) => {
 
   /* Return profile image src */
   const profileImage = () => {
+
     if(uri) return {uri: uri};
 
     if(user && user.photo) {
@@ -122,17 +120,6 @@ export const UserDetail = (props) => {
         showToastr(err, 'error')
       })
   };
-
-  /* Url changed when updated to user profile */
-  useEffect(() => {
-    if(uri) {
-      let u = user;
-      u.photo = {uri: uri};
-      setUser(u);
-    }
-    return () => {}
-  }, [uri])
-
 
   /* Get and set global user provided value */
   useEffect(() => {
@@ -215,7 +202,10 @@ export const UserDetail = (props) => {
           imageToCloud(e)
 
         }}
-        onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
+        onToggle={() => {
+          setUri('');
+          setVisibleEditor(!isVisibleEditor)
+        }}></ImageManipulation>}
     </KeyboardView>
   );
 }
