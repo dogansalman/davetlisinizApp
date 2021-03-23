@@ -1,11 +1,13 @@
 import * as firebase from 'firebase';
-import { userModel } from '../model/user-model';
-
+import {userModel} from '../model/user-model';
 
 // import * as Permissions from 'expo'
 import * as Notifications from 'expo-notifications';
-import { resolvePreset } from '@babel/core';
-
+import {resolvePreset} from '@babel/core';
+import {
+  GoogleSignin,
+  statusCodes,
+} from '@react-native-google-signin/google-signin';
 
 const userConverter = {
   toFirestore: function (u) {
@@ -15,13 +17,12 @@ const userConverter = {
       photo: u.photo,
       email: u.email,
       phone: u.phone,
-      verificated: u.verificated
-    }
-
+      verificated: u.verificated,
+    };
   },
   fromFirestore: function (snapshot, options) {
-    /* Burada veri derlenirken belki bir işlem yapabiliriz. 
-    */
+    /* Burada veri derlenirken belki bir işlem yapabiliriz.
+     */
     const data = snapshot.data(options);
     return new userModel(
       data.firstname,
@@ -31,57 +32,75 @@ const userConverter = {
       data.phone,
       data.verificated,
       data.id,
-      data.public_to_invitation
-    )
-  }
-}
+      data.public_to_invitation,
+    );
+  },
+};
 
 /* Observe authenticated user profile detail */
 export const observeUserProfile = () => {
-  return firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).withConverter(userConverter);
-}
+  return firebase
+    .firestore()
+    .collection('users')
+    .doc(firebase.auth().currentUser.uid)
+    .withConverter(userConverter);
+};
 
 /* Get user  */
 export const getUser = async (userId) => {
-  const user =  await firebase.firestore().collection('users').doc(userId).withConverter(userConverter).get();
+  const user = await firebase
+    .firestore()
+    .collection('users')
+    .doc(userId)
+    .withConverter(userConverter)
+    .get();
   return user.data();
-}
+};
 
 /* Async notifications */
-export async function  getUserNotification() {
+export async function getUserNotification() {
   const notifications = [];
-  const snapshot = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`).get();
-  (await snapshot).docs.forEach(f => { 
+  const snapshot = firebase
+    .firestore()
+    .collection(`users/${firebase.auth().currentUser.uid}/notifications`)
+    .get();
+  (await snapshot).docs.forEach((f) => {
     const notifiy = f.data();
-    notifications.push(Object.assign(notifiy, {'id': f.id}))
-    // set viewed 
-    f.ref.update({viewed: true})
-
-   })
+    notifications.push(Object.assign(notifiy, {id: f.id}));
+    // set viewed
+    f.ref.update({viewed: true});
+  });
   return notifications;
 }
 
 /* Delete notifications */
-export const  deleteNotifications = async (notifications) => {
+export const deleteNotifications = async (notifications) => {
   const delPromises = [];
-  if(!notifications) return;
-  notifications.forEach(n => {
-    delPromises.push(firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`).doc(n).delete());
-  })
-  return await Promise.all(delPromises)
-
-}
+  if (!notifications) return;
+  notifications.forEach((n) => {
+    delPromises.push(
+      firebase
+        .firestore()
+        .collection(`users/${firebase.auth().currentUser.uid}/notifications`)
+        .doc(n)
+        .delete(),
+    );
+  });
+  return await Promise.all(delPromises);
+};
 
 export const logOut = () => {
-  return firebase.auth().signOut()
-}
+  return firebase.auth().signOut();
+};
 
 export const SingUp = (email, password, firstname, lastname, gsm): any => {
   const last_valid_time = firebase.firestore.Timestamp.now().toDate();
   last_valid_time.setMinutes(last_valid_time.getMinutes() + 4);
 
   return new Promise((resolve, reject) => {
-    return firebase.auth().createUserWithEmailAndPassword(email, password)
+    return firebase
+      .auth()
+      .createUserWithEmailAndPassword(email, password)
       .then((response) => {
         const user = {
           id: response.user.uid,
@@ -95,156 +114,208 @@ export const SingUp = (email, password, firstname, lastname, gsm): any => {
           otp_last_validity: last_valid_time,
           photo: null,
           verificated: false,
-          public_to_invitation: false
+          public_to_invitation: false,
         };
-        firebase.firestore().collection('users').doc(response.user.uid).set(user)
-          .then((r) => resolve(user))
-
-      }).catch((err) => reject(err))
-  })
-}
+        firebase
+          .firestore()
+          .collection('users')
+          .doc(response.user.uid)
+          .set(user)
+          .then((r) => resolve(user));
+      })
+      .catch((err) => reject(err));
+  });
+};
 
 export const Verify = (code): any => {
   return new Promise((resolve, reject) => {
-
-    firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
-      .then(snapshot => {
+    firebase
+      .firestore()
+      .collection('users')
+      .doc(firebase.auth().currentUser.uid)
+      .get()
+      .then((snapshot) => {
         const current_date = firebase.firestore.Timestamp.now().toDate();
-        const last_verification_date = snapshot.data().otp_last_validity.toDate();
+        const last_verification_date = snapshot
+          .data()
+          .otp_last_validity.toDate();
 
         if (current_date > last_verification_date) {
-          reject("Doğrulama kodu zaman aşımına uğradı.")
+          reject('Doğrulama kodu zaman aşımına uğradı.');
           return;
         }
 
         if (snapshot.data().otp_no == code) {
-          firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`).update({
-            verificated: true,
-            otp_no: null,
-            otp_last_validity: null
-          })
-            .then(() => resolve(true))
-            .catch(er => {
-              reject("Doğrulama hatası!")
-              return;
+          firebase
+            .firestore()
+            .doc(`users/${firebase.auth().currentUser.uid}`)
+            .update({
+              verificated: true,
+              otp_no: null,
+              otp_last_validity: null,
             })
+            .then(() => resolve(true))
+            .catch((er) => {
+              reject('Doğrulama hatası!');
+              return;
+            });
         } else {
-          reject("Doğrulama kodu yanlış. Lütfen tekrar deneyin.")
+          reject('Doğrulama kodu yanlış. Lütfen tekrar deneyin.');
           return;
         }
-      }).catch((err) => {
-        reject("Ups ! Hesabınıza erişilemedi. Lütfen tekrar deneyin.")
-        return;
       })
-  })
-}
+      .catch((err) => {
+        reject('Ups ! Hesabınıza erişilemedi. Lütfen tekrar deneyin.');
+        return;
+      });
+  });
+};
 
 /* Generate random OTP */
 export const GenerateOTP = () => {
   return Math.floor(Math.random() * 100000);
-}
+};
 
 /* Change Phone Number */
 export const changePhone = (phone): any => {
   return new Promise((resolve, reject) => {
-    validatePhone(phone).then(() => {
-      firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
-        .update({ 'phone': phone })
-        .then(() => reSendOTP())
-        .then(() => resolve(true))
-        .catch(err => reject(err))
-    }).catch(err => {
-      reject(err);
-      return;
-    })
-
-  })
-
-}
+    validatePhone(phone)
+      .then(() => {
+        firebase
+          .firestore()
+          .doc(`users/${firebase.auth().currentUser.uid}`)
+          .update({phone: phone})
+          .then(() => reSendOTP())
+          .then(() => resolve(true))
+          .catch((err) => reject(err));
+      })
+      .catch((err) => {
+        reject(err);
+        return;
+      });
+  });
+};
 
 /* Change Password */
 export const changePass = (current_password, newPass): any => {
-  return firebase.auth().currentUser.updatePassword(newPass)
-}
+  return firebase.auth().currentUser.updatePassword(newPass);
+};
 
 /* Update OTP  */
 export const reSendOTP = async () => {
   return await new Promise((resolve, reject) => {
-    firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
-      .then(snapshot => {
+    firebase
+      .firestore()
+      .collection('users')
+      .doc(firebase.auth().currentUser.uid)
+      .get()
+      .then((snapshot) => {
         const serverDateTime = firebase.firestore.Timestamp.now().toDate();
-        const lastValidityDate = new Date(snapshot.data().otp_last_validity.seconds * 1000)
+        const lastValidityDate = new Date(
+          snapshot.data().otp_last_validity.seconds * 1000,
+        );
         if (lastValidityDate > serverDateTime) {
-          reject("Lütfen bir süre bekleyin ve tekrar deneyin.");
+          reject('Lütfen bir süre bekleyin ve tekrar deneyin.');
           return;
         }
         serverDateTime.setMinutes(serverDateTime.getMinutes() + 4);
 
         const otp_no = GenerateOTP();
 
-        sendOTP(snapshot.data().phone, otp_no).then(() => {
-          firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
-            .update({
-              otp_no: otp_no,
-              verificated: false,
-              otp_last_validity: serverDateTime
-            }).catch(() => {
-              reject("Bilgileriniz güncellenemedi.");
-              return;
-            })
-        }).then(() => resolve(true)).catch(err => {
-          reject(err);
-        })
-      })
-  })
-}
+        sendOTP(snapshot.data().phone, otp_no)
+          .then(() => {
+            firebase
+              .firestore()
+              .doc(`users/${firebase.auth().currentUser.uid}`)
+              .update({
+                otp_no: otp_no,
+                verificated: false,
+                otp_last_validity: serverDateTime,
+              })
+              .catch(() => {
+                reject('Bilgileriniz güncellenemedi.');
+                return;
+              });
+          })
+          .then(() => resolve(true))
+          .catch((err) => {
+            reject(err);
+          });
+      });
+  });
+};
 
 /* Send OTP Message */
 export const sendOTP = (phone, otp_no): any => {
-  const data = { 'usercode': '8503467669', 'password': 'MERCKSAP651', 'gsmno': phone, 'message': 'Davetlimsiniz dogrulama kodunuz: ' + otp_no, 'msgheader': '8503467669' };
+  const data = {
+    usercode: '8503467669',
+    password: 'MERCKSAP651',
+    gsmno: phone,
+    message: 'Davetlimsiniz dogrulama kodunuz: ' + otp_no,
+    msgheader: '8503467669',
+  };
   return new Promise((resolve, reject) => {
-    fetch(`https://api.netgsm.com.tr/sms/send/get/?usercode=${encodeURIComponent(data.usercode)}&password=${encodeURIComponent(data.password)}&gsmno=${encodeURIComponent(data.gsmno)}&message=${encodeURIComponent(data.message)}&msgheader=${encodeURIComponent(data.msgheader)}`, {
-      method: "GET"
-    })
+    fetch(
+      `https://api.netgsm.com.tr/sms/send/get/?usercode=${encodeURIComponent(
+        data.usercode,
+      )}&password=${encodeURIComponent(
+        data.password,
+      )}&gsmno=${encodeURIComponent(data.gsmno)}&message=${encodeURIComponent(
+        data.message,
+      )}&msgheader=${encodeURIComponent(data.msgheader)}`,
+      {
+        method: 'GET',
+      },
+    )
       .then((response) => resolve(response))
-      .catch(err => {
-        reject("Doğrulama kodu iletilemedi!")
+      .catch((err) => {
+        reject('Doğrulama kodu iletilemedi!');
       });
-  })
-}
+  });
+};
 
 /* Email valid */
 export const validateEmail = (email): any => {
   return new Promise((resolve, reject) => {
-    if (firebase.auth().currentUser && firebase.auth().currentUser.email == email) {
+    if (
+      firebase.auth().currentUser &&
+      firebase.auth().currentUser.email == email
+    ) {
       resolve(true);
     } else {
-      firebase.firestore().collection('users')
+      firebase
+        .firestore()
+        .collection('users')
         .where('email', '==', email)
-        .get().then(doc => {
-          if (!doc.empty) reject("E-posta adresi kullanılmaktadır.");
+        .get()
+        .then((doc) => {
+          if (!doc.empty) reject('E-posta adresi kullanılmaktadır.');
           resolve(true);
-        }).catch(err => reject(err))
+        })
+        .catch((err) => reject(err));
     }
-    resolve(true)
-  })
-}
+    resolve(true);
+  });
+};
 
 /* Phone valid */
 export const validatePhone = (gsm): any => {
   return new Promise((resolve, reject) => {
-    firebase.firestore().collection('users')
+    firebase
+      .firestore()
+      .collection('users')
       .where('phone', '==', gsm)
-      .get().then(doc => {
+      .get()
+      .then((doc) => {
         if (!doc.empty) {
-          reject("Telefon numarası kullanılmaktadır.");
+          reject('Telefon numarası kullanılmaktadır.');
         } else {
           resolve(true);
         }
-
-      }).catch(err => reject(err))
-  })
-}
+      })
+      .catch((err) => reject(err));
+  });
+};
 
 /* Update User Profile  */
 export const updateProfile = (firstname, lastname, email): any => {
@@ -252,108 +323,153 @@ export const updateProfile = (firstname, lastname, email): any => {
     let profile_data = {
       firstname: firstname,
       lastname: lastname,
-    }
-    // If email changed 
+    };
+    // If email changed
     if (firebase.auth().currentUser.email != email) {
       Object.assign(profile_data, {
-        email: email
-      })
+        email: email,
+      });
     }
-    firebase.auth().currentUser.updateEmail(email)
+    firebase
+      .auth()
+      .currentUser.updateEmail(email)
       .then(() => {
-        firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
-          .update(profile_data).then(() => resolve(true))
-      }).catch((err) => {
-        reject('Bilgileriniz güncellenemedi. Tekrar deneyin.')
+        firebase
+          .firestore()
+          .doc(`users/${firebase.auth().currentUser.uid}`)
+          .update(profile_data)
+          .then(() => resolve(true));
       })
-
-  })
-}
+      .catch((err) => {
+        reject('Bilgileriniz güncellenemedi. Tekrar deneyin.');
+      });
+  });
+};
 
 /* Remove Profile Photo */
 export const removeProfilePhoto = (): any => {
   return new Promise((resolve, reject) => {
-    firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`).update({photo: ''}).then(() => resolve(true)).catch(err => reject(err))
-  })
-}
+    firebase
+      .firestore()
+      .doc(`users/${firebase.auth().currentUser.uid}`)
+      .update({photo: ''})
+      .then(() => resolve(true))
+      .catch((err) => reject(err));
+  });
+};
 
 /* Save Device Token */
 export const saveTokenToFirestore = async (token) => {
   const user_id = firebase.auth().currentUser.uid;
   // Assume user is already signed in
-  await firebase.firestore().collection('users').doc(user_id)
-  .update({
-    token: token
+  await firebase.firestore().collection('users').doc(user_id).update({
+    token: token,
   });
-}
+};
 
 /* Get Device Token FMC */
 export const getDeviceToken = async () => {
-
   //https://docs.expo.io/push-notifications/sending-notifications-custom/#how-do-i-write-my-own-apns
-  const {data} =  (await Notifications.getDevicePushTokenAsync())
-  
-  saveTokenToFirestore(data)
+  const {data} = await Notifications.getDevicePushTokenAsync();
+
+  saveTokenToFirestore(data);
   return data;
 
-  // react-native/messaging expo da implemente edilmemiş çalışmıyor. device token'ı almak için  expo-notifications kullanmalısın. 
-}
+  // react-native/messaging expo da implemente edilmemiş çalışmıyor. device token'ı almak için  expo-notifications kullanmalısın.
+};
 
 /* Set Allowed Invitation Places */
-export const setPublicPermissionPlace = async (province, district, fullname, photo, phone) => {
-  return  await firebase.firestore().collection(`public/${province}/${district || province}`).doc(firebase.auth().currentUser.uid).set({
-    fullname: fullname,
-    created_at: firebase.firestore.FieldValue.serverTimestamp(),
-    photo: photo,
-    phone: phone
-  }).then(() => {
-
-    const allowedPlacesRef = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/allowed_invitation_places/`);
-
-    allowedPlacesRef.doc(province).get().then(r => {
-      if(r.exists) {
-        // Add district in province if exist district
-        if(district) allowedPlacesRef.doc(province).update({district: firebase.firestore.FieldValue.arrayUnion(district)})
-      } else {
-        allowedPlacesRef.doc(province).set({district: firebase.firestore.FieldValue.arrayUnion(district || province)})
-      }
+export const setPublicPermissionPlace = async (
+  province,
+  district,
+  fullname,
+  photo,
+  phone,
+) => {
+  return await firebase
+    .firestore()
+    .collection(`public/${province}/${district || province}`)
+    .doc(firebase.auth().currentUser.uid)
+    .set({
+      fullname: fullname,
+      created_at: firebase.firestore.FieldValue.serverTimestamp(),
+      photo: photo,
+      phone: phone,
     })
-  })
-}
+    .then(() => {
+      const allowedPlacesRef = firebase
+        .firestore()
+        .collection(
+          `users/${firebase.auth().currentUser.uid}/allowed_invitation_places/`,
+        );
+
+      allowedPlacesRef
+        .doc(province)
+        .get()
+        .then((r) => {
+          if (r.exists) {
+            // Add district in province if exist district
+            if (district)
+              allowedPlacesRef.doc(province).update({
+                district: firebase.firestore.FieldValue.arrayUnion(district),
+              });
+          } else {
+            allowedPlacesRef.doc(province).set({
+              district: firebase.firestore.FieldValue.arrayUnion(
+                district || province,
+              ),
+            });
+          }
+        });
+    });
+};
 
 /* Get Async Allowed Invitation Places */
-export async function  getUserAllowedPlaces() {
+export async function getUserAllowedPlaces() {
   const places = [];
-  const snapshot = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/allowed_invitation_places`).get();
-  (await snapshot).docs.forEach(f => { 
+  const snapshot = firebase
+    .firestore()
+    .collection(
+      `users/${firebase.auth().currentUser.uid}/allowed_invitation_places`,
+    )
+    .get();
+  (await snapshot).docs.forEach((f) => {
     const place = f.data();
-    places.push(Object.assign(place, {'id': f.id}))
-   })
+    places.push(Object.assign(place, {id: f.id}));
+  });
   return places;
 }
 
 /* Delete public geoplace */
 export async function deleteAllowedPlace(geoplace) {
-  if(!geoplace) return;
+  if (!geoplace) return;
   const deleteAllowedPlace = [];
-  geoplace.forEach(gp => {
-    const del_ = firebase.firestore().collection('users')
-    .doc(firebase.auth().currentUser.uid)
-    .collection('allowed_invitation_places')
-    .doc(gp.province)
-    .update({'district': firebase.firestore.FieldValue.arrayRemove(gp.district)});
+  geoplace.forEach((gp) => {
+    const del_ = firebase
+      .firestore()
+      .collection('users')
+      .doc(firebase.auth().currentUser.uid)
+      .collection('allowed_invitation_places')
+      .doc(gp.province)
+      .update({
+        district: firebase.firestore.FieldValue.arrayRemove(gp.district),
+      });
 
-    const del_public_place = firebase.firestore().collection('public').doc(gp.province)
-    .collection(gp.district).doc(firebase.auth().currentUser.uid).delete();
+    const del_public_place = firebase
+      .firestore()
+      .collection('public')
+      .doc(gp.province)
+      .collection(gp.district)
+      .doc(firebase.auth().currentUser.uid)
+      .delete();
 
     deleteAllowedPlace.push(del_);
     deleteAllowedPlace.push(del_public_place);
-    
   });
   return await Promise.all(deleteAllowedPlace);
 }
 
 /* Forgot password */
 export const forgotPassword = (email) => {
-  return firebase.auth().sendPasswordResetEmail(email)
-}
+  return firebase.auth().sendPasswordResetEmail(email);
+};
