@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect} from "react";
+import React, { useState, useContext, useEffect, useRef } from "react";
 import { ScrollView, View, StyleSheet, Dimensions, Platform, TouchableOpacity, SafeAreaView } from "react-native";
 import {useFocusEffect} from '@react-navigation/native'
 import { Button, Card, Divider, Text} from "@ui-kitten/components";
@@ -19,7 +19,7 @@ import { InfoLabel } from '../../components/info-label.component';
 import { createEvent } from '../../services/events';
 import { uploadImage } from '../../services/storage';
 import * as firebase from 'firebase'
-import EventCoverPhoto from './components/event-cover-photo'
+import {EventCoverPhoto} from './components/event-cover-photo'
 import ImageManipulation from '../../components/image-manipulation';
 
 export const CreateEventScreen = (props) =>  {
@@ -28,10 +28,9 @@ export const CreateEventScreen = (props) =>  {
   const deviceHeight = Dimensions.get("window").height;
 
 
-  let previewMapRef = React.useRef();
-  let personModalRef = React.useRef();
-  let coverPhotoRef = React.useRef();
-  let scrollViewRef = React.useRef();
+  let previewMapRef = useRef();
+  let personModalRef = useRef();
+  let scrollViewRef = useRef();
   const contextLoader = useContext(LoaderContext);
 
   const [mode, setMode] = useState('date');
@@ -45,7 +44,7 @@ export const CreateEventScreen = (props) =>  {
   
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
-
+  const [coverUri, setCoverUri] = useState('');
 
   useFocusEffect(
     React.useCallback(() => {
@@ -213,9 +212,7 @@ export const CreateEventScreen = (props) =>  {
           // Scrool to first view
           scrollViewRef.current.scrollTo({ x: 0, animated: true });
           
-          // Remove cover photo
-          coverPhotoRef.current._onChangeCoverState('');
-
+        
           // Route to home
           navigation.navigate('Home');
 
@@ -261,9 +258,14 @@ export const CreateEventScreen = (props) =>  {
 
   /* Change Cover Photo */
   const _setCoverPhoto = (uri) => {
-    setUri(uri);
+    setCoverUri(uri);
     if(uri) setVisibleEditor(true)
   }
+  const _removeCoverPhoto = () => {
+    setCoverUri('');
+    setEvent({...eventModel, cover: '' })
+  }
+
 
   /* Clear EventModel State */
   const clearState = () => {
@@ -409,7 +411,7 @@ export const CreateEventScreen = (props) =>  {
         <ScrollView
         >
           <View>
-          <EventCoverPhoto ref={coverPhotoRef} setCoverPhoto={_setCoverPhoto} eventModel={eventModel}></EventCoverPhoto>
+          <EventCoverPhoto setCoverPhoto={_setCoverPhoto} removeCoverPhoto={_removeCoverPhoto} eventModel={eventModel}></EventCoverPhoto>
           </View>
           <View style={[styles.viewInScrollWithoutHeight, { flex: .5 }]}>
 
@@ -565,8 +567,11 @@ export const CreateEventScreen = (props) =>  {
         </View>
       </ScrollView>
     
-      {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
+      {isVisibleEditor && <ImageManipulation uri={coverUri} setUri={setCoverUri} isVisible={isVisibleEditor}
        onSelection={(e) => { 
+          let evt = eventModel;
+          evt.cover = e;
+          setEvent(evt)
           setVisibleEditor(false);
         }}
         onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}

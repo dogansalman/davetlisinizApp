@@ -10,7 +10,6 @@ export const ProfileAvatarPhotoPicker = (props) => {
   const [eventPerson, setEventPerson] = useState(props.eventPerson)
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
-  
 
   const renderPhotoButton = (): React.ReactElement => (
     <Button
@@ -38,23 +37,15 @@ export const ProfileAvatarPhotoPicker = (props) => {
     return require('../../../assets/images/profile-photo.jpg');
   }
 
-
-  useEffect(() => {
-    
-    if(uri) {
-      props.setPhoto(uri);
-      setEventPerson({...eventPerson, photo: uri})
-    }
-    
-    
-    return () => {}
-  }, [uri])
-
   return( 
     <View style={styles.container}>
       {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
-    onSelection={(e) => { setVisibleEditor(false);}}
-     onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
+        onSelection={(e) => { 
+          props.setPhoto(e);
+          setEventPerson({...eventPerson, photo: e})
+          setVisibleEditor(false);
+        }}
+        onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
 
         <ProfileAvatar
           style={styles.photo}

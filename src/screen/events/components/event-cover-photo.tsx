@@ -6,8 +6,7 @@ import {CameraOutlineIcon, TrashIcon} from '../../../components/icons';
 import { ImageOverlay } from '../../../components/image-overlay.component';
 
 const removeCoverPhoto = (props) => {
-    props.setCoverPhoto('')
-    props._onChangeCoverState('')
+    props.removeCoverPhoto()
 }
 const CoverImage = (props): React.ReactElement => (
     <TouchableOpacity onPress={props.onChooseImagePress} activeOpacity={1}>
@@ -44,34 +43,23 @@ const CoverImageButton = (props): React.ReactElement  => (
     </View>
 )
 
-export default class EventCoverPhoto extends React.Component {
+export const EventCoverPhoto = (props) =>  {
     
-    constructor(props) {
-        super(props);
-        this.state = {
-            eventModel: props.eventModel
-        }
-    }
-
-    _onChangeCoverState = (uri) => {
-        this.setState({eventModel: {...this.state.eventModel, cover: uri }})
-    }
-
-    onChooseImagePress = async () => {
+    const onChooseImagePress = async () => {
         // From libary
         let result = await ImagePicker.launchImageLibraryAsync();
         if (!result.cancelled) {
-          this.props.setCoverPhoto(result.uri);
-          this._onChangeCoverState(result.uri)
+          props.setCoverPhoto(result.uri);
         }
     }
  
-    render() {
-        return(
-          this.state.eventModel.cover ? <CoverImage _onChangeCoverState={this._onChangeCoverState} setCoverPhoto={this.props.setCoverPhoto} onChooseImagePress={this.onChooseImagePress} url={this.state.eventModel.cover}></CoverImage> : <CoverImageButton onChooseImagePress={this.onChooseImagePress}></CoverImageButton>
-        )
-    }
+    return(
+        props.eventModel.cover ? <CoverImage removeCoverPhoto={props.removeCoverPhoto}  setCoverPhoto={props.setCoverPhoto} onChooseImagePress={onChooseImagePress} url={props.eventModel.cover}></CoverImage> : <CoverImageButton onChooseImagePress={onChooseImagePress}></CoverImageButton>
+      )
 }
+
+//export default EventCoverPhoto
+
 /* Style */
 const styles = StyleSheet.create({
     container: {
