@@ -493,7 +493,7 @@ export const CreateEventScreen = (props) =>  {
             </View>
 
             <PersonInList modalRef={personModalRef} removeEventPerson={removeNewEventPerson} eventPersons={eventModel.eventPersons}></PersonInList>
-            <EventPersonModal setUri={setUri}  addEventPersonPress={addNewEventPerson} updateEventPerson={updateEventPerson} eventPersons={eventModel.eventPersons} ref={personModalRef} show={false} ></EventPersonModal>
+            <EventPersonModal setUri={setUri}  addEventPersonPress={addNewEventPerson} updateEventPerson={updateEventPerson} eventPersons={eventModel.eventPersons} ref={personModalRef} eventType={eventModel.event_type} show={false} ></EventPersonModal>
           </View>
         </ScrollView>
 

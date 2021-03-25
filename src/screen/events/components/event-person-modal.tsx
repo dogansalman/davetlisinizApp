@@ -140,28 +140,24 @@ export default class EventPersonModal extends React.Component {
                 </View>
                 <ProfileAvatarPhotoPicker setPhoto={this.setPhoto} eventPerson={this.state.selectedPerson}></ProfileAvatarPhotoPicker>
 
-                <View style={{  borderWidth: 1,
-                width: 314,
-                borderColor: "rgba(155,155,155,1)",
-                borderBottomLeftRadius: 10,
-                backgroundColor: "rgba(214,210,210,1)",
-                marginTop: 10,
-                marginLeft: 4}}>
-              <Picker
-                    selectedValue={this.state.selectedOptionIndex}
-                    mode='dialog'
-                    itemStyle={{ backgroundColor: "grey", color: "blue",  fontSize:17 }}
-                    style={{ height: 30, backgroundColor:'red', width: Dimensions.get('screen').width }}
-                    onValueChange={(itemValue, itemIndex) => console.log(itemValue)}>
-                    <Picker.Item color='white' label="Java" value="java" />
-                    <Picker.Item color='white' label="JavaScript" value="js" />
-                </Picker>
-
-                </View>
-                 
-
-
-
+                { this.props.eventType == "Düğün" && <Text style={{}} category='label' appearance='hint'>
+                  SEÇİN
+                  </Text>}
+                { this.props.eventType == "Düğün" && <View style={styles.pickerContainer}>
+                    <Picker
+                        selectedValue={this.state.selectedOptionIndex}
+                        mode='dropdown'
+                        
+                        itemStyle={{ backgroundColor: "#F7F9FC", color: "#666",  fontSize:17, padding:8 }}
+                        style={{ height: 30, backgroundColor:'red', width: Dimensions.get('screen').width, padding:10 }}
+                        onValueChange={(itemValue, itemIndex) => console.log(itemValue)}>
+                        <Picker.Item color='#8F9BB3' label="Seçiniz" value="" />
+                        <Picker.Item color='#8F9BB3' label="Diğer" value="Diger" />
+                        <Picker.Item color='#8F9BB3' label="Gelin" value="Gelin" />
+                        <Picker.Item color='#8F9BB3' label="Damat" value="Damat" />
+                    </Picker>
+                  </View> }
+                
                 <TextField
                   label={"AD"}
                   validate={'required'}
@@ -180,7 +176,7 @@ export default class EventPersonModal extends React.Component {
                   onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, lastName: value } })}
                   autoCapitalize={'words'} />
 
-                <TextField
+                { this.props.eventType != "Düğün" && <TextField
                   label={"YAKINLIK"}
                   validate={'required'}
                   placeholder={'Yakınlık Derecesi örn: Baba, Anne'}
@@ -188,7 +184,7 @@ export default class EventPersonModal extends React.Component {
                   value={this.state.selectedPerson && this.state.selectedPerson.relative}
                   onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, relative: value } })}
                   autoCapitalize={'words'} />
-
+}
                 <Toggle style={{justifyContent: 'flex-start', marginTop:15, marginBottom:15}} checked={this.state.has_bank_account} onChange={this.setBankAccount}>
                   Banka Hesap Bilgisi Ekle
                 </Toggle>
@@ -219,6 +215,16 @@ export default class EventPersonModal extends React.Component {
 
 const styles = StyleSheet.create(
   {
+    pickerContainer: {
+      borderWidth: 1,
+      width: Dimensions.get('window').width - 30,
+      borderColor: "#E4E9F2",
+      borderRadius:2,
+      backgroundColor: "#F7F9FC",
+      marginTop: 10,
+      marginBottom:5,
+      height:40,
+    },
     centeredView: {
       flex: 1, 
       alignItems: 'center',
