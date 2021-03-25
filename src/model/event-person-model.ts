@@ -9,7 +9,8 @@ export class EventPersonModel {
         public relative: string = '',
         public iban: string = '',
         public uid: string = uuidv4(),
-        public photo_thumbnail: string = ''
+        public photo_thumbnail: string = '',
+        // public fullName = () => { return `${this.firstName} ${this.lastName}`; },
         ) {
         }
 
@@ -17,3 +18,4 @@ export class EventPersonModel {
         return `${this.firstName} ${this.lastName}`;
     }
 }
+

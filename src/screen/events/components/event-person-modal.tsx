@@ -1,14 +1,17 @@
 import React from 'react';
 import { View, ScrollView, StyleSheet, Dimensions, Alert } from 'react-native'
-import { Button, Text, Toggle, Input } from '@ui-kitten/components';
+import { Button, Text, Toggle, Input} from '@ui-kitten/components';
 import { TextField } from '../../../components/textfield'
 import { KeyboardView } from '../../../components/keyboard-view';
 import { CloseXIcon } from '../../../components/icons'
 import { EventPersonModel } from '../../../model/event-person-model';
+import {Picker} from '@react-native-picker/picker';
 import ProfileAvatarPhotoPicker from './profile-avatar-picker.component';
+import Modal from 'react-native-modal';
+
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
-import Modal from 'react-native-modal';
+
 
 
 /* TODO
@@ -19,7 +22,7 @@ import Modal from 'react-native-modal';
 
 
 export default class EventPersonModal extends React.Component { 
-  
+   
   /* Toggle Modal  */
   setPersonModalShow = (visible) => {
     this.setState({ showModal: visible });
@@ -109,6 +112,7 @@ export default class EventPersonModal extends React.Component {
       selectedPerson: this.props.selectedPerson,
       eventPersons: this.props.eventPersons,
       selectedIndex: this.props.selectedIndex,
+      selectedOptionIndex:  null,
       iban: this.props.selectedPerson && this.props.selectedPerson ?  this.props.selectedPerson.iban : 'TR',
       has_bank_account: this.props.selectedPerson && this.props.selectedPerson.iban ? true : false,
     };
@@ -135,6 +139,29 @@ export default class EventPersonModal extends React.Component {
                   <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={() => this.backAction()} status="basic"></Button>
                 </View>
                 <ProfileAvatarPhotoPicker setPhoto={this.setPhoto} eventPerson={this.state.selectedPerson}></ProfileAvatarPhotoPicker>
+
+                <View style={{  borderWidth: 1,
+                width: 314,
+                borderColor: "rgba(155,155,155,1)",
+                borderBottomLeftRadius: 10,
+                backgroundColor: "rgba(214,210,210,1)",
+                marginTop: 10,
+                marginLeft: 4}}>
+              <Picker
+                    selectedValue={this.state.selectedOptionIndex}
+                    mode='dialog'
+                    itemStyle={{ backgroundColor: "grey", color: "blue",  fontSize:17 }}
+                    style={{ height: 30, backgroundColor:'red', width: Dimensions.get('screen').width }}
+                    onValueChange={(itemValue, itemIndex) => console.log(itemValue)}>
+                    <Picker.Item color='white' label="Java" value="java" />
+                    <Picker.Item color='white' label="JavaScript" value="js" />
+                </Picker>
+
+                </View>
+                 
+
+
+
                 <TextField
                   label={"AD"}
                   validate={'required'}
