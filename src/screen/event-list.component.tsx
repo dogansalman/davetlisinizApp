@@ -3,7 +3,7 @@ import {useFocusEffect} from '@react-navigation/native'
 import { ListRenderItemInfo, View, StyleSheet, Alert, Pressable, Image} from 'react-native';
 import { Button, Card, List, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
-import { PlusIcon, ShareIcon, PlusOutLineIcon } from '../components/icons';
+import { PlusOutLineIcon, EmailIcon} from '../components/icons';
 import { observeEvents, getInvitedEventId, observeInvitedEvents, attendanceToEvent} from '../services/events'
 import { EventModel } from 'src/model/event-model';
 import { LoaderContext } from "../components/loader-context";
@@ -177,27 +177,19 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
   const renderItemFooter = (event: ListRenderItemInfo<EventModel>): React.ReactElement => (
     <View style={styles.itemFooter}>
-      <View style={styles.itemReactionsContainer}>
-        <Button
-          style={styles.iconButton}
-          appearance='ghost'
-          status='basic'
-          accessoryRight={ShareIcon}/>
-      </View>
+      <View style={styles.itemReactionsContainer}></View>
 
       {(!isAttendanceEvent(event.item.uid) && event.item.owner_user != profile.uid)  && <Button
         style={styles.itemAddButton}
         appearance='ghost'
-        onPress={() => attendaceEvent(event.item.uid)}
-        accessoryRight={PlusIcon}>
+        onPress={() => attendaceEvent(event.item.uid)}>
         Katıl
       </Button> }
       {
         event.item.owner_user == profile.uid && <Button
         style={styles.itemAddButton}
         appearance='ghost'
-        onPress={() => onNavigateContacts(event.item)}
-        accessoryRight={PlusIcon}>
+        onPress={() => onNavigateContacts(event.item)}>
         Davet Gönder
       </Button>
       }

@@ -58,7 +58,7 @@ export const PersonInList = (props): React.ReactElement => {
         </View>
         <View style={{paddingLeft:5}}>
           <Text>{item.fullName || (item.firstName + " " + item.lastName)}</Text>
-          <Text style={{fontWeight:'bold'}} category='label'>{item.relative}</Text>
+          <Text style={{fontWeight:'bold'}} category='label'>{item.description}</Text>
           <IbanView iban={item?.iban}></IbanView>
         </View>
          {!props.disableEdit &&  <View style={{marginLeft: 'auto', alignSelf:'center'}}>

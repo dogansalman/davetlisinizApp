@@ -1,16 +1,17 @@
 import React, {useState, useContext, useEffect} from 'react';
 import { ScrollView, View, StyleSheet } from 'react-native';
 import { Button, Layout,  Divider, Text } from '@ui-kitten/components';
-import * as firebase from 'firebase';
 import {KeyboardView} from '../../components/keyboard-view';
 import {LoaderContext} from '../../components/loader-context';
 import {TextField} from '../../components/textfield';
 import {Validation} from '../../components/validation';
 import {showToastr} from '../../services/toastr'
 import {changePhone} from '../../services/user-auth';
+import { UserProfileContext } from '../../components/profile-context';
 
 export const ChangePhoneScreen = () => {
   const {setVisible} = useContext(LoaderContext)
+  const {profile} = useContext(UserProfileContext);
   const [phone, setPhone] = useState(null)
 
   const onChangePhoneButtonPress = (): void => {
@@ -33,14 +34,7 @@ export const ChangePhoneScreen = () => {
   }
 
   useEffect(() => {
-    setVisible(true)
-
-    firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
-    .then(snapshot => {
-      setPhone(snapshot.get(new firebase.firestore.FieldPath('phone')))
-      setVisible(false)
-    }).catch(err => setVisible(false))
-
+    setPhone(profile.phone)
   }, [])
 
   return (

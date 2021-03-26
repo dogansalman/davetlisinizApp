@@ -48,6 +48,7 @@ export const CreateEventScreen = (props) =>  {
 
   useFocusEffect(
     React.useCallback(() => {
+      scrollViewRef.current.scrollTo({ x: 0, animated: true });
       // Set focused screen in scrollview
       setDoneButtonClick(false)
       return () => {

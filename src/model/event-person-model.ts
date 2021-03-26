@@ -6,11 +6,10 @@ export class EventPersonModel {
         public firstName: string = '',
         public lastName: string = '',
         public photo: string = '',
-        public relative: string = '',
+        public description: string = '',
         public iban: string = '',
         public uid: string = uuidv4(),
         public photo_thumbnail: string = '',
-        // public fullName = () => { return `${this.firstName} ${this.lastName}`; },
         ) {
         }
 
