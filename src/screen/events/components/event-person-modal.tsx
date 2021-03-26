@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, ScrollView, StyleSheet, Dimensions, Alert } from 'react-native'
+import { View, ScrollView, StyleSheet, Dimensions, Alert, Pressable } from 'react-native'
 import { Button, Text, Toggle, Input} from '@ui-kitten/components';
 import { TextField } from '../../../components/textfield'
 import { KeyboardView } from '../../../components/keyboard-view';
-import { CloseXIcon } from '../../../components/icons'
+import { CloseXIcon, ArrowDownWardOutlineIcon, PlusOutLineIcon } from '../../../components/icons'
 import { EventPersonModel } from '../../../model/event-person-model';
 import {Picker} from '@react-native-picker/picker';
 import ProfileAvatarPhotoPicker from './profile-avatar-picker.component';
@@ -71,7 +71,7 @@ export default class EventPersonModal extends React.Component {
     idx === -1 ? this.props.addEventPersonPress(_person) : this.props.updateEventPerson(_person, this.state.selectedIndex)
 
   }
-
+  
   /* Add New Event Person Press */
   addNewPerson = () => {
     this.setPersonModalShow(true);
@@ -104,6 +104,21 @@ export default class EventPersonModal extends React.Component {
     this.setState({iban: formattedIban});
     this.setState({ selectedPerson: { ...this.state.selectedPerson, iban: formattedIban} })
   }
+  onSelectPersonType = (ptype, selectedIndex) => {
+    this.setState({'selectedPtypeIndex': selectedIndex})
+
+    this.setState({ selectedPerson: { ...this.state.selectedPerson, relative: selectedIndex < 2 ? '': ptype  } })
+    
+  }
+
+  setPlaceholderbyType = () => {
+    const placeholders = {
+      'Düğün': 'Örnek: Gelinin Annesi',
+      'Doğum Günü': 'Açıklama'
+    }
+    return placeholders[this.props.eventType]
+  }
+
 
   constructor(props) {
     super(props)
@@ -112,15 +127,21 @@ export default class EventPersonModal extends React.Component {
       selectedPerson: this.props.selectedPerson,
       eventPersons: this.props.eventPersons,
       selectedIndex: this.props.selectedIndex,
-      selectedOptionIndex:  null,
+      //selectedOptionIndex:  '',
       iban: this.props.selectedPerson && this.props.selectedPerson ?  this.props.selectedPerson.iban : 'TR',
       has_bank_account: this.props.selectedPerson && this.props.selectedPerson.iban ? true : false,
+      selectedPersonType: 0
     };
   }
 
   render() {
     return (
       <Modal
+      // onShow= {() => {
+      //   if(this.state.selectedPerson?.relative) {
+      //     this.setState({'selectedOptionIndex': this.state.selectedPerson.relative });
+      //   }
+      // }}
       coverScreen={true}
       isVisible={this.state.showModal}
       backdropColor={'#dfe6e9'}
@@ -135,29 +156,37 @@ export default class EventPersonModal extends React.Component {
             <View style={styles.centeredView}>
               <View style={styles.modalView}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
-                  <Text style={styles.headerText}> DAMAT/GELİN/YAKIN EKLE</Text>
+                  <Text style={styles.headerText}> KİŞİ EKLE</Text>
                   <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={() => this.backAction()} status="basic"></Button>
                 </View>
                 <ProfileAvatarPhotoPicker setPhoto={this.setPhoto} eventPerson={this.state.selectedPerson}></ProfileAvatarPhotoPicker>
-
+               
                 { this.props.eventType == "Düğün" && <Text style={{}} category='label' appearance='hint'>
                   SEÇİN
                   </Text>}
                 { this.props.eventType == "Düğün" && <View style={styles.pickerContainer}>
                     <Picker
-                        selectedValue={this.state.selectedOptionIndex}
+                        selectedValue={this.state.selectedPerson?.relative}
                         mode='dropdown'
-                        
                         itemStyle={{ backgroundColor: "#F7F9FC", color: "#666",  fontSize:17, padding:8 }}
                         style={{ height: 30, backgroundColor:'red', width: Dimensions.get('screen').width, padding:10 }}
-                        onValueChange={(itemValue, itemIndex) => console.log(itemValue)}>
+                        onValueChange={(itemValue, itemIndex) => this.onSelectPersonType(itemValue, itemIndex)}>
                         <Picker.Item color='#8F9BB3' label="Seçiniz" value="" />
                         <Picker.Item color='#8F9BB3' label="Diğer" value="Diger" />
                         <Picker.Item color='#8F9BB3' label="Gelin" value="Gelin" />
                         <Picker.Item color='#8F9BB3' label="Damat" value="Damat" />
                     </Picker>
+                    <ArrowDownWardOutlineIcon style={styles.pickerIcon} fill='#666' width='15' height='15' ></ArrowDownWardOutlineIcon>
                   </View> }
-                
+                  { ((this.props.eventType == "Düğün" && this.state.selectedPtypeIndex == 1) || this.props.eventType != "Düğün")  && <TextField
+                    label={"YAKINLIK"}
+                    validate={'required'}
+                    placeholder={this.setPlaceholderbyType()}
+                    val={this.state.selectedPerson && this.state.selectedPerson.relative}
+                    value={this.state.selectedPerson && this.state.selectedPerson.relative}
+                    onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, relative: value } })}
+                    autoCapitalize={'words'} />
+                  }
                 <TextField
                   label={"AD"}
                   validate={'required'}
@@ -176,15 +205,7 @@ export default class EventPersonModal extends React.Component {
                   onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, lastName: value } })}
                   autoCapitalize={'words'} />
 
-                { this.props.eventType != "Düğün" && <TextField
-                  label={"YAKINLIK"}
-                  validate={'required'}
-                  placeholder={'Yakınlık Derecesi örn: Baba, Anne'}
-                  val={this.state.selectedPerson && this.state.selectedPerson.relative}
-                  value={this.state.selectedPerson && this.state.selectedPerson.relative}
-                  onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, relative: value } })}
-                  autoCapitalize={'words'} />
-}
+                
                 <Toggle style={{justifyContent: 'flex-start', marginTop:15, marginBottom:15}} checked={this.state.has_bank_account} onChange={this.setBankAccount}>
                   Banka Hesap Bilgisi Ekle
                 </Toggle>
@@ -224,6 +245,12 @@ const styles = StyleSheet.create(
       marginTop: 10,
       marginBottom:5,
       height:40,
+      paddingTop:3
+    },
+    pickerIcon: {
+      position: "absolute",
+      bottom: 5,
+      right: 10,
     },
     centeredView: {
       flex: 1, 

@@ -18,6 +18,11 @@ export const ArrowIosForwardIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='arrow-ios-forward'/>
 );
 
+export const ArrowDownWardOutlineIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='arrow-ios-downward-outline'/>
+);
+
+
 export const BookIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='book'/>
 );
@@ -448,6 +453,7 @@ export const AssetTooltipIcon = (style: ImageStyle): IconElement => (
 export const AssetTooltipDarkIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} pack='app' name='tooltip-dark'/>
 );
+
 
 export const AssetTopNavigationIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} pack='app' name='top-navigation'/>

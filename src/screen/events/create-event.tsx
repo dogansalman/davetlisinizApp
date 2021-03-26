@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect, useRef } from "react";
-import { ScrollView, View, StyleSheet, Dimensions, Platform, TouchableOpacity, SafeAreaView } from "react-native";
+import { ScrollView, View, StyleSheet, Dimensions, Platform, TouchableOpacity, SafeAreaView, Pressable } from "react-native";
 import {useFocusEffect} from '@react-navigation/native'
 import { Button, Card, Divider, Text} from "@ui-kitten/components";
 import { PersonInList } from './components/event-person-list';
@@ -10,7 +10,7 @@ import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { EventTypes } from "../../model/event-types";
-import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, LeftBackButton, ArrowForwardIconOutline, PlusOutLineIcon } from '../../components/icons';
+import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, LeftBackButton, ArrowForwardIconOutline, PersonAddIcon, PlusOutLineIcon } from '../../components/icons';
 import {Gmap, getMapRef, initialLatLng } from '../../components/map-component';
 import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from './components/event-person-modal';
@@ -272,6 +272,16 @@ export const CreateEventScreen = (props) =>  {
     setEvent({...eventModel, ...new EventModel() })
   };
 
+  const AddPersonButton = (): React.ReactElement  => {
+    return (
+      <View  style={styles.addEventPressable}>
+        <Text style={{alignSelf:'center'}}> 
+          <PersonAddIcon  fill={'#fff'} width={20} height={20}></PersonAddIcon>
+        </Text>
+      </View>
+    );
+  }
+  // {backgroundColor: pressed  ? '#FFA8A8'  : '#EE5253'}
   
   /* Styles */
   const styles = StyleSheet.create({
@@ -345,11 +355,18 @@ export const CreateEventScreen = (props) =>  {
       marginTop: 30,
       marginBottom: 20
     },
-    addPersonButton: {
-      marginTop: 15,
-    }
+    addEventPressable: {
+      width:40, 
+      height:40, 
+      borderRadius:40, 
+      bottom:0,
+      backgroundColor:'#EE5253',
+      justifyContent:'center',
+      alignSelf:'flex-end'
+    },
 
   });
+
 
  
   return (
@@ -480,19 +497,26 @@ export const CreateEventScreen = (props) =>  {
                 onChange={onChangePickerValue}
               />
             )}
-
-            <View style={{ padding: 0 }}>
-              <Divider style={styles.DividerStyle}></Divider>
-              <Text category='p2'>
-                Gelin, Damat ve yakınlarını davetinize ekleyebilirsiniz. Eklediğiniz kişiler, katılımcılarınız tarafından görüntülenebilir.
-            </Text>
-
-              <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={() => personModalRef && personModalRef.current.addNewPerson()} appearance='filled' size='medium' status='primary'>
-                Davet Sahibi veya Yakını Ekle
-              </Button>
+   
+            <Divider style={styles.DividerStyle}></Divider>
+           
+            <View style={{height:70,  alignContent:'center', backgroundColor:'#f5f7fa'}} onPress={() => personModalRef && personModalRef.current.addNewPerson()}> 
+                  <View style={{ flexDirection:'row', justifyContent:'space-between', flex:1,  alignItems:'center', alignContent:'center', alignSelf:'center'}}>
+                    <View>
+                      <Text>DAVETİNİZE YENİ KİŞİ EKLEYİN</Text> 
+                      <Text category='p2'>Davet sahiplerini ve değerli yakınlarınızı ekleyiniz.</Text> 
+                    </View>
+                    <View style={{marginLeft:10}}>
+                      <AddPersonButton></AddPersonButton>
+                    </View>
+                  </View>
             </View>
 
             <PersonInList modalRef={personModalRef} removeEventPerson={removeNewEventPerson} eventPersons={eventModel.eventPersons}></PersonInList>
+            <Button style={styles.addPersonButton} accessoryLeft={PlusOutLineIcon} onPress={() => personModalRef && personModalRef.current.addNewPerson()}  size='medium' appearance="ghost" status='primary'>
+              Ekle
+            </Button>
+      
             <EventPersonModal setUri={setUri}  addEventPersonPress={addNewEventPerson} updateEventPerson={updateEventPerson} eventPersons={eventModel.eventPersons} ref={personModalRef} eventType={eventModel.event_type} show={false} ></EventPersonModal>
           </View>
         </ScrollView>
