@@ -4,7 +4,7 @@ import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElem
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon } from '../../components/icons';
-import { Post } from '../../model/data-event';
+import { Post } from '../../model/post';
 import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers } from '../../services/events';
 import { getUser } from '../../services/user-auth';
 import { EventModel } from '../../model/event-model';
@@ -16,19 +16,7 @@ import {PersonInList} from './components/event-person-list';
 import Modal from 'react-native-modal';
 import { useActionSheet } from '@expo/react-native-action-sheet'
 import ShowActionSheetButton from '../../components/actionsheet-button'
-
-
-const posts: Post[] = [
-  Post.plant1(),
-  Post.travel1(),
-  Post.style1(),
-  Post.style1(),
-  Post.plant1(),
-  Post.travel1(),
-  Post.travel1(),
-  Post.style1(),
-  Post.plant1(),
-];
+import ImageManipulation from '../../components/image-manipulation';
 
 
 
@@ -52,6 +40,8 @@ export const EventDetail = ({navigation, route}) => {
   const [eventOwner, setEventOwner] = useState(null);
   const [showPersonModal, setShowPersonModal] = useState(false);
 
+  const [isVisibleEditor, setVisibleEditor] = useState(false);
+  const [uri, setUri] = useState('');
 
   const AddPostMedia = (): React.ReactElement  => {
 
@@ -112,7 +102,7 @@ export const EventDetail = ({navigation, route}) => {
   const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => (
     <ImageBackground
       style={styles.postItem}
-      source={info.item.photo}
+      source={{uri: info.item.photo}}
     />
   );
 
@@ -238,7 +228,7 @@ export const EventDetail = ({navigation, route}) => {
         <EventAttendances attendances={attendances}></EventAttendances>
         
         { (eventDetail.owner_user == profile.uid || isAttendance) &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
-        { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
+        { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List data={[]} numColumns={3} renderItem={renderPostItem} />}
       
         <Modal isVisible={showPersonModal}      
             backdropColor={'#dfe6e9'}
@@ -259,6 +249,13 @@ export const EventDetail = ({navigation, route}) => {
         </Modal>
       </ScrollView>
       {(eventDetail.owner_user == profile.uid || isAttendance) && <AddPostMedia></AddPostMedia>}
+
+
+      {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
+       onSelection={(e) => { 
+        // SEND POST IMAGE 
+        }}
+        onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
 
     </View>
   );
