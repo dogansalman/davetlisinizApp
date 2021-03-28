@@ -17,11 +17,7 @@ import Modal from 'react-native-modal';
 import { useActionSheet } from '@expo/react-native-action-sheet'
 import ShowActionSheetButton from '../../components/actionsheet-button'
 import ImageManipulation from '../../components/image-manipulation';
-
-
-
-
-
+import * as ImagePicker from 'expo-image-picker';
 
 export const EventDetail = ({navigation, route}) => {
   const { showActionSheetWithOptions } = useActionSheet();
@@ -43,6 +39,17 @@ export const EventDetail = ({navigation, route}) => {
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
 
+  
+  const onChooseImagePress = async (fromGallery) => {    
+    // From libary
+    let result =  fromGallery ? await ImagePicker.launchImageLibraryAsync() : await ImagePicker.launchCameraAsync();
+    if (!result.cancelled) {
+      setUri(result.uri)
+      setVisibleEditor(true)
+    }
+}
+
+
   const AddPostMedia = (): React.ReactElement  => {
 
    
@@ -53,7 +60,7 @@ export const EventDetail = ({navigation, route}) => {
           btnIcon='circle-with-plus'
           optionList={['Kamera', 'Galeri']}
           iconList={['camera-enhance', 'folder-open']}
-          onSelection={(e) => console.log(e)}
+          onSelection={(index) => onChooseImagePress(index)}
           showActionSheetWithOptions={showActionSheetWithOptions}
         />
       </View> 
@@ -253,7 +260,9 @@ export const EventDetail = ({navigation, route}) => {
 
       {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
        onSelection={(e) => { 
-        // SEND POST IMAGE 
+        console.log(e)
+        // send to cloud
+
         }}
         onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
 
