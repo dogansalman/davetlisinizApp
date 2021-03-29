@@ -1,6 +1,6 @@
 import React, {useContext, useEffect, useState} from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert} from 'react-native';
-import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
+import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Image, Pressable} from 'react-native';
+import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement, ListItem } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon } from '../../components/icons';
@@ -10,7 +10,7 @@ import { getUser } from '../../services/user-auth';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
-import {createPost} from '../../services/post';
+import {createPost, observePosts} from '../../services/post';
 import {LoaderContext} from "../../components/loader-context";
 import EventAttendances from './components/event-attendaces';
 import {PersonInList} from './components/event-person-list';
@@ -23,12 +23,6 @@ import {uploadImage} from '../../services/storage';
 
 export const EventDetail = ({navigation, route}) => {
   const { showActionSheetWithOptions } = useActionSheet();
-  /* TODO 
-  Modal component güncellendi.
-  https://github.com/react-native-modal/react-native-modal
-  https://snack.expo.io/@kulack/react-native-modal-example
-  
-  */
   const styles = useStyleSheet(themedStyle);
   const {profile} = useContext(UserProfileContext);
   const [eventDetail, setEventDetail] = useState(new EventModel);
@@ -40,6 +34,9 @@ export const EventDetail = ({navigation, route}) => {
   
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
+
+
+  const [posts, setPosts] = useState([])
 
   
   const onChooseImagePress = async (selectedIndex) => {
@@ -74,7 +71,6 @@ export const EventDetail = ({navigation, route}) => {
           })
       })
   }
-
 
   const AddPostMedia = (): React.ReactElement  => {
     return (
@@ -129,12 +125,22 @@ export const EventDetail = ({navigation, route}) => {
     ]);
   }
 
+  const OpenImageView = (post) => {
+    navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{images: posts, selectedImage: post} })
+  }
+
   /* Todo Image List component yapilacak */
   const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => (
-    <ImageBackground
-      style={styles.postItem}
-      source={{uri: info.item.photo}}
-    />
+    <Pressable style={{flex:1}} onPress={() => OpenImageView(info.item)}>
+      <View>
+      <ImageBackground 
+        style={styles.postItem}
+        source={{uri: info.item.photo}}>
+      </ImageBackground>
+       </View>
+    </Pressable>
+    
+    
   );
 
   useEffect(() => {
@@ -146,6 +152,7 @@ export const EventDetail = ({navigation, route}) => {
 
     const unsubscribe = navigation.addListener('focus', () => {
       (async () => {
+        
         const detail = await getEvent(route.params.uid);
         if(detail.owner_user != profile.uid) {
           const invitationAttendance = await getInvitedEvents(route.params.uid);
@@ -168,6 +175,16 @@ export const EventDetail = ({navigation, route}) => {
         })
         setAttendances(_attendancedArr);
       })
+
+
+      
+      // listening posts in event
+      observePosts(route.params.uid).onSnapshot(f => {
+        const _posts = [];
+        f.docs.forEach(i => { _posts.push(i.data())})
+        setPosts(_posts);
+      })
+
          
     });
 
@@ -201,7 +218,6 @@ export const EventDetail = ({navigation, route}) => {
               {eventDetail?.getShortTitle()}...
             </Text>
           </View>
-
           <View style={styles.profileButtonsContainer}>
             {eventDetail.owner_user == profile.uid &&  <Button
               style={styles.profileButton}
@@ -259,7 +275,7 @@ export const EventDetail = ({navigation, route}) => {
         <EventAttendances attendances={attendances}></EventAttendances>
         
         { (eventDetail.owner_user == profile.uid || isAttendance) &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
-        { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List data={[]} numColumns={3} renderItem={renderPostItem} />}
+        { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
       
         <Modal isVisible={showPersonModal}      
             backdropColor={'#dfe6e9'}
@@ -389,5 +405,10 @@ const themedStyle = StyleService.create({
     height:50, 
     borderRadius:40, 
     justifyContent:'center'
+  },
+  tinyButtonContainer: {
+    alignItems: 'center',
+    marginTop: 10,
+    padding: 5
   },
 });

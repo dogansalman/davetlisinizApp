@@ -14,15 +14,21 @@ const postConverter = {
   },
   fromFirestore: function(snapshot, options) {
       const data = snapshot.data(options);
-      return new Post(data.photo, data.photo_thumb, data.added, data.by)
+      return new Post(data.photo, data.photo_thumb, data.added, data.by, data.approved)
   }
 }
 
-/* Create event  */
-export const createPost = (post: Post, event_uid) => {
+/* Create post  */
+export const createPost = (post: Post, eventUid) => {
   return new Promise((resolve, reject) => {
-    const doc = firebase.firestore().collection('events').doc(event_uid).collection('posts').doc()
+    const doc = firebase.firestore().collection('events').doc(eventUid).collection('posts').doc()
     doc.withConverter(postConverter)
     .set(post).then((r) => resolve(doc.id)).catch((er) => reject(er))
   })    
 }
+
+
+/* Get post  */
+  export const observePosts = (eventUid) => {
+    return firebase.firestore().collection('events').doc(eventUid).collection('posts').withConverter(postConverter);
+  }
