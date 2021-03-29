@@ -10,6 +10,7 @@ import { getUser } from '../../services/user-auth';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
+import {createPost} from '../../services/post';
 import {LoaderContext} from "../../components/loader-context";
 import EventAttendances from './components/event-attendaces';
 import {PersonInList} from './components/event-person-list';
@@ -18,6 +19,7 @@ import { useActionSheet } from '@expo/react-native-action-sheet'
 import ShowActionSheetButton from '../../components/actionsheet-button'
 import ImageManipulation from '../../components/image-manipulation';
 import * as ImagePicker from 'expo-image-picker';
+import {uploadImage} from '../../services/storage';
 
 export const EventDetail = ({navigation, route}) => {
   const { showActionSheetWithOptions } = useActionSheet();
@@ -35,24 +37,46 @@ export const EventDetail = ({navigation, route}) => {
   const [attendances, setAttendances] = useState([])
   const [eventOwner, setEventOwner] = useState(null);
   const [showPersonModal, setShowPersonModal] = useState(false);
-
+  
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
 
   
-  const onChooseImagePress = async (fromGallery) => {    
+  const onChooseImagePress = async (selectedIndex) => {
+    if(selectedIndex == 3) {
+      setVisibleEditor(false)
+      return;
+    };
+
     // From libary
-    let result =  fromGallery ? await ImagePicker.launchImageLibraryAsync() : await ImagePicker.launchCameraAsync();
+    let result =  selectedIndex ? await ImagePicker.launchImageLibraryAsync() : await ImagePicker.launchCameraAsync();
     if (!result.cancelled) {
       setUri(result.uri)
       setVisibleEditor(true)
     }
-}
+  }
+
+  const imageToCloud = (photo, desc = "") => {
+    setVisible(true)
+    uploadImage(photo, `${eventDetail.uid}/posts`)
+      .then(r => {
+        r.ref.getDownloadURL()
+        .then(url_ => {
+          let p = new Post(url_, desc)
+          console.log(p, eventDetail.uid)
+          createPost(p, eventDetail.uid).then(r => {
+            showToastr("Gönderiniz iletildi.", 'success');
+            setVisible(false)
+          })
+         }).catch(() => {
+            showToastr("Bir sorun oluştu. Tekrar deneyin.", 'error');
+            setVisible(false)
+          })
+      })
+  }
 
 
   const AddPostMedia = (): React.ReactElement  => {
-
-   
     return (
       <View style={{backgroundColor:'transparent', position:'absolute', bottom:10, alignSelf:'center'}}> 
         <ShowActionSheetButton
@@ -260,9 +284,8 @@ export const EventDetail = ({navigation, route}) => {
 
       {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
        onSelection={(e) => { 
-        console.log(e)
-        // send to cloud
-
+          //send to cloud 
+          imageToCloud(e)
         }}
         onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
 

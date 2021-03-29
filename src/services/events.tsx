@@ -16,8 +16,7 @@ const eventConverter = {
             event_type: event.event_type,
             latlng: Object.assign({}, event.latlng),
             eventPersons: event.eventPersons.map(i => Object.assign({}, i)),
-            owner_user: event.owner_user,
-            guests: event.guests,
+            owner_user: event.owner_user
             }
             
   },
@@ -38,7 +37,6 @@ const eventConverter = {
         data.latlng,
         data.owner_user,
         data.eventPersons,
-        data.guests,
         snapshot.id,
         data.geoplace || null,
        )

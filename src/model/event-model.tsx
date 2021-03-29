@@ -34,7 +34,6 @@ export class EventModel {
         public latlng: LatLng = new LatLng(),
         public owner_user: String = firebase.auth().currentUser.uid,
         public eventPersons: EventPersonModel[] = [],
-        public guests:[] = [],
         public uid: String = "",
         public geoplace: Geoplace = new Geoplace(),
         public getShortTitle = () => { return title.length > 30 ?  title.substring(0, 30) : title },

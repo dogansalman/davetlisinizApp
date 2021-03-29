@@ -26,7 +26,6 @@ export const ImageManipulation = (props): React.ReactElement<Props> => {
     })
     return (
         <ImageBackground resizeMode="contain" style={styles.imageCoverBackground} source={{ uri }}>
-
             <ImageManipulator
                 btnTexts={{crop: 'Kes', rotate:'Döndür', done:'Tamam', processing: 'Bekleyin'}}
                 photo={{ uri }}
