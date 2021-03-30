@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import {ShareIcon, CloseXIcon, DownloadOutlineIcon} from '../components/icons';
-import { StyleSheet, View, Dimensions, Animated, FlatList, Text } from 'react-native';
+import { ShareIcon, CloseXIcon, DownloadOutlineIcon } from '../components/icons';
+import { StyleSheet, View, Dimensions, Animated, FlatList, Text, ImageBackground} from 'react-native';
 import { PinchGestureHandler, State } from 'react-native-gesture-handler';
-import {Button} from '@ui-kitten/components'
+import { Button } from '@ui-kitten/components'
+import { getPosts } from '../services/post';
 
-const screen = Dimensions.get('window');
+const screen = Dimensions.get('screen');
 const scale = new Animated.Value(1);
 
 
@@ -63,7 +64,7 @@ Dummy data test
 export const ImageView = ({navigation, route}) => {
  
   const [showText, setShowText] = useState(true)
-  const [images, setImages] = useState([])
+  const [posts, setPosts] = useState([])
   let flatListRef = useRef();
 
   const RenderImageText = (props): React.ReactElement => {
@@ -98,54 +99,62 @@ export const ImageView = ({navigation, route}) => {
 
   useEffect(() => {
 
-    console.log(route.params.selected)
-    //flatListRef.current.scrollToIndex({animated: true, index: route.params.selected});
-    //flatListRef.scrollToIndex({animated: true, index: route.params.selected});
-    setImages(route.params.images)
-  }, [])
+    // get Posts
+    (async () => {
+      const data = await getPosts(route.params.event_id);
+      setPosts(data);  
+    })()
+
+    
+    // scroll to selected image index
+    // Todo doğru event bulunana kadar idarelik timeout içinde kullanılmaktadır.
+    setTimeout(() => {
+      //flatListRef && flatListRef.current.scrollToIndex({animated: true, index: route.params.selected});
+    }, 1000)
+    
+  }, [route])
 
   return (
     
     <View style={{flex:1}}>
-      <View style={{backgroundColor:'#000', flexDirection:'row'}}>
-        <Button appearance='ghost' status='basic' accessoryLeft={ShareIcon}></Button>
-        <Button appearance='ghost' status='basic' accessoryLeft={DownloadOutlineIcon}></Button>
-        <Button onPress={onClose} style={{marginLeft:'auto'}} appearance='ghost' status='basic' accessoryLeft={CloseXIcon}></Button>
+      <View style={{backgroundColor:'transparent', position:'absolute', zIndex:1, width:screen.width, flexDirection:'row', height:60}}>
+        <Button appearance='ghost' size='large' delayPressIn={0} status='basic' accessoryLeft={ShareIcon}></Button>
+        <Button appearance='ghost' size='large' delayPressIn={0} status='basic' accessoryLeft={DownloadOutlineIcon}></Button>
+        <Button onPress={onClose}  size='large' delayPressIn={0} style={{marginLeft:'auto'}} appearance='ghost' status='basic' accessoryLeft={CloseXIcon}></Button>
       </View>
       <FlatList
               ref={flatListRef}
               horizontal
               pagingEnabled={true}
               contentContainerStyle={styles.container}
-              data={images}
+              data={posts}
               showsHorizontalScrollIndicator={false}
               legacyImplementation={false}
-              ListHeaderComponent={() => {
-                return (
-                  <Animated.View style={{position:'absolute'}}>
-                    <Text style={{color:'#fff'}}>asdasdasdasdasd</Text>
-                  </Animated.View>
-                )
-              }}
               renderItem={({ item }) => (
               <PinchGestureHandler
                 onGestureEvent={nPinchEvent}
                 onHandlerStateChange={(event) => onPinchStateChange(event)}>
-                  <Animated.View style={styles.image}>
-                    <Animated.Image source={{ uri: item.photo}} style={[ styles.image,{ transform: [{ scale: scale }]}, ]} resizeMode="cover"/>
-                    <RenderImageText  txt={'Lorem ipsum sit amet dolor set'}></RenderImageText>
+                  <Animated.View>
+                  <Animated.Image source={{ uri: item.photo}} style={[ styles.image, { transform: [{ scale: scale }]}, ]} resizeMode="contain"/>
+                  {/* <RenderImageText  txt={item.description}></RenderImageText> */}
                   </Animated.View>
               </PinchGestureHandler> 
               )}
-              keyExtractor={item => item}
+              keyExtractor={item => item.uid}
               // Performance settings
               removeClippedSubviews={true} // Unmount components when outside of window 
               initialNumToRender={1} // Reduce initial render amount
               maxToRenderPerBatch={1} // Reduce number in each render batch
               updateCellsBatchingPeriod={100} // Increase time between renders
-              windowSize={7} // Reduce the window size
+              windowSize={9} // Reduce the window size
             />
+    
+    <View style={{backgroundColor:'#000', padding:5, alignContent:'flex-start', alignSelf:'flex-start', alignItems:'flex-start', width:screen.width, flexDirection:'row'}}>
+        <Text style={{alignItems:'flex-start', color:'#fff', alignSelf:'flex-start', alignContent:'flex-start', textAlign:'justify'}}>ajksdhajkshdjkashdjkhasjkdha sdkj ahsdkjıoeuoıwqueın amsd asda shajkdh ajksdna sdjasd lkajsdkljaskl adjs asjdklasjdklaxxxxxxxxxxxssssssssssssssssssdasdas asd asd asd asda sdas da 02.02.2021</Text>
+      </View>
+    
     </View>
+    
     
   );
 };
@@ -153,17 +162,24 @@ export const ImageView = ({navigation, route}) => {
 const styles = StyleSheet.create(
   {
     container: {
-      //flex: 1,
-       alignItems: "center",
+       alignItems: "flex-start",
        backgroundColor: '#000',
-       justifyContent: 'center',
+       justifyContent: 'flex-start',
+       alignSelf:'flex-start',
+       alignContent:'flex-start'
     },
     image: {
+      alignContent:'flex-start',
+      alignItems:'flex-start',
+      alignSelf:'flex-start',
       width: screen.width,
-      height: screen.width,
+      height: screen.height - 165
     },
     txt: {
-      marginTop: 20
+      //marginTop: 20,
+      position:'absolute',
+      zIndex:2,
+      bottom:150
     }
   }
 );

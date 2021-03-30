@@ -9,7 +9,8 @@ export class Post {
     public description: string = '',
     public added: any = firebase.firestore.FieldValue.serverTimestamp(),
     public by: string = firebase.auth().currentUser.uid,
-    public approved: boolean = false
+    public approved: boolean = false,
+    public uid: string = "",
     )
     {}
 

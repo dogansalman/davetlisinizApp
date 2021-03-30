@@ -14,7 +14,7 @@ const postConverter = {
   },
   fromFirestore: function(snapshot, options) {
       const data = snapshot.data(options);
-      return new Post(data.photo, data.photo_thumb, data.added, data.by, data.approved)
+      return new Post(data.photo, data.photo_thumb, data.description, data.added, data.by, data.approved,  snapshot.id)
   }
 }
 
@@ -28,7 +28,17 @@ export const createPost = (post: Post, eventUid) => {
 }
 
 
-/* Get post  */
-  export const observePosts = (eventUid) => {
-    return firebase.firestore().collection('events').doc(eventUid).collection('posts').withConverter(postConverter);
-  }
+/* Observe posts  */
+export const observePosts = (eventUid) => {
+  return firebase.firestore().collection('events').doc(eventUid).collection('posts').withConverter(postConverter);
+}
+
+/* Get post */
+export const getPosts = async (eventUid) => {
+  const snapshot =  await firebase.firestore().collection('events').doc(eventUid).collection('posts').withConverter(postConverter).get()
+  let posts = [];
+  (await snapshot).docs.forEach(r => {
+    posts.push(r.data());
+  });
+  return posts
+}

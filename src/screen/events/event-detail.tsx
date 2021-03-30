@@ -126,7 +126,7 @@ export const EventDetail = ({navigation, route}) => {
   }
 
   const OpenImageView = (post, selectedIndex) => {
-    navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{images: posts, selected: selectedIndex} })
+    navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{event_id: eventDetail.uid ,selected: selectedIndex} })
   }
 
   /* Todo Image List component yapilacak */
