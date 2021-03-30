@@ -23,6 +23,12 @@ export const ArrowDownWardOutlineIcon = (style: ImageStyle): IconElement => (
 );
 
 
+
+export const DownloadOutlineIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='download-outline'/>
+);
+
+
 export const BookIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='book'/>
 );

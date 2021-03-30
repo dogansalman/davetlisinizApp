@@ -1,72 +1,70 @@
-import React, { useState, useEffect } from 'react';
-import { StyleSheet, View, Dimensions, Animated, Modal, ScrollView, Text } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
+import {ShareIcon, CloseXIcon, DownloadOutlineIcon} from '../components/icons';
+import { StyleSheet, View, Dimensions, Animated, FlatList, Text } from 'react-native';
 import { PinchGestureHandler, State } from 'react-native-gesture-handler';
+import {Button} from '@ui-kitten/components'
 
 const screen = Dimensions.get('window');
 const scale = new Animated.Value(1);
 
 
 /*
-scrollview ekranın tamamnını render ettiği için çok yavaş flatlist e çevir veya farklı bir component bul.
+Dummy data test
 */
-let images = [
-  'https://i.picsum.photos/id/392/1000/1000.jpg?hmac=gWSPSSeV1-d16rHVUHW9alHPz24JqEYxT1dht2zzVg0',
-  'https://i.picsum.photos/id/425/1000/1000.jpg?hmac=VwoTsRSi-YdJq1xmPYAk-_Xj67QTjk81IRmu8VSgSyg',
-  'https://i.picsum.photos/id/891/1000/1000.jpg?hmac=BpfkLDYnnmral25OZxT_oWl5l5B1v6kRjkimD0g2i4g',
-  'https://i.picsum.photos/id/876/1000/1000.jpg?hmac=3hZ3zz7kDOEr-gNv4jVE4T2Vvjkbh717GxU3QiAQoQA',
-  'https://i.picsum.photos/id/893/1000/1000.jpg?hmac=GtjSj6ZoSkFDAM-6yDZuSNoZaJ3TqDTL73zTeTM8ob8',
-  'https://i.picsum.photos/id/77/1000/1000.jpg?hmac=sR797GeGRKuUZDbpBbv5jQN8SMgPZAtvztVlnGkjd0o',
-  'https://picsum.photos/1000/1000?random=2',
-  'https://picsum.photos/1000/1000?random=3',
-  'https://picsum.photos/1000/1000?random=4',
-  'https://picsum.photos/1000/1000?random=5',
-  'https://picsum.photos/1000/1000?random=6',
-  'https://picsum.photos/1000/1000?random=7',
-  'https://picsum.photos/1000/1000?random=8',
-  'https://picsum.photos/1000/1000?random=9',
-  'https://picsum.photos/1000/1000?random=10',
-  'https://picsum.photos/1000/1000?random=11',
-  'https://picsum.photos/1000/1000?random=12',
-  'https://picsum.photos/1000/1000?random=13',
-  'https://picsum.photos/1000/1000?random=14',
-  'https://picsum.photos/1000/1000?random=15',
-  'https://picsum.photos/1000/1000?random=16',
-  'https://picsum.photos/1000/1000?random=17',
-  'https://picsum.photos/1000/1000?random=18',
-  'https://picsum.photos/1000/1000?random=19',
-  'https://picsum.photos/1000/1000?random=20',
-  'https://picsum.photos/1000/1000?random=21',
-  'https://picsum.photos/1000/1000?random=22',
-  'https://picsum.photos/1000/1000?random=23',
-  'https://picsum.photos/1000/1000?random=24',
-  'https://picsum.photos/1000/1000?random=25',
-  'https://picsum.photos/1000/1000?random=26',
-  'https://picsum.photos/1000/1000?random=27',
-  'https://picsum.photos/1000/1000?random=29',
-  'https://picsum.photos/1000/1000?random=29',
-  'https://picsum.photos/1000/1000?random=30',
-  'https://picsum.photos/1000/1000?random=31',
-  'https://picsum.photos/1000/1000?random=32',
-  'https://picsum.photos/1000/1000?random=33',
-  'https://picsum.photos/1000/1000?random=34',
-  'https://picsum.photos/1000/1000?random=36',
-  'https://picsum.photos/1000/1000?random=365',
-  'https://picsum.photos/1000/1000?random=265',
-  'https://picsum.photos/1000/1000?random=227',
-  'https://picsum.photos/1000/1000?random=291',
-  'https://picsum.photos/1000/1000?random=219',
-  'https://picsum.photos/1000/1000?random=320',
-  'https://picsum.photos/1000/1000?random=3511',
-]
+// let images = [
+//   'https://i.picsum.photos/id/392/1000/1000.jpg?hmac=gWSPSSeV1-d16rHVUHW9alHPz24JqEYxT1dht2zzVg0',
+//   'https://i.picsum.photos/id/425/1000/1000.jpg?hmac=VwoTsRSi-YdJq1xmPYAk-_Xj67QTjk81IRmu8VSgSyg',
+//   'https://i.picsum.photos/id/891/1000/1000.jpg?hmac=BpfkLDYnnmral25OZxT_oWl5l5B1v6kRjkimD0g2i4g',
+//   'https://i.picsum.photos/id/876/1000/1000.jpg?hmac=3hZ3zz7kDOEr-gNv4jVE4T2Vvjkbh717GxU3QiAQoQA',
+//   'https://i.picsum.photos/id/893/1000/1000.jpg?hmac=GtjSj6ZoSkFDAM-6yDZuSNoZaJ3TqDTL73zTeTM8ob8',
+//   'https://i.picsum.photos/id/77/1000/1000.jpg?hmac=sR797GeGRKuUZDbpBbv5jQN8SMgPZAtvztVlnGkjd0o',
+//   'https://picsum.photos/1000/1000?random=2',
+//   'https://picsum.photos/1000/1000?random=3',
+//   'https://picsum.photos/1000/1000?random=4',
+//   'https://picsum.photos/1000/1000?random=5',
+//   'https://picsum.photos/1000/1000?random=6',
+//   'https://picsum.photos/1000/1000?random=7',
+//   'https://picsum.photos/1000/1000?random=8',
+//   'https://picsum.photos/1000/1000?random=9',
+//   'https://picsum.photos/1000/1000?random=10',
+//   'https://picsum.photos/1000/1000?random=11',
+//   'https://picsum.photos/1000/1000?random=12',
+//   'https://picsum.photos/1000/1000?random=13',
+//   'https://picsum.photos/1000/1000?random=14',
+//   'https://picsum.photos/1000/1000?random=15',
+//   'https://picsum.photos/1000/1000?random=16',
+//   'https://picsum.photos/1000/1000?random=17',
+//   'https://picsum.photos/1000/1000?random=18',
+//   'https://picsum.photos/1000/1000?random=19',
+//   'https://picsum.photos/1000/1000?random=20',
+//   'https://picsum.photos/1000/1000?random=21',
+//   'https://picsum.photos/1000/1000?random=22',
+//   'https://picsum.photos/1000/1000?random=23',
+//   'https://picsum.photos/1000/1000?random=24',
+//   'https://picsum.photos/1000/1000?random=25',
+//   'https://picsum.photos/1000/1000?random=26',
+//   'https://picsum.photos/1000/1000?random=27',
+//   'https://picsum.photos/1000/1000?random=29',
+//   'https://picsum.photos/1000/1000?random=29',
+//   'https://picsum.photos/1000/1000?random=30',
+//   'https://picsum.photos/1000/1000?random=31',
+//   'https://picsum.photos/1000/1000?random=32',
+//   'https://picsum.photos/1000/1000?random=33',
+//   'https://picsum.photos/1000/1000?random=34',
+//   'https://picsum.photos/1000/1000?random=36',
+//   'https://picsum.photos/1000/1000?random=365',
+//   'https://picsum.photos/1000/1000?random=265',
+//   'https://picsum.photos/1000/1000?random=227',
+//   'https://picsum.photos/1000/1000?random=291',
+//   'https://picsum.photos/1000/1000?random=219',
+//   'https://picsum.photos/1000/1000?random=320',
+//   'https://picsum.photos/1000/1000?random=3511',
+// ]
 export const ImageView = ({navigation, route}) => {
-
+ 
   const [showText, setShowText] = useState(true)
-  //const [images, setImages] = useState([])
-  const [showSpinner, setShowSpinner] = useState(false);
-
-  const handleScroll = (event) => {
-    setShowText(true)
-  }
+  const [images, setImages] = useState([])
+  let flatListRef = useRef();
 
   const RenderImageText = (props): React.ReactElement => {
     return (
@@ -93,54 +91,72 @@ export const ImageView = ({navigation, route}) => {
     }
   };
 
+
+  const onClose = () => {
+    navigation.goBack();
+  }
+
   useEffect(() => {
-    //setImages(route.params.images)
+
+    console.log(route.params.selected)
+    //flatListRef.current.scrollToIndex({animated: true, index: route.params.selected});
+    //flatListRef.scrollToIndex({animated: true, index: route.params.selected});
+    setImages(route.params.images)
   }, [])
 
   return (
-    <ScrollView onMomentumScrollEnd={handleScroll} scrollEnabled={true} directionalLockEnabled automaticallyAdjustContentInsets={false} alwaysBounceVertical={false} pagingEnabled={true} scrollsToTop={false} maximumZoomScale={1}
-      minimumZoomScale={1}
-      bouncesZoom={true} horizontal>
-      {
-        images.map((image, index) => (
-          <Animated.View key={index} style={styles.container} >
-            <ScrollView onMomentumScrollEnd={handleScroll} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}>
-
+    
+    <View style={{flex:1}}>
+      <View style={{backgroundColor:'#000', flexDirection:'row'}}>
+        <Button appearance='ghost' status='basic' accessoryLeft={ShareIcon}></Button>
+        <Button appearance='ghost' status='basic' accessoryLeft={DownloadOutlineIcon}></Button>
+        <Button onPress={onClose} style={{marginLeft:'auto'}} appearance='ghost' status='basic' accessoryLeft={CloseXIcon}></Button>
+      </View>
+      <FlatList
+              ref={flatListRef}
+              horizontal
+              pagingEnabled={true}
+              contentContainerStyle={styles.container}
+              data={images}
+              showsHorizontalScrollIndicator={false}
+              legacyImplementation={false}
+              ListHeaderComponent={() => {
+                return (
+                  <Animated.View style={{position:'absolute'}}>
+                    <Text style={{color:'#fff'}}>asdasdasdasdasd</Text>
+                  </Animated.View>
+                )
+              }}
+              renderItem={({ item }) => (
               <PinchGestureHandler
-                key={index}
                 onGestureEvent={nPinchEvent}
                 onHandlerStateChange={(event) => onPinchStateChange(event)}>
-                <Animated.Image
-                  key={index + 1}
-                  source={{
-                    //uri: image.photo
-                    uri: image
-                  }}
-                  style={[
-                    styles.image,
-                    {
-                      transform: [{ scale: scale }],
-                    },
-                  ]}
-                  resizeMode="cover"
-                />
-              </PinchGestureHandler>
-              <RenderImageText key={index + 2} txt={'Lorem ipsum sit amet dolor set'}></RenderImageText>
-            </ScrollView>
-          </Animated.View>
-        ))
-      }
-    </ScrollView>
+                  <Animated.View style={styles.image}>
+                    <Animated.Image source={{ uri: item.photo}} style={[ styles.image,{ transform: [{ scale: scale }]}, ]} resizeMode="cover"/>
+                    <RenderImageText  txt={'Lorem ipsum sit amet dolor set'}></RenderImageText>
+                  </Animated.View>
+              </PinchGestureHandler> 
+              )}
+              keyExtractor={item => item}
+              // Performance settings
+              removeClippedSubviews={true} // Unmount components when outside of window 
+              initialNumToRender={1} // Reduce initial render amount
+              maxToRenderPerBatch={1} // Reduce number in each render batch
+              updateCellsBatchingPeriod={100} // Increase time between renders
+              windowSize={7} // Reduce the window size
+            />
+    </View>
+    
   );
 };
 
 const styles = StyleSheet.create(
   {
     container: {
-      flex: 1,
-      alignItems: "center",
-      backgroundColor: '#000',
-      justifyContent: 'center',
+      //flex: 1,
+       alignItems: "center",
+       backgroundColor: '#000',
+       justifyContent: 'center',
     },
     image: {
       width: screen.width,

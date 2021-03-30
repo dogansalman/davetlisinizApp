@@ -212,10 +212,10 @@ const ImageViewStackScreen = ({navigation}) => (
     headerTransparent: true,
     headerTintColor: '#fff',
     headerPressColorAndroid: '#fff',
-    headerRight: () => (
-      <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={CloseIcon} onPress={() => navigation.goBack()}></Button>
-    ),
-    headerBackImage: () => <Icon name='arrow-forward-outline'/>,
+    // headerRight: () => (
+    //   <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={CloseIcon} onPress={() => navigation.goBack()}></Button>
+    // ),
+    //headerBackImage: () => <Icon name='arrow-forward-outline'/>,
   }}>
     <ImageViewStack.Screen name='ImageView' component={ImageView}></ImageViewStack.Screen>
   </ImageViewStack.Navigator>

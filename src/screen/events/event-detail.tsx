@@ -125,23 +125,25 @@ export const EventDetail = ({navigation, route}) => {
     ]);
   }
 
-  const OpenImageView = (post) => {
-    navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{images: posts, selectedImage: post} })
+  const OpenImageView = (post, selectedIndex) => {
+    navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{images: posts, selected: selectedIndex} })
   }
 
   /* Todo Image List component yapilacak */
-  const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => (
-    <Pressable style={{flex:1}} onPress={() => OpenImageView(info.item)}>
-      <View>
-      <ImageBackground 
-        style={styles.postItem}
-        source={{uri: info.item.photo}}>
-      </ImageBackground>
-       </View>
-    </Pressable>
-    
-    
-  );
+  const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => {
+    const selectedIndex = posts.findIndex(f => f.photo == info.item.photo);
+
+    return (
+      <Pressable style={{flex:1}} onPress={() => OpenImageView(info.item, selectedIndex)}>
+        <View>
+        <ImageBackground 
+          style={styles.postItem}
+          source={{uri: info.item.photo}}>
+        </ImageBackground>
+        </View>
+      </Pressable>
+  )
+}
 
   useEffect(() => {
 
