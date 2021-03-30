@@ -1,112 +1,155 @@
-import React from 'react';
-import { StyleSheet, View, Image, Dimensions, Animated, Modal, ScrollView, Text } from 'react-native';
-import { TapGestureHandler, RotationGestureHandler, PinchGestureHandler, State} from 'react-native-gesture-handler';
+import React, { useState, useEffect } from 'react';
+import { StyleSheet, View, Dimensions, Animated, Modal, ScrollView, Text } from 'react-native';
+import { PinchGestureHandler, State } from 'react-native-gesture-handler';
 
 const screen = Dimensions.get('window');
 const scale = new Animated.Value(1);
 
+
+/*
+scrollview ekranın tamamnını render ettiği için çok yavaş flatlist e çevir veya farklı bir component bul.
+*/
 let images = [
-  'https://i.insider.com/5e2762f7ab49fd1ed25a9dc4?width=1100&format=jpeg&auto=webp',
-  'https://hips.hearstapps.com/hmg-prod.s3.amazonaws.com/images/melissamarshall-johnnydevon169-1574195943.jpeg?crop=1.00xw:0.503xh;0,0.480xh&resize=640:*',
-  'https://images.pexels.com/photos/2147459/pexels-photo-2147459.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260',
-  'https://images.pexels.com/photos/2147459/pexels-photo-2147459.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260'
-  ]
-export default class ImageView extends React.Component {
+  'https://i.picsum.photos/id/392/1000/1000.jpg?hmac=gWSPSSeV1-d16rHVUHW9alHPz24JqEYxT1dht2zzVg0',
+  'https://i.picsum.photos/id/425/1000/1000.jpg?hmac=VwoTsRSi-YdJq1xmPYAk-_Xj67QTjk81IRmu8VSgSyg',
+  'https://i.picsum.photos/id/891/1000/1000.jpg?hmac=BpfkLDYnnmral25OZxT_oWl5l5B1v6kRjkimD0g2i4g',
+  'https://i.picsum.photos/id/876/1000/1000.jpg?hmac=3hZ3zz7kDOEr-gNv4jVE4T2Vvjkbh717GxU3QiAQoQA',
+  'https://i.picsum.photos/id/893/1000/1000.jpg?hmac=GtjSj6ZoSkFDAM-6yDZuSNoZaJ3TqDTL73zTeTM8ob8',
+  'https://i.picsum.photos/id/77/1000/1000.jpg?hmac=sR797GeGRKuUZDbpBbv5jQN8SMgPZAtvztVlnGkjd0o',
+  'https://picsum.photos/1000/1000?random=2',
+  'https://picsum.photos/1000/1000?random=3',
+  'https://picsum.photos/1000/1000?random=4',
+  'https://picsum.photos/1000/1000?random=5',
+  'https://picsum.photos/1000/1000?random=6',
+  'https://picsum.photos/1000/1000?random=7',
+  'https://picsum.photos/1000/1000?random=8',
+  'https://picsum.photos/1000/1000?random=9',
+  'https://picsum.photos/1000/1000?random=10',
+  'https://picsum.photos/1000/1000?random=11',
+  'https://picsum.photos/1000/1000?random=12',
+  'https://picsum.photos/1000/1000?random=13',
+  'https://picsum.photos/1000/1000?random=14',
+  'https://picsum.photos/1000/1000?random=15',
+  'https://picsum.photos/1000/1000?random=16',
+  'https://picsum.photos/1000/1000?random=17',
+  'https://picsum.photos/1000/1000?random=18',
+  'https://picsum.photos/1000/1000?random=19',
+  'https://picsum.photos/1000/1000?random=20',
+  'https://picsum.photos/1000/1000?random=21',
+  'https://picsum.photos/1000/1000?random=22',
+  'https://picsum.photos/1000/1000?random=23',
+  'https://picsum.photos/1000/1000?random=24',
+  'https://picsum.photos/1000/1000?random=25',
+  'https://picsum.photos/1000/1000?random=26',
+  'https://picsum.photos/1000/1000?random=27',
+  'https://picsum.photos/1000/1000?random=29',
+  'https://picsum.photos/1000/1000?random=29',
+  'https://picsum.photos/1000/1000?random=30',
+  'https://picsum.photos/1000/1000?random=31',
+  'https://picsum.photos/1000/1000?random=32',
+  'https://picsum.photos/1000/1000?random=33',
+  'https://picsum.photos/1000/1000?random=34',
+  'https://picsum.photos/1000/1000?random=36',
+  'https://picsum.photos/1000/1000?random=365',
+  'https://picsum.photos/1000/1000?random=265',
+  'https://picsum.photos/1000/1000?random=227',
+  'https://picsum.photos/1000/1000?random=291',
+  'https://picsum.photos/1000/1000?random=219',
+  'https://picsum.photos/1000/1000?random=320',
+  'https://picsum.photos/1000/1000?random=3511',
+]
+export const ImageView = ({navigation, route}) => {
 
+  const [showText, setShowText] = useState(true)
+  //const [images, setImages] = useState([])
+  const [showSpinner, setShowSpinner] = useState(false);
 
-  handleScroll = (event)  => {
-    this.setState({'showText': true})
+  const handleScroll = (event) => {
+    setShowText(true)
   }
 
-  renderImageText = (props): React.ReactElement => {
+  const RenderImageText = (props): React.ReactElement => {
     return (
       <View style={styles.txt}>
-        <Text style={{color:'#fff'}}> {this.state.showText && props.txt}</Text>       
+        <Text style={{ color: '#fff' }}> {showText && props.txt}</Text>
       </View>
-    ) 
+    )
   }
 
-  nPinchEvent = Animated.event([{ nativeEvent: { scale: scale } }], {
+  const nPinchEvent = Animated.event([{ nativeEvent: { scale: scale } }], {
     useNativeDriver: true,
   });
 
-  onPinchStateChange = (event) => {
-    if(event.nativeEvent.scale != 1)  this.setState({'showText': false})
+  const onPinchStateChange = (event) => {
+    if (event.nativeEvent.scale != 1) setShowText(false)
 
     if (event.nativeEvent.oldState === State.ACTIVE) {
-      this.setState({'showText': true})
+      setShowText(true)
       Animated.spring(scale, {
-          toValue: 1,
-          useNativeDriver: true,
-          bounciness: 1,
+        toValue: 1,
+        useNativeDriver: true,
+        bounciness: 1,
       }).start();
     }
   };
 
-    constructor(props) {
-        super(props)
-        this.state = {
-          'showSpinner': false
-        };
-    }
-    render() {
-        return (
-          
-          
-            <ScrollView  onMomentumScrollEnd={this.handleScroll} scrollEnabled={true}  directionalLockEnabled automaticallyAdjustContentInsets={false} alwaysBounceVertical={false} pagingEnabled={true} scrollsToTop={false}  maximumZoomScale={1}
-            minimumZoomScale={1}
-            bouncesZoom={true} horizontal>
-            {
-              images.map((image, index) => (
-                <Animated.View style={styles.container} >
-                  <ScrollView onMomentumScrollEnd={this.handleScroll} contentContainerStyle={{flexGrow: 1, justifyContent:'center', alignItems:'center' }}>
-                    
-                    <PinchGestureHandler
-                    key={index}
-                    onGestureEvent={this.nPinchEvent}
-                    onHandlerStateChange={(event) => this.onPinchStateChange(event, index)}>
-                    <Animated.Image
-                      key={index +1}
-                      source={{
-                        uri: image
-                      }}
-                      style={[
-                        styles.image,
-                        {
-                          transform: [{ scale: scale }],
-                        },
-                      ]}
-                      resizeMode="cover"
-                    />
-                  </PinchGestureHandler>  
-                  <this.renderImageText key={index +2} txt={'Lorem ipsum sit amet dolor set'}></this.renderImageText>
-                  </ScrollView>
-                </Animated.View>
-               
-              ))
-             
-            }
-          </ScrollView>
-          
-         
-        );
-      }
-};
-    
-const styles = StyleSheet.create(
+  useEffect(() => {
+    //setImages(route.params.images)
+  }, [])
+
+  return (
+    <ScrollView onMomentumScrollEnd={handleScroll} scrollEnabled={true} directionalLockEnabled automaticallyAdjustContentInsets={false} alwaysBounceVertical={false} pagingEnabled={true} scrollsToTop={false} maximumZoomScale={1}
+      minimumZoomScale={1}
+      bouncesZoom={true} horizontal>
       {
-        container: {
-          flex: 1,
-          alignItems: "center",
-          backgroundColor: '#000',
-          justifyContent: 'center',
-        },
-        image: {
-          width: screen.width,
-          height: screen.width,
-        },
-        txt: {
-          marginTop:20
-        }
+        images.map((image, index) => (
+          <Animated.View key={index} style={styles.container} >
+            <ScrollView onMomentumScrollEnd={handleScroll} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}>
+
+              <PinchGestureHandler
+                key={index}
+                onGestureEvent={nPinchEvent}
+                onHandlerStateChange={(event) => onPinchStateChange(event)}>
+                <Animated.Image
+                  key={index + 1}
+                  source={{
+                    //uri: image.photo
+                    uri: image
+                  }}
+                  style={[
+                    styles.image,
+                    {
+                      transform: [{ scale: scale }],
+                    },
+                  ]}
+                  resizeMode="cover"
+                />
+              </PinchGestureHandler>
+              <RenderImageText key={index + 2} txt={'Lorem ipsum sit amet dolor set'}></RenderImageText>
+            </ScrollView>
+          </Animated.View>
+        ))
       }
-    );
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create(
+  {
+    container: {
+      flex: 1,
+      alignItems: "center",
+      backgroundColor: '#000',
+      justifyContent: 'center',
+    },
+    image: {
+      width: screen.width,
+      height: screen.width,
+    },
+    txt: {
+      marginTop: 20
+    }
+  }
+);
+
+export default ImageView
