@@ -15,7 +15,8 @@ const postConverter = {
   },
   fromFirestore: function(snapshot, options) {
       const data = snapshot.data(options);
-      const formattedDate = format(new Date(data.added.seconds * 1000), "dd.LL.yyyy");
+      let formattedDate = "";
+      if(data.added && data.added.seconds)  formattedDate = format(new Date(data.added.seconds * 1000), "dd.LL.yyyy");
       return new Post(data.photo, data.photo_thumb, data.description, formattedDate, data.by, data.approved, snapshot.id)
   }
 }

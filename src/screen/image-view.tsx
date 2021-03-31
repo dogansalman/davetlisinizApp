@@ -1,17 +1,23 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ShareIcon, CloseXIcon, DownloadOutlineIcon } from '../components/icons';
-import { StyleSheet, View, Dimensions, Animated, FlatList, Text, Pressable} from 'react-native';
+import { StyleSheet, View, Dimensions, Animated, FlatList, Text, Pressable, ToastAndroid} from 'react-native';
 import { PinchGestureHandler, State } from 'react-native-gesture-handler';
-//import { Button } from '@ui-kitten/components'
 import { getPosts } from '../services/post';
+
+import * as Permissions from 'expo-permissions';
+import * as MediaLibrary from 'expo-media-library';
+import * as FileSystem from 'expo-file-system';
+import { showToastr } from "../services/toastr";
 
 const screen = Dimensions.get('screen');
 const scale = new Animated.Value(1);
 
 export const ImageView = ({navigation, route}) => {
  
+  const fadeAnim = useRef(new Animated.Value(1)).current;
   const [showTools, setShowTools] = useState(true)
   const [posts, setPosts] = useState([])
+
   let flatListRef = useRef();
 
   const nPinchEvent = Animated.event([{ nativeEvent: { scale: scale } }], {
@@ -38,6 +44,52 @@ export const ImageView = ({navigation, route}) => {
     navigation.goBack();
   }
 
+
+  // TODO aktif url'i al download kod bloğunu storage a taşı.
+  const download = async (url) => {
+
+    const perm = await Permissions.askAsync(Permissions.CAMERA_ROLL);
+    if (perm.status != 'granted') {
+      return;
+    }
+
+    showToastr('İndiriliyor...','info', 'top')
+
+    const uri =  url;
+    const fileUri: string = `${FileSystem.documentDirectory}${'test.jpg'}`;
+    const downloadedFile: FileSystem.FileSystemDownloadResult = await FileSystem.downloadAsync(uri, fileUri);
+    showToastr('İndirme Tamamlandı.','success', 'top')
+
+    if (downloadedFile.status != 200) {
+      showToastr('İndirme Başarısız', 'error', 'top');
+    }
+
+
+    try {
+      const asset = await MediaLibrary.createAssetAsync(downloadedFile.uri);
+      const album = await MediaLibrary.getAlbumAsync('Download');
+      if (album == null) {
+        await MediaLibrary.createAlbumAsync('Download', asset, false);
+      } else {
+        await MediaLibrary.addAssetsToAlbumAsync([asset], album, false);
+      }
+    } catch (e) {
+      showToastr('İndirme Başarısız', 'error', 'top');
+    }
+
+  }
+
+  useEffect(() => {
+    Animated.timing(fadeAnim, {
+      toValue: showTools ? 1 : 0,
+      duration: 50,
+      useNativeDriver: true
+    }).start();
+
+    return () => {}
+
+  }, [showTools])
+
   useEffect(() => {
 
     // get Posts
@@ -50,34 +102,31 @@ export const ImageView = ({navigation, route}) => {
     // scroll to selected image index
     // Todo doğru event bulunana kadar idarelik timeout içinde kullanılmaktadır.
     setTimeout(() => {
-      flatListRef && flatListRef.current.scrollToIndex({animated: true, index: route.params.selected});
-    }, 500)
+     // flatListRef && flatListRef.current.scrollToIndex({animated: true, index: route.params.selected});
+    }, 1000)
     }, [route])
 
 
   return (
-    
     <View style={{flex:1}}>
-      <View style={{backgroundColor:'#00000061', position:'absolute', zIndex:1, width:screen.width, flexDirection:'row', height:50 }}>
-
+      <Animated.View style={[ {opacity: fadeAnim }, {backgroundColor:'#00000061', position:'absolute', zIndex:1, width:screen.width, flexDirection:'row', height:50 }]}>
         <Pressable style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
           <View style={{height:30, width:30}}>
             <ShareIcon  fill={'#fff'} width={22} height={22}></ShareIcon>
           </View>
         </Pressable>
-
-        <Pressable style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
+        <Pressable onPress={download} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
           <View style={{height:30, width:30}}>
-            <DownloadOutlineIcon  fill={'#fff'} width={22} height={22}></DownloadOutlineIcon>
+            <DownloadOutlineIcon fill={'#fff'} width={22} height={22}></DownloadOutlineIcon>
           </View>
         </Pressable>
-
         <Pressable onPress={onClose} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton, {marginLeft:'auto'}]}>
           <View style={{height:30, width:30}}>
             <CloseXIcon  fill={'#fff'} width={22} height={22}></CloseXIcon>
           </View>
         </Pressable>
-      </View>
+      </Animated.View>
+
       <FlatList
         ref={flatListRef}
         horizontal
@@ -92,10 +141,10 @@ export const ImageView = ({navigation, route}) => {
           onHandlerStateChange={(event) => onPinchStateChange(event)}>
             <Animated.View>
               <Animated.Image source={{ uri: item.photo}} style={[ styles.image, { transform: [{ scale: scale }]}, ]} resizeMode="contain"/>
-              <View style={styles.footerContainer}>
+              <Animated.View style={[styles.footerContainer, {opacity: fadeAnim }]}>
                 <Text style={styles.footerDesc}> {item.description} </Text>
                 <Text style={styles.footerDate}>{item.added}</Text>
-              </View>
+              </Animated.View>
             </Animated.View>
         </PinchGestureHandler> 
         )}
