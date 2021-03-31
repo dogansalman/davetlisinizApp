@@ -1,4 +1,5 @@
 import {Post} from '../model/post';
+import { format } from "date-fns";
 import * as firebase from 'firebase';
 
 const postConverter = {
@@ -14,7 +15,8 @@ const postConverter = {
   },
   fromFirestore: function(snapshot, options) {
       const data = snapshot.data(options);
-      return new Post(data.photo, data.photo_thumb, data.description, data.added, data.by, data.approved,  snapshot.id)
+      const formattedDate = format(new Date(data.added.seconds * 1000), "dd.LL.yyyy");
+      return new Post(data.photo, data.photo_thumb, data.description, formattedDate, data.by, data.approved, snapshot.id)
   }
 }
 
