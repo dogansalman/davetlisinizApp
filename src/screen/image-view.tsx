@@ -1,13 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ShareIcon, CloseXIcon, DownloadOutlineIcon } from '../components/icons';
-import { StyleSheet, View, Dimensions, Animated, FlatList, Text, Pressable, ToastAndroid} from 'react-native';
+import { StyleSheet, View, Dimensions, Animated, FlatList, Pressable, Text} from 'react-native';
 import { PinchGestureHandler, State } from 'react-native-gesture-handler';
 import { getPosts } from '../services/post';
-
-import * as Permissions from 'expo-permissions';
-import * as MediaLibrary from 'expo-media-library';
-import * as FileSystem from 'expo-file-system';
-import { showToastr } from "../services/toastr";
+import { downloadFromUrl } from '../services/storage';
 
 const screen = Dimensions.get('screen');
 const scale = new Animated.Value(1);
@@ -17,6 +13,7 @@ export const ImageView = ({navigation, route}) => {
   const fadeAnim = useRef(new Animated.Value(1)).current;
   const [showTools, setShowTools] = useState(true)
   const [posts, setPosts] = useState([])
+  const [viewIndex, setViewIndex] = useState(0)
 
   let flatListRef = useRef();
 
@@ -44,39 +41,9 @@ export const ImageView = ({navigation, route}) => {
     navigation.goBack();
   }
 
-
-  // TODO aktif url'i al download kod bloğunu storage a taşı.
-  const download = async (url) => {
-
-    const perm = await Permissions.askAsync(Permissions.CAMERA_ROLL);
-    if (perm.status != 'granted') {
-      return;
-    }
-
-    showToastr('İndiriliyor...','info', 'top')
-
-    const uri =  url;
-    const fileUri: string = `${FileSystem.documentDirectory}${'test.jpg'}`;
-    const downloadedFile: FileSystem.FileSystemDownloadResult = await FileSystem.downloadAsync(uri, fileUri);
-    showToastr('İndirme Tamamlandı.','success', 'top')
-
-    if (downloadedFile.status != 200) {
-      showToastr('İndirme Başarısız', 'error', 'top');
-    }
-
-
-    try {
-      const asset = await MediaLibrary.createAssetAsync(downloadedFile.uri);
-      const album = await MediaLibrary.getAlbumAsync('Download');
-      if (album == null) {
-        await MediaLibrary.createAlbumAsync('Download', asset, false);
-      } else {
-        await MediaLibrary.addAssetsToAlbumAsync([asset], album, false);
-      }
-    } catch (e) {
-      showToastr('İndirme Başarısız', 'error', 'top');
-    }
-
+  const _onScrollEnd = (e) => {
+    let currentIndex = Math.min(Math.max(Math.floor(e.nativeEvent.contentOffset.x / screen.width + 0.5) + 1, 0), posts.length) -1;
+    setViewIndex(currentIndex);
   }
 
   useEffect(() => {
@@ -106,7 +73,6 @@ export const ImageView = ({navigation, route}) => {
     }, 1000)
     }, [route])
 
-
   return (
     <View style={{flex:1}}>
       <Animated.View style={[ {opacity: fadeAnim }, {backgroundColor:'#00000061', position:'absolute', zIndex:1, width:screen.width, flexDirection:'row', height:50 }]}>
@@ -115,7 +81,7 @@ export const ImageView = ({navigation, route}) => {
             <ShareIcon  fill={'#fff'} width={22} height={22}></ShareIcon>
           </View>
         </Pressable>
-        <Pressable onPress={download} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
+        <Pressable onPress={() => downloadFromUrl(posts[viewIndex].photo)} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
           <View style={{height:30, width:30}}>
             <DownloadOutlineIcon fill={'#fff'} width={22} height={22}></DownloadOutlineIcon>
           </View>
@@ -132,6 +98,7 @@ export const ImageView = ({navigation, route}) => {
         horizontal
         pagingEnabled={true}
         contentContainerStyle={styles.container}
+        onMomentumScrollEnd={_onScrollEnd}
         data={posts}
         showsHorizontalScrollIndicator={false}
         legacyImplementation={false}
