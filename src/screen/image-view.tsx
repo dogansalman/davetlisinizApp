@@ -3,13 +3,18 @@ import { ShareIcon, CloseXIcon, DownloadOutlineIcon } from '../components/icons'
 import { StyleSheet, View, Dimensions, Animated, FlatList, Pressable, Text} from 'react-native';
 import { PinchGestureHandler, State } from 'react-native-gesture-handler';
 import { getPosts } from '../services/post';
-import { downloadFromUrl } from '../services/storage';
+import { downloadFromUrl, downloadToTemp} from '../services/storage';
+import * as Sharing from 'expo-sharing';
+import { showToastr } from '../services/toastr';
+import { LoaderContext } from "../components/loader-context";
+import {useContext} from 'react'
 
 const screen = Dimensions.get('screen');
 const scale = new Animated.Value(1);
 
 export const ImageView = ({navigation, route}) => {
  
+  const {setVisible} = useContext(LoaderContext)
   const fadeAnim = useRef(new Animated.Value(1)).current;
   const [showTools, setShowTools] = useState(true)
   const [posts, setPosts] = useState([])
@@ -46,6 +51,19 @@ export const ImageView = ({navigation, route}) => {
     setViewIndex(currentIndex);
   }
 
+  const onShare = async (url) => {
+    
+    setVisible(true)
+    try {
+      const uri = await downloadToTemp(url)
+      setVisible(false)
+      Sharing.shareAsync(uri) 
+    } catch (error) {
+      setVisible(false)
+      showToastr('Kaynağa erişilemedi.', 'error')
+    }
+  }
+
   useEffect(() => {
     Animated.timing(fadeAnim, {
       toValue: showTools ? 1 : 0,
@@ -76,9 +94,9 @@ export const ImageView = ({navigation, route}) => {
   return (
     <View style={{flex:1}}>
       <Animated.View style={[ {opacity: fadeAnim }, {backgroundColor:'#00000061', position:'absolute', zIndex:1, width:screen.width, flexDirection:'row', height:50 }]}>
-        <Pressable style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
+        <Pressable onPress={() => onShare(posts[viewIndex].photo)} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
           <View style={{height:30, width:30}}>
-            <ShareIcon  fill={'#fff'} width={22} height={22}></ShareIcon>
+            <ShareIcon fill={'#fff'} width={22} height={22}></ShareIcon>
           </View>
         </Pressable>
         <Pressable onPress={() => downloadFromUrl(posts[viewIndex].photo)} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>

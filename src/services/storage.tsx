@@ -27,15 +27,15 @@ export const downloadFromUrl = async (url) => {
       return;
     }
 
-    showToastr('İndiriliyor...', 'info', 'top')
+    showToastr('İndiriliyor...', 'info', 'bottom')
 
     const uri =  url;
     const fileUri: string = `${FileSystem.documentDirectory}${'test.jpg'}`;
     const downloadedFile: FileSystem.FileSystemDownloadResult = await FileSystem.downloadAsync(uri, fileUri);
-    showToastr('İndirme Tamamlandı.','success', 'top')
+    showToastr('İndirme Tamamlandı.','success', 'bottom')
 
     if (downloadedFile.status != 200) {
-      showToastr('İndirme Başarısız', 'error', 'top');
+      showToastr('İndirme Başarısız', 'error', 'bottom');
     }
 
 
@@ -48,7 +48,24 @@ export const downloadFromUrl = async (url) => {
         await MediaLibrary.addAssetsToAlbumAsync([asset], album, false);
       }
     } catch (e) {
-      showToastr('İndirme Başarısız', 'error', 'top');
+      showToastr('İndirme Başarısız', 'error', 'bottom');
     }
 
   }
+
+  export const downloadToTemp = async (uri, ext = 'jpg') => {
+      
+    const downloadResumable = FileSystem.createDownloadResumable(
+      uri,
+      FileSystem.documentDirectory + uuidv4() + '.' +  ext,
+      {}
+    );
+
+    try {
+      const { uri } = await downloadResumable.downloadAsync();
+      return uri;
+    } catch (e) {
+      showToastr('Kaynağa erişilemedi.', 'error')
+    }
+  }
+  
