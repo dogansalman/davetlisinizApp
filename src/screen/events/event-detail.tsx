@@ -125,6 +125,15 @@ export const EventDetail = ({navigation, route}) => {
     ]);
   }
 
+  const EmptyMessage = (): React.ReactElement => {
+    return (
+      <View style={styles.emptyView}>
+
+        <Text appearance='hint' category='p2' style={{paddingTop:50}}>Medya bulunamadı. İlk gönderiyi siz yayınlayın! </Text>
+      </View>
+    )
+  }
+
   const OpenImageView = (post, selectedIndex) => {
     navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{event_id: eventDetail.uid ,selected: selectedIndex} })
   }
@@ -134,7 +143,7 @@ export const EventDetail = ({navigation, route}) => {
     const selectedIndex = posts.findIndex(f => f.photo == info.item.photo);
 
     return (
-      <Pressable style={{flex:1}} onPress={() => OpenImageView(info.item, selectedIndex)}>
+      <Pressable style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {flex:1}]} onPress={() => OpenImageView(info.item, selectedIndex)}>
         <View>
         <ImageBackground 
           style={styles.postItem}
@@ -276,8 +285,8 @@ export const EventDetail = ({navigation, route}) => {
 
         <EventAttendances attendances={attendances}></EventAttendances>
         
-        { (eventDetail.owner_user == profile.uid || isAttendance) &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>}
-        { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List data={posts} numColumns={3} renderItem={renderPostItem} />}
+        {/* { (eventDetail.owner_user == profile.uid || isAttendance) &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>} */}
+        { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List style={{marginTop:20}} ListEmptyComponent={EmptyMessage} data={posts} numColumns={3} renderItem={renderPostItem} />}
       
         <Modal isVisible={showPersonModal}      
             backdropColor={'#dfe6e9'}
@@ -413,4 +422,12 @@ const themedStyle = StyleService.create({
     marginTop: 10,
     padding: 5
   },
+  emptyView: {
+    flex: 1,
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+  }
 });

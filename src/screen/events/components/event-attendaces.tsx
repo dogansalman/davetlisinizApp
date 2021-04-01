@@ -17,8 +17,8 @@ export const EventAttendances = (props) => {
 
   const emptyAttendace = (): React.ReactElement => (
     <View style={styles.emptyView}>
-    <Text category='s2' style={{alignSelf:'center'}}> Henüz bir katılımcı bulunmuyor.</Text>
-  </View>
+      <Text appearance='hint' style={{paddingTop:10}} category='p2'>Henüz bir katılımcı bulunmuyor. </Text>
+    </View>
   
   )
 
@@ -43,14 +43,13 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   emptyView: {
-    flex:1,
+    flex: 1,
     flexDirection: 'column',
     justifyContent: 'center',
     alignContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',
-
-}
+  }
 
 });
 
