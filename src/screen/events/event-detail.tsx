@@ -59,8 +59,9 @@ export const EventDetail = ({navigation, route}) => {
       .then(r => {
         r.ref.getDownloadURL()
         .then(url_ => {
-          let p = new Post(url_, desc)
-          console.log(p, eventDetail.uid)
+          let p = new Post(url_)
+          p.description = desc;
+
           createPost(p, eventDetail.uid).then(r => {
             showToastr("Gönderiniz iletildi.", 'success');
             setVisible(false)
@@ -310,9 +311,9 @@ export const EventDetail = ({navigation, route}) => {
 
 
       {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
-       onSelection={(e) => { 
+       onSelection={(url, desc) => { 
           //send to cloud 
-          imageToCloud(e)
+          imageToCloud(url, desc)
         }}
         onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
 
