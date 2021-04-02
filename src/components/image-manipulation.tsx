@@ -31,7 +31,8 @@ export const ImageManipulation = (props): React.ReactElement<Props> => {
                 photo={{ uri }}
                 isVisible={isVisible}
                 onPictureChoosed={({ uri: uriM, description: description}) => {
-                    console.log(description)
+                    // TODO .....
+                    console.log(uri , description)
                     //onSelection(uriM)
                 }}
                 onToggleModal={() => onToggle()}
