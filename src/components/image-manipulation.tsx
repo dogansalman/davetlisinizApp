@@ -30,8 +30,9 @@ export const ImageManipulation = (props): React.ReactElement<Props> => {
                 btnTexts={{crop: 'Kes', rotate:'Döndür', done:'Tamam', processing: 'Bekleyin'}}
                 photo={{ uri }}
                 isVisible={isVisible}
-                onPictureChoosed={({ uri: uriM }) => {
-                    onSelection(uriM)
+                onPictureChoosed={({ uri: uriM, description: description}) => {
+                    console.log(description)
+                    //onSelection(uriM)
                 }}
                 onToggleModal={() => onToggle()}
             />
