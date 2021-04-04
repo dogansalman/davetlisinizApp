@@ -87,7 +87,7 @@ export const ImageView = ({navigation, route}) => {
     // scroll to selected image index
     // Todo doğru event bulunana kadar idarelik timeout içinde kullanılmaktadır.
     setTimeout(() => {
-     // flatListRef && flatListRef.current.scrollToIndex({animated: true, index: route.params.selected});
+      flatListRef && flatListRef.current.scrollToIndex({animated: true, index: route.params.selected});
     }, 1000)
     }, [route])
 

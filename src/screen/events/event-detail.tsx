@@ -1,6 +1,6 @@
 import React, {useContext, useEffect, useState} from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Image, Pressable} from 'react-native';
-import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement, ListItem } from '@ui-kitten/components';
+import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable} from 'react-native';
+import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon } from '../../components/icons';
@@ -55,22 +55,23 @@ export const EventDetail = ({navigation, route}) => {
 
   const imageToCloud = (photo, desc = "") => {
     setVisible(true)
-    uploadImage(photo, `${eventDetail.uid}/posts`)
-      .then(r => {
-        r.ref.getDownloadURL()
-        .then(url_ => {
-          let p = new Post(url_)
-          p.description = desc;
 
-          createPost(p, eventDetail.uid).then(r => {
-            showToastr("Gönderiniz iletildi.", 'success');
-            setVisible(false)
-          })
-         }).catch(() => {
-            showToastr("Bir sorun oluştu. Tekrar deneyin.", 'error');
-            setVisible(false)
-          })
+    let p = new Post()
+    p.description = desc;
+
+    createPost(p, eventDetail.uid).then(postId => {
+      setVisible(false);
+      uploadImage(photo, `${eventDetail.uid}/posts/${postId}`).then(() => {
+        showToastr("Gönderiniz iletildi.", 'success');
+      }).catch(() => {
+        // Todo: Eğer image buluta gönderilmez ise postu sil.
+        showToastr("Bir sorun oluştu. Tekrar deneyin.", 'error');
+        setVisible(false);
       })
+    }).catch(() => {
+      showToastr("Bir sorun oluştu. Tekrar deneyin.", 'error');
+      setVisible(false);
+    })
   }
 
   const AddPostMedia = (): React.ReactElement  => {
@@ -139,16 +140,23 @@ export const EventDetail = ({navigation, route}) => {
     navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{event_id: eventDetail.uid ,selected: selectedIndex} })
   }
 
+  const renderPhoto = (item) => {
+    if(item.photo) {
+      return {uri: item.photo_thumb}
+    }
+    return require('../../assets/images/image-uploading.gif');
+  }
+
   /* Todo Image List component yapilacak */
   const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => {
     const selectedIndex = posts.findIndex(f => f.photo == info.item.photo);
-
+    const url = renderPhoto(info.item)
     return (
       <Pressable style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {flex:1}]} onPress={() => OpenImageView(info.item, selectedIndex)}>
         <View>
         <ImageBackground 
           style={styles.postItem}
-          source={{uri: info.item.photo}}>
+          source={url}>
         </ImageBackground>
         </View>
       </Pressable>

@@ -1,7 +1,7 @@
 import React, { useState, useContext, useEffect, useRef } from "react";
-import { ScrollView, View, StyleSheet, Dimensions, Platform, TouchableOpacity, SafeAreaView, Pressable } from "react-native";
+import { ScrollView, View, StyleSheet, Dimensions, Platform, TouchableOpacity, SafeAreaView, TextInput, Pressable } from "react-native";
 import {useFocusEffect} from '@react-navigation/native'
-import { Button, Card, Divider, Text} from "@ui-kitten/components";
+import { Button, Card, Divider, Text, Input} from "@ui-kitten/components";
 import { PersonInList } from './components/event-person-list';
 import MapView, { Marker } from 'react-native-maps';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -441,12 +441,12 @@ export const CreateEventScreen = (props) =>  {
               value={eventModel.title}
               onChangeText={value => setEvent({...eventModel, 'title': value})}
               autoCapitalize={'words'} />
-
+              
             <TextField
               label={"AÇIKLAMA"}
               multiline={true}
-              textStyle={{ minHeight: 120 }}
-              style={{ paddingTop: 0, paddingBottom: 0, textAlignVertical: "top", alignItem: 'top' }}
+              textStyle={{ minHeight: 120, textAlignVertical: "top", justifyContent: "flex-start" }}
+              style={{ paddingTop: 0, paddingBottom: 0, alignItem: 'top' }}
               validate={'required'}
               val={eventModel.description}
               autoCapitalize={'none'}
@@ -454,6 +454,7 @@ export const CreateEventScreen = (props) =>  {
               placeholder={'Organizasyon detayındaki görünmesini istediğiniz açıklama metni'}
               onChangeText={value => setEvent({...eventModel, 'description': value })}
                />
+
 
             <TouchableOpacity onPress={() => showDatepicker('date')} activeOpacity={1}>
               <TextField
