@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ShareIcon, CloseXIcon, DownloadOutlineIcon } from '../components/icons';
 import { StyleSheet, View, Dimensions, Animated, FlatList, Pressable, Text} from 'react-native';
 import { PinchGestureHandler, State } from 'react-native-gesture-handler';
-import { getPosts } from '../services/post';
 import { downloadFromUrl, downloadToTemp} from '../services/storage';
 import * as Sharing from 'expo-sharing';
 import { showToastr } from '../services/toastr';
@@ -46,12 +45,11 @@ export const ImageView = ({navigation, route}) => {
   }
 
   const _onScrollEnd = (e) => {
-    let currentIndex = Math.min(Math.max(Math.floor(e.nativeEvent.contentOffset.x / screen.width + 0.5) + 1, 0), posts.length) -1;
+    let currentIndex = Math.min(Math.max(Math.floor(e.nativeEvent.contentOffset.x / screen.width + 0.5) + 1, 0), route.params.posts.length) -1;
     setViewIndex(currentIndex);
   }
 
   const onShare = async (url) => {
-
     setVisible(true)
     try {
       const uri = await downloadToTemp(url)
@@ -81,15 +79,21 @@ export const ImageView = ({navigation, route}) => {
     return () => {};
   }, [route.params])
 
+
+
+
+
+
+
   return (
     <View style={{flex:1}}>
       <Animated.View style={[ {opacity: fadeAnim }, {backgroundColor:'#00000061', position:'absolute', zIndex:1, width:screen.width, flexDirection:'row', height:50 }]}>
-        <Pressable onPress={() => onShare(posts[viewIndex].photo)} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
+        <Pressable onPress={() => onShare(route.params.posts[viewIndex].photo)} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
           <View style={{height:30, width:30}}>
             <ShareIcon fill={'#fff'} width={22} height={22}></ShareIcon>
           </View>
         </Pressable>
-        <Pressable onPress={() => downloadFromUrl(posts[viewIndex].photo)} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
+        <Pressable onPress={() => downloadFromUrl(route.params.[viewIndex].photo)} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
           <View style={{height:30, width:30}}>
             <DownloadOutlineIcon fill={'#fff'} width={22} height={22}></DownloadOutlineIcon>
           </View>
