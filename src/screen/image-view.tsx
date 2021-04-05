@@ -17,7 +17,6 @@ export const ImageView = ({navigation, route}) => {
   const {setVisible} = useContext(LoaderContext)
   const fadeAnim = useRef(new Animated.Value(1)).current;
   const [showTools, setShowTools] = useState(true)
-  const [posts, setPosts] = useState([])
   const [viewIndex, setViewIndex] = useState(0)
 
   let flatListRef = useRef();
@@ -52,7 +51,7 @@ export const ImageView = ({navigation, route}) => {
   }
 
   const onShare = async (url) => {
-    
+
     setVisible(true)
     try {
       const uri = await downloadToTemp(url)
@@ -64,32 +63,23 @@ export const ImageView = ({navigation, route}) => {
     }
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: Dimensions.get('window').width, offset: Dimensions.get('screen').width * index, index };
+  }
+
   useEffect(() => {
     Animated.timing(fadeAnim, {
       toValue: showTools ? 1 : 0,
       duration: 50,
       useNativeDriver: true
     }).start();
-
     return () => {}
-
   }, [showTools])
 
   useEffect(() => {
-
-    // get Posts
-    (async () => {
-      const data = await getPosts(route.params.event_id);
-      setPosts(data);  
-    })()
-
-    
-    // scroll to selected image index
-    // Todo doğru event bulunana kadar idarelik timeout içinde kullanılmaktadır.
-    setTimeout(() => {
-      flatListRef && flatListRef.current.scrollToIndex({animated: true, index: route.params.selected});
-    }, 1000)
-    }, [route])
+    flatListRef && flatListRef.current.scrollToIndex({animated: true, index: route.params.selected});    
+    return () => {};
+  }, [route.params])
 
   return (
     <View style={{flex:1}}>
@@ -117,7 +107,8 @@ export const ImageView = ({navigation, route}) => {
         pagingEnabled={true}
         contentContainerStyle={styles.container}
         onMomentumScrollEnd={_onScrollEnd}
-        data={posts}
+        getItemLayout={getItemLayout}
+        data={route.params.posts}
         showsHorizontalScrollIndicator={false}
         legacyImplementation={false}
         renderItem={({ item }) => (
@@ -136,7 +127,7 @@ export const ImageView = ({navigation, route}) => {
         keyExtractor={item => item.uid}
         // Performance settings
         removeClippedSubviews={true} // Unmount components when outside of window 
-        initialNumToRender={1} // Reduce initial render amount
+        initialNumToRender={2} // Reduce initial render amount
         maxToRenderPerBatch={1} // Reduce number in each render batch
         updateCellsBatchingPeriod={100} // Increase time between renders
         windowSize={9} // Reduce the window size

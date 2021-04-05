@@ -137,10 +137,10 @@ export const EventDetail = ({navigation, route}) => {
   }
 
   const OpenImageView = (post, selectedIndex) => {
-    navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{event_id: eventDetail.uid ,selected: selectedIndex} })
+    navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{event_id: eventDetail.uid ,selected: selectedIndex, posts: posts} })
   }
 
-  const renderPhoto = (item) => {
+  const renderPhoto = (item) => {    
     if(item.photo) {
       return {uri: item.photo_thumb}
     }
