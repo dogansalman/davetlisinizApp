@@ -445,8 +445,8 @@ export const CreateEventScreen = (props) =>  {
             <TextField
               label={"AÇIKLAMA"}
               multiline={true}
-              textStyle={{ minHeight: 120, textAlignVertical: "top", justifyContent: "flex-start" }}
-              style={{ paddingTop: 0, paddingBottom: 0, alignItem: 'top' }}
+              textStyle={{ minHeight: 120, paddingTop: 0, paddingBottom: 0, textAlignVertical: "top" }}
+              style={{ paddingTop: 0, paddingBottom: 0, textAlignVertical: "top"}}
               validate={'required'}
               val={eventModel.description}
               autoCapitalize={'none'}
