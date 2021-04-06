@@ -30,6 +30,16 @@ export const createPost = (post: Post, eventUid) => {
   })    
 }
 
+// Approve post
+export const approvePost = (eventId, postId) => {
+  return firebase.firestore().collection('events').doc(eventId).collection('posts').doc(postId).update({
+    'approved': true
+  })
+}
+
+export const removePost = (eventId, postId) => {
+  return firebase.firestore().collection('events').doc(eventId).collection('posts').doc(postId).delete();
+}
 
 /* Observe posts  */
 export const observePosts = (eventDetail) => {

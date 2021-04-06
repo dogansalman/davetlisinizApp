@@ -57,12 +57,41 @@ export const LoadingList = (props): React.ReactElement => {
 
 export const LoadingCard = (): React.ReactElement => {
   return (
-    <ContentLoader viewBox="0 0 500 420" height={420} width={500}>
+    <ContentLoader speed={1} viewBox="0 0 500 420" height={420} width={500}>
       <Rect x="16" y="17" rx="0" ry="0" width="360" height="200" />
       <Circle cx="35" cy="248" r="20" />
       <Rect x="69" y="229" rx="2" ry="2" width="275" height="15" />
       <Rect x="69" y="253" rx="2" ry="2" width="140" height="15" />
     </ContentLoader>
 
+  )
+}
+
+export const LoadingPost = (): React.ReactElement => {
+  return (
+    <ContentLoader
+      speed={1}
+      width={476}
+      height={260}
+      viewBox="0 0 476 260"
+      backgroundColor="#f3f3f3"
+      foregroundColor="#dbdbdb">
+      <Rect x="10" y="5" rx="0" ry="0" width="100" height="100" /> 
+      <Rect x="120" y="5" rx="0" ry="0" width="100" height="100" /> 
+      <Rect x="230" y="5" rx="0" ry="0" width="100" height="100" /> 
+      <Rect x="10" y="140" rx="0" ry="0" width="100" height="100" /> 
+      <Rect x="120" y="140" rx="0" ry="0" width="100" height="100" /> 
+      <Rect x="230" y="140" rx="0" ry="0" width="100" height="100" /> 
+      <Rect x="340" y="5" rx="0" ry="0" width="100" height="100" /> 
+      <Rect x="340" y="140" rx="0" ry="0" width="100" height="100" /> 
+      <Rect x="10" y="115" rx="0" ry="0" width="90" height="9" /> 
+      <Rect x="120" y="115" rx="0" ry="0" width="90" height="9" /> 
+      <Rect x="230" y="115" rx="0" ry="0" width="90" height="9" /> 
+      <Rect x="340" y="115" rx="0" ry="0" width="90" height="9" /> 
+      <Rect x="10" y="252" rx="0" ry="0" width="90" height="9" /> 
+      <Rect x="120" y="252" rx="0" ry="0" width="90" height="9" /> 
+      <Rect x="230" y="252" rx="0" ry="0" width="90" height="9" /> 
+      <Rect x="340" y="252" rx="0" ry="0" width="90" height="9" />
+    </ContentLoader>
   )
 }

@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ShareIcon, CloseXIcon, DownloadOutlineIcon } from '../components/icons';
-import { StyleSheet, View, Dimensions, Animated, FlatList, Pressable, Text} from 'react-native';
+import { ShareIcon, CloseXIcon, DownloadOutlineIcon, TrashIcon } from '../components/icons';
+import { StyleSheet, View, Dimensions, Animated, FlatList, Pressable, Text, Alert} from 'react-native';
 import { PinchGestureHandler, State } from 'react-native-gesture-handler';
 import { downloadFromUrl, downloadToTemp} from '../services/storage';
 import * as Sharing from 'expo-sharing';
 import { showToastr } from '../services/toastr';
 import { LoaderContext } from "../components/loader-context";
-import {useContext} from 'react'
+import { useContext } from 'react'
+import { removePost } from '../services/post';
 
 const screen = Dimensions.get('screen');
 const scale = new Animated.Value(1);
@@ -65,6 +66,28 @@ export const ImageView = ({navigation, route}) => {
     return { length: Dimensions.get('window').width, offset: Dimensions.get('screen').width * index, index };
   }
 
+  const postRemoveConfirm = (post) => {
+    Alert.alert("Onay", "Gönderi yayından kaldırılacak onaylıyor musunuz ?", [
+      {
+        text: "Hayır",
+        onPress: () => null,
+        style: "cancel"
+      },
+      {
+        text: "Evet",
+        onPress: () => {
+          setVisible(true);
+          removePost(route.params.event_id, post.uid).then(() => {
+            setVisible(false);
+            onClose();
+            showToastr("Gönderi kaldırıldı.", 'success');
+          }).catch((err) => showToastr("Üzgünüm bir sorun oluştu.", 'error'))
+        },
+        style: "cancel"
+      }
+    ]);
+  }
+
   useEffect(() => {
     Animated.timing(fadeAnim, {
       toValue: showTools ? 1 : 0,
@@ -80,11 +103,6 @@ export const ImageView = ({navigation, route}) => {
   }, [route.params])
 
 
-
-
-
-
-
   return (
     <View style={{flex:1}}>
       <Animated.View style={[ {opacity: fadeAnim }, {backgroundColor:'#00000061', position:'absolute', zIndex:1, width:screen.width, flexDirection:'row', height:50 }]}>
@@ -93,9 +111,14 @@ export const ImageView = ({navigation, route}) => {
             <ShareIcon fill={'#fff'} width={22} height={22}></ShareIcon>
           </View>
         </Pressable>
-        <Pressable onPress={() => downloadFromUrl(route.params.[viewIndex].photo)} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
+        <Pressable onPress={() => downloadFromUrl(route.params.posts[viewIndex].photo)} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
           <View style={{height:30, width:30}}>
             <DownloadOutlineIcon fill={'#fff'} width={22} height={22}></DownloadOutlineIcon>
+          </View>
+        </Pressable>
+        <Pressable onPress={() => postRemoveConfirm(route.params.posts[viewIndex])} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
+          <View style={{height:30, width:30}}>
+            <TrashIcon fill={'#fff'} width={22} height={22}></TrashIcon>
           </View>
         </Pressable>
         <Pressable onPress={onClose} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton, {marginLeft:'auto'}]}>
@@ -104,6 +127,8 @@ export const ImageView = ({navigation, route}) => {
           </View>
         </Pressable>
       </Animated.View>
+
+      
 
       <FlatList
         ref={flatListRef}

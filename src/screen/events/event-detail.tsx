@@ -1,6 +1,6 @@
 import React, {useContext, useEffect, useState} from 'react';
 import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable} from 'react-native';
-import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
+import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement, MenuItem } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon, ClockOutlineIcon } from '../../components/icons';
@@ -10,7 +10,7 @@ import { getUser } from '../../services/user-auth';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
-import {createPost, observePosts} from '../../services/post';
+import {createPost, observePosts, approvePost, removePost} from '../../services/post';
 import {LoaderContext} from "../../components/loader-context";
 import EventAttendances from './components/event-attendaces';
 import {PersonInList} from './components/event-person-list';
@@ -20,6 +20,7 @@ import ShowActionSheetButton from '../../components/actionsheet-button'
 import ImageManipulation from '../../components/image-manipulation';
 import * as ImagePicker from 'expo-image-picker';
 import {uploadImage} from '../../services/storage';
+import { LoadingPost } from '../../components/skeleton-loaders';
 
 export const EventDetail = ({navigation, route}) => {
   const { showActionSheetWithOptions } = useActionSheet();
@@ -31,7 +32,7 @@ export const EventDetail = ({navigation, route}) => {
   const [attendances, setAttendances] = useState([])
   const [eventOwner, setEventOwner] = useState(null);
   const [showPersonModal, setShowPersonModal] = useState(false);
-  
+  const [postLoad, setPostLoad]= useState(true)
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
 
@@ -147,6 +148,35 @@ export const EventDetail = ({navigation, route}) => {
     return require('../../assets/images/image-uploading.gif');
   }
 
+  const postApprove = (post_id) => {
+    Alert.alert("Onay", "Gönderi yayınlacak onaylıyor musunuz ?", [
+      {
+        text: "İptal",
+        onPress: () => null,
+        style: "cancel"
+      },
+      {
+        text: "Evet",
+        onPress: () => {
+          setVisible(true);
+          approvePost(eventDetail.uid, post_id).then(() => {
+            setVisible(false);
+            showToastr("Gönderi onaylandı.", 'success');
+          }).catch((err) => showToastr("Üzgünüm bir sorun oluştu.", 'error'))
+        },
+        style: "cancel"
+      },
+      { 
+        text: "Hayır",
+        onPress: () => { 
+          setVisible(true);
+          removePost(eventDetail.uid, post_id).then(() => {
+            setVisible(false);
+            showToastr("Gönderi kaldırıldı.", 'success');
+          }).catch((err) => showToastr("Üzgünüm bir sorun oluştu.", 'error'))
+      }}
+    ]);
+  }
   /* Todo Image List component yapilacak */
   const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => {
     
@@ -156,14 +186,16 @@ export const EventDetail = ({navigation, route}) => {
     return (
       <Pressable style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {flex:1}]} onPress={() => OpenImageView(info.item, selectedIndex)}>
         <View>
+        {!info.item.approved &&
           <View style={{position: 'absolute',  top: 0, left: 0, right: 0, bottom: 0, zIndex:1, justifyContent: 'center', alignItems: 'center'}}>
-            <View style={{backgroundColor:'#000000a1', borderRadius:5, padding:5, flexDirection:'row'}}>
-              <ClockOutlineIcon fill={'#fff'} height={20} width={20} ></ClockOutlineIcon>
-              <Text style={{color:'#fff', marginLeft:3}} appearance='hint' category='s2'>Onay Bekliyor</Text>
-            </View>
-            
+             <Pressable style={({ pressed }) => [{opacity: pressed ? .8 : 1}]} onPress={() => postApprove(info.item.uid)}>
+              <View style={{backgroundColor:'#000000a1', borderRadius:5, padding:5, flexDirection:'row'}}>
+                <ClockOutlineIcon fill={'#fff'} height={20} width={20} ></ClockOutlineIcon>
+                <Text style={{color:'#fff', marginLeft:3}} appearance='hint' category='s2'>Onay Bekliyor</Text>
+              </View>
+            </Pressable>
           </View>
-        
+          }
         <ImageBackground 
           style={styles.postItem}
           source={url}>
@@ -221,6 +253,7 @@ export const EventDetail = ({navigation, route}) => {
       const _posts = [];
       f.docs.forEach(i => { _posts.push(i.data())})
       setPosts(_posts);
+      setPostLoad(false);
     })
     
     return a;
@@ -308,8 +341,9 @@ export const EventDetail = ({navigation, route}) => {
 
         <EventAttendances attendances={attendances}></EventAttendances>
         
-        {/* { (eventDetail.owner_user == profile.uid || isAttendance) &&  <Text style={styles.sectionLabel} category='s1'> Fotoğraflar</Text>} */}
-        { (eventDetail.owner_user == profile.uid || isAttendance) &&  <List style={{marginTop:20}} ListEmptyComponent={EmptyMessage} data={posts} numColumns={3} renderItem={renderPostItem} />}
+        {postLoad && <LoadingPost></LoadingPost>} 
+       
+        { ((eventDetail.owner_user == profile.uid || isAttendance) && !postLoad) &&  <List style={{marginTop:20}} ListEmptyComponent={EmptyMessage} data={posts} numColumns={3} renderItem={renderPostItem} />}
       
         <Modal isVisible={showPersonModal}      
             backdropColor={'#dfe6e9'}
