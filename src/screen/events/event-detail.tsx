@@ -3,7 +3,7 @@ import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable
 import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
-import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon } from '../../components/icons';
+import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon, ClockOutlineIcon } from '../../components/icons';
 import { Post } from '../../model/post';
 import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers } from '../../services/events';
 import { getUser } from '../../services/user-auth';
@@ -149,11 +149,21 @@ export const EventDetail = ({navigation, route}) => {
 
   /* Todo Image List component yapilacak */
   const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => {
+    
     const selectedIndex = posts.findIndex(f => f.photo == info.item.photo);
+
     const url = renderPhoto(info.item)
     return (
       <Pressable style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {flex:1}]} onPress={() => OpenImageView(info.item, selectedIndex)}>
         <View>
+          <View style={{position: 'absolute',  top: 0, left: 0, right: 0, bottom: 0, zIndex:1, justifyContent: 'center', alignItems: 'center'}}>
+            <View style={{backgroundColor:'#000000a1', borderRadius:5, padding:5, flexDirection:'row'}}>
+              <ClockOutlineIcon fill={'#fff'} height={20} width={20} ></ClockOutlineIcon>
+              <Text style={{color:'#fff', marginLeft:3}} appearance='hint' category='s2'>Onay Bekliyor</Text>
+            </View>
+            
+          </View>
+        
         <ImageBackground 
           style={styles.postItem}
           source={url}>
@@ -196,22 +206,26 @@ export const EventDetail = ({navigation, route}) => {
         setAttendances(_attendancedArr);
       })
 
-
-      
-      // listening posts in event
-      observePosts(route.params.uid).onSnapshot(f => {
-        const _posts = [];
-        f.docs.forEach(i => { _posts.push(i.data())})
-        setPosts(_posts);
-      })
-
-         
     });
 
     // Return the function to unsubscribe from the event so it gets removed on unmount
     return unsubscribe;
   })
 
+  // listening posts in event
+  useEffect(() => {
+    
+    if(!eventDetail || !eventDetail.uid) return;
+
+    const a = observePosts(eventDetail).onSnapshot(f => {
+      const _posts = [];
+      f.docs.forEach(i => { _posts.push(i.data())})
+      setPosts(_posts);
+    })
+    
+    return a;
+    
+  }, [eventDetail])
   return (
     <View style={{flex:1}}>
       

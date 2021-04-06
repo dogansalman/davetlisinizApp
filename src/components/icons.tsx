@@ -29,6 +29,10 @@ export const DownloadOutlineIcon = (style: ImageStyle): IconElement => (
 );
 
 
+export const ClockOutlineIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='clock-outline'/>
+);
+
 export const BookIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='book'/>
 );

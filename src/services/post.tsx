@@ -32,8 +32,18 @@ export const createPost = (post: Post, eventUid) => {
 
 
 /* Observe posts  */
-export const observePosts = (eventUid) => {
-  return firebase.firestore().collection('events').doc(eventUid).collection('posts').withConverter(postConverter);
+export const observePosts = (eventDetail) => {
+  console.log(eventDetail, "GET POSTSS")
+  const current_user_id = firebase.auth().currentUser.uid;
+  // If the current user is the owner of the event
+  if(eventDetail.owner_user == current_user_id) {
+    // Observing all posts
+    return firebase.firestore().collection('events').doc(eventDetail.uid).collection('posts').withConverter(postConverter)
+  } else {
+    // Observing only approved posts
+    return firebase.firestore().collection('events').doc(eventDetail.uid).collection('posts').orderBy('added').withConverter(postConverter).where('approved', '==', true);
+  }
+  
 }
 
 /* Get post */
