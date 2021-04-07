@@ -43,7 +43,6 @@ export const removePost = (eventId, postId) => {
 
 /* Observe posts  */
 export const observePosts = (eventDetail) => {
-  console.log(eventDetail, "GET POSTSS")
   const current_user_id = firebase.auth().currentUser.uid;
   // If the current user is the owner of the event
   if(eventDetail.owner_user == current_user_id) {
@@ -53,7 +52,6 @@ export const observePosts = (eventDetail) => {
     // Observing only approved posts
     return firebase.firestore().collection('events').doc(eventDetail.uid).collection('posts').orderBy('added').withConverter(postConverter).where('approved', '==', true);
   }
-  
 }
 
 /* Get post */

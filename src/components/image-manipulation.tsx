@@ -7,12 +7,13 @@ interface Props {
     uri?: string;
     setUri: (uri: string) => void;
     isVisible: boolean;
+    showDescription: boolean;
     onSelection: (uri: string) => void;
     onToggle: () => void;
   }
 
 export const ImageManipulation = (props): React.ReactElement<Props> => {
-    const { uri, setUri, isVisible, onSelection, onToggle } = props
+    const { uri, setUri, isVisible, onSelection, onToggle, showDescription } = props
     const { width, height } = Dimensions.get('window')
     const styles = StyleSheet.create({
         imageCoverBackground: {
@@ -30,6 +31,7 @@ export const ImageManipulation = (props): React.ReactElement<Props> => {
                 btnTexts={{crop: 'Kes', rotate:'Döndür', done:'Tamam', processing: 'Bekleyin'}}
                 photo={{ uri }}
                 isVisible={isVisible}
+                showDescription={props.showDescription}
                 onPictureChoosed={({ uri: uriM, description: description}) => {
                     onSelection(uriM, description)
                 }}

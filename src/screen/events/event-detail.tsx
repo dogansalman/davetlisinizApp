@@ -366,7 +366,7 @@ export const EventDetail = ({navigation, route}) => {
       {(eventDetail.owner_user == profile.uid || isAttendance) && <AddPostMedia></AddPostMedia>}
 
 
-      {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
+      {isVisibleEditor && <ImageManipulation showDescription={true} uri={uri} setUri={setUri} isVisible={isVisibleEditor}
        onSelection={(url, desc) => { 
           //send to cloud 
           imageToCloud(url, desc)
