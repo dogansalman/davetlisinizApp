@@ -1,6 +1,6 @@
 import React, {useContext} from "react";""
 import { ScrollView, StyleSheet } from "react-native";
-import { Layout, Divider, Toggle } from "@ui-kitten/components";
+import { Layout, Divider } from "@ui-kitten/components";
 import { Setting } from "../../components/settings-section.component";
 import * as firebase from 'firebase'
 import {showToastr} from '../../services/toastr'
@@ -27,9 +27,6 @@ export const Settings = (props) => {
         <Setting style={styles.setting} hint="Şifre Değiştir" onPress={() => props.navigation.navigate('ChangePass')} />
         <Setting style={[styles.setting, styles.section]} hint="Gsm Numarasını Değiştir" onPress={() => props.navigation.navigate('ChangePhone')}/>
         <Setting style={styles.setting} hint="Gizlilik ve Kullanım Koşulları" />
-        <Setting style={[styles.setting, styles.section]}hint="Bildirimleri Aç">
-          <Toggle />
-        </Setting>
         {profile.public_to_invitation && <Setting style={styles.setting}  hint="Özel Davetli Bölge İzinleri" onPress={() => props.navigation.navigate('PublicInvitationPlace')}></Setting>}
         <Setting style={styles.setting} hint="Oturumu Kapat" onPress={onLogoutButtonPress} />
       </Layout>

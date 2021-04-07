@@ -187,7 +187,7 @@ export const Notification = (navigation) => {
                 </View>
             </Animated.View> 
 
-        <View style={{flex: 1, paddingTop:20}}>  
+        <View style={{flex: 1, paddingTop:40}}>  
             {
                 onload && <LoadingList></LoadingList>
             }

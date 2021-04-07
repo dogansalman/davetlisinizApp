@@ -315,7 +315,7 @@ export const EventDetail = ({navigation, route}) => {
             <ProfileSocial
               style={styles.profileSocial}
               hint='Medya'
-              value={`${0}`}
+              value={posts.length.toString()}
             />
             
             <ProfileSocial
