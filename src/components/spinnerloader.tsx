@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
     alignContent:'center',
   },
   backdrop: {
-    backgroundColor: 'rgba(000, 000, 000, 0.9)',
+    backgroundColor: 'rgba(000, 000, 000, 0.6)',
   }
 
 });

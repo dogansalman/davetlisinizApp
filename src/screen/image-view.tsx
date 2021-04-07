@@ -116,11 +116,11 @@ export const ImageView = ({navigation, route}) => {
             <DownloadOutlineIcon fill={'#fff'} width={22} height={22}></DownloadOutlineIcon>
           </View>
         </Pressable>
-        <Pressable onPress={() => postRemoveConfirm(route.params.posts[viewIndex])} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
+        { route.params.allow_edit && <Pressable onPress={() => postRemoveConfirm(route.params.posts[viewIndex])} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton]}>
           <View style={{height:30, width:30}}>
             <TrashIcon fill={'#fff'} width={22} height={22}></TrashIcon>
           </View>
-        </Pressable>
+        </Pressable>}
         <Pressable onPress={onClose} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, styles.headerButton, {marginLeft:'auto'}]}>
           <View style={{height:30, width:30}}>
             <CloseXIcon  fill={'#fff'} width={22} height={22}></CloseXIcon>

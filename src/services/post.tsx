@@ -10,7 +10,7 @@ const postConverter = {
             description: p.description,
             added: p.added,
             by: p.by,
-            approved: false
+            approved: p.approved
             }
   },
   fromFirestore: function(snapshot, options) {

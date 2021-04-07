@@ -35,10 +35,8 @@ export const EventDetail = ({navigation, route}) => {
   const [postLoad, setPostLoad]= useState(true)
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
-
-
   const [posts, setPosts] = useState([])
-
+  
   
   const onChooseImagePress = async (selectedIndex) => {
     if(selectedIndex == 3) {
@@ -59,7 +57,7 @@ export const EventDetail = ({navigation, route}) => {
 
     let p = new Post()
     p.description = desc;
-
+    p.approved = eventDetail.owner_user == profile.uid;
     createPost(p, eventDetail.uid).then(postId => {
       setVisible(false);
       uploadImage(photo, `${eventDetail.uid}/posts/${postId}`).then(() => {
@@ -138,7 +136,9 @@ export const EventDetail = ({navigation, route}) => {
   }
 
   const OpenImageView = (post, selectedIndex) => {
-    navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{event_id: eventDetail.uid ,selected: selectedIndex, posts: posts} })
+    const allow_edit = profile.uid == eventDetail.owner_user;
+
+    navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{event_id: eventDetail.uid ,selected: selectedIndex, posts: posts, allow_edit} })
   }
 
   const renderPhoto = (item) => {    
@@ -186,7 +186,7 @@ export const EventDetail = ({navigation, route}) => {
     return (
       <Pressable style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {flex:1}]} onPress={() => OpenImageView(info.item, selectedIndex)}>
         <View>
-        {!info.item.approved &&
+        {!info.item.approved && profile.uid == eventDetail.owner_user &&
           <View style={{position: 'absolute',  top: 0, left: 0, right: 0, bottom: 0, zIndex:1, justifyContent: 'center', alignItems: 'center'}}>
              <Pressable style={({ pressed }) => [{opacity: pressed ? .8 : 1}]} onPress={() => postApprove(info.item.uid)}>
               <View style={{backgroundColor:'#000000a1', borderRadius:5, padding:5, flexDirection:'row'}}>
