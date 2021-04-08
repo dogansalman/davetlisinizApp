@@ -22,7 +22,7 @@ import * as firebase from 'firebase'
 import {EventCoverPhoto} from './components/event-cover-photo'
 import ImageManipulation from '../../components/image-manipulation';
 
-export const CreateEventScreen = (props) =>  {
+export const CreateEventScreen = ({route, navigation}) =>  {
   
   const deviceWidth = Dimensions.get("window").width;
   const deviceHeight = Dimensions.get("window").height;
@@ -40,7 +40,6 @@ export const CreateEventScreen = (props) =>  {
   const [viewIndex, setViewIndex] = useState(0)
   const [doneButtonClicked, setDoneButtonClick] = useState(false)
   const [eventModel, setEvent] = useState(new EventModel())
-
   
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
@@ -48,17 +47,20 @@ export const CreateEventScreen = (props) =>  {
 
   useFocusEffect(
     React.useCallback(() => {
-      scrollViewRef.current.scrollTo({ x: 0, animated: true });
       // Set focused screen in scrollview
       setDoneButtonClick(false)
       return () => {
       };
     }, []))
 
-
   useEffect(() => {
     setEvent({...eventModel, cover: uri })
   }, [uri])
+
+  useEffect(() => {
+    // Scroll to start index
+    scrollViewRef.current.scrollTo({ x: 0, animated: true });
+  }, [navigation, route.params])
 
   /* On Datepicker Change Value */
   const onChangePickerValue = (event, selectedDate) => {
@@ -164,7 +166,7 @@ export const CreateEventScreen = (props) =>  {
 
   /* Navigate to Places Screen  */
   const onPressPlaces = () => {    
-    props.navigation.navigate("Places", { screen: "Places", params: { 'latlng': eventModel.latlng,  'setLatLng': setLatLng} })
+    navigation.navigate("Places", { screen: "Places", params: { 'latlng': eventModel.latlng,  'setLatLng': setLatLng} })
   }
 
   /* Save Button Press  */
@@ -241,7 +243,7 @@ export const CreateEventScreen = (props) =>  {
   const onScrollChange = (index, is_back = false) => {
     const changedIndex = is_back ? viewIndex - index : viewIndex + index
 
-    if (changedIndex < 0) props.navigation.goBack();
+    if (changedIndex < 0) navigation.goBack();
 
     if (changedIndex < 0 || changedIndex >= 4) {
       return;
@@ -526,7 +528,7 @@ export const CreateEventScreen = (props) =>  {
         {/* Location */}
         <View style={styles.viewInScroll}>
           <View style={{ flex: 1 }}>
-            <Gmap marker={eventModel.latlng} onPressPlaces={onPressPlaces} setLatLng={setLatLng} height={Dimensions.get('window').height} props={props}></Gmap>
+            <Gmap marker={eventModel.latlng} onPressPlaces={onPressPlaces} setLatLng={setLatLng} height={Dimensions.get('window').height}></Gmap>
           </View>
         </View>
 
@@ -588,12 +590,12 @@ export const CreateEventScreen = (props) =>  {
             </View>
           </ScrollView>
           <View style={{ flex: .2, bottom: 0 }}>
-            <Button disabled={doneButtonClicked} onPress={() => onDoneButtonPress(props.navigation)}>TAMAM</Button>
+            <Button disabled={doneButtonClicked} onPress={() => onDoneButtonPress(navigation)}>TAMAM</Button>
           </View>
         </View>
       </ScrollView>
     
-      {isVisibleEditor && <ImageManipulation uri={coverUri} setUri={setCoverUri} isVisible={isVisibleEditor}
+      {isVisibleEditor && <ImageManipulation uri={coverUri} showDescription={false} setUri={setCoverUri} isVisible={isVisibleEditor}
        onSelection={(e) => { 
           let evt = eventModel;
           evt.cover = e;

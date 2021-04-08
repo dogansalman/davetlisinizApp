@@ -197,7 +197,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   );
 
   const renderItem = (info: ListRenderItemInfo<EventModel>): React.ReactElement => (
-    !IsEmpty() && <Card delayPressIn={0} onPress={() => OnPressEventOrganizationCard(info.item.uid)}
+    !IsEmpty() && <Card delayPressIn={200} onPress={() => OnPressEventOrganizationCard(info.item.uid)}
           style={styles.item}
           header={() => renderItemHeader(info)}
           footer={() => renderItemFooter(info)}>

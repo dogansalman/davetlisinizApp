@@ -156,7 +156,7 @@ export const EventDetail = ({navigation, route}) => {
         style: "cancel"
       },
       {
-        text: "Evet",
+        text: "Yayınla",
         onPress: () => {
           setVisible(true);
           approvePost(eventDetail.uid, post_id).then(() => {
@@ -167,7 +167,7 @@ export const EventDetail = ({navigation, route}) => {
         style: "cancel"
       },
       { 
-        text: "Hayır",
+        text: "Kaldır",
         onPress: () => { 
           setVisible(true);
           removePost(eventDetail.uid, post_id).then(() => {
