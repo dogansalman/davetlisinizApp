@@ -50,7 +50,7 @@ export const getUser = async (userId) => {
 /* Async notifications */
 export async function  getUserNotification() {
   const notifications = [];
-  const snapshot = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`).get();
+  const snapshot = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`).orderBy('date', 'desc').get();
   (await snapshot).docs.forEach(f => { 
     const notifiy = f.data();
     notifications.push(Object.assign(notifiy, {'id': f.id}))
