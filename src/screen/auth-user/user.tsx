@@ -114,7 +114,7 @@ const User = (props) => {
   );
 
   const onCreateEventButtonPress = (): void => {
-    props.navigation && props.navigation.navigate('CreateEvent', {screen: 'CreateEvent', params: {start_scroll: true}});
+    props.navigation && props.navigation.navigate('CreateEvent', {screen: 'CreateEvent', params: {start_scroll: true, event: null}});
   };
 
   const onUserDetailButtonPress = (): void => {

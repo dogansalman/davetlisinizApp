@@ -88,7 +88,6 @@ export const EventDetail = ({navigation, route}) => {
     );
   }
 
-  /* Todo organizasyona eklenen 'eventperson' i listele*/ 
   const togglePersonModal = () => {
     setShowPersonModal(!showPersonModal)
   }
@@ -97,8 +96,12 @@ export const EventDetail = ({navigation, route}) => {
     navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, geoplace: eventDetail.geoplace}});
   };
 
+  const onNavigateToEdit = (): void => {
+    navigation && navigation.navigate('CreateEvent', {screen: 'CreateEvent',  params: {event: eventDetail}});
+  };
+
   const onShowLocation = (): void => {
-    navigation && navigation.navigate('Map', {screen: 'Map',  params: {latlng: eventDetail.latlng}});
+    navigation && navigation.navigate('Map', {screen: 'Map',  params: {latlng: eventDetail.latlng, geoplace: eventDetail.geoplace}});
   };
 
   const LeftBackButton = (): IconElement => (
@@ -115,7 +118,6 @@ export const EventDetail = ({navigation, route}) => {
       { 
         text: "Tamam",
         onPress: () => { 
-         
           setVisible(true);
           attendanceToEvent(eventDetail.uid, profile).then(() => {
             setVisible(false);
@@ -177,7 +179,7 @@ export const EventDetail = ({navigation, route}) => {
       }}
     ]);
   }
-  /* Todo Image List component yapilacak */
+
   const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => {
     
     const selectedIndex = posts.findIndex(f => f.photo == info.item.photo);
@@ -280,7 +282,7 @@ export const EventDetail = ({navigation, route}) => {
             {eventOwner?.getFullName()}
           </Text>
           <View style={styles.locationContainer}>
-          <Pressable style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {backgroundColor:'#f15959', flexDirection:'row', padding:5, borderRadius:4, marginRight:7}]}>
+          <Pressable onPress={onNavigateToEdit} style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {backgroundColor:'#f15959', flexDirection:'row', padding:5, borderRadius:4, marginRight:7}]}>
             <EditIcon width={22} height={22} fill={'#fff'}></EditIcon> 
           </Pressable>
             

@@ -58,6 +58,27 @@ export const CreateEventScreen = ({route, navigation}) =>  {
   }, [uri])
 
   useEffect(() => {
+    
+    // if route has event detail set event for update
+    setEvent(route.params.event || new EventModel())
+
+    // TODO burada settimeout dan kurtul
+    setTimeout(() => {
+      if(route.params.event) {
+        const cord = {
+          latitude: route.params.event.latlng.latitude,
+          longitude: route.params.event.latlng.longitude,
+          latitudeDelta: .0009,
+          longitudeDelta: .0009
+        }
+        // set region in maps
+        previewMapRef.current.animateToRegion(cord, 1000);
+        getMapRef().animateToRegion(cord, 1000)
+      }
+
+    }, 500)
+
+
     // Scroll to start index
     scrollViewRef.current.scrollTo({ x: 0, animated: true });
   }, [navigation, route.params])
@@ -118,6 +139,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
   const setLatLng = (latlng) => {
     if (!latlng) return;
 
+    
     const _latlng = {
       latitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.latitude : latlng.lat,
       longitude: latlng.nativeEvent ? latlng.nativeEvent.coordinate.longitude : latlng.lng,

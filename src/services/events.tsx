@@ -1,6 +1,6 @@
 import * as firebase from 'firebase';
 import {EventModel} from '../model/event-model'
-
+import { format } from "date-fns";
 
 // Documentation  
 // https://cloud.google.com/firestore/docs/manage-data/add-data
@@ -22,18 +22,16 @@ const eventConverter = {
   },
   fromFirestore: function(snapshot, options) {
     
-    /* Burada veri derlenirken belki bir işlem yapabiliriz. 
-    */
+    /* Burada veri derlenirken belki bir işlem yapabiliriz.  */
       const data = snapshot.data(options);
-    
       return new EventModel(data.title,
         data.event_type, 
         data.description, 
-        data.date, 
+        new Date(data.date.seconds * 1000), 
         data.cover, 
         data.cover_thumbnail,
-        data.start_time, 
-        data.end_time, 
+        new Date(data.start_time.seconds * 1000),
+        new Date(data.end_time.seconds * 1000),
         data.latlng,
         data.owner_user,
         data.eventPersons,
