@@ -1,9 +1,9 @@
 import React, {useContext, useEffect, useState} from 'react';
 import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable} from 'react-native';
-import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
+import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement, MenuItem, Layout, OverflowMenu } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
-import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon, ClockOutlineIcon, EditIcon } from '../../components/icons';
+import { PersonAddIcon,  MapPinIcon, PeopleIcon, EditIcon, TrashIcon, CloseXIcon, ClockOutlineIcon, SettingForkIcon } from '../../components/icons';
 import { Post } from '../../model/post';
 import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers } from '../../services/events';
 import { getUser } from '../../services/user-auth';
@@ -21,6 +21,8 @@ import ImageManipulation from '../../components/image-manipulation';
 import * as ImagePicker from 'expo-image-picker';
 import {uploadImage} from '../../services/storage';
 import { LoadingPost } from '../../components/skeleton-loaders';
+import { format } from "date-fns";
+
 
 export const EventDetail = ({navigation, route}) => {
   const { showActionSheetWithOptions } = useActionSheet();
@@ -36,7 +38,7 @@ export const EventDetail = ({navigation, route}) => {
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
   const [posts, setPosts] = useState([])
-  
+  const [showOption, setShowOption] = useState(false);
   
   const onChooseImagePress = async (selectedIndex) => {
     if(selectedIndex == 3) {
@@ -51,6 +53,19 @@ export const EventDetail = ({navigation, route}) => {
       setVisibleEditor(true)
     }
   }
+
+  const onItemSelect = (index) => {
+    console.log(index)
+    setShowOption(false)
+  };
+
+
+  const renderToggleButton = () => (
+    <Pressable onPress={() => setShowOption(true)} style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {backgroundColor:'#f15959', flexDirection:'row', padding:5, borderRadius:4, marginRight:7}]}>
+        <SettingForkIcon width={22} height={22} fill={'#fff'}></SettingForkIcon> 
+    </Pressable>
+  );
+
 
   const imageToCloud = (photo, desc = "") => {
     setVisible(true)
@@ -282,10 +297,21 @@ export const EventDetail = ({navigation, route}) => {
             {eventOwner?.getFullName()}
           </Text>
           <View style={styles.locationContainer}>
-          <Pressable onPress={onNavigateToEdit} style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {backgroundColor:'#f15959', flexDirection:'row', padding:5, borderRadius:4, marginRight:7}]}>
-            <EditIcon width={22} height={22} fill={'#fff'}></EditIcon> 
-          </Pressable>
-            
+          {/* <Pressable onPress={() => setShowOption(true)} style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {backgroundColor:'#f15959', flexDirection:'row', padding:5, borderRadius:4, marginRight:7}]}>
+            <SettingForkIcon width={22} height={22} fill={'#fff'}></SettingForkIcon> 
+          </Pressable> */}
+
+        <Layout style={{backgroundColor:'transparent'}} level='1'>
+          <OverflowMenu
+            anchor={renderToggleButton}
+            visible={showOption}
+            onSelect={onItemSelect}
+            onBackdropPress={() => setShowOption(false)}>
+            <MenuItem accessoryLeft={EditIcon} style={{width:230}} title='Değiştir'/>
+            <MenuItem accessoryLeft={TrashIcon} style={{width:230}} title='Daveti İptal Et'/>
+          </OverflowMenu>
+        </Layout>
+                        
             <Text
               style={[styles.title, {fontSize:18}]}
               status='control'>
@@ -342,7 +368,28 @@ export const EventDetail = ({navigation, route}) => {
           <Text style={styles.sectionLabel} category='s1'> {eventDetail.title} </Text>
         </View>
         
-        <Text style={styles.profileDescription} appearance='hint'> {eventDetail.description} </Text>
+        <Text style={styles.profileDescription}> {eventDetail.description}</Text>
+
+        <View style={styles.timeDetail}>
+            <ProfileSocial
+              style={styles.date_label}
+              hint='TARİH'
+              value={format(eventDetail.date, "dd.LL.yyyy")}
+            />
+
+            <ProfileSocial
+              style={styles.date_label}
+              hint='BAŞLANGIÇ'
+              value={format(eventDetail.start_time, "HH.mm")}
+            />
+
+            <ProfileSocial
+              style={styles.date_label}
+              hint='BİTİŞ'
+              value={format(eventDetail.end_time, "HH.mm")}
+            />
+        </View>
+        
         
         <Text style={styles.sectionLabel} category='s1'> Katılanlar </Text>
 
@@ -449,6 +496,23 @@ const themedStyle = StyleService.create({
   profileSocial: {
     flex: 1,
     color: 'white',
+  },
+  date_label: {
+    flex:1,
+    color: '#505050',
+    fontWeight: 'bold'
+  },
+  timeDetail: {
+    flex: 1,
+    flexDirection: 'row', 
+    alignItems: 'center',
+    height:70,
+    paddingTop:10,
+    marginTop:10,
+    alignContent:'center',
+    alignSelf:'center',
+    justifyContent:'center',
+    backgroundColor:'#F4F4F4'
   },
   sectionLabel: {
     marginTop: 24,

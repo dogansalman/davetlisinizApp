@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import { StyleSheet, Dimensions, View } from 'react-native';
-import {Button, Text, Card} from '@ui-kitten/components';
+import {Button, Text, Divider} from '@ui-kitten/components';
 import MapView, {Marker} from 'react-native-maps';
 import {CloseXIcon} from '../../components/icons';
 
@@ -9,10 +9,12 @@ export const Maps = ({navigation, route}) => {
   let mapRef = React.useRef();  
   const [region, setRegion] = useState(null);
   const [geoplace, setGeoplace] = useState(null);
+
   const Header = () => (
     <View>
-      <Text category='h6'>{geoplace?.district} / {geoplace?.province}</Text>
-      <Text category='s1'>{geoplace?.formatted_address}</Text>
+      <Text style={{paddingTop:30, paddingLeft:15}} category='h6'>{geoplace?.district} / {geoplace?.province}</Text>
+      <Text style={{paddingTop:30, paddingLeft:15}} category='s1'>{geoplace?.formatted_address}</Text>
+      <Divider style={{backgroundColor:'#e4e4e4', marginTop:10, height:1}}></Divider>
     </View>
   );
   
@@ -36,9 +38,7 @@ export const Maps = ({navigation, route}) => {
          <Button onPress={navigation.goBack} accessoryLeft={CloseXIcon} style={style.backButton} appearance="ghost" size='giant' status='basic'></Button>
 
       <View style={{flex:.2}}>
-      <Card style={style.card} header={Header}>
-        <Text>With Header</Text>
-      </Card>
+      <Header></Header>
       </View>
       <View style={{flex:.8}}>
         <MapView  ref={((r) => mapRef = r)} style={style.mapStyle} initialRegion={region}>
