@@ -1,9 +1,9 @@
 import React, {useContext, useEffect, useState} from 'react';
 import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable} from 'react-native';
-import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement, MenuItem } from '@ui-kitten/components';
+import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
-import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon, ClockOutlineIcon } from '../../components/icons';
+import { PersonAddIcon,  MapPinIcon, PeopleIcon, CloseXIcon, ClockOutlineIcon, EditIcon } from '../../components/icons';
 import { Post } from '../../model/post';
 import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers } from '../../services/events';
 import { getUser } from '../../services/user-auth';
@@ -268,6 +268,7 @@ export const EventDetail = ({navigation, route}) => {
           source={eventDetail?.cover ? {uri: eventDetail.cover_thumbnail}: require('../../assets/images/image-background.png') }>
           <Button delayPressIn={0} style={{position:'absolute', top:20, zIndex:10, left:20}} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
           <Button delayPressIn={0} onPress={togglePersonModal} style={{position:'absolute', top:20, zIndex:10, right:20}} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
+         
           <Avatar
             style={styles.profileAvatar}
             source={eventOwner?.photo ? {uri: eventOwner.photo}: require('../../assets/images/profile-photo.jpg')}
@@ -279,6 +280,10 @@ export const EventDetail = ({navigation, route}) => {
             {eventOwner?.getFullName()}
           </Text>
           <View style={styles.locationContainer}>
+          <Pressable style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {backgroundColor:'#f15959', flexDirection:'row', padding:5, borderRadius:4, marginRight:7}]}>
+            <EditIcon width={22} height={22} fill={'#fff'}></EditIcon> 
+          </Pressable>
+            
             <Text
               style={[styles.title, {fontSize:18}]}
               status='control'>
@@ -372,7 +377,7 @@ export const EventDetail = ({navigation, route}) => {
           imageToCloud(url, desc)
         }}
         onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
-
+      
     </View>
   );
 };
