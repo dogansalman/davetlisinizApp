@@ -54,14 +54,16 @@ export const EventDetail = ({navigation, route}) => {
     }
   }
 
-  const onItemSelect = (index) => {
-    console.log(index)
+  const onItemSelect = (itm) => {
+    
+    if(itm.row == 0) onNavigateToEdit();
+
     setShowOption(false)
   };
 
 
   const renderToggleButton = () => (
-    <Pressable onPress={() => setShowOption(true)} style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {backgroundColor:'#f15959', flexDirection:'row', padding:5, borderRadius:4, marginRight:7}]}>
+    <Pressable onPress={() => setShowOption(true)} style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {backgroundColor:'transparent', flexDirection:'row', padding:5, borderRadius:4, marginRight:15}]}>
         <SettingForkIcon width={22} height={22} fill={'#fff'}></SettingForkIcon> 
     </Pressable>
   );
@@ -283,9 +285,20 @@ export const EventDetail = ({navigation, route}) => {
         <ImageOverlay
           style={styles.header}
           source={eventDetail?.cover ? {uri: eventDetail.cover_thumbnail}: require('../../assets/images/image-background.png') }>
-          <Button delayPressIn={0} style={{position:'absolute', top:20, zIndex:10, left:20}} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
-          <Button delayPressIn={0} onPress={togglePersonModal} style={{position:'absolute', top:20, zIndex:10, right:20}} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
-         
+            <Button delayPressIn={0} style={{position:'absolute', top:20, zIndex:10, left:20}} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
+            <Button delayPressIn={0} onPress={togglePersonModal} style={{position:'absolute', top:20, zIndex:10, right:20}} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
+
+
+          {eventDetail.owner_user == profile.uid &&  <Layout style={{backgroundColor:'transparent', position:'absolute', top:27, zIndex:10, right:70}} level='1'>
+              <OverflowMenu
+                anchor={renderToggleButton}
+                visible={showOption}
+                onSelect={onItemSelect}
+                onBackdropPress={() => setShowOption(false)}>
+                <MenuItem accessoryLeft={EditIcon} style={{width:230}} title='Değiştir'/>
+                <MenuItem accessoryLeft={TrashIcon} style={{width:230}} title='Daveti İptal Et'/>
+              </OverflowMenu>
+            </Layout>}
           <Avatar
             style={styles.profileAvatar}
             source={eventOwner?.photo ? {uri: eventOwner.photo}: require('../../assets/images/profile-photo.jpg')}
@@ -297,20 +310,8 @@ export const EventDetail = ({navigation, route}) => {
             {eventOwner?.getFullName()}
           </Text>
           <View style={styles.locationContainer}>
-          {/* <Pressable onPress={() => setShowOption(true)} style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {backgroundColor:'#f15959', flexDirection:'row', padding:5, borderRadius:4, marginRight:7}]}>
-            <SettingForkIcon width={22} height={22} fill={'#fff'}></SettingForkIcon> 
-          </Pressable> */}
-
-        <Layout style={{backgroundColor:'transparent'}} level='1'>
-          <OverflowMenu
-            anchor={renderToggleButton}
-            visible={showOption}
-            onSelect={onItemSelect}
-            onBackdropPress={() => setShowOption(false)}>
-            <MenuItem accessoryLeft={EditIcon} style={{width:230}} title='Değiştir'/>
-            <MenuItem accessoryLeft={TrashIcon} style={{width:230}} title='Daveti İptal Et'/>
-          </OverflowMenu>
-        </Layout>
+         
+    
                         
             <Text
               style={[styles.title, {fontSize:18}]}
