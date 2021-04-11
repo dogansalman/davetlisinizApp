@@ -5,7 +5,7 @@ import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon, PeopleIcon, EditIcon, TrashIcon, CloseXIcon, ClockOutlineIcon, SettingForkIcon } from '../../components/icons';
 import { Post } from '../../model/post';
-import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers } from '../../services/events';
+import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers, deleteEvent } from '../../services/events';
 import { getUser } from '../../services/user-auth';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
@@ -57,6 +57,31 @@ export const EventDetail = ({navigation, route}) => {
   const onItemSelect = (itm) => {
     
     if(itm.row == 0) onNavigateToEdit();
+    if(itm.row == 1) {
+
+      Alert.alert("Onay", "Davetiniz kalıcı olarak kaldırılacak. Emin misiniz ?", [
+        {
+          text: "Hayır",
+          onPress: () => null,
+          style: "cancel"
+        },
+        { 
+          text: "Tamam",
+          onPress: () => { 
+            setVisible(true)
+            deleteEvent(eventDetail.uid).then(() => {
+              navigation && navigation.navigate('Home', {screen: 'Home'});
+              showToastr('Davetiniz silindi', 'success');
+              setVisible(false)
+            }).catch(e => {
+              showToastr('Lütfen tekrar deneyin.', 'error')
+              setVisible(false)
+            })
+        }}
+      ]);
+
+    
+    }
 
     setShowOption(false)
   };
@@ -381,13 +406,13 @@ export const EventDetail = ({navigation, route}) => {
             <ProfileSocial
               style={styles.date_label}
               hint='BAŞLANGIÇ'
-              value={format(eventDetail.start_time, "HH.mm")}
+              value={format(eventDetail.start_time, "HH:mm")}
             />
 
             <ProfileSocial
               style={styles.date_label}
               hint='BİTİŞ'
-              value={format(eventDetail.end_time, "HH.mm")}
+              value={format(eventDetail.end_time, "HH:mm")}
             />
         </View>
         

@@ -1,6 +1,5 @@
 import * as firebase from 'firebase';
 import {EventModel} from '../model/event-model'
-import { format } from "date-fns";
 
 // Documentation  
 // https://cloud.google.com/firestore/docs/manage-data/add-data
@@ -42,6 +41,10 @@ const eventConverter = {
   }
 }
 
+/* Remove event */
+export const deleteEvent = (event_id) => {
+  return firebase.firestore().collection('events').doc(event_id).delete();
+}
 /* Observing events */
 export const observeEvents = () => {
   return firebase.firestore().collection('events').withConverter(eventConverter)
@@ -88,13 +91,22 @@ export const  getEvent = async (id) =>   {
   return  eventDetail.data();
 }
 
-/* Create event  */
-export const createEvent = (event: EventModel) => {
-    return new Promise((resolve, reject) => {
-      const doc = firebase.firestore().collection('events').doc();
-      doc.withConverter(eventConverter)
-      .set(event).then((r) => resolve(doc.id)).catch((er) => reject(er))
-    })    
+/* Create or update event  */
+export const createOrUpdateEvent = (event: EventModel) => {
+  let doc;
+  return new Promise((resolve, reject) => {
+
+    if(event.uid) {
+      doc = firebase.firestore().collection('events').doc(event.uid.toString());
+    } else {
+      doc = firebase.firestore().collection('events').doc();
+    }
+
+    doc.withConverter(eventConverter)
+    .set(event, {merge: event.uid ? true : false})
+    .then((r) => resolve(doc.id))
+    .catch((er) => reject(er))
+  })
 }
 
 /* Get event attendance */

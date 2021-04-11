@@ -16,7 +16,7 @@ import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from './components/event-person-modal';
 import { EventModel } from '../../model/event-model'
 import { InfoLabel } from '../../components/info-label.component';
-import { createEvent } from '../../services/events';
+import { createOrUpdateEvent } from '../../services/events';
 import { uploadImage } from '../../services/storage';
 import * as firebase from 'firebase'
 import {EventCoverPhoto} from './components/event-cover-photo'
@@ -205,12 +205,13 @@ export const CreateEventScreen = ({route, navigation}) =>  {
       { required: eventModel.event_type },
       { required: eventModel.eventPersons }
     ])
-      .then(() => {
-        
-        createEvent(eventModel)
+      .then(() => {   
+        createOrUpdateEvent(eventModel)
         .then((event_id) => {
+    
+          console.log(event_id, "UPDATEDED")
           // Create event ref
-          let ref_ = firebase.firestore().collection('events').doc(event_id);
+          //let ref_ = firebase.firestore().collection('events').doc(event_id);
 
           /* Upload & Update eventModel cover photo */
           if(eventModel.cover) {
