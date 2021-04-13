@@ -1,41 +1,37 @@
 import React from 'react';
-import { Tab,TabBar} from '@ui-kitten/components';
+
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { EventList } from './event-list.component';
-
-const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
-  const onTabSelect = (index: number): void => {
-    navigation.navigate(state.routeNames[index]);
-  };
-
-  const renderTab = (route: string): React.ReactElement => (
-    <Tab
-      delayPressIn={0}
-      key={route}
-      title={route.toUpperCase()}
-    />
-  );
-
-  return (
-    <TabBar
-      selectedIndex={state.index}
-      style={{height:60}}
-      onSelect={onTabSelect}>
-      {state.routeNames.map(renderTab)}
-    </TabBar>
-  );
-};
+import {SafeAreaView } from 'react-native'
 
 const TopTabs = createMaterialTopTabNavigator();
-
 export const  Home = ({navigation}) =>  {
   return (
-    <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>
-        <TopTabs.Screen name='davetlerim'  component={EventList}/>
-        <TopTabs.Screen name='katilimlarim' component={EventList}/>
-    </TopTabs.Navigator>
+    <SafeAreaView  style={{flex:1}}>
+      <TopTabs.Navigator 
+        tabBarOptions={{
+          activeTintColor: '#EE5253',
+          inactiveTintColor: '#EE5253',
+          style: {
+            backgroundColor: '#fff',
+            height:50
+          },
+          labelStyle: {
+            fontWeight: 'bold',
+            textAlign: 'center',
+          },
+          indicatorStyle: {
+            borderBottomColor: '#EB494A',
+            backgroundColor:'#E04041',
+            borderBottomWidth: 2,
+          },
+        }}
+      >
+          <TopTabs.Screen name='davetlerim'  component={EventList}/>
+          <TopTabs.Screen name='katilimlarim' component={EventList}/>
+      </TopTabs.Navigator>
+    </SafeAreaView>
     )
 }
-
 
 export default Home;

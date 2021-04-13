@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import {HomeBottomNavigation} from './app-tab.navigration'
 import {Button, Icon} from '@ui-kitten/components';
+import {SafeAreaView} from 'react-native';
 
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import {MenuIcon, LeftBackButton, CloseIcon, SettingForkIcon} from '../components/icons';
@@ -32,7 +33,7 @@ import {PublicInvitationPlace} from '../screen/auth-user/public-invitation-place
 const HomeStack = createStackNavigator();
 const HomeStackScreen = ({navigation}) => (
   <HomeStack.Navigator screenOptions={{
-    headerShown: true,
+    headerShown: false,
     headerTitle: null,
     headerTransparent: true,
     headerTintColor: '#fff',
