@@ -1,7 +1,7 @@
 import React, { useState, useContext, useEffect, useRef } from "react";
-import { ScrollView, View, StyleSheet, Dimensions, Platform, TouchableOpacity, SafeAreaView, TextInput, Pressable } from "react-native";
+import { ScrollView, View, StyleSheet, Dimensions, Platform, TouchableOpacity, SafeAreaView,  } from "react-native";
 import {useFocusEffect} from '@react-navigation/native'
-import { Button, Card, Divider, Text, Input} from "@ui-kitten/components";
+import { Button, Card, Divider, Text} from "@ui-kitten/components";
 import { PersonInList } from './components/event-person-list';
 import MapView, { Marker } from 'react-native-maps';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -10,7 +10,7 @@ import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { EventTypes } from "../../model/event-types";
-import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, LeftBackButton, ArrowForwardIconOutline, PersonAddIcon, PlusOutLineIcon } from '../../components/icons';
+import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, PersonAddIcon, PlusOutLineIcon, ChevronIconRight, ChevronIconLeft } from '../../components/icons';
 import {Gmap, getMapRef, initialLatLng } from '../../components/map-component';
 import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from './components/event-person-modal';
@@ -18,7 +18,6 @@ import { EventModel } from '../../model/event-model'
 import { InfoLabel } from '../../components/info-label.component';
 import { createOrUpdateEvent } from '../../services/events';
 import { uploadImage } from '../../services/storage';
-import * as firebase from 'firebase'
 import {EventCoverPhoto} from './components/event-cover-photo'
 import ImageManipulation from '../../components/image-manipulation';
 
@@ -62,7 +61,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
     // if route has event detail set event for update
     setEvent(route.params.event || new EventModel())
 
-    // TODO burada settimeout dan kurtul
+    // MapView set region view area and zoom
     setTimeout(() => {
       if(route.params.event) {
         const cord = {
@@ -78,9 +77,14 @@ export const CreateEventScreen = ({route, navigation}) =>  {
 
     }, 500)
 
-
-    // Scroll to start index
-    scrollViewRef.current.scrollTo({ x: 0, animated: true });
+    /* Auto scroll to seconds screen */
+    if(route.params.event) {
+      scrollViewRef.current.scrollTo({ x: 1 * deviceWidth, animated: true });
+    } else {
+    // Auto scroll to first screen
+      scrollViewRef.current.scrollTo({ x: 0, animated: true });
+    }
+ 
   }, [navigation, route.params])
 
   /* On Datepicker Change Value */
@@ -399,9 +403,9 @@ export const CreateEventScreen = ({route, navigation}) =>  {
     <SafeAreaView style={styles.container}>
       {/* Üst Buttonlar */}
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
-        <Button appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => onScrollChange(1, true)} status="basic"> {viewIndex == 0 ?  'KAPAT' : 'ÖNCEKİ' }</Button>
+        <Button appearance="ghost" accessoryLeft={ChevronIconLeft} onPress={() => onScrollChange(1, true)} status="basic"> {viewIndex == 0 ?  'KAPAT' : 'ÖNCEKİ ADIM' }</Button>
         {
-          viewIndex < 3 && <Button appearance="ghost" accessoryRight={ArrowForwardIconOutline} onPress={() => onScrollChange(1)} status="basic">SONRAKİ</Button>
+          viewIndex < 3 && <Button appearance="ghost" accessoryRight={ChevronIconRight} onPress={() => onScrollChange(1)} status="basic">SONRAKİ ADIM</Button>
         }
           
       </View>

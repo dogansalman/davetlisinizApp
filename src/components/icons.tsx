@@ -180,6 +180,14 @@ export const StarIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='star'/>
 );
 
+export const ChevronIconRight = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='chevron-right-outline'/>
+);
+
+export const ChevronIconLeft = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='chevron-left-outline'/>
+);
+
 export const StarOutlineIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='star-outline'/>
 );
