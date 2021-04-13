@@ -312,7 +312,6 @@ export const CreateEventScreen = ({route, navigation}) =>  {
       </View>
     );
   }
-  // {backgroundColor: pressed  ? '#FFA8A8'  : '#EE5253'}
   
   /* Styles */
   const styles = StyleSheet.create({
@@ -398,7 +397,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
 
   });
 
-
+  
   const arrowTexts = {
     0: "DAVET TİPİ",
     1: "DETAYLAR",
@@ -410,9 +409,9 @@ export const CreateEventScreen = ({route, navigation}) =>  {
     <SafeAreaView style={styles.container}>
       {/* Üst Buttonlar */}
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
-        <Button appearance="ghost" accessoryLeft={ChevronIconLeft} onPress={() => onScrollChange(1, true)} status="basic"> {viewIndex == 0 ?  'ÇIKIŞ' : arrowTexts[viewIndex -1] }</Button>
+        <Button  accessoryLeft={ChevronIconLeft} onPress={() => onScrollChange(1, true)} status="basic"> {viewIndex == 0 ?  'ÇIKIŞ' : arrowTexts[viewIndex -1] }</Button>
         {
-          viewIndex < 3 && <Button appearance="ghost" accessoryRight={ChevronIconRight} onPress={() => onScrollChange(1)} status="basic">{arrowTexts[viewIndex +1]}</Button>
+          viewIndex < 3 && <Button  accessoryRight={ChevronIconRight} onPress={() => onScrollChange(1)} status="basic">{arrowTexts[viewIndex +1]}</Button>
         }
           
       </View>
