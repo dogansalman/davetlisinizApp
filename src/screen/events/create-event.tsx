@@ -399,9 +399,9 @@ export const CreateEventScreen = ({route, navigation}) =>  {
     <SafeAreaView style={styles.container}>
       {/* Üst Buttonlar */}
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
-        <Button appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => onScrollChange(1, true)} status="basic"> </Button>
+        <Button appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => onScrollChange(1, true)} status="basic"> {viewIndex == 0 ?  'KAPAT' : 'ÖNCEKİ' }</Button>
         {
-          viewIndex < 3 && <Button appearance="ghost" accessoryRight={ArrowForwardIconOutline} onPress={() => onScrollChange(1)} status="basic"> </Button>
+          viewIndex < 3 && <Button appearance="ghost" accessoryRight={ArrowForwardIconOutline} onPress={() => onScrollChange(1)} status="basic">SONRAKİ</Button>
         }
           
       </View>

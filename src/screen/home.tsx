@@ -2,8 +2,6 @@ import React from 'react';
 import { Tab,TabBar} from '@ui-kitten/components';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 import { EventList } from './event-list.component';
-import {LoaderContext} from '../components/loader-context';
-
 
 const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
   const onTabSelect = (index: number): void => {
@@ -12,6 +10,7 @@ const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
 
   const renderTab = (route: string): React.ReactElement => (
     <Tab
+      delayPressIn={0}
       key={route}
       title={route.toUpperCase()}
     />
@@ -20,7 +19,7 @@ const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
   return (
     <TabBar
       selectedIndex={state.index}
-      style={{height:50}}
+      style={{height:60}}
       onSelect={onTabSelect}>
       {state.routeNames.map(renderTab)}
     </TabBar>
@@ -29,21 +28,14 @@ const ProductsTabBar = ({ navigation, state }): React.ReactElement => {
 
 const TopTabs = createMaterialTopTabNavigator();
 
-export default class Home extends React.Component  {
-  static contextType = LoaderContext;
-
-  constructor(props) {
-    super(props)
-    this.state = {
-      events: []
-    }
-  }
-  render() {
-    return (
-      <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>
-          <TopTabs.Screen name='davetlerim'  component={EventList}/>
-          <TopTabs.Screen name='katilimlarim' component={EventList}/>
-      </TopTabs.Navigator>
-      )
-  }
+export const  Home = ({navigation}) =>  {
+  return (
+    <TopTabs.Navigator tabBar={(props) => <ProductsTabBar {...props}/>}>
+        <TopTabs.Screen name='davetlerim'  component={EventList}/>
+        <TopTabs.Screen name='katilimlarim' component={EventList}/>
+    </TopTabs.Navigator>
+    )
 }
+
+
+export default Home;
