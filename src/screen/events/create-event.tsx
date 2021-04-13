@@ -73,17 +73,18 @@ export const CreateEventScreen = ({route, navigation}) =>  {
         // set region in maps
         previewMapRef.current.animateToRegion(cord, 1000);
         getMapRef().animateToRegion(cord, 1000)
+
+        console.log("DEĞİŞTİR SCROLL YAP !!!")
+          /* Auto scroll to seconds screen */
+        scrollViewRef.current.scrollTo({ x: 1 * deviceWidth, animated: true });
+
+      } else {
+        // Auto scroll to first screen
+        scrollViewRef.current.scrollTo({ x: 0, animated: true });
       }
 
     }, 500)
 
-    /* Auto scroll to seconds screen */
-    if(route.params.event) {
-      scrollViewRef.current.scrollTo({ x: 1 * deviceWidth, animated: true });
-    } else {
-    // Auto scroll to first screen
-      scrollViewRef.current.scrollTo({ x: 0, animated: true });
-    }
  
   }, [navigation, route.params])
 
@@ -398,14 +399,20 @@ export const CreateEventScreen = ({route, navigation}) =>  {
   });
 
 
+  const arrowTexts = {
+    0: "DAVET TİPİ",
+    1: "DETAYLAR",
+    2: "KONUM",
+    3: "ÖNİZLEME"
+  }
  
   return (
     <SafeAreaView style={styles.container}>
       {/* Üst Buttonlar */}
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
-        <Button appearance="ghost" accessoryLeft={ChevronIconLeft} onPress={() => onScrollChange(1, true)} status="basic"> {viewIndex == 0 ?  'KAPAT' : 'ÖNCEKİ ADIM' }</Button>
+        <Button appearance="ghost" accessoryLeft={ChevronIconLeft} onPress={() => onScrollChange(1, true)} status="basic"> {viewIndex == 0 ?  'ÇIKIŞ' : arrowTexts[viewIndex -1] }</Button>
         {
-          viewIndex < 3 && <Button appearance="ghost" accessoryRight={ChevronIconRight} onPress={() => onScrollChange(1)} status="basic">SONRAKİ ADIM</Button>
+          viewIndex < 3 && <Button appearance="ghost" accessoryRight={ChevronIconRight} onPress={() => onScrollChange(1)} status="basic">{arrowTexts[viewIndex +1]}</Button>
         }
           
       </View>
