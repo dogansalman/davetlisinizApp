@@ -41,7 +41,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
         text: "Tamam",
         onPress: () => { 
           setVisible(true);
-          attendanceToEvent(eventId).then(() => {
+          attendanceToEvent(eventId, profile).then(() => {
             setVisible(false);
             showToastr("Davete katıldınız", 'success');
           }).catch((err) => showToastr("Üzgünüm bir sorun oluştu.", 'error'))
