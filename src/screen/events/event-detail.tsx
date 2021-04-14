@@ -308,7 +308,7 @@ export const EventDetail = ({navigation, route}) => {
       
       <ScrollView  style={styles.container}>
         <ImageOverlay
-          style={styles.header}
+          style={[styles.header, {height:400}]}
           source={eventDetail?.cover ? {uri: eventDetail.cover_thumbnail}: require('../../assets/images/image-background.png') }>
             <Button delayPressIn={0} style={{position:'absolute', top:20, zIndex:10, left:20}} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
             <Button delayPressIn={0} onPress={togglePersonModal} style={{position:'absolute', top:20, zIndex:10, right:20}} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
@@ -324,27 +324,48 @@ export const EventDetail = ({navigation, route}) => {
                 <MenuItem accessoryLeft={TrashIcon} style={{width:230}} title='Daveti İptal Et'/>
               </OverflowMenu>
             </Layout>}
-          <Avatar
+          {/* <Avatar
             style={styles.profileAvatar}
             source={eventOwner?.photo ? {uri: eventOwner.photo}: require('../../assets/images/profile-photo.jpg')}
-          />
-          <Text
-            style={styles.profileName}
-            category='h5'
-            status='control'>
-            {eventOwner?.getFullName()}
-          </Text>
-          <View style={styles.locationContainer}>
-         
-    
-                        
-            <Text
-              style={[styles.title, {fontSize:18}]}
-              status='control'>
-              {eventDetail?.getShortTitle()}...
-            </Text>
+          /> */}
+       
+          <View style={{flex:1, width:'100%', alignSelf:'center', alignContent:'flex-end', justifyContent:'center', alignItems:'flex-end', flexDirection:'column'}}>
+              <Text
+                style={{alignSelf:'center'}}
+                category='h5'
+                status='control'>
+                {eventDetail?.getShortTitle()}
+              </Text>
+              <View style={{alignSelf:'center'}}>      
+                <Text category='s2'
+                  style={{padding:10}}
+                  status='control'>
+                  {eventDetail?.getShortDesc()}...
+                </Text>
+              </View>
           </View>
-          <View style={styles.profileButtonsContainer}>
+          
+          <View style={{alignItems:'flex-end', flexDirection:'row'}}>
+
+            <ProfileSocial
+              style={styles.profileSocial}
+              hint='Medya'
+              value={posts.length.toString()}
+            />
+            <ProfileSocial
+              style={styles.profileSocial}
+              hint='Katılımcı'
+              value={`${attendances.length}`}
+            />
+            <ProfileSocial
+              style={styles.profileSocial}
+              hint='Davet Tipi'
+              value={eventDetail.event_type}
+            />
+          </View>
+        </ImageOverlay>
+
+        <View style={styles.profileButtonsContainer}>
             {eventDetail.owner_user == profile.uid &&  <Button
               style={styles.profileButton}
               accessoryLeft={PersonAddIcon}
@@ -359,8 +380,7 @@ export const EventDetail = ({navigation, route}) => {
               >
               DAVETE KATIL
             </Button> }
-
-      
+            
             <Button
               style={styles.profileButton}
               status='control'
@@ -369,31 +389,12 @@ export const EventDetail = ({navigation, route}) => {
               KONUM
             </Button>
           </View>
-          <View style={styles.socialsContainer}>
-            
-            <ProfileSocial
-              style={styles.profileSocial}
-              hint='Medya'
-              value={posts.length.toString()}
-            />
-            
-            <ProfileSocial
-              style={styles.profileSocial}
-              hint='Katılımcı'
-              value={`${attendances.length}`}
-            />
-            <ProfileSocial
-              style={styles.profileSocial}
-              hint='Davet Tipi'
-              value={eventDetail.event_type}
-            />
-          </View>
-        </ImageOverlay>
+          
 
         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
           <Text style={styles.sectionLabel} category='s1'> {eventDetail.title} </Text>
         </View>
-        
+
         <Text style={styles.profileDescription}> {eventDetail.description}</Text>
 
         <View style={styles.timeDetail}>
@@ -505,8 +506,8 @@ const themedStyle = StyleService.create({
   },
   profileButtonsContainer: {
     flexDirection: 'row',
-    marginVertical: 32,
-    marginHorizontal: 20,
+    marginVertical: 10,
+    marginHorizontal: 10,
   },
   profileButton: {
     flex: 1,
@@ -521,6 +522,7 @@ const themedStyle = StyleService.create({
   },
   profileSocial: {
     flex: 1,
+    height:50,
     color: 'white',
   },
   date_label: {
