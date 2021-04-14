@@ -15,22 +15,27 @@ export const EventAttendances = (props) => {
     </View>
   );
 
-  const emptyAttendace = (): React.ReactElement => (
+  const EmptyAttendace = (): React.ReactElement => (
     <View style={styles.emptyView}>
-      <Text appearance='hint' style={{paddingTop:10}} category='p2'>Henüz bir katılımcı bulunmuyor. </Text>
+      <Text appearance='hint' style={{paddingTop:10, textAlign:'center'}} category='p2'>Henüz bir katılımcı bulunmuyor. </Text>
     </View>
   
   )
 
   return ( 
-    <List contentContainerStyle={styles.friendsList}  showsHorizontalScrollIndicator={false} horizontal={true} data={props.attendances} renderItem={renderAttendaceItem} ListEmptyComponent={emptyAttendace} />  
+    
+    <View>
+      {(props.attendances.length == 0 )&& <EmptyAttendace></EmptyAttendace>}
+      <List contentContainerStyle={styles.friendsList}  showsHorizontalScrollIndicator={false} horizontal={true} data={props.attendances} renderItem={renderAttendaceItem} />  
+    </View>
+   
   )
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#eaeaea',
+    backgroundColor: '#fafafa',
   },
   friendsList: {
     marginHorizontal: 10,
@@ -44,11 +49,7 @@ const styles = StyleSheet.create({
   },
   emptyView: {
     flex: 1,
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignContent: 'center',
-    alignItems: 'center',
-    alignSelf: 'center',
+    backgroundColor:'#fafafa',
   }
 
 });

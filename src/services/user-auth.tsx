@@ -47,6 +47,11 @@ export const getUser = async (userId) => {
   return user.data();
 }
 
+export const getUserAysnc =(userId) => {
+  return firebase.firestore().collection('users').doc(userId).withConverter(userConverter).get();
+}
+
+
 /* Async notifications */
 export async function  getUserNotification() {
   const notifications = [];

@@ -6,7 +6,7 @@ import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon,  MapPinIcon, PeopleIcon, EditIcon, TrashIcon, CloseXIcon, ClockOutlineIcon, SettingForkIcon } from '../../components/icons';
 import { Post } from '../../model/post';
 import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers, deleteEvent } from '../../services/events';
-import { getUser } from '../../services/user-auth';
+import { getUser, getUserAysnc } from '../../services/user-auth';
 import { EventModel } from '../../model/event-model';
 import {UserProfileContext} from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
@@ -275,11 +275,35 @@ export const EventDetail = ({navigation, route}) => {
 
       // listening attendanced user in to event
       getAttendancedUsers(route.params.uid).onSnapshot(f => {
-        const _attendancedArr = [];
-        f.docs.forEach(i => {
-          _attendancedArr.push(i.data())
-        })
-        setAttendances(_attendancedArr);
+    
+          // TODO
+          const _attendances = [];
+           // get user photo and fullname;
+           (async () => {
+
+            f.docs.forEach(i => {
+              (async () => {
+                const realtime_user_data = await getUser(i.id);
+                let attendancedUser = i.data();
+                if(!_attendances.find(f => f.uid == i.id)) {
+                  // EKLE
+                  attendancedUser["photo"] = realtime_user_data.photo;
+                  attendancedUser["uid"] = i.id;
+                  attendancedUser["name"] = realtime_user_data.getFullName();
+                  _attendances.push(attendancedUser)
+                }
+                 // Assing photo and fullname in user profile data
+                // attendancedUser["photo"] = realtime_user_data.photo;
+                // attendancedUser["uid"] = i.id;
+                // attendancedUser["name"] = realtime_user_data.getFullName();
+                // _attendances.push(attendancedUser)
+                console.log(_attendances)
+                setAttendances(_attendances)
+                //setAttendances(attendances => [...attendances, attendancedUser]);
+              })()
+            })
+
+          })()       
       })
 
     });
@@ -346,7 +370,6 @@ export const EventDetail = ({navigation, route}) => {
           </View>
           
           <View style={{alignItems:'flex-end', flexDirection:'row'}}>
-
             <ProfileSocial
               style={styles.profileSocial}
               hint='Medya'
@@ -365,62 +388,60 @@ export const EventDetail = ({navigation, route}) => {
           </View>
         </ImageOverlay>
 
-        <View style={styles.profileButtonsContainer}>
-            {eventDetail.owner_user == profile.uid &&  <Button
-              style={styles.profileButton}
-              accessoryLeft={PersonAddIcon}
-              onPress={onNavigateContacts}>
-              DAVET GÖNDER
-            </Button> }
+        <View style={{backgroundColor:'#0000001a'}}>
+            <View style={styles.profileButtonsContainer}>
+              {eventDetail.owner_user == profile.uid &&  <Button
+                style={styles.profileButton}
+                accessoryLeft={PersonAddIcon}
+                onPress={onNavigateContacts}>
+                DAVET GÖNDER
+              </Button> }
 
-            {eventDetail.owner_user != profile.uid && !isAttendance &&  <Button
-              style={styles.profileButton}
-              accessoryLeft={PersonAddIcon}
-              onPress={attendaceEvent}
-              >
-              DAVETE KATIL
-            </Button> }
-            
-            <Button
-              style={styles.profileButton}
-              status='control'
-              accessoryLeft={MapPinIcon}
-              onPress={onShowLocation}>
-              KONUM
-            </Button>
+              {eventDetail.owner_user != profile.uid && !isAttendance &&  <Button
+                style={styles.profileButton}
+                accessoryLeft={PersonAddIcon}
+                onPress={attendaceEvent}
+                >
+                DAVETE KATIL
+              </Button> }
+              
+              <Button
+                style={styles.profileButton}
+                status='control'
+                accessoryLeft={MapPinIcon}
+                onPress={onShowLocation}>
+                KONUM
+              </Button>
+            </View>
+
+            <View style={styles.timeDetail}>
+              <ProfileSocial
+                style={styles.date_label}
+                hint='TARİH'
+                value={format(eventDetail.date, "dd.LL.yyyy")}
+              />
+
+              <ProfileSocial
+                style={styles.date_label}
+                hint='BAŞLANGIÇ'
+                value={format(eventDetail.start_time, "HH:mm")}
+              />
+
+              <ProfileSocial
+                style={styles.date_label}
+                hint='BİTİŞ'
+                value={format(eventDetail.end_time, "HH:mm")}
+              />
           </View>
-          
 
-        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center' }}>
-          <Text style={styles.sectionLabel} category='s1'> {eventDetail.title} </Text>
-        </View>
-
+          </View>
+  
+        <Text style={styles.sectionLabel} category='h6'> {eventDetail.title} </Text>
         <Text style={styles.profileDescription}> {eventDetail.description}</Text>
 
-        <View style={styles.timeDetail}>
-            <ProfileSocial
-              style={styles.date_label}
-              hint='TARİH'
-              value={format(eventDetail.date, "dd.LL.yyyy")}
-            />
 
-            <ProfileSocial
-              style={styles.date_label}
-              hint='BAŞLANGIÇ'
-              value={format(eventDetail.start_time, "HH:mm")}
-            />
-
-            <ProfileSocial
-              style={styles.date_label}
-              hint='BİTİŞ'
-              value={format(eventDetail.end_time, "HH:mm")}
-            />
-        </View>
-        
-        
-        <Text style={styles.sectionLabel} category='s1'> Katılanlar </Text>
-
-        <EventAttendances attendances={attendances}></EventAttendances>
+        {((eventDetail.owner_user == profile.uid || isAttendance) && !postLoad) && <Text style={styles.sectionLabel} category='h6'> KATILIMCILAR </Text>}
+        {((eventDetail.owner_user == profile.uid || isAttendance) && !postLoad) &&  <EventAttendances attendances={attendances}></EventAttendances>}
         
         {postLoad && <LoadingPost></LoadingPost>} 
        
@@ -461,7 +482,7 @@ export const EventDetail = ({navigation, route}) => {
 const themedStyle = StyleService.create({
   container: {
     flex: 1,
-    backgroundColor: 'background-basic-color-2',
+    backgroundColor: '#fafafa',
   },
   headerText: {
     fontSize: 16,
@@ -535,12 +556,13 @@ const themedStyle = StyleService.create({
     flexDirection: 'row', 
     alignItems: 'center',
     height:70,
-    paddingTop:10,
-    marginTop:10,
+    paddingTop:5,
+    marginTop:0,
     alignContent:'center',
     alignSelf:'center',
     justifyContent:'center',
-    backgroundColor:'#F4F4F4'
+    backgroundColor:'#f5f5f5',
+    
   },
   sectionLabel: {
     marginTop: 24,

@@ -117,7 +117,7 @@ export const getInvitedEvents = async (eventId) => {
 
 /* Get event attendanced user */
 export const getAttendancedUsers = (eventId) => {
-  return firebase.firestore().collection(`events`).doc(eventId).collection("attendances").where('attendance', '==', true)  
+  return firebase.firestore().collection(`events`).doc(eventId).collection("attendances").where('attendance', '==', true)
 }
 
 /* Attendance to event */
@@ -127,8 +127,6 @@ export const attendanceToEvent = (eventId, user) => {
     attendance: true
   }))
   promises.push( firebase.firestore().collection('events').doc(eventId).collection('attendances').doc(firebase.auth().currentUser.uid).set({
-    name:  user.getFullName(),
-    photo: user.photo,
     date: firebase.firestore.FieldValue.serverTimestamp(),
     attendance: true
   }))
