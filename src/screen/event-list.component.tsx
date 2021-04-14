@@ -102,7 +102,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   }, [invitedEventsId])
 
   const OnPressEventOrganizationCard = (id): void => {
-    setVisible(true)
+    //setVisible(true)
     navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: id} })
   }
 

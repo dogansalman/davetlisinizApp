@@ -1,53 +1,55 @@
-import React, {useContext, useEffect, useState} from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable} from 'react-native';
+import React, { useContext, useEffect, useState, useLayoutEffect  } from 'react';
+import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable } from 'react-native';
 import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement, MenuItem, Layout, OverflowMenu } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
-import { PersonAddIcon,  MapPinIcon, PeopleIcon, EditIcon, TrashIcon, CloseXIcon, ClockOutlineIcon, SettingForkIcon } from '../../components/icons';
+import { PersonAddIcon, MapPinIcon, PeopleIcon, EditIcon, TrashIcon, CloseXIcon, ClockOutlineIcon, SettingForkIcon } from '../../components/icons';
 import { Post } from '../../model/post';
 import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers, deleteEvent } from '../../services/events';
-import { getUser, getUserAysnc } from '../../services/user-auth';
+import { getUser } from '../../services/user-auth';
 import { EventModel } from '../../model/event-model';
-import {UserProfileContext} from '../../components/profile-context';
+import { UserProfileContext } from '../../components/profile-context';
 import { showToastr } from "../../services/toastr";
-import {createPost, observePosts, approvePost, removePost} from '../../services/post';
-import {LoaderContext} from "../../components/loader-context";
+import { createPost, observePosts, approvePost, removePost } from '../../services/post';
+import { LoaderContext } from "../../components/loader-context";
 import EventAttendances from './components/event-attendaces';
-import {PersonInList} from './components/event-person-list';
+import { PersonInList } from './components/event-person-list';
 import Modal from 'react-native-modal';
 import { useActionSheet } from '@expo/react-native-action-sheet'
 import ShowActionSheetButton from '../../components/actionsheet-button'
 import ImageManipulation from '../../components/image-manipulation';
 import * as ImagePicker from 'expo-image-picker';
-import {uploadImage} from '../../services/storage';
-import { LoadingPost } from '../../components/skeleton-loaders';
+import { uploadImage } from '../../services/storage';
+import { LoadingPost, TextLoading, ButtonsLoading, LoadAvatars } from '../../components/skeleton-loaders';
 import { format } from "date-fns";
 
 
-export const EventDetail = ({navigation, route}) => {
+export const EventDetail = ({ navigation, route }) => {
   const { showActionSheetWithOptions } = useActionSheet();
   const styles = useStyleSheet(themedStyle);
-  const {profile} = useContext(UserProfileContext);
+  const { profile } = useContext(UserProfileContext);
   const [eventDetail, setEventDetail] = useState(new EventModel);
   const [isAttendance, setAttendance] = useState(true);
-  const {setVisible} = useContext(LoaderContext);
+  const { setVisible } = useContext(LoaderContext);
   const [attendances, setAttendances] = useState([])
   const [eventOwner, setEventOwner] = useState(null);
   const [showPersonModal, setShowPersonModal] = useState(false);
-  const [postLoad, setPostLoad]= useState(true)
+  const [postLoad, setPostLoad] = useState(true)
+  const [loadEvent, setLoadEvent] = useState(true)
+  const [loadAttendance, setLoadAttendance] = useState(true)
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
   const [posts, setPosts] = useState([])
   const [showOption, setShowOption] = useState(false);
-  
+
   const onChooseImagePress = async (selectedIndex) => {
-    if(selectedIndex == 3) {
+    if (selectedIndex == 3) {
       setVisibleEditor(false)
       return;
     };
 
     // From libary
-    let result =  selectedIndex ? await ImagePicker.launchImageLibraryAsync() : await ImagePicker.launchCameraAsync();
+    let result = selectedIndex ? await ImagePicker.launchImageLibraryAsync() : await ImagePicker.launchCameraAsync();
     if (!result.cancelled) {
       setUri(result.uri)
       setVisibleEditor(true)
@@ -55,9 +57,9 @@ export const EventDetail = ({navigation, route}) => {
   }
 
   const onItemSelect = (itm) => {
-    
-    if(itm.row == 0) onNavigateToEdit();
-    if(itm.row == 1) {
+
+    if (itm.row == 0) onNavigateToEdit();
+    if (itm.row == 1) {
 
       Alert.alert("Onay", "Davetiniz kalıcı olarak kaldırılacak. Emin misiniz ?", [
         {
@@ -65,22 +67,23 @@ export const EventDetail = ({navigation, route}) => {
           onPress: () => null,
           style: "cancel"
         },
-        { 
+        {
           text: "Tamam",
-          onPress: () => { 
+          onPress: () => {
             setVisible(true)
             deleteEvent(eventDetail.uid).then(() => {
-              navigation && navigation.navigate('Home', {screen: 'Home'});
+              navigation && navigation.navigate('Home', { screen: 'Home' });
               showToastr('Davetiniz silindi', 'success');
               setVisible(false)
             }).catch(e => {
               showToastr('Lütfen tekrar deneyin.', 'error')
               setVisible(false)
             })
-        }}
+          }
+        }
       ]);
 
-    
+
     }
 
     setShowOption(false)
@@ -88,8 +91,8 @@ export const EventDetail = ({navigation, route}) => {
 
 
   const renderToggleButton = () => (
-    <Pressable onPress={() => setShowOption(true)} style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {backgroundColor:'transparent', flexDirection:'row', padding:5, borderRadius:4, marginRight:15}]}>
-        <SettingForkIcon width={22} height={22} fill={'#fff'}></SettingForkIcon> 
+    <Pressable onPress={() => setShowOption(true)} style={({ pressed }) => [{ opacity: pressed ? .8 : 1 }, { backgroundColor: 'transparent', flexDirection: 'row', padding: 5, borderRadius: 4, marginRight: 15 }]}>
+      <SettingForkIcon width={22} height={22} fill={'#fff'}></SettingForkIcon>
     </Pressable>
   );
 
@@ -115,9 +118,9 @@ export const EventDetail = ({navigation, route}) => {
     })
   }
 
-  const AddPostMedia = (): React.ReactElement  => {
+  const AddPostMedia = (): React.ReactElement => {
     return (
-      <View style={{backgroundColor:'transparent', position:'absolute', bottom:10, alignSelf:'center'}}> 
+      <View style={{ backgroundColor: 'transparent', position: 'absolute', bottom: 10, alignSelf: 'center' }}>
         <ShowActionSheetButton
           withIcons
           btnIcon='circle-with-plus'
@@ -126,7 +129,7 @@ export const EventDetail = ({navigation, route}) => {
           onSelection={(index) => onChooseImagePress(index)}
           showActionSheetWithOptions={showActionSheetWithOptions}
         />
-      </View> 
+      </View>
     );
   }
 
@@ -134,20 +137,20 @@ export const EventDetail = ({navigation, route}) => {
     setShowPersonModal(!showPersonModal)
   }
 
-  const onNavigateContacts = (): void => {    
-    navigation && navigation.navigate('Contacts', {screen: 'Contacts',  params: {event_id: eventDetail.uid, geoplace: eventDetail.geoplace}});
+  const onNavigateContacts = (): void => {
+    navigation && navigation.navigate('Contacts', { screen: 'Contacts', params: { event_id: eventDetail.uid, geoplace: eventDetail.geoplace } });
   };
 
   const onNavigateToEdit = (): void => {
-    navigation && navigation.navigate('CreateEvent', {screen: 'CreateEvent',  params: {event: eventDetail}});
+    navigation && navigation.navigate('CreateEvent', { screen: 'CreateEvent', params: { event: eventDetail } });
   };
 
   const onShowLocation = (): void => {
-    navigation && navigation.navigate('Map', {screen: 'Map',  params: {latlng: eventDetail.latlng, geoplace: eventDetail.geoplace}});
+    navigation && navigation.navigate('Map', { screen: 'Map', params: { latlng: eventDetail.latlng, geoplace: eventDetail.geoplace } });
   };
 
   const LeftBackButton = (): IconElement => (
-    <Icon style={{width: 25, height: 25}} fill={'#fff'} name='arrow-back-outline'/>
+    <Icon style={{ width: 25, height: 25 }} fill={'#fff'} name='arrow-back-outline' />
   )
 
   const attendaceEvent = () => {
@@ -157,16 +160,17 @@ export const EventDetail = ({navigation, route}) => {
         onPress: () => null,
         style: "cancel"
       },
-      { 
+      {
         text: "Tamam",
-        onPress: () => { 
+        onPress: () => {
           setVisible(true);
           attendanceToEvent(eventDetail.uid, profile).then(() => {
             setVisible(false);
             showToastr("Davete katıldınız", 'success');
             setAttendance(true);
           }).catch((err) => showToastr("Üzgünüm bir sorun oluştu.", 'error'))
-      }}
+        }
+      }
     ]);
   }
 
@@ -174,7 +178,7 @@ export const EventDetail = ({navigation, route}) => {
     return (
       <View style={styles.emptyView}>
 
-        <Text appearance='hint' category='p2' style={{paddingTop:50}}>Medya bulunamadı. İlk gönderiyi siz yayınlayın! </Text>
+        <Text appearance='hint' category='p2' style={{ paddingTop: 50 }}>Medya bulunamadı. İlk gönderiyi siz yayınlayın! </Text>
       </View>
     )
   }
@@ -182,12 +186,12 @@ export const EventDetail = ({navigation, route}) => {
   const OpenImageView = (post, selectedIndex) => {
     const allow_edit = profile.uid == eventDetail.owner_user;
 
-    navigation && navigation.navigate("ImageView", { screen: "ImageView", params:{event_id: eventDetail.uid ,selected: selectedIndex, posts: posts, allow_edit} })
+    navigation && navigation.navigate("ImageView", { screen: "ImageView", params: { event_id: eventDetail.uid, selected: selectedIndex, posts: posts, allow_edit } })
   }
 
-  const renderPhoto = (item) => {    
-    if(item.photo) {
-      return {uri: item.photo_thumb}
+  const renderPhoto = (item) => {
+    if (item.photo) {
+      return { uri: item.photo_thumb }
     }
     return require('../../assets/images/image-uploading.gif');
   }
@@ -210,166 +214,171 @@ export const EventDetail = ({navigation, route}) => {
         },
         style: "cancel"
       },
-      { 
+      {
         text: "Kaldır",
-        onPress: () => { 
+        onPress: () => {
           setVisible(true);
           removePost(eventDetail.uid, post_id).then(() => {
             setVisible(false);
             showToastr("Gönderi kaldırıldı.", 'success');
           }).catch((err) => showToastr("Üzgünüm bir sorun oluştu.", 'error'))
-      }}
+        }
+      }
     ]);
   }
 
   const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => {
-    
+
     const selectedIndex = posts.findIndex(f => f.photo == info.item.photo);
 
     const url = renderPhoto(info.item)
     return (
-      <Pressable style={({ pressed }) => [{opacity: pressed ? .8 : 1}, {flex:1}]} onPress={() => OpenImageView(info.item, selectedIndex)}>
+      <Pressable style={({ pressed }) => [{ opacity: pressed ? .8 : 1 }, { flex: 1 }]} onPress={() => OpenImageView(info.item, selectedIndex)}>
         <View>
-        {!info.item.approved && profile.uid == eventDetail.owner_user &&
-          <View style={{position: 'absolute',  top: 0, left: 0, right: 0, bottom: 0, zIndex:1, justifyContent: 'center', alignItems: 'center'}}>
-             <Pressable style={({ pressed }) => [{opacity: pressed ? .8 : 1}]} onPress={() => postApprove(info.item.uid)}>
-              <View style={{backgroundColor:'#000000a1', borderRadius:5, padding:5, flexDirection:'row'}}>
-                <ClockOutlineIcon fill={'#fff'} height={20} width={20} ></ClockOutlineIcon>
-                <Text style={{color:'#fff', marginLeft:3}} appearance='hint' category='s2'>Onay Bekliyor</Text>
-              </View>
-            </Pressable>
-          </View>
+          {!info.item.approved && profile.uid == eventDetail.owner_user &&
+            <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1, justifyContent: 'center', alignItems: 'center' }}>
+              <Pressable style={({ pressed }) => [{ opacity: pressed ? .8 : 1 }]} onPress={() => postApprove(info.item.uid)}>
+                <View style={{ backgroundColor: '#000000a1', borderRadius: 5, padding: 5, flexDirection: 'row' }}>
+                  <ClockOutlineIcon fill={'#fff'} height={20} width={20} ></ClockOutlineIcon>
+                  <Text style={{ color: '#fff', marginLeft: 3 }} appearance='hint' category='s2'>Onay Bekliyor</Text>
+                </View>
+              </Pressable>
+            </View>
           }
-        <ImageBackground 
-          style={styles.postItem}
-          source={url}>
-        </ImageBackground>
+          <ImageBackground
+            style={styles.postItem}
+            source={url}>
+          </ImageBackground>
         </View>
       </Pressable>
-  )
-}
-
-  useEffect(() => {
-
-    if(!route.params || !route.params.uid) {
-      showToastr('Davete ulaşılamadı.', 'error')
-      navigation.goBack()
-    }
-
-    const unsubscribe = navigation.addListener('focus', () => {
-      (async () => {
-        
-        const detail = await getEvent(route.params.uid);
-        if(detail.owner_user != profile.uid) {
-          const invitationAttendance = await getInvitedEvents(route.params.uid);
-          const ownerProfile = await getUser(detail.owner_user);
-          setEventOwner(ownerProfile);
-          setAttendance(invitationAttendance.attendance);
-        } else {
-          setEventOwner(profile);
-        }
-        setEventDetail(detail);
-        setVisible(false)
-      })();
-
-
-      // listening attendanced user in to event
-      getAttendancedUsers(route.params.uid).onSnapshot(f => {
-    
-          // TODO
-          const _attendances = [];
-           // get user photo and fullname;
-           (async () => {
-
-            f.docs.forEach(i => {
-              (async () => {
-                const realtime_user_data = await getUser(i.id);
-                let attendancedUser = i.data();
-                if(!_attendances.find(f => f.uid == i.id)) {
-                  // EKLE
-                  attendancedUser["photo"] = realtime_user_data.photo;
-                  attendancedUser["uid"] = i.id;
-                  attendancedUser["name"] = realtime_user_data.getFullName();
-                  _attendances.push(attendancedUser)
-                }
-                 // Assing photo and fullname in user profile data
-                // attendancedUser["photo"] = realtime_user_data.photo;
-                // attendancedUser["uid"] = i.id;
-                // attendancedUser["name"] = realtime_user_data.getFullName();
-                // _attendances.push(attendancedUser)
-                console.log(_attendances)
-                setAttendances(_attendances)
-                //setAttendances(attendances => [...attendances, attendancedUser]);
-              })()
-            })
-
-          })()       
-      })
-
-    });
-
-    // Return the function to unsubscribe from the event so it gets removed on unmount
-    return unsubscribe;
-  })
+    )
+  }
 
   // listening posts in event
   useEffect(() => {
     
-    if(!eventDetail || !eventDetail.uid) return;
+    if (!eventDetail || !eventDetail.uid) return;
+    
+    setLoadEvent(false)
 
-    const a = observePosts(eventDetail).onSnapshot(f => {
+    observePosts(eventDetail).onSnapshot(f => {
       const _posts = [];
-      f.docs.forEach(i => { _posts.push(i.data())})
+      f.docs.forEach(i => { _posts.push(i.data()) })
       setPosts(_posts);
       setPostLoad(false);
     })
+
+    // listening attendanced user in to event
+    getAttendancedUsers(route.params.uid).onSnapshot(f => {
+    const _attendances = [];
     
-    return a;
-    
+    // get user photo and fullname;
+    (async () => {
+      setLoadAttendance(true)
+      if(f.docs.length == 0) setLoadAttendance(false);
+
+
+      f.docs.forEach(i => {
+        (async () => {
+          const realtime_user_data = await getUser(i.id);
+          let attendancedUser = i.data();
+          if (!_attendances.find(f => f.uid == i.id)) {
+            // EKLE
+            attendancedUser["photo"] = realtime_user_data.photo;
+            attendancedUser["uid"] = i.id;
+            attendancedUser["name"] = realtime_user_data.getFullName();
+            _attendances.push(attendancedUser)
+          }
+          setLoadAttendance(false)
+          setAttendances(_attendances)
+        })()
+      })
+    })()
+    })
+
+    return () => {};
+
   }, [eventDetail])
+
+
+  useEffect(() => {
+
+    if (!route.params || !route.params.uid) {
+      showToastr('Davete ulaşılamadı.', 'error')
+      navigation.goBack()
+    }
+
+
+    setAttendances([]);
+    setPosts([]);
+    setPostLoad(true);
+    setLoadEvent(true);
+
+    (async () => {
+      const detail = await getEvent(route.params.uid);
+      if (detail.owner_user != profile.uid) {
+        const invitationAttendance = await getInvitedEvents(route.params.uid);
+        const ownerProfile = await getUser(detail.owner_user);
+        setEventOwner(ownerProfile);
+        setAttendance(invitationAttendance.attendance);
+      } else {
+        setEventOwner(profile);
+      }
+
+      setEventDetail(detail);
+      setVisible(false);
+
+    })();
+
+    return () => {  }
+  }, [route.params])
+
   return (
-    <View style={{flex:1}}>
-      
-      <ScrollView  style={styles.container}>
+    <View style={{ flex: 1 }}>
+
+      <ScrollView style={styles.container}>
         <ImageOverlay
-          style={[styles.header, {height:400}]}
-          source={eventDetail?.cover ? {uri: eventDetail.cover_thumbnail}: require('../../assets/images/image-background.png') }>
-            <Button delayPressIn={0} style={{position:'absolute', top:20, zIndex:10, left:20}} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
-            <Button delayPressIn={0} onPress={togglePersonModal} style={{position:'absolute', top:20, zIndex:10, right:20}} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
+          style={[styles.header, { height: 400 }]}
+          source={eventDetail?.cover && !loadEvent ? { uri: eventDetail.cover_thumbnail } : require('../../assets/images/image-background.png')}>
+          <Button delayPressIn={0} style={{ position: 'absolute', top: 20, zIndex: 10, left: 20 }} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
+          <Button delayPressIn={0} onPress={togglePersonModal} style={{ position: 'absolute', top: 20, zIndex: 10, right: 20 }} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
 
 
-          {eventDetail.owner_user == profile.uid &&  <Layout style={{backgroundColor:'transparent', position:'absolute', top:27, zIndex:10, right:70}} level='1'>
-              <OverflowMenu
-                anchor={renderToggleButton}
-                visible={showOption}
-                onSelect={onItemSelect}
-                onBackdropPress={() => setShowOption(false)}>
-                <MenuItem accessoryLeft={EditIcon} style={{width:230}} title='Değiştir'/>
-                <MenuItem accessoryLeft={TrashIcon} style={{width:230}} title='Daveti İptal Et'/>
-              </OverflowMenu>
-            </Layout>}
+          {eventDetail.owner_user == profile.uid && <Layout style={{ backgroundColor: 'transparent', position: 'absolute', top: 27, zIndex: 10, right: 70 }} level='1'>
+            <OverflowMenu
+              anchor={renderToggleButton}
+              visible={showOption}
+              onSelect={onItemSelect}
+              onBackdropPress={() => setShowOption(false)}>
+              <MenuItem accessoryLeft={EditIcon} style={{ width: 230 }} title='Değiştir' />
+              <MenuItem accessoryLeft={TrashIcon} style={{ width: 230 }} title='Daveti İptal Et' />
+            </OverflowMenu>
+          </Layout>}
+         
+         
+         
           {/* <Avatar
             style={styles.profileAvatar}
             source={eventOwner?.photo ? {uri: eventOwner.photo}: require('../../assets/images/profile-photo.jpg')}
           /> */}
-       
-          <View style={{flex:1, width:'100%', alignSelf:'center', alignContent:'flex-end', justifyContent:'center', alignItems:'flex-end', flexDirection:'column'}}>
-              <Text
-                style={{alignSelf:'center'}}
-                category='h5'
+
+          {/* <View style={{ flex: 1, width: '100%', alignSelf: 'center', alignContent: 'flex-end', justifyContent: 'center', alignItems: 'flex-end', flexDirection: 'column' }}>
+            <Text
+              style={{ alignSelf: 'center' }}
+              category='h5'
+              status='control'>
+              {eventDetail?.getShortTitle()}
+            </Text>
+            <View style={{ alignSelf: 'center' }}>
+              <Text category='s2'
+                style={{ padding: 10 }}
                 status='control'>
-                {eventDetail?.getShortTitle()}
+                {eventDetail?.getShortDesc()}...
               </Text>
-              <View style={{alignSelf:'center'}}>      
-                <Text category='s2'
-                  style={{padding:10}}
-                  status='control'>
-                  {eventDetail?.getShortDesc()}...
-                </Text>
-              </View>
-          </View>
-          
-          <View style={{alignItems:'flex-end', flexDirection:'row'}}>
+            </View>
+          </View> */}
+
+          <View style={{ alignItems: 'flex-end', flexDirection: 'row', flex:1 }}>
             <ProfileSocial
               style={styles.profileSocial}
               hint='Medya'
@@ -388,93 +397,99 @@ export const EventDetail = ({navigation, route}) => {
           </View>
         </ImageOverlay>
 
-        <View style={{backgroundColor:'#0000001a'}}>
-            <View style={styles.profileButtonsContainer}>
-              {eventDetail.owner_user == profile.uid &&  <Button
-                style={styles.profileButton}
-                accessoryLeft={PersonAddIcon}
-                onPress={onNavigateContacts}>
-                DAVET GÖNDER
-              </Button> }
+        <View style={{ backgroundColor: '#0000001a' }}>
+         {loadEvent && <ButtonsLoading></ButtonsLoading>}
+         { !loadEvent &&  <View style={styles.profileButtonsContainer}>
+            {eventDetail.owner_user == profile.uid && <Button
+              style={styles.profileButton}
+              accessoryLeft={PersonAddIcon}
+              onPress={onNavigateContacts}>
+              DAVET GÖNDER
+            </Button>}
 
-              {eventDetail.owner_user != profile.uid && !isAttendance &&  <Button
-                style={styles.profileButton}
-                accessoryLeft={PersonAddIcon}
-                onPress={attendaceEvent}
-                >
-                DAVETE KATIL
-              </Button> }
-              
-              <Button
-                style={styles.profileButton}
-                status='control'
-                accessoryLeft={MapPinIcon}
-                onPress={onShowLocation}>
-                KONUM
-              </Button>
-            </View>
+            {eventDetail.owner_user != profile.uid && !isAttendance && <Button
+              style={styles.profileButton}
+              accessoryLeft={PersonAddIcon}
+              onPress={attendaceEvent}
+            >
+              DAVETE KATIL
+            </Button>}
 
-            <View style={styles.timeDetail}>
-              <ProfileSocial
-                style={styles.date_label}
-                hint='TARİH'
-                value={format(eventDetail.date, "dd.LL.yyyy")}
-              />
+            <Button
+              style={styles.profileButton}
+              status='control'
+              accessoryLeft={MapPinIcon}
+              onPress={onShowLocation}>
+              KONUM
+            </Button>
+          </View>}
 
-              <ProfileSocial
-                style={styles.date_label}
-                hint='BAŞLANGIÇ'
-                value={format(eventDetail.start_time, "HH:mm")}
-              />
+          { loadEvent && <TextLoading></TextLoading> }
 
-              <ProfileSocial
-                style={styles.date_label}
-                hint='BİTİŞ'
-                value={format(eventDetail.end_time, "HH:mm")}
-              />
+          {!loadEvent && <View style={styles.timeDetail}>
+            <ProfileSocial
+              style={styles.date_label}
+              hint='TARİH'
+              value={format(eventDetail.date, "dd.LL.yyyy")}
+            />
+
+            <ProfileSocial
+              style={styles.date_label}
+              hint='BAŞLANGIÇ'
+              value={format(eventDetail.start_time, "HH:mm")}
+            />
+
+            <ProfileSocial
+              style={styles.date_label}
+              hint='BİTİŞ'
+              value={format(eventDetail.end_time, "HH:mm")}
+            />
           </View>
+}
+        </View>
 
-          </View>
-  
-        <Text style={styles.sectionLabel} category='h6'> {eventDetail.title} </Text>
-        <Text style={styles.profileDescription}> {eventDetail.description}</Text>
-
-
-        {((eventDetail.owner_user == profile.uid || isAttendance) && !postLoad) && <Text style={styles.sectionLabel} category='h6'> KATILIMCILAR </Text>}
-        {((eventDetail.owner_user == profile.uid || isAttendance) && !postLoad) &&  <EventAttendances attendances={attendances}></EventAttendances>}
+        { loadEvent && <TextLoading></TextLoading> }
+        {!loadEvent && <Text style={styles.sectionLabel} category='h6'> {eventDetail.title} </Text>}
+        {!loadEvent && <Text style={styles.profileDescription}> {eventDetail.description}</Text>}
         
-        {postLoad && <LoadingPost></LoadingPost>} 
-       
-        { ((eventDetail.owner_user == profile.uid || isAttendance) && !postLoad) &&  <List style={{marginTop:20}} ListEmptyComponent={EmptyMessage} data={posts} numColumns={3} renderItem={renderPostItem} />}
-      
-        <Modal isVisible={showPersonModal}      
-            backdropColor={'#dfe6e9'}
-            backdropOpacity={1}
-            coverScreen={true}
-            onSwipeComplete={togglePersonModal}
-            swipeDirection={['down']}
-            style={{justifyContent: 'flex-end', margin: 0}}>
-            <View style={styles.modalView}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
-                <Text style={styles.headerText}> DAVET SAHİPLERİ</Text>
-                <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={togglePersonModal} status="basic"></Button>
-              </View>
+        
+        {loadAttendance && <LoadAvatars></LoadAvatars>}
+        
+        {((eventDetail.owner_user == profile.uid || isAttendance ) && !loadAttendance) && <Text style={styles.sectionLabel} category='h6'> KATILIMCILAR </Text>}
+        {((eventDetail.owner_user == profile.uid || isAttendance) && !loadAttendance) && <EventAttendances attendances={attendances}></EventAttendances>}
+
+        {postLoad && <LoadingPost></LoadingPost>}
+
+        {((eventDetail.owner_user == profile.uid || isAttendance) && !postLoad) && <List style={{ marginTop: 20 }} ListEmptyComponent={EmptyMessage} data={posts} numColumns={3} renderItem={renderPostItem} />}
+
+        <Modal isVisible={showPersonModal}
+          backdropColor={'#dfe6e9'}
+          backdropOpacity={1}
+          coverScreen={true}
+          onSwipeComplete={togglePersonModal}
+          swipeDirection={['down']}
+          style={{ justifyContent: 'flex-end', margin: 0 }}>
+          <View style={styles.modalView}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
+              <Text style={styles.headerText}> DAVET SAHİPLERİ</Text>
+              <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={togglePersonModal} status="basic"></Button>
             </View>
-            <View style={{flex:1, paddingLeft:20,  backgroundColor:'#fff'}}>
-                <PersonInList disableEdit={true} eventPersons={eventDetail.eventPersons}></PersonInList>
-            </View>
+          </View>
+          <View style={{ flex: 1, paddingLeft: 20, backgroundColor: '#fff' }}>
+            <PersonInList disableEdit={true} eventPersons={eventDetail.eventPersons}></PersonInList>
+          </View>
         </Modal>
       </ScrollView>
       {(eventDetail.owner_user == profile.uid || isAttendance) && <AddPostMedia></AddPostMedia>}
 
 
       {isVisibleEditor && <ImageManipulation showDescription={true} uri={uri} setUri={setUri} isVisible={isVisibleEditor}
-       onSelection={(url, desc) => { 
+        onSelection={(url, desc) => {
           //send to cloud 
           imageToCloud(url, desc)
         }}
         onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
-      
+
     </View>
   );
 };
@@ -499,7 +514,7 @@ const themedStyle = StyleService.create({
 
   },
   centeredView: {
-    flex: 1, 
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center'
   },
@@ -539,30 +554,30 @@ const themedStyle = StyleService.create({
     width: '100%',
     marginVertical: 0,
     color: 'White',
-    
+
   },
   profileSocial: {
     flex: 1,
-    height:50,
+    height: 50,
     color: 'white',
   },
   date_label: {
-    flex:1,
+    flex: 1,
     color: '#505050',
     fontWeight: 'bold'
   },
   timeDetail: {
     flex: 1,
-    flexDirection: 'row', 
+    flexDirection: 'row',
     alignItems: 'center',
-    height:70,
-    paddingTop:5,
-    marginTop:0,
-    alignContent:'center',
-    alignSelf:'center',
-    justifyContent:'center',
-    backgroundColor:'#f5f5f5',
-    
+    height: 70,
+    paddingTop: 5,
+    marginTop: 0,
+    alignContent: 'center',
+    alignSelf: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#f5f5f5',
+
   },
   sectionLabel: {
     marginTop: 24,
@@ -590,10 +605,10 @@ const themedStyle = StyleService.create({
     color: 'white'
   },
   addPostMedia: {
-    width:50, 
-    height:50, 
-    borderRadius:40, 
-    justifyContent:'center'
+    width: 50,
+    height: 50,
+    borderRadius: 40,
+    justifyContent: 'center'
   },
   tinyButtonContainer: {
     alignItems: 'center',

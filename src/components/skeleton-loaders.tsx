@@ -67,6 +67,39 @@ export const LoadingCard = (): React.ReactElement => {
   )
 }
 
+export const TextLoading = (): React.ReactElement => {
+  return (
+    <ContentLoader 
+    speed={1}
+    width={480}
+    height={100}
+    viewBox="0 0 480 100"
+    backgroundColor="#f3f3f3"
+    foregroundColor="#dbdbdb"
+  >
+    <Rect x="7" y="10" rx="0" ry="0" width="450" height="10" /> 
+    <Rect x="7" y="30" rx="0" ry="0" width="400" height="10" /> 
+    <Rect x="7" y="50" rx="0" ry="0" width="470" height="10" />
+  </ContentLoader>
+  )
+}
+
+export const ButtonsLoading = (): React.ReactElement => {
+  return (
+    <ContentLoader 
+    speed={1}
+    width={480}
+    height={50}
+    viewBox="0 0 480 50"
+    backgroundColor="#f3f3f3"
+    foregroundColor="#dbdbdb"
+    >
+    <Rect x="7" y="10" rx="0" ry="0" width="200" height="35" /> 
+    <Rect x="220" y="10" rx="0" ry="0" width="200" height="35" />
+  </ContentLoader>
+  )
+}
+
 export const LoadingPost = (): React.ReactElement => {
   return (
     <ContentLoader
@@ -93,5 +126,31 @@ export const LoadingPost = (): React.ReactElement => {
       <Rect x="230" y="252" rx="0" ry="0" width="90" height="9" /> 
       <Rect x="340" y="252" rx="0" ry="0" width="90" height="9" />
     </ContentLoader>
+  )
+}
+
+export const LoadAvatars = (): React.ReactElement => {
+  return (
+    <ContentLoader
+      width={500}
+      height={100}
+      viewBox="0 0 500 100"
+      backgroundColor="#f3f3f3"
+      foregroundColor="#ecebeb"
+    >
+    <Circle cx="46" cy="38" r="38" />
+    <Rect x="34" y="83" rx="5" ry="5" width="25" height="10" />
+    <Rect x="547" y="222" rx="5" ry="5" width="220" height="10" />
+    <Rect x="82" y="150" rx="5" ry="5" width="220" height="10" />
+    <Circle cx="137" cy="38" r="38" />
+    <Rect x="124" y="83" rx="5" ry="5" width="25" height="10" />
+    <Circle cx="228" cy="38" r="38" />
+    <Rect x="215" y="83" rx="5" ry="5" width="25" height="10" />
+    <Circle cx="320" cy="38" r="38" />
+    <Rect x="307" y="83" rx="5" ry="5" width="25" height="10" />
+    <Circle cx="410" cy="38" r="38" />
+    <Rect x="398" y="83" rx="5" ry="5" width="25" height="10" />
+  </ContentLoader>
+
   )
 }
