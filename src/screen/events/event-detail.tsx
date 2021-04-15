@@ -42,34 +42,23 @@ export const EventDetail = ({ navigation, route }) => {
   const [posts, setPosts] = useState([])
   const [showOption, setShowOption] = useState(false);
 
-  const onChooseImagePress = async (selectedIndex) => {
-    if (selectedIndex == 3) {
-      setVisibleEditor(false)
-      return;
-    };
 
-    // From libary
-    let result = selectedIndex ? await ImagePicker.launchImageLibraryAsync() : await ImagePicker.launchCameraAsync();
-    if (!result.cancelled) {
-      setUri(result.uri)
-      setVisibleEditor(true)
-    }
-  }
 
+  
+  /* On select overflow menu */
   const onItemSelect = (itm) => {
 
+    // Selected edit
     if (itm.row == 0) onNavigateToEdit();
+    
+    // Selected delete
     if (itm.row == 1) {
-
       Alert.alert("Onay", "Davetiniz kalıcı olarak kaldırılacak. Emin misiniz ?", [
-        {
-          text: "Hayır",
-          onPress: () => null,
-          style: "cancel"
-        },
+        { text: "Hayır", onPress: () => null, style: "cancel" },
         {
           text: "Tamam",
           onPress: () => {
+            // On selected delete event
             setVisible(true)
             deleteEvent(eventDetail.uid).then(() => {
               navigation && navigation.navigate('Home', { screen: 'Home' });
@@ -82,14 +71,11 @@ export const EventDetail = ({ navigation, route }) => {
           }
         }
       ]);
-
-
     }
-
     setShowOption(false)
   };
 
-
+ /* Overflow menu buttons */
   const renderToggleButton = () => (
     <Pressable onPress={() => setShowOption(true)} style={({ pressed }) => [{ opacity: pressed ? .8 : 1 }, { backgroundColor: 'transparent', flexDirection: 'row', padding: 5, borderRadius: 4, marginRight: 15 }]}>
       <SettingForkIcon width={22} height={22} fill={'#fff'}></SettingForkIcon>
@@ -97,6 +83,7 @@ export const EventDetail = ({ navigation, route }) => {
   );
 
 
+  /* Upload image to cloud  */
   const imageToCloud = (photo, desc = "") => {
     setVisible(true)
 
@@ -118,6 +105,22 @@ export const EventDetail = ({ navigation, route }) => {
     })
   }
 
+  /* On choose image  */
+  const onChooseImagePress = async (selectedIndex) => {
+    if (selectedIndex == 3) {
+      setVisibleEditor(false)
+      return;
+    };
+
+    // From libary
+    let result = selectedIndex ? await ImagePicker.launchImageLibraryAsync() : await ImagePicker.launchCameraAsync();
+    if (!result.cancelled) {
+      setUri(result.uri)
+      setVisibleEditor(true)
+    }
+  }
+
+
   const AddPostMedia = (): React.ReactElement => {
     return (
       <View style={{ backgroundColor: 'transparent', position: 'absolute', bottom: 10, alignSelf: 'center' }}>
@@ -132,6 +135,7 @@ export const EventDetail = ({ navigation, route }) => {
       </View>
     );
   }
+
 
   const togglePersonModal = () => {
     setShowPersonModal(!showPersonModal)
@@ -257,10 +261,11 @@ export const EventDetail = ({ navigation, route }) => {
   // listening posts in event
   useEffect(() => {
     
-    if (!eventDetail || !eventDetail.uid) return;
+    setLoadEvent(!(eventDetail.uid == route.params.uid))
     
-    setLoadEvent(false)
-
+    if (!eventDetail || !eventDetail.uid) return;
+  
+    
     observePosts(eventDetail).onSnapshot(f => {
       const _posts = [];
       f.docs.forEach(i => { _posts.push(i.data()) })
@@ -274,7 +279,6 @@ export const EventDetail = ({ navigation, route }) => {
     
     // get user photo and fullname;
     (async () => {
-      setLoadAttendance(true)
       if(f.docs.length == 0) setLoadAttendance(false);
 
 
@@ -283,14 +287,13 @@ export const EventDetail = ({ navigation, route }) => {
           const realtime_user_data = await getUser(i.id);
           let attendancedUser = i.data();
           if (!_attendances.find(f => f.uid == i.id)) {
-            // EKLE
             attendancedUser["photo"] = realtime_user_data.photo;
             attendancedUser["uid"] = i.id;
             attendancedUser["name"] = realtime_user_data.getFullName();
             _attendances.push(attendancedUser)
           }
-          setLoadAttendance(false)
           setAttendances(_attendances)
+          setLoadAttendance(false);
         })()
       })
     })()
@@ -313,6 +316,7 @@ export const EventDetail = ({ navigation, route }) => {
     setPosts([]);
     setPostLoad(true);
     setLoadEvent(true);
+    setLoadAttendance(true);
 
     (async () => {
       const detail = await getEvent(route.params.uid);
@@ -324,8 +328,8 @@ export const EventDetail = ({ navigation, route }) => {
       } else {
         setEventOwner(profile);
       }
-
       setEventDetail(detail);
+      
       setVisible(false);
 
     })();
@@ -339,7 +343,7 @@ export const EventDetail = ({ navigation, route }) => {
       <ScrollView style={styles.container}>
         <ImageOverlay
           style={[styles.header, { height: 400 }]}
-          source={eventDetail?.cover && !loadEvent ? { uri: eventDetail.cover_thumbnail } : require('../../assets/images/image-background.png')}>
+          source={eventDetail?.cover && (!loadEvent && eventDetail.uid == route.params.uid) ? { uri: eventDetail.cover_thumbnail } : require('../../assets/images/image-background.png')}>
           <Button delayPressIn={0} style={{ position: 'absolute', top: 20, zIndex: 10, left: 20 }} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
           <Button delayPressIn={0} onPress={togglePersonModal} style={{ position: 'absolute', top: 20, zIndex: 10, right: 20 }} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
 
@@ -355,29 +359,6 @@ export const EventDetail = ({ navigation, route }) => {
             </OverflowMenu>
           </Layout>}
          
-         
-         
-          {/* <Avatar
-            style={styles.profileAvatar}
-            source={eventOwner?.photo ? {uri: eventOwner.photo}: require('../../assets/images/profile-photo.jpg')}
-          /> */}
-
-          {/* <View style={{ flex: 1, width: '100%', alignSelf: 'center', alignContent: 'flex-end', justifyContent: 'center', alignItems: 'flex-end', flexDirection: 'column' }}>
-            <Text
-              style={{ alignSelf: 'center' }}
-              category='h5'
-              status='control'>
-              {eventDetail?.getShortTitle()}
-            </Text>
-            <View style={{ alignSelf: 'center' }}>
-              <Text category='s2'
-                style={{ padding: 10 }}
-                status='control'>
-                {eventDetail?.getShortDesc()}...
-              </Text>
-            </View>
-          </View> */}
-
           <View style={{ alignItems: 'flex-end', flexDirection: 'row', flex:1 }}>
             <ProfileSocial
               style={styles.profileSocial}
@@ -398,8 +379,8 @@ export const EventDetail = ({ navigation, route }) => {
         </ImageOverlay>
 
         <View style={{ backgroundColor: '#0000001a' }}>
-         {loadEvent && <ButtonsLoading></ButtonsLoading>}
-         { !loadEvent &&  <View style={styles.profileButtonsContainer}>
+         {(loadEvent || eventDetail.uid != route.params.uid) && <ButtonsLoading></ButtonsLoading>}
+         { (!loadEvent && eventDetail.uid == route.params.uid) &&  <View style={styles.profileButtonsContainer}>
             {eventDetail.owner_user == profile.uid && <Button
               style={styles.profileButton}
               accessoryLeft={PersonAddIcon}
@@ -424,9 +405,9 @@ export const EventDetail = ({ navigation, route }) => {
             </Button>
           </View>}
 
-          { loadEvent && <TextLoading></TextLoading> }
+          {(loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
 
-          {!loadEvent && <View style={styles.timeDetail}>
+          {(!loadEvent && eventDetail.uid == route.params.uid) && <View style={styles.timeDetail}>
             <ProfileSocial
               style={styles.date_label}
               hint='TARİH'
@@ -448,12 +429,12 @@ export const EventDetail = ({ navigation, route }) => {
 }
         </View>
 
-        { loadEvent && <TextLoading></TextLoading> }
-        {!loadEvent && <Text style={styles.sectionLabel} category='h6'> {eventDetail.title} </Text>}
-        {!loadEvent && <Text style={styles.profileDescription}> {eventDetail.description}</Text>}
+        { (loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
+        {(!loadEvent && eventDetail.uid == route.params.uid)  && <Text style={styles.sectionLabel} category='h6'> {eventDetail.title} </Text>}
+        {(!loadEvent && eventDetail.uid == route.params.uid) && <Text style={styles.profileDescription}> {eventDetail.description}</Text>}
         
         
-        {loadAttendance && <LoadAvatars></LoadAvatars>}
+        {(loadAttendance || eventDetail.uid != route.params.uid) && <LoadAvatars></LoadAvatars>}
         
         {((eventDetail.owner_user == profile.uid || isAttendance ) && !loadAttendance) && <Text style={styles.sectionLabel} category='h6'> KATILIMCILAR </Text>}
         {((eventDetail.owner_user == profile.uid || isAttendance) && !loadAttendance) && <EventAttendances attendances={attendances}></EventAttendances>}
@@ -513,32 +494,9 @@ const themedStyle = StyleService.create({
     shadowColor: "#000",
 
   },
-  centeredView: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
   header: {
     paddingVertical: 24,
     alignItems: 'center',
-  },
-  profileAvatar: {
-    width: 124,
-    height: 124,
-    borderRadius: 62,
-    marginVertical: 16,
-  },
-  profileName: {
-    zIndex: 1,
-  },
-  locationContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    color: 'white'
-  },
-  title: {
-    marginVertical: 8,
-    color: 'white'
   },
   profileButtonsContainer: {
     flexDirection: 'row',
@@ -549,13 +507,7 @@ const themedStyle = StyleService.create({
     flex: 1,
     marginHorizontal: 4,
   },
-  socialsContainer: {
-    flexDirection: 'row',
-    width: '100%',
-    marginVertical: 0,
-    color: 'White',
 
-  },
   profileSocial: {
     flex: 1,
     height: 50,
@@ -587,33 +539,15 @@ const themedStyle = StyleService.create({
   profileDescription: {
     marginHorizontal: 16,
   },
-  friendsList: {
-    marginHorizontal: 8,
-  },
-  friendItem: {
-    alignItems: 'center',
-    marginHorizontal: 8,
-  },
-  friendName: {
-    marginTop: 8,
-  },
   postItem: {
     flex: 1,
     aspectRatio: 1.0,
-  },
-  mapIcon: {
-    color: 'white'
   },
   addPostMedia: {
     width: 50,
     height: 50,
     borderRadius: 40,
     justifyContent: 'center'
-  },
-  tinyButtonContainer: {
-    alignItems: 'center',
-    marginTop: 10,
-    padding: 5
   },
   emptyView: {
     flex: 1,
