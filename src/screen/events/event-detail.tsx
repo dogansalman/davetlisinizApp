@@ -1,6 +1,6 @@
-import React, { useContext, useEffect, useState, useLayoutEffect  } from 'react';
-import { ImageBackground, ListRenderItemInfo, ScrollView, View, Alert, Pressable } from 'react-native';
-import { Avatar, Button, List, StyleService, Text, useStyleSheet, Icon, IconElement, MenuItem, Layout, OverflowMenu } from '@ui-kitten/components';
+import React, { useContext, useEffect, useState  } from 'react';
+import { ImageBackground, ListRenderItemInfo, View, Alert, Pressable } from 'react-native';
+import { Button, List, StyleService, Text, useStyleSheet, Icon, IconElement, MenuItem, Layout, OverflowMenu } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon, MapPinIcon, PeopleIcon, EditIcon, TrashIcon, CloseXIcon, ClockOutlineIcon, SettingForkIcon } from '../../components/icons';
@@ -264,14 +264,18 @@ export const EventDetail = ({ navigation, route }) => {
     setLoadEvent(!(eventDetail.uid == route.params.uid))
     
     if (!eventDetail || !eventDetail.uid) return;
+
   
-    
-    observePosts(eventDetail).onSnapshot(f => {
-      const _posts = [];
-      f.docs.forEach(i => { _posts.push(i.data()) })
-      setPosts(_posts);
+    if(eventDetail.owner_user == profile.uid || isAttendance) {
+      observePosts(eventDetail).onSnapshot(f => {
+        const _posts = [];
+        f.docs.forEach(i => { _posts.push(i.data()) })
+        setPosts(_posts);
+        setPostLoad(false);
+      })
+    } else {
       setPostLoad(false);
-    })
+    }
 
     // listening attendanced user in to event
     getAttendancedUsers(route.params.uid).onSnapshot(f => {
@@ -339,109 +343,110 @@ export const EventDetail = ({ navigation, route }) => {
 
   return (
     <View style={{ flex: 1 }}>
+        <List  ListHeaderComponent={
+          <>
+            <ImageOverlay
+              style={[styles.header, { height: 400 }]}
+              source={eventDetail?.cover && (!loadEvent && eventDetail.uid == route.params.uid) ? { uri: eventDetail.cover_thumbnail } : require('../../assets/images/image-background.png')}>
+              <Button delayPressIn={0} style={{ position: 'absolute', top: 20, zIndex: 10, left: 20 }} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
+              <Button delayPressIn={0} onPress={togglePersonModal} style={{ position: 'absolute', top: 20, zIndex: 10, right: 20 }} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
 
-      <ScrollView style={styles.container}>
-        <ImageOverlay
-          style={[styles.header, { height: 400 }]}
-          source={eventDetail?.cover && (!loadEvent && eventDetail.uid == route.params.uid) ? { uri: eventDetail.cover_thumbnail } : require('../../assets/images/image-background.png')}>
-          <Button delayPressIn={0} style={{ position: 'absolute', top: 20, zIndex: 10, left: 20 }} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
-          <Button delayPressIn={0} onPress={togglePersonModal} style={{ position: 'absolute', top: 20, zIndex: 10, right: 20 }} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
 
+              {eventDetail.owner_user == profile.uid && <Layout style={{ backgroundColor: 'transparent', position: 'absolute', top: 27, zIndex: 10, right: 70 }} level='1'>
+                <OverflowMenu
+                  anchor={renderToggleButton}
+                  visible={showOption}
+                  onSelect={onItemSelect}
+                  onBackdropPress={() => setShowOption(false)}>
+                  <MenuItem accessoryLeft={EditIcon} style={{ width: 230 }} title='Değiştir' />
+                  <MenuItem accessoryLeft={TrashIcon} style={{ width: 230 }} title='Daveti İptal Et' />
+                </OverflowMenu>
+              </Layout>}
+            
+              <View style={{ alignItems: 'flex-end', flexDirection: 'row', flex:1 }}>
+                <ProfileSocial
+                  style={styles.profileSocial}
+                  hint='Medya'
+                  value={posts.length.toString()}
+                />
+                <ProfileSocial
+                  style={styles.profileSocial}
+                  hint='Katılımcı'
+                  value={`${attendances.length}`}
+                />
+                <ProfileSocial
+                  style={styles.profileSocial}
+                  hint='Davet Tipi'
+                  value={eventDetail.event_type}
+                />
+              </View>
+            </ImageOverlay>
 
-          {eventDetail.owner_user == profile.uid && <Layout style={{ backgroundColor: 'transparent', position: 'absolute', top: 27, zIndex: 10, right: 70 }} level='1'>
-            <OverflowMenu
-              anchor={renderToggleButton}
-              visible={showOption}
-              onSelect={onItemSelect}
-              onBackdropPress={() => setShowOption(false)}>
-              <MenuItem accessoryLeft={EditIcon} style={{ width: 230 }} title='Değiştir' />
-              <MenuItem accessoryLeft={TrashIcon} style={{ width: 230 }} title='Daveti İptal Et' />
-            </OverflowMenu>
-          </Layout>}
-         
-          <View style={{ alignItems: 'flex-end', flexDirection: 'row', flex:1 }}>
-            <ProfileSocial
-              style={styles.profileSocial}
-              hint='Medya'
-              value={posts.length.toString()}
-            />
-            <ProfileSocial
-              style={styles.profileSocial}
-              hint='Katılımcı'
-              value={`${attendances.length}`}
-            />
-            <ProfileSocial
-              style={styles.profileSocial}
-              hint='Davet Tipi'
-              value={eventDetail.event_type}
-            />
-          </View>
-        </ImageOverlay>
+            <View style={{ backgroundColor: '#0000001a' }}>
+            {(loadEvent || eventDetail.uid != route.params.uid) && <ButtonsLoading></ButtonsLoading>}
+            { (!loadEvent && eventDetail.uid == route.params.uid) &&  <View style={styles.profileButtonsContainer}>
+                {eventDetail.owner_user == profile.uid && <Button
+                  style={styles.profileButton}
+                  accessoryLeft={PersonAddIcon}
+                  onPress={onNavigateContacts}>
+                  DAVET GÖNDER
+                </Button>}
 
-        <View style={{ backgroundColor: '#0000001a' }}>
-         {(loadEvent || eventDetail.uid != route.params.uid) && <ButtonsLoading></ButtonsLoading>}
-         { (!loadEvent && eventDetail.uid == route.params.uid) &&  <View style={styles.profileButtonsContainer}>
-            {eventDetail.owner_user == profile.uid && <Button
-              style={styles.profileButton}
-              accessoryLeft={PersonAddIcon}
-              onPress={onNavigateContacts}>
-              DAVET GÖNDER
-            </Button>}
+                {eventDetail.owner_user != profile.uid && !isAttendance && <Button
+                  style={styles.profileButton}
+                  accessoryLeft={PersonAddIcon}
+                  onPress={attendaceEvent}
+                >
+                  DAVETE KATIL
+                </Button>}
 
-            {eventDetail.owner_user != profile.uid && !isAttendance && <Button
-              style={styles.profileButton}
-              accessoryLeft={PersonAddIcon}
-              onPress={attendaceEvent}
-            >
-              DAVETE KATIL
-            </Button>}
+                <Button
+                  style={styles.profileButton}
+                  status='control'
+                  accessoryLeft={MapPinIcon}
+                  onPress={onShowLocation}>
+                  KONUM
+                </Button>
+              </View>}
 
-            <Button
-              style={styles.profileButton}
-              status='control'
-              accessoryLeft={MapPinIcon}
-              onPress={onShowLocation}>
-              KONUM
-            </Button>
-          </View>}
+              {(loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
 
-          {(loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
+              {(!loadEvent && eventDetail.uid == route.params.uid) && <View style={styles.timeDetail}>
+                <ProfileSocial
+                  style={styles.date_label}
+                  hint='TARİH'
+                  value={format(eventDetail.date, "dd.LL.yyyy")}
+                />
 
-          {(!loadEvent && eventDetail.uid == route.params.uid) && <View style={styles.timeDetail}>
-            <ProfileSocial
-              style={styles.date_label}
-              hint='TARİH'
-              value={format(eventDetail.date, "dd.LL.yyyy")}
-            />
+                <ProfileSocial
+                  style={styles.date_label}
+                  hint='BAŞLANGIÇ'
+                  value={format(eventDetail.start_time, "HH:mm")}
+                />
 
-            <ProfileSocial
-              style={styles.date_label}
-              hint='BAŞLANGIÇ'
-              value={format(eventDetail.start_time, "HH:mm")}
-            />
+                <ProfileSocial
+                  style={styles.date_label}
+                  hint='BİTİŞ'
+                  value={format(eventDetail.end_time, "HH:mm")}
+                />
+              </View>
+    }
+            </View>
 
-            <ProfileSocial
-              style={styles.date_label}
-              hint='BİTİŞ'
-              value={format(eventDetail.end_time, "HH:mm")}
-            />
-          </View>
-}
-        </View>
+            { (loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
+            {(!loadEvent && eventDetail.uid == route.params.uid)  && <Text style={styles.sectionLabel} category='h6'> {eventDetail.title} </Text>}
+            {(!loadEvent && eventDetail.uid == route.params.uid) && <Text style={styles.profileDescription}> {eventDetail.description}</Text>}
+            
+            
+            {(loadAttendance || eventDetail.uid != route.params.uid) && <LoadAvatars></LoadAvatars>}
+            
+            {((eventDetail.owner_user == profile.uid || isAttendance ) && !loadAttendance) && <Text style={styles.sectionLabel} category='h6'> KATILIMCILAR </Text>}
+            {((eventDetail.owner_user == profile.uid || isAttendance) && !loadAttendance) && <EventAttendances attendances={attendances}></EventAttendances>}
 
-        { (loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
-        {(!loadEvent && eventDetail.uid == route.params.uid)  && <Text style={styles.sectionLabel} category='h6'> {eventDetail.title} </Text>}
-        {(!loadEvent && eventDetail.uid == route.params.uid) && <Text style={styles.profileDescription}> {eventDetail.description}</Text>}
-        
-        
-        {(loadAttendance || eventDetail.uid != route.params.uid) && <LoadAvatars></LoadAvatars>}
-        
-        {((eventDetail.owner_user == profile.uid || isAttendance ) && !loadAttendance) && <Text style={styles.sectionLabel} category='h6'> KATILIMCILAR </Text>}
-        {((eventDetail.owner_user == profile.uid || isAttendance) && !loadAttendance) && <EventAttendances attendances={attendances}></EventAttendances>}
-
-        {postLoad && <LoadingPost></LoadingPost>}
-
-        {((eventDetail.owner_user == profile.uid || isAttendance) && !postLoad) && <List style={{ marginTop: 20 }} ListEmptyComponent={EmptyMessage} data={posts} numColumns={3} renderItem={renderPostItem} />}
+            {(postLoad || eventDetail.uid != route.params.uid) && <LoadingPost></LoadingPost>}
+          
+          </>
+        } ListEmptyComponent={EmptyMessage} data={posts} numColumns={3} renderItem={renderPostItem} />
 
         <Modal isVisible={showPersonModal}
           backdropColor={'#dfe6e9'}
@@ -460,7 +465,7 @@ export const EventDetail = ({ navigation, route }) => {
             <PersonInList disableEdit={true} eventPersons={eventDetail.eventPersons}></PersonInList>
           </View>
         </Modal>
-      </ScrollView>
+     
       {(eventDetail.owner_user == profile.uid || isAttendance) && <AddPostMedia></AddPostMedia>}
 
 
