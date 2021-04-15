@@ -24,7 +24,7 @@ export const EventAttendances = (props) => {
 
   return ( 
     
-    <View>
+    <View style={styles.container}>
       {(props.attendances.length == 0 )&& <EmptyAttendace></EmptyAttendace>}
       <List contentContainerStyle={styles.friendsList}  showsHorizontalScrollIndicator={false} horizontal={true} data={props.attendances} renderItem={renderAttendaceItem} />  
     </View>
@@ -35,7 +35,8 @@ export const EventAttendances = (props) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fafafa',
+    marginHorizontal:15,
+    marginVertical:15
   },
   friendsList: {
     marginHorizontal: 10,

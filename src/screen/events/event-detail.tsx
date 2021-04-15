@@ -179,9 +179,10 @@ export const EventDetail = ({ navigation, route }) => {
   }
 
   const EmptyMessage = (): React.ReactElement => {
+    if (eventDetail.owner_user != profile.uid || !isAttendance) return null;
+
     return (
       <View style={styles.emptyView}>
-
         <Text appearance='hint' category='p2' style={{ paddingTop: 50 }}>Medya bulunamadı. İlk gönderiyi siz yayınlayın! </Text>
       </View>
     )
@@ -430,10 +431,10 @@ export const EventDetail = ({ navigation, route }) => {
                   value={format(eventDetail.end_time, "HH:mm")}
                 />
               </View>
-    }
+            }
             </View>
 
-            { (loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
+            {(loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
             {(!loadEvent && eventDetail.uid == route.params.uid)  && <Text style={styles.sectionLabel} category='h6'> {eventDetail.title} </Text>}
             {(!loadEvent && eventDetail.uid == route.params.uid) && <Text style={styles.profileDescription}> {eventDetail.description}</Text>}
             
