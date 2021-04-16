@@ -4,7 +4,7 @@ import { ListRenderItemInfo, View, StyleSheet, Alert, Pressable, Image} from 're
 import { Button, Card, List, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PlusOutLineIcon, EmailIcon} from '../components/icons';
-import { observeEvents, getInvitedEventId, observeInvitedEvents, attendanceToEvent} from '../services/events'
+import { observeEvents, getInvitedEventId, getInvitedEvents, attendanceToEvent} from '../services/events'
 import { EventModel } from 'src/model/event-model';
 import { LoaderContext } from "../components/loader-context";
 import { UserProfileContext } from '../components/profile-context';
@@ -69,6 +69,8 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
         // add invited event id 
         invitedEventId.push(r.id)
       });
+
+  
       // set id state
       setInvitedEventsId(invitedEventId);
       setAttendancedEventId(attendancedEvents);
@@ -92,11 +94,11 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   /* Listening invited event id */
   useEffect(() => {
     if(invitedEventsId && invitedEventsId.length > 0) {
-      observeInvitedEvents(invitedEventsId).onSnapshot(e => {
-        const collection = []
-        e.docs.forEach(m => { collection.push(m.data())})        
-        setInvitedEvents(collection);
-      })
+      (async() => {
+        const events = await getInvitedEvents(invitedEventsId);
+        console.log(events);
+        setInvitedEvents(events);
+      })()
     }
     return () => {}
   }, [invitedEventsId])

@@ -5,7 +5,7 @@ import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
 import { PersonAddIcon, MapPinIcon, PeopleIcon, EditIcon, TrashIcon, CloseXIcon, ClockOutlineIcon, SettingForkIcon } from '../../components/icons';
 import { Post } from '../../model/post';
-import { getEvent, getInvitedEvents, attendanceToEvent, getAttendancedUsers, deleteEvent } from '../../services/events';
+import { getEvent, getInvitedEventAttendances, attendanceToEvent, getAttendancedUsers, deleteEvent } from '../../services/events';
 import { getUser } from '../../services/user-auth';
 import { EventModel } from '../../model/event-model';
 import { UserProfileContext } from '../../components/profile-context';
@@ -326,7 +326,7 @@ export const EventDetail = ({ navigation, route }) => {
     (async () => {
       const detail = await getEvent(route.params.uid);
       if (detail.owner_user != profile.uid) {
-        const invitationAttendance = await getInvitedEvents(route.params.uid);
+        const invitationAttendance = await getInvitedEventAttendances(route.params.uid);
         const ownerProfile = await getUser(detail.owner_user);
         setEventOwner(ownerProfile);
         setAttendance(invitationAttendance.attendance);

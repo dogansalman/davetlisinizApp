@@ -1,4 +1,5 @@
 import * as firebase from 'firebase';
+import { async } from 'validate.js';
 import {EventModel} from '../model/event-model'
 
 // Documentation  
@@ -58,8 +59,14 @@ export const getEventGeoplace = async (event_id) => {
 }
 
 /* Observing events */
-export const observeInvitedEvents = (invitedIdList) => {
-  return firebase.firestore().collection('events').withConverter(eventConverter).where(firebase.firestore.FieldPath.documentId(), 'in', invitedIdList);
+export const getInvitedEvents = async (invitedIdList) => {
+  //console.log(invitedIdList, "ID")
+  const events = [];
+  for (let i = 0; i < invitedIdList.length; i++) {
+    const e =  await (await firebase.firestore().collection('events').withConverter(eventConverter).doc(invitedIdList[i]).get()).data();
+    if(e) events.push(e);
+  }
+  return events;
 }
 /* Get invitations in users document  */
 export const getInvitedEventId = () => {
@@ -110,7 +117,7 @@ export const createOrUpdateEvent = (event: EventModel) => {
 }
 
 /* Get event attendance */
-export const getInvitedEvents = async (eventId) => {
+export const getInvitedEventAttendances = async (eventId) => {
   const attendance = await firebase.firestore().collection(`users`).doc(firebase.auth().currentUser.uid).collection("invitations").doc(eventId).get();
   return attendance.data();
 }
