@@ -362,3 +362,8 @@ export async function deleteAllowedPlace(geoplace) {
 export const forgotPassword = (email) => {
   return firebase.auth().sendPasswordResetEmail(email)
 }
+
+/* Obserable notification */
+export const observeNotifications = () => {
+  return firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).collection('notifications').where('viewed', '==', false);
+}
