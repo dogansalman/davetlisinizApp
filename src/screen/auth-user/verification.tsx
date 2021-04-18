@@ -4,6 +4,7 @@ import {
   View,
   TouchableOpacity,
   TouchableWithoutFeedback,
+  SafeAreaView
 } from "react-native";
 import { Button, Input, Text, Icon } from "@ui-kitten/components";
 import { ImageOverlay } from "../../components/image-overlay.component";
@@ -71,11 +72,8 @@ const Verification = (props) => {
 
 
   return (
-    <KeyboardAvoidingView>
-      <ImageOverlay
-        style={styles.container}
-        source={require("../../assets/images/image-background.png")}
-      >
+    <View style={{flex:1}}>
+      <ImageOverlay style={styles.container} source={require("../../assets/images/image-background.png")}>
         <Text style={styles.verificationLabel} category="h2" status="control">
           Telefon Numaranızı Doğrulayın !
         </Text>
@@ -91,14 +89,10 @@ const Verification = (props) => {
             accessoryRight={renderIcon}
             onChangeText={(value) => setVerificationCode(value) }
           />
+
+        <Button size="giant" onPress={() => onVerificationButtonPress()}>DOĞRULA</Button>
         </View>
 
-        <Button
-          size="giant"
-          onPress={() => onVerificationButtonPress()}
-        >
-          DOĞRULA
-        </Button>
 
         <TouchableOpacity
           style={styles.tinyButtonContainer}
@@ -116,7 +110,7 @@ const Verification = (props) => {
           <Text style={styles.tinyButton}>Oturumu Kapat</Text>
         </TouchableOpacity>
       </ImageOverlay>
-    </KeyboardAvoidingView>
+    </View>
   );
 
 }
