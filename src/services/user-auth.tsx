@@ -84,27 +84,33 @@ export const logOut = () => {
 export const SingUp = (email, password, firstname, lastname, gsm): any => {
   const last_valid_time = firebase.firestore.Timestamp.now().toDate();
   last_valid_time.setMinutes(last_valid_time.getMinutes() + 4);
+  
 
   return new Promise((resolve, reject) => {
     return firebase.auth().createUserWithEmailAndPassword(email, password)
       .then((response) => {
-        const user = {
-          id: response.user.uid,
-          email: email,
-          firstname: firstname,
-          lastname: lastname,
-          phone: gsm,
-          created_at: firebase.firestore.FieldValue.serverTimestamp(),
-          last_login: firebase.firestore.FieldValue.serverTimestamp(),
-          otp_no: GenerateOTP(),
-          otp_last_validity: last_valid_time,
-          photo: null,
-          verificated: false,
-          public_to_invitation: false
-        };
-        firebase.firestore().collection('users').doc(response.user.uid).set(user)
-          .then((r) => resolve(user))
 
+        Notifications.getDevicePushTokenAsync().then(t => {  
+          const token = t.data;
+          const user = {
+            id: response.user.uid,
+            email: email,
+            firstname: firstname,
+            lastname: lastname,
+            phone: gsm,
+            created_at: firebase.firestore.FieldValue.serverTimestamp(),
+            last_login: firebase.firestore.FieldValue.serverTimestamp(),
+            otp_no: GenerateOTP(),
+            otp_last_validity: last_valid_time,
+            photo: null,
+            verificated: false,
+            public_to_invitation: false,
+            token: token
+          };
+
+          firebase.firestore().collection('users').doc(response.user.uid).set(user)
+          .then(() => resolve(user))
+        })
       }).catch((err) => reject(err))
   })
 }
@@ -206,7 +212,9 @@ export const reSendOTP = async () => {
 
 /* Send OTP Message */
 export const sendOTP = (phone, otp_no): any => {
+  
   const data = { 'usercode': '8503467669', 'password': 'MERCKSAP651', 'gsmno': phone, 'message': 'Davetlimsiniz dogrulama kodunuz: ' + otp_no, 'msgheader': '8503467669' };
+  
   return new Promise((resolve, reject) => {
     fetch(`https://api.netgsm.com.tr/sms/send/get/?usercode=${encodeURIComponent(data.usercode)}&password=${encodeURIComponent(data.password)}&gsmno=${encodeURIComponent(data.gsmno)}&message=${encodeURIComponent(data.message)}&msgheader=${encodeURIComponent(data.msgheader)}`, {
       method: "GET"
