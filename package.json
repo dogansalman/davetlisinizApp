@@ -73,7 +73,9 @@
     "expo-file-system": "~9.3.0",
     "expo-media-library": "~10.0.0",
     "expo-linking": "~2.0.1",
-    "expo-sharing": "~8.5.0"
+    "expo-sharing": "~8.5.0",
+    "expo-google-sign-in": "~8.4.0",
+    "expo-app-auth": "~9.3.0"
   },
   "devDependencies": {
     "@babel/core": "^7.6.2",

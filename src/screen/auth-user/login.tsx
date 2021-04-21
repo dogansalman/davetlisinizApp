@@ -2,13 +2,18 @@ import React, {useEffect, useState, useContext} from 'react';
 import {StyleSheet, View, Image, Pressable } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
 import {ImageOverlay} from '../../components/image-overlay.component';
-import {ArrowForwardIcon, FacebookIcon } from '../../components/icons';
+import {ArrowForwardIcon, FacebookIcon, GoogleIcon } from '../../components/icons';
 import {KeyboardView} from '../../components/keyboard-view';
 import * as firebase from 'firebase';
 import {showToastr} from '../../services/toastr';
 import {LoaderContext} from '../../components/loader-context';
+import * as AppAuth from 'expo-app-auth';
+import * as GoogleSignIn from 'expo-google-sign-in';
 
 export const Login = (props) => {
+
+  const { URLSchemes } = AppAuth;
+  console.log(URLSchemes)
 
   const onSignUpButtonPress = (props): void => {
     props.navigation.navigate('Signup')
@@ -52,6 +57,24 @@ export const Login = (props) => {
           showToastr(err.message, 'error')
       }
     }).finally(() => setVisible(false))
+  };
+
+
+
+  const _syncUserWithStateAsync = async () => {
+    const user = await GoogleSignIn.signInSilentlyAsync();
+    console.log(user)
+  };
+  const signInAsync = async () => {
+    try {
+      await GoogleSignIn.askForPlayServicesAsync();
+      const { type, user } = await GoogleSignIn.signInAsync();
+      if (type === 'success') {
+        _syncUserWithStateAsync();
+      }
+    } catch ({ message }) {
+      alert('login: Error:' + message);
+    }
   };
 
   useEffect(() => {
@@ -104,7 +127,8 @@ export const Login = (props) => {
         </View>
 
         <Button size='large' onPress={() => onSignInButtonPress()}> OTURUM AÇ </Button>
-        <Button size='large' style={styles.facebookLogin} accessoryLeft={FacebookIcon}> FACEBOOK İLE OTURUM AÇ </Button>
+        <Button size='large' style={styles.facebookLogin} accessoryLeft={FacebookIcon}> Facebook ile Oturum Aç </Button>
+        <Button size='large' onPress={signInAsync} style={styles.googleLogin} accessoryLeft={GoogleIcon}> Google ile Oturum Aç </Button>
         <View style={styles.forgotPassworContainer}>
           <Pressable onPress={onForgotPassButtonPress}>
             <Text style={styles.forgotPasswordText}>Şifremi unuttum</Text>
@@ -168,6 +192,11 @@ const styles = StyleSheet.create({
     marginTop:20,
     backgroundColor:'#3b5998',
     borderColor:'#3b5998'
+  },
+  googleLogin: {
+    marginTop:20,
+    backgroundColor:'#666',
+    borderColor:'#666'
   }
 });
 
