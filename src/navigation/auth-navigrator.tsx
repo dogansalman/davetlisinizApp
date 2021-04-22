@@ -23,11 +23,13 @@ export const AuthNavigator = (props): React.ReactElement => {
     setVisible(true)
     
     // Init firebase
-    firebase.initializeApp(FirebaseCore.DEFAULT_APP_OPTIONS);
+    
+    
+    firebase.default.initializeApp(FirebaseCore.DEFAULT_APP_OPTIONS);
     
 
     //Auth states
-     firebase.auth().onAuthStateChanged(currentUser => {
+     firebase.default.auth().onAuthStateChanged(currentUser => {
       if(currentUser) {
 
         // Get and save device token for fcm notification
