@@ -3,10 +3,9 @@ import { NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import {HomeBottomNavigation} from './app-tab.navigration'
 import {Button, Icon} from '@ui-kitten/components';
-import {SafeAreaView} from 'react-native';
 
 import {createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import {MenuIcon, LeftBackButton, CloseIcon, SettingForkIcon} from '../components/icons';
+import {MenuIcon, LeftBackButton, SettingForkIcon} from '../components/icons';
 
 
 /* Screens */
@@ -368,11 +367,11 @@ export const HomeNavigateStacks = (): React.ReactElement => (
 
   
 const VerificationStacks = createStackNavigator()
-export const VerificationWithStack = (): React.ReactElement => (
+export const VerificationWithStack = (props): React.ReactElement => (
   <NavigationContainer>
-    <VerificationStacks.Navigator headerMode="none">
-      <VerificationStacks.Screen name="Verification" component={VerificationStackScreen} />
-      <VerificationStacks.Screen name="ChangePhone" component={ChangePhoneStackScreen} />
+    <VerificationStacks.Navigator initialRouteName={props.initialRouteName}  headerMode="none">
+      <VerificationStacks.Screen  name="Verification" component={VerificationStackScreen} />
+      <VerificationStacks.Screen  name="ChangePhone" component={ChangePhoneStackScreen} />
     </VerificationStacks.Navigator>
   </NavigationContainer>
 )

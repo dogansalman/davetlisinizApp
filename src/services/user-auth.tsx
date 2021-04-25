@@ -1,10 +1,10 @@
 import * as firebase from 'firebase';
 import { userModel } from '../model/user-model';
-
-
-// import * as Permissions from 'expo'
 import * as Notifications from 'expo-notifications';
-import { resolvePreset } from '@babel/core';
+
+import {Alert} from 'react-native';
+import * as Facebook from 'expo-facebook';
+import Constants from 'expo-constants';
 
 
 const userConverter = {
@@ -36,26 +36,32 @@ const userConverter = {
   }
 }
 
+/* Next available otp sms send time */
+const nextAvailableOPTDate = (minute= 4) => {
+  const last_valid_time = firebase.default.firestore.Timestamp.now().toDate();
+  last_valid_time.setMinutes(last_valid_time.getMinutes() + minute);
+  return last_valid_time;
+}
+
 /* Observe authenticated user profile detail */
 export const observeUserProfile = () => {
-  return firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).withConverter(userConverter);
+  return firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).withConverter(userConverter);
 }
 
 /* Get user  */
 export const getUser = async (userId) => {
-  const user =  await firebase.firestore().collection('users').doc(userId).withConverter(userConverter).get();
+  const user =  await firebase.default.firestore().collection('users').doc(userId).withConverter(userConverter).get();
   return user.data();
 }
 
 export const getUserAysnc =(userId) => {
-  return firebase.firestore().collection('users').doc(userId).withConverter(userConverter).get();
+  return firebase.default.firestore().collection('users').doc(userId).withConverter(userConverter).get();
 }
-
 
 /* Async notifications */
 export async function  getUserNotification() {
   const notifications = [];
-  const snapshot = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`).orderBy('date', 'desc').get();
+  const snapshot = firebase.default.firestore().collection(`users/${firebase.default.auth().currentUser.uid}/notifications`).orderBy('date', 'desc').get();
   (await snapshot).docs.forEach(f => { 
     const notifiy = f.data();
     notifications.push(Object.assign(notifiy, {'id': f.id}))
@@ -71,23 +77,23 @@ export const  deleteNotifications = async (notifications) => {
   const delPromises = [];
   if(!notifications) return;
   notifications.forEach(n => {
-    delPromises.push(firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/notifications`).doc(n).delete());
+    delPromises.push(firebase.default.firestore().collection(`users/${firebase.default.auth().currentUser.uid}/notifications`).doc(n).delete());
   })
   return await Promise.all(delPromises)
 
 }
 
 export const logOut = () => {
-  return firebase.auth().signOut()
+  return firebase.default.auth().signOut()
 }
 
 export const SingUp = (email, password, firstname, lastname, gsm): any => {
-  const last_valid_time = firebase.firestore.Timestamp.now().toDate();
+  const last_valid_time = firebase.default.firestore.Timestamp.now().toDate();
   last_valid_time.setMinutes(last_valid_time.getMinutes() + 4);
   
 
   return new Promise((resolve, reject) => {
-    return firebase.auth().createUserWithEmailAndPassword(email, password)
+    return firebase.default.auth().createUserWithEmailAndPassword(email, password)
       .then((response) => {
 
         Notifications.getDevicePushTokenAsync().then(t => {  
@@ -98,8 +104,8 @@ export const SingUp = (email, password, firstname, lastname, gsm): any => {
             firstname: firstname,
             lastname: lastname,
             phone: gsm,
-            created_at: firebase.firestore.FieldValue.serverTimestamp(),
-            last_login: firebase.firestore.FieldValue.serverTimestamp(),
+            created_at: firebase.default.firestore.FieldValue.serverTimestamp(),
+            last_login: firebase.default.firestore.FieldValue.serverTimestamp(),
             otp_no: GenerateOTP(),
             otp_last_validity: last_valid_time,
             photo: null,
@@ -108,7 +114,7 @@ export const SingUp = (email, password, firstname, lastname, gsm): any => {
             token: token
           };
 
-          firebase.firestore().collection('users').doc(response.user.uid).set(user)
+          firebase.default.firestore().collection('users').doc(response.user.uid).set(user)
           .then(() => resolve(user))
         })
       }).catch((err) => reject(err))
@@ -118,9 +124,9 @@ export const SingUp = (email, password, firstname, lastname, gsm): any => {
 export const Verify = (code): any => {
   return new Promise((resolve, reject) => {
 
-    firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
+    firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).get()
       .then(snapshot => {
-        const current_date = firebase.firestore.Timestamp.now().toDate();
+        const current_date = firebase.default.firestore.Timestamp.now().toDate();
         const last_verification_date = snapshot.data().otp_last_validity.toDate();
 
         if (current_date > last_verification_date) {
@@ -129,7 +135,7 @@ export const Verify = (code): any => {
         }
 
         if (snapshot.data().otp_no == code) {
-          firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`).update({
+          firebase.default.firestore().doc(`users/${firebase.default.auth().currentUser.uid}`).update({
             verificated: true,
             otp_no: null,
             otp_last_validity: null
@@ -159,7 +165,7 @@ export const GenerateOTP = () => {
 export const changePhone = (phone): any => {
   return new Promise((resolve, reject) => {
     validatePhone(phone).then(() => {
-      firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
+      firebase.default.firestore().doc(`users/${firebase.default.auth().currentUser.uid}`)
         .update({ 'phone': phone })
         .then(() => reSendOTP())
         .then(() => resolve(true))
@@ -175,15 +181,15 @@ export const changePhone = (phone): any => {
 
 /* Change Password */
 export const changePass = (current_password, newPass): any => {
-  return firebase.auth().currentUser.updatePassword(newPass)
+  return firebase.default.auth().currentUser.updatePassword(newPass)
 }
 
 /* Update OTP  */
 export const reSendOTP = async () => {
   return await new Promise((resolve, reject) => {
-    firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).get()
+    firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).get()
       .then(snapshot => {
-        const serverDateTime = firebase.firestore.Timestamp.now().toDate();
+        const serverDateTime = firebase.default.firestore.Timestamp.now().toDate();
         const lastValidityDate = new Date(snapshot.data().otp_last_validity.seconds * 1000)
         if (lastValidityDate > serverDateTime) {
           reject("Lütfen bir süre bekleyin ve tekrar deneyin.");
@@ -194,7 +200,7 @@ export const reSendOTP = async () => {
         const otp_no = GenerateOTP();
 
         sendOTP(snapshot.data().phone, otp_no).then(() => {
-          firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
+          firebase.default.firestore().doc(`users/${firebase.default.auth().currentUser.uid}`)
             .update({
               otp_no: otp_no,
               verificated: false,
@@ -229,10 +235,10 @@ export const sendOTP = (phone, otp_no): any => {
 /* Email valid */
 export const validateEmail = (email): any => {
   return new Promise((resolve, reject) => {
-    if (firebase.auth().currentUser && firebase.auth().currentUser.email == email) {
+    if (firebase.default.auth().currentUser && firebase.default.auth().currentUser.email == email) {
       resolve(true);
     } else {
-      firebase.firestore().collection('users')
+      firebase.default.firestore().collection('users')
         .where('email', '==', email)
         .get().then(doc => {
           if (!doc.empty) reject("E-posta adresi kullanılmaktadır.");
@@ -246,7 +252,7 @@ export const validateEmail = (email): any => {
 /* Phone valid */
 export const validatePhone = (gsm): any => {
   return new Promise((resolve, reject) => {
-    firebase.firestore().collection('users')
+    firebase.default.firestore().collection('users')
       .where('phone', '==', gsm)
       .get().then(doc => {
         if (!doc.empty) {
@@ -267,14 +273,14 @@ export const updateProfile = (firstname, lastname, email): any => {
       lastname: lastname,
     }
     // If email changed 
-    if (firebase.auth().currentUser.email != email) {
+    if (firebase.default.auth().currentUser.email != email) {
       Object.assign(profile_data, {
         email: email
       })
     }
-    firebase.auth().currentUser.updateEmail(email)
+    firebase.default.auth().currentUser.updateEmail(email)
       .then(() => {
-        firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`)
+        firebase.default.firestore().doc(`users/${firebase.default.auth().currentUser.uid}`)
           .update(profile_data).then(() => resolve(true))
       }).catch((err) => {
         reject('Bilgileriniz güncellenemedi. Tekrar deneyin.')
@@ -286,15 +292,15 @@ export const updateProfile = (firstname, lastname, email): any => {
 /* Remove Profile Photo */
 export const removeProfilePhoto = (): any => {
   return new Promise((resolve, reject) => {
-    firebase.firestore().doc(`users/${firebase.auth().currentUser.uid}`).update({photo: ''}).then(() => resolve(true)).catch(err => reject(err))
+    firebase.default.firestore().doc(`users/${firebase.default.auth().currentUser.uid}`).update({photo: ''}).then(() => resolve(true)).catch(err => reject(err))
   })
 }
 
 /* Save Device Token */
 export const saveTokenToFirestore = async (token) => {
-  const user_id = firebase.auth().currentUser.uid;
+  const user_id = firebase.default.auth().currentUser.uid;
   // Assume user is already signed in
-  await firebase.firestore().collection('users').doc(user_id)
+  await firebase.default.firestore().collection('users').doc(user_id)
   .update({
     token: token
   });
@@ -314,21 +320,21 @@ export const getDeviceToken = async () => {
 
 /* Set Allowed Invitation Places */
 export const setPublicPermissionPlace = async (province, district, fullname, photo, phone) => {
-  return  await firebase.firestore().collection(`public/${province}/${district || province}`).doc(firebase.auth().currentUser.uid).set({
+  return  await firebase.default.firestore().collection(`public/${province}/${district || province}`).doc(firebase.default.auth().currentUser.uid).set({
     fullname: fullname,
-    created_at: firebase.firestore.FieldValue.serverTimestamp(),
+    created_at: firebase.default.firestore.FieldValue.serverTimestamp(),
     photo: photo,
     phone: phone
   }).then(() => {
 
-    const allowedPlacesRef = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/allowed_invitation_places/`);
+    const allowedPlacesRef = firebase.default.firestore().collection(`users/${firebase.default.auth().currentUser.uid}/allowed_invitation_places/`);
 
     allowedPlacesRef.doc(province).get().then(r => {
       if(r.exists) {
         // Add district in province if exist district
-        if(district) allowedPlacesRef.doc(province).update({district: firebase.firestore.FieldValue.arrayUnion(district)})
+        if(district) allowedPlacesRef.doc(province).update({district: firebase.default.firestore.FieldValue.arrayUnion(district)})
       } else {
-        allowedPlacesRef.doc(province).set({district: firebase.firestore.FieldValue.arrayUnion(district || province)})
+        allowedPlacesRef.doc(province).set({district: firebase.default.firestore.FieldValue.arrayUnion(district || province)})
       }
     })
   })
@@ -337,7 +343,7 @@ export const setPublicPermissionPlace = async (province, district, fullname, pho
 /* Get Async Allowed Invitation Places */
 export async function  getUserAllowedPlaces() {
   const places = [];
-  const snapshot = firebase.firestore().collection(`users/${firebase.auth().currentUser.uid}/allowed_invitation_places`).get();
+  const snapshot = firebase.default.firestore().collection(`users/${firebase.default.auth().currentUser.uid}/allowed_invitation_places`).get();
   (await snapshot).docs.forEach(f => { 
     const place = f.data();
     places.push(Object.assign(place, {'id': f.id}))
@@ -350,14 +356,14 @@ export async function deleteAllowedPlace(geoplace) {
   if(!geoplace) return;
   const deleteAllowedPlace = [];
   geoplace.forEach(gp => {
-    const del_ = firebase.firestore().collection('users')
-    .doc(firebase.auth().currentUser.uid)
+    const del_ = firebase.default.firestore().collection('users')
+    .doc(firebase.default.auth().currentUser.uid)
     .collection('allowed_invitation_places')
     .doc(gp.province)
-    .update({'district': firebase.firestore.FieldValue.arrayRemove(gp.district)});
+    .update({'district': firebase.default.firestore.FieldValue.arrayRemove(gp.district)});
 
-    const del_public_place = firebase.firestore().collection('public').doc(gp.province)
-    .collection(gp.district).doc(firebase.auth().currentUser.uid).delete();
+    const del_public_place = firebase.default.firestore().collection('public').doc(gp.province)
+    .collection(gp.district).doc(firebase.default.auth().currentUser.uid).delete();
 
     deleteAllowedPlace.push(del_);
     deleteAllowedPlace.push(del_public_place);
@@ -368,10 +374,63 @@ export async function deleteAllowedPlace(geoplace) {
 
 /* Forgot password */
 export const forgotPassword = (email) => {
-  return firebase.auth().sendPasswordResetEmail(email)
+  return firebase.default.auth().sendPasswordResetEmail(email)
 }
 
 /* Obserable notification */
 export const observeNotifications = () => {
-  return firebase.firestore().collection('users').doc(firebase.auth().currentUser.uid).collection('notifications').where('viewed', '==', false);
+  return firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).collection('notifications').where('viewed', '==', false);
+}
+
+/* Social Auth */
+export const facebookLogIn  = async () => {
+
+  try {      
+      await Facebook.initializeAsync({ appId: Constants.manifest.facebookAppId, appName: Constants.manifest.facebookDisplayName })
+
+      const {
+        type,
+        token,
+        expires,
+        permissions,
+        declinedPermissions
+      } = await Facebook.logInWithReadPermissionsAsync({
+      permissions: [ 'public_profile', 'email']
+      })
+
+
+      if (type === 'success') {
+      
+        await firebase.default.auth().setPersistence(firebase.default.auth.Auth.Persistence.LOCAL);  // Set persistent auth state
+        const credential = firebase.default.auth.FacebookAuthProvider.credential(token);
+
+        const r = await firebase.default.auth().signInWithCredential(credential);
+        
+        if(r.additionalUserInfo.isNewUser) {
+          const user = {
+            id:r.user.uid,
+            email: r.additionalUserInfo.profile.email,
+            firstname: r.additionalUserInfo.profile.first_name,
+            lastname: r.additionalUserInfo.profile.last_name,
+            phone: null,
+            created_at: firebase.default.firestore.FieldValue.serverTimestamp(),
+            last_login: firebase.default.firestore.FieldValue.serverTimestamp(),
+            otp_no: GenerateOTP(),
+            otp_last_validity: nextAvailableOPTDate(0),
+            photo: null,
+            verificated: false,
+            public_to_invitation: false,
+            token: null
+          };
+          await firebase.default.firestore().collection('users').doc(r.user.uid).set(user)
+        }        
+        
+      } else {
+        type === 'cancel'
+      }
+
+    } catch ({ message }) {
+      console.log(message)
+      alert(`Facebook Login Error: ${message}`);
+    }
 }

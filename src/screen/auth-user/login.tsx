@@ -1,5 +1,5 @@
 import React, {useEffect, useState, useContext} from 'react';
-import {StyleSheet, View, Image, Pressable } from 'react-native';
+import {StyleSheet, View, Image, Pressable, Alert } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
 import {ImageOverlay} from '../../components/image-overlay.component';
 import {ArrowForwardIcon, FacebookIcon, GoogleIcon } from '../../components/icons';
@@ -9,7 +9,8 @@ import {showToastr} from '../../services/toastr';
 import {LoaderContext} from '../../components/loader-context';
 import * as AppAuth from 'expo-app-auth';
 import * as GoogleSignIn from 'expo-google-sign-in';
-import * as Facebook from 'expo-facebook';
+import {facebookLogIn} from '../../services/user-auth';
+
 export const Login = (props) => {
 
   const { URLSchemes } = AppAuth;
@@ -60,83 +61,42 @@ export const Login = (props) => {
   };
 
 
+  // const facebookLogIn  = async () => {
 
-  const facebookLogIn  = async () => {
-    const appId = '1132663460536712';
-    //await Facebook.initializeAsync(appId);
-    try {
-      await Facebook.initializeAsync({
-        appId: appId,
-        appName: 'Davetlimsiniz'
-      });
+  //   try {
 
-      const {
-        type,
-        token
-      } = await Facebook.logInWithReadPermissionsAsync({
-        permissions: ['public_profile', 'email'],
-      });
+  //       console.log("Girdi")
 
-      console.log(type)
+  //       await Facebook.initializeAsync({ appId: '278315534003825', appName: 'DavetlimsinizApp' })
+
+  //       const {
+  //         type,
+  //         token,
+  //         expires,
+  //         permissions,
+  //         declinedPermissions
+  //       } = await Facebook.logInWithReadPermissionsAsync({
+  //       permissions: [ 'public_profile']
+  //       })
 
 
-      if (type === 'success') {
-        // Get the user's name using Facebook's Graph API
-        //const response = await fetch(`https://graph.facebook.com/me?access_token=${token}`);
-        //console.log('Logged in!', `Hi ${(await response.json()).name}!`);
-      } else {
-        // type === 'cancel'
-      }
-    } catch (e) {
-      console.log(e)
-      alert("hata")
-      //alert(`Facebook Login Error: ${message}`);
-    }
-  }
+  //       if (type === 'success') {
+  //         // Get the user's name using Facebook's Graph API
+  //         const response = await fetch(`https://graph.facebook.com/me?access_token=${token}`);
+  //         Alert.alert('Logged in!', `Hi ${(await response.json()).name}!`);
+  //       } else {
+  //         type === 'cancel'
+  //       }
 
+  //     } catch ({ message }) {
+  //       console.log(message)
+  //       alert(`Facebook Login Error: ${message}`);
+  //     }
+  // }
 
 
 
 
-  const facebookLoginFirebase = () => {
-    console.log("clicked")
-    let provider = new firebase.auth.FacebookAuthProvider();
-    //provider.addScope('user_birthday');
-    //firebase.auth().languageCode = 'tr';
-  
-    provider.setCustomParameters({
-      'display': 'popup'
-    });
-
-    firebase
-    .auth()
-    .signInWithPopup(provider)
-    .then((result) => {
-      console.log(result)
-
-      var credential = result.credential;
-
-      // The signed-in user info.
-      var user = result.user;
-
-      // This gives you a Facebook Access Token. You can use it to access the Facebook API.
-      var accessToken = credential.toJSON();
-      console.log(accessToken);
-
-      // ...
-    })
-    .catch((error) => {
-      // Handle Errors here.
-      var errorCode = error.code;
-      var errorMessage = error.message;
-      // The email of the user's account used.
-      var email = error.email;
-      // The firebase.auth.AuthCredential type that was used.
-      var credential = error.credential;
-
-      // ...
-    });
-  }
 
   const _syncUserWithStateAsync = async () => {
     const user = await GoogleSignIn.signInSilentlyAsync();
@@ -205,7 +165,6 @@ export const Login = (props) => {
 
         <Button size='large' onPress={() => onSignInButtonPress()}> OTURUM AÇ </Button>
         <Button size='large' onPress={facebookLogIn} style={styles.facebookLogin} accessoryLeft={FacebookIcon}> Facebook ile Oturum Aç </Button>
-        <Button size='large' onPress={facebookLoginFirebase} style={styles.facebookLogin} accessoryLeft={FacebookIcon}> Facebook2 ile Oturum Aç </Button>
         <Button size='large' onPress={signInAsync} style={styles.googleLogin} accessoryLeft={GoogleIcon}> Google ile Oturum Aç </Button>
         <View style={styles.forgotPassworContainer}>
           <Pressable onPress={onForgotPassButtonPress}>

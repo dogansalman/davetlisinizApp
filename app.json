@@ -53,7 +53,9 @@
       "xxhdpi": "./src/assets/images/image-splash.png",
       "xxxhdpi": "./src/assets/images/image-splash.png",
       "backgroundColor": "#fff"
-    }
+    },
+    "facebookAppId": "278315534003825",
+    "facebookDisplayName":"DavetlimsinizApp"
   }
   
 }

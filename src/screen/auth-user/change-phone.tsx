@@ -1,7 +1,6 @@
 import React, {useState, useContext, useEffect} from 'react';
-import { ScrollView, View, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Button, Layout,  Divider, Text } from '@ui-kitten/components';
-import {KeyboardView} from '../../components/keyboard-view';
 import {LoaderContext} from '../../components/loader-context';
 import {TextField} from '../../components/textfield';
 import {Validation} from '../../components/validation';
@@ -9,11 +8,11 @@ import {showToastr} from '../../services/toastr'
 import {changePhone} from '../../services/user-auth';
 import { UserProfileContext } from '../../components/profile-context';
 
-export const ChangePhoneScreen = () => {
+export const ChangePhoneScreen = ({navigation}) => {
   const {setVisible} = useContext(LoaderContext)
   const {profile} = useContext(UserProfileContext);
   const [phone, setPhone] = useState(null)
-
+  
   const onChangePhoneButtonPress = (): void => {
     Validation([
       {phone: phone}
@@ -22,6 +21,8 @@ export const ChangePhoneScreen = () => {
       setVisible(true)
       changePhone(phone).then(() => {
         showToastr('Numaranız güncellendi', 'success')
+        console.log('NAVIGATE VERIFICATION')
+        navigation.navigate('Verification', {screen: 'Verification'});
         setVisible(false)
       }).catch(err =>  {
         setVisible(false)
@@ -35,54 +36,31 @@ export const ChangePhoneScreen = () => {
 
   useEffect(() => {
     setPhone(profile.phone)
-  }, [])
+    setVisible(false);
+    if(!profile.phone) {
+      navigation && navigation.setOptions({ headerShown: false })
+    } else {
+      navigation && navigation.setOptions({ headerShown: true })
+    }
+    
+  }, [navigation])
 
-  return (
-    <KeyboardView >
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.contentContainer}>
-      <Layout
-        style={styles.layoutSection}
-        level='1'>
-          
-      </Layout>
-      <View style={styles.alternativeContainer}>
-            <Text style={styles.text} appearance='alternative'>
-              GSM numaranızı değiştirdiğinizde gönderilen onay kodu ile gsm numarasının size ait olduğunu onaylamanız gerekmektedir.
-            </Text>
-      </View>
 
-      <View style={[styles.formContainer]}>
-      <Divider style={{marginTop:20, marginBottom:20}}></Divider>
-      <TextField
-        label={"GSM"}
-        validate={'gsm'}
-        val={phone}
-        onChangeText={value => setPhone(value)}
-        placeholder={"5xxxxxxxx"}
-        autoCapitalize={'words'}
-        value={phone}
-        keyboardType={'numeric'}/>     
-      </View>
-    </ScrollView>
-    <View style={styles.footerContainer}>
-      <Button
-          style={styles.doneButton}
-          onPress={onChangePhoneButtonPress}>
-          TAMAM
-      </Button>
-    </View>
-    </KeyboardView>
-  );
-}
+  // When added phone
+  useEffect(() => {
+    if(profile.phone) {
+     // navigation.navigate('Verification', {screen: 'Verification'});
+    }
+  }, [profile])
+
+
+
+
   /* Styles */
   const styles = StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: '#ffffff',
-    },
-    contentContainer: {
+      backgroundColor: profile.phone ? '#fff' : '#232323',
       paddingBottom: 24,
     },
     layoutSection: {
@@ -101,28 +79,77 @@ export const ChangePhoneScreen = () => {
       marginHorizontal: 8,
       marginTop:30,
       padding: 5,
-      backgroundColor: '#fff',
+      backgroundColor: profile.phone ? '#fff' : '#232323',
+    },
+    textHeader: {
+      color: profile.phone ? '#232323' : '#fff',
+      marginBottom:20
     },
     doneButton: {
       marginTop: 24,
     },
     footerContainer: {
       padding:16,
-      backgroundColor:'white'
+      backgroundColor: profile.phone ? '#fff' : '#232323',
     },
     text: {
       margin: 2,
-      color: '#666'
+      color: profile.phone ? '#666' : '#fff',
     },
     alternativeContainer: {
       borderRadius: 4,
       marginVertical: 2,
-      backgroundColor: '#fff',
+      backgroundColor: profile.phone ? '#fff' : '#232323',
       paddingTop:30,
       padding:10,
       height:120,
-      marginTop:50
+      marginTop:50,
+      marginBottom:20
     }
   })
+  
+  return (
+    <View style={{flex:1}}>
+    <View
+      style={styles.container}>
+      <Layout
+        style={styles.layoutSection}
+        level='1'>
+          
+      </Layout>
+      <View style={styles.alternativeContainer}>
+            {!profile.phone && <Text category='h3' style={styles.textHeader}>Numaranızı Kaydedin ve Doğrulayın</Text>}
+
+            <Text style={styles.text} appearance='alternative'>
+              {profile.phone ?  'GSM numaranızı değiştirdiğinizde gönderilen onay kodu ile gsm numarasının size ait olduğunu onaylamanız gerekmektedir.': 'Lütfen gsm numaranızı kayıt edin ve doğrulayın.'}
+              
+            </Text>
+      </View>
+
+      <View style={[styles.formContainer, {marginTop:50}]}>
+      
+      <TextField
+        label={"GSM"}
+        validate={'gsm'}
+        val={phone}
+        onChangeText={value => setPhone(value)}
+        placeholder={"5xxxxxxxx"}
+        autoCapitalize={'words'}
+        value={phone}
+        maxlen={10}
+        keyboardType={'numeric'}/>    
+      </View>
+    </View>
+    <View style={styles.footerContainer}>
+      <Button disabled={!phone || phone.length != 10}
+          style={styles.doneButton}
+          onPress={onChangePhoneButtonPress}>
+          TAMAM
+      </Button>
+    </View>
+    </View>
+  );
+}
+  
 
   export default ChangePhoneScreen;

@@ -37,6 +37,11 @@ export const AuthNavigator = (props): React.ReactElement => {
         
         unsubscrineProfile = observeUserProfile().onSnapshot(r => {
           const userProfile = r.data();
+          if(!userProfile) {
+            setloadEnd(true)
+            return
+          };
+
           setProfile(userProfile)
           setVerificated(userProfile.verificated)
           setloadEnd(true)
@@ -60,12 +65,15 @@ export const AuthNavigator = (props): React.ReactElement => {
     const isVerified =  verificated;
 
     if(loadEnd) {
+      if(isLoggedIn && !profile.phone) {
+        return ( <VerificationWithStack initialRouteName={'ChangePhone'}/> )
+      }
       if(isLoggedIn && isVerified) {
         return (<HomeNavigateStacks />)
       } 
       else {
         if(isLoggedIn && !isVerified) {
-          return (<VerificationWithStack  />)
+          return (<VerificationWithStack initialRouteName={'Verification'}  />)
         } 
       } 
       if(!isLoggedIn) {
