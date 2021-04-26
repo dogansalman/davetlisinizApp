@@ -1,7 +1,6 @@
 import React, {useState, useContext} from 'react';
-import { View, StyleSheet} from 'react-native';
+import { View, StyleSheet, Dimensions} from 'react-native';
 import { Button, CheckBox, Text } from '@ui-kitten/components';
-import { ImageOverlay } from '../../components/image-overlay.component';
 import { TextField } from '../../components/textfield';
 import {ArrowForwardIconOutline } from '../../components/icons';
 import {KeyboardView} from '../../components/keyboard-view';
@@ -9,7 +8,7 @@ import {LoaderContext} from '../../components/loader-context';
 import {Validation} from '../../components/validation';
 import {SingUp, validateEmail, validatePhone, sendOTP} from '../../services/user-auth';
 import {showToastr} from '../../services/toastr';
-
+import {WavyHeader} from '../../components/wavy-header';
 
 export const SingUpScreen = (props) => {
 
@@ -85,9 +84,15 @@ export const SingUpScreen = (props) => {
 
   return (
     <KeyboardView style={styles.container}>
-      <ImageOverlay
-        style={styles.headerContainer}
-        source={require('../../assets/images/image-background.png')}>
+        <WavyHeader
+        customStyles={styles.svgCurve}
+        customHeight={160}
+        customTop={130}
+        customBgColor="#EE5253"
+        customWavePattern="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"
+        />
+        
+      <View style={styles.headerContainer}>
         <View style={styles.signUpContainer}>
           <Text
             style={styles.signInLabel}
@@ -105,7 +110,7 @@ export const SingUpScreen = (props) => {
             OTURUM AÇ
           </Button>
         </View>
-      </ImageOverlay>
+      </View>
 
       <View style={[styles.container, styles.formContainer]}>
         <TextField
@@ -261,6 +266,11 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 14,
     color: '#666',
+  },
+  svgCurve: {
+    position: 'absolute',
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').height
   },
 })
 

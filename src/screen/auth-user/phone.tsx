@@ -1,19 +1,19 @@
 import React, {useState, useContext, useEffect} from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
-import { Button, Layout, Text } from '@ui-kitten/components';
+import { View, StyleSheet, Dimensions} from 'react-native';
+import { Button, Text, Input } from '@ui-kitten/components';
 import {LoaderContext} from '../../components/loader-context';
-import {TextField} from '../../components/textfield';
 import {Validation} from '../../components/validation';
 import {showToastr} from '../../services/toastr'
 import {changePhone, logOut} from '../../services/user-auth';
+import {ArrowForwardIconOutline} from '../../components/icons'
 import { UserProfileContext } from '../../components/profile-context';
+import {KeyboardView} from '../../components/keyboard-view';
+import {WavyHeader} from '../../components/wavy-header';
 
 export const PhoneScreen = ({navigation}) => {
   const {setVisible} = useContext(LoaderContext)
   const {profile} = useContext(UserProfileContext);
   const [phone, setPhone] = useState(null)
-  
-
   
   const onLogOutButtonPress = (): void => {
     setVisible(true)
@@ -26,7 +26,7 @@ export const PhoneScreen = ({navigation}) => {
 
   const onChangePhoneButtonPress = (): void => {
     Validation([
-      {phone: phone}
+      {gsm: phone}
     ])
     .then(() => {
       setVisible(true)
@@ -51,108 +51,101 @@ export const PhoneScreen = ({navigation}) => {
   }, [navigation])
 
 
-
   return (
-      <View style={{flex:1}}>
-        <View
-          style={styles.container}>
-          <Layout
-            style={styles.layoutSection}
-            level='1'>
-              
-          </Layout>
-          <View style={styles.alternativeContainer}>
-                <Text category='h3' style={styles.textHeader}>Numaranızı Kaydedin ve Doğrulayın</Text>
-                <Text style={styles.text} appearance='alternative'>Lütfen gsm numaranızı kayıt edin ve doğrulayın.</Text>
-          </View>
+    
+    <KeyboardView style={styles.containerBackground}>
+      <WavyHeader
+        customStyles={styles.svgCurve}
+        customHeight={160}
+        customTop={130}
+        customBgColor="#EE5253"
+        customWavePattern="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"
+        />
+     
 
-          <View style={[styles.formContainer, {marginTop:50}]}>
-            <TextField
-              label={"GSM"}
-              validate={'gsm'}
-              formInput={{backgroundColor: '#696969ab' }}
-              textStyle={{color: '#fff'}}
-              val={phone}
-              onChangeText={value => setPhone(value)}
-              placeholder={"5xxxxxxxx"}
-              autoCapitalize={'words'}
-              value={phone}
-              maxlen={10}
-              keyboardType={'numeric'}/>    
-          </View>
-        </View>
-        <View style={styles.footerContainer}>
-
-          <Button disabled={!phone || phone.length != 10}
-              style={styles.doneButton}
-              onPress={onChangePhoneButtonPress}>
-              TAMAM
+      <View style={styles.headerContainer}>
+          <Text
+            style={styles.headLabel}
+            category='h4'
+            status='control'>
+            GSM NO DOĞRULAMA
+          </Text>
+          <Button
+            style={styles.logoutButton}
+            appearance='ghost'
+            status='control'
+            size='medium'
+            onPress={onLogOutButtonPress}
+            accessoryLeft={ArrowForwardIconOutline}>
+            ÇIKIŞ
           </Button>
-
-          <TouchableOpacity style={styles.tinyButtonContainer} activeOpacity={0.8} onPress={onLogOutButtonPress}>
-              <Text style={styles.tinyButton}>Oturumu Kapat</Text>
-          </TouchableOpacity>
-
         </View>
+
+      <View style={[styles.formContainer]}>
+        <View>
+          <Text style={styles.innerText}>Hesabınız ile ilişkili GSM numaranıza doğrulama kodu gönderilecektir. Lütfen geçerli gsm numaranızı belirtiniz. </Text>
         </View>
-  );
+
+        <View style={styles.messageTextContainer}>
+          <Text style={styles.innerText}>Lütfen gsm numaranızı gsm numaranızı belirtiniz.</Text>
+        </View>
+
+        <Input maxLength={10}  autoCapitalize='none' autoCorrect={false} value={phone} keyboardType='numeric' label='Gsm Numarası' placeholder='534xxxxxxx' onChangeText={(value => setPhone(value))}/>
+        <Button style={styles.signUpButton} size='large' onPress={onChangePhoneButtonPress}>TAMAM</Button>
+      </View>
+
+      <View>
+        <Button appearance='ghost'status='control'>Doğrulama kodunu tekrar gönder</Button>
+      </View>
+    </KeyboardView>
+  )
 }
-  
+ 
+const styles = StyleSheet.create({
+  svgCurve: {
+    position: 'absolute',
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').height
+  },
+  containerBackground: {
+    flex: 1,
+    backgroundColor: '#fff',
+    flexDirection: 'column',
+  },
+  headerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 24,
+    paddingHorizontal: 16,
+    marginTop: 32,
+  },
+  formContainer: {
+    flex:1,
+    marginTop:100,
+    paddingHorizontal: 16,
+  },
+  headLabel: {
+    flex: 1,
+  },
+  innerText: {
+    color:'#666',
+    marginTop:10,
+    marginBottom:10
+  },
 
-  /* Styles */
-  const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: '#1D1D1D',
-      paddingBottom: 24,
-    },
-    layoutSection: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      paddingHorizontal: 16,
-      marginTop:30
-    },
-    formContainer: {
-      marginTop: 0,
-      marginBottom:10,
-      paddingHorizontal: 16,
-    },
-    textHeader: {
-      color:  '#fff',
-      marginBottom:20
-    },
-    doneButton: {
-      marginTop: 24,
-    },
-    footerContainer: {
-      padding:16,
-      backgroundColor:  '#1D1D1D',
-    },
-    text: {
-      margin: 2,
-      color: '#fff',
-    },
-    alternativeContainer: {
-      borderRadius: 4,
-      marginVertical: 2,
-      backgroundColor: '#1D1D1D',
-      paddingTop:30,
-      padding:10,
-      height:120,
-      marginTop:50,
-      marginBottom:20
-    },
-    tinyButtonContainer: {
-      alignItems: "center",
-      marginTop: 10,
-      padding: 5,
-    },
-    tinyButton: {
-      color: "#d5d5d5",
-      fontSize: 14,
-      marginVertical: 0,
-    },
-  })
-  
+  logoutButton: {
+    flexDirection: 'row-reverse',
+    paddingHorizontal: 0,
+  },
+  signUpButton: {
+    marginTop: 24,
+  },
+  messageTextContainer: {
+    marginBottom:20
+  }
+
+})
+ 
 
   export default PhoneScreen;

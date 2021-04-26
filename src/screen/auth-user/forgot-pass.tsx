@@ -1,5 +1,5 @@
 import React, {useState, useContext, useCallback} from 'react';
-import { View, StyleSheet, Linking, SafeAreaView} from 'react-native';
+import { View, StyleSheet, Linking, Dimensions} from 'react-native';
 import {KeyboardView} from '../../components/keyboard-view';
 import {LoaderContext} from '../../components/loader-context';
 import {showToastr} from '../../services/toastr';
@@ -7,6 +7,7 @@ import { Button, Input, Text } from '@ui-kitten/components';
 import {ArrowForwardIconOutline } from '../../components/icons';
 import {forgotPassword} from '../../services/user-auth';
 import {isValidEmail} from '../../components/textfield';
+import {WavyHeader} from '../../components/wavy-header';
 
 export const ForgotPassScreen = (props) => {
 
@@ -31,7 +32,7 @@ export const ForgotPassScreen = (props) => {
       }
     }, [url]);
   
-    return <Button appearance='ghost'status='control' onPress={handlePress}>
+    return <Button appearance='ghost'  status='control' onPress={handlePress}>
           {children}
         </Button>
       
@@ -55,6 +56,15 @@ export const ForgotPassScreen = (props) => {
 
   return (
     <KeyboardView style={styles.containerBackground}>
+        <WavyHeader
+        customStyles={styles.svgCurve}
+        customHeight={160}
+        customTop={130}
+        customBgColor="#EE5253"
+        customWavePattern="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"
+        />
+     
+
         <View style={styles.forgotContainer}>
           <Text
             style={styles.forgotLabel}
@@ -82,13 +92,15 @@ export const ForgotPassScreen = (props) => {
           <Text style={styles.innerText}>Lütfen e-posta adresinizi belirtiniz.</Text>
         </View>
 
-        <Input  autoCapitalize='none' autoCorrect={false} value={email} autoCompleteType='email' label='E-POSTA' placeholder='Email' status='control' onChangeText={(value => setEmail(value))}/>
+        <Input  autoCapitalize='none' autoCorrect={false} value={email} autoCompleteType='email' label='E-POSTA' placeholder='Email'  onChangeText={(value => setEmail(value))}/>
         <Button style={styles.signUpButton} size='large' onPress={onSendPassEmail}> TAMAM </Button>
       </View>
 
       <View>
         <Text style={styles.innerText}>Hesabınıza erişim ile ilgili sorun yaşıyorsanız lütfen iletişime geçin.</Text>
-        <OpenURLButton url={"http://www.google.com"}>Hesap Yardım</OpenURLButton>
+        <OpenURLButton url={"http://www.google.com"}>
+          <Text style={styles.innerText}>Hesap Yardım</Text>
+        </OpenURLButton>
       </View>
     </KeyboardView>
   )
@@ -98,9 +110,7 @@ export const ForgotPassScreen = (props) => {
 const styles = StyleSheet.create({
   containerBackground: {
     flex: 1,
-    backgroundColor: '#1D1D1D',
-    paddingVertical: 24,
-    paddingHorizontal: 16,
+    backgroundColor: '#fff',
     flexDirection: 'column',
   },
   container: {
@@ -113,6 +123,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginTop: 32,
+    paddingVertical: 24,
+    paddingHorizontal: 16,
   },
   socialAuthHintText: {
     alignSelf: 'center',
@@ -120,16 +132,17 @@ const styles = StyleSheet.create({
   },
   formContainer: {
     flex:1,
-    marginTop: 70,
+    marginTop: 100,
     paddingHorizontal: 16,
   },
   forgotLabel: {
     flex: 1,
   },
   innerText: {
-    color:'#fff',
+    color:'#666',
     marginTop:10,
-    marginBottom:10
+    marginBottom:10,
+    paddingHorizontal:16
   },
 
   signInButton: {
@@ -141,6 +154,11 @@ const styles = StyleSheet.create({
   },
   messageTextContainer: {
     marginBottom:20
+  },
+  svgCurve: {
+    position: 'absolute',
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').height
   }
 
 })

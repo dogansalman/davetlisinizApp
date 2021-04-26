@@ -1,13 +1,12 @@
 import React, {useEffect, useState, useContext} from 'react';
-import {StyleSheet, View, Image, Pressable, Alert } from 'react-native';
+import {StyleSheet, View, Image, Pressable, Dimensions } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
-import {ImageOverlay} from '../../components/image-overlay.component';
 import {ArrowForwardIcon, FacebookIcon, GoogleIcon } from '../../components/icons';
 import {KeyboardView} from '../../components/keyboard-view';
 import * as firebase from 'firebase';
 import {showToastr} from '../../services/toastr';
 import {LoaderContext} from '../../components/loader-context';
-
+import {WavyHeader} from '../../components/wavy-header';
 import {facebookAuth, googleAuth} from '../../services/user-auth';
 
 export const Login = (props) => {
@@ -85,7 +84,7 @@ export const Login = (props) => {
 
   const GoogleAuthBtn = (): React.ReactElement  => {
     return (
-      <Pressable  style={({ pressed }) => [ {backgroundColor: pressed  ? '#717171'  : '#666'}, styles.pressableBtn]} onPress={googleAuth}>
+      <Pressable  style={({ pressed }) => [ {backgroundColor: pressed  ? '#717171'  : '#8C8C8C'}, styles.pressableBtn]} onPress={googleAuth}>
         <View style={{flexDirection:'row', height:50, alignSelf:'center'}}>
           <View style={{alignSelf:'center', width:40}}>
             <GoogleIcon fill={'#fff'} width={25} height={25}></GoogleIcon>
@@ -105,9 +104,16 @@ export const Login = (props) => {
 
   return (
     <KeyboardView>
-      <ImageOverlay
-        style={styles.container}
-        source={require('../../assets/images/image-background.png')}>
+   
+
+      <View style={[styles.container, {backgroundColor:'#fff'}]}>
+        <WavyHeader
+        customStyles={styles.svgCurve}
+        customHeight={160}
+        customTop={130}
+        customBgColor="#EE5253"
+        customWavePattern="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"
+        />
         <View style={styles.signInContainer}>
           <Text
             style={styles.signInLabel}
@@ -135,7 +141,6 @@ export const Login = (props) => {
           <Input
             label='E-POSTA'
             placeholder='Email'
-            status='control'
             onChangeText={(value => setEmail(value))}
           />
           <Input
@@ -143,7 +148,6 @@ export const Login = (props) => {
             secureTextEntry={true}
             placeholder='****'
             label='ŞİFRE'
-            status='control'
             onChangeText={(value => setPassword(value))}
           />
         </View>
@@ -160,7 +164,7 @@ export const Login = (props) => {
           </Pressable>
          
         </View>
-      </ImageOverlay>
+      </View>
     </KeyboardView>
  
   );
@@ -170,6 +174,11 @@ export default Login;
 
 /* Styles */
 const styles = StyleSheet.create({
+  svgCurve: {
+    position: 'absolute',
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').height
+  },
   container: {
     flex: 1,
     paddingVertical: 24,
@@ -184,6 +193,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    marginTop:100
   },
   passwordInput: {
     marginTop: 16,
@@ -203,7 +213,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginBottom: 16,
     marginTop:16,
-    color:'#fff'
+    color:'#666'
   },
   logoContainer: {
     alignItems: 'center',
@@ -214,7 +224,7 @@ const styles = StyleSheet.create({
     height:100
   },
   pressableBtn: {
-    marginTop:20,
+    marginTop:10,
     justifyContent:'center',
   },
 });

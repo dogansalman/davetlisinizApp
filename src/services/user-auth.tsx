@@ -168,7 +168,7 @@ export const changePhone = (phone): any => {
     validatePhone(phone).then(() => {
       firebase.default.firestore().doc(`users/${firebase.default.auth().currentUser.uid}`)
         .update({ 'phone': phone })
-        //.then(() => reSendOTP())
+        .then(() => reSendOTP())
         .then(() => resolve(true))
         .catch(err => reject(err))
     }).catch(err => {

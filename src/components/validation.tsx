@@ -7,7 +7,7 @@ export function Validation(fields_validation) {
             presence: 
             {
                 allowEmpty :false,
-                message: 'numarası zorunludur.'
+                message: 'Gsm numarası giriniz.'
             },
             format: {
               pattern: /^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/,
