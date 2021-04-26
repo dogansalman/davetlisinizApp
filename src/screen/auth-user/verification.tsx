@@ -3,12 +3,10 @@ import {
   StyleSheet,
   View,
   TouchableOpacity,
-  TouchableWithoutFeedback,
-  SafeAreaView
+  TouchableWithoutFeedback
 } from "react-native";
 import { Button, Input, Text, Icon } from "@ui-kitten/components";
 import { ImageOverlay } from "../../components/image-overlay.component";
-import { KeyboardAvoidingView } from "../../components/keyboard-awarescroll";
 import {logOut, reSendOTP, Verify } from "../../services/user-auth";
 import { showToastr } from "../../services/toastr";
 import {LoaderContext} from "../../components/loader-context";

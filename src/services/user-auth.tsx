@@ -2,9 +2,10 @@ import * as firebase from 'firebase';
 import { userModel } from '../model/user-model';
 import * as Notifications from 'expo-notifications';
 
-import {Alert} from 'react-native';
+import * as GoogleSignIn from 'expo-google-sign-in';
 import * as Facebook from 'expo-facebook';
 import Constants from 'expo-constants';
+
 
 
 const userConverter = {
@@ -167,7 +168,7 @@ export const changePhone = (phone): any => {
     validatePhone(phone).then(() => {
       firebase.default.firestore().doc(`users/${firebase.default.auth().currentUser.uid}`)
         .update({ 'phone': phone })
-        .then(() => reSendOTP())
+        //.then(() => reSendOTP())
         .then(() => resolve(true))
         .catch(err => reject(err))
     }).catch(err => {
@@ -383,7 +384,8 @@ export const observeNotifications = () => {
 }
 
 /* Social Auth */
-export const facebookLogIn  = async () => {
+
+export const facebookAuth  = async () => {
 
   try {      
       await Facebook.initializeAsync({ appId: Constants.manifest.facebookAppId, appName: Constants.manifest.facebookDisplayName })
@@ -434,3 +436,18 @@ export const facebookLogIn  = async () => {
       alert(`Facebook Login Error: ${message}`);
     }
 }
+
+
+export const googleAuth = async () => {
+
+  try {
+    await GoogleSignIn.askForPlayServicesAsync();
+    const { type, user } = await GoogleSignIn.signInAsync();
+    if (type === 'success') {
+      const user = await GoogleSignIn.signInSilentlyAsync();
+      console.log(user)
+    }
+  } catch ({ message }) {
+    alert('login: Error:' + message);
+  }
+};

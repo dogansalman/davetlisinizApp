@@ -4,7 +4,6 @@ import {KeyboardView} from '../../components/keyboard-view';
 import {LoaderContext} from '../../components/loader-context';
 import {showToastr} from '../../services/toastr';
 import { Button, Input, Text } from '@ui-kitten/components';
-import { ImageOverlay } from '../../components/image-overlay.component';
 import {ArrowForwardIconOutline } from '../../components/icons';
 import {forgotPassword} from '../../services/user-auth';
 import {isValidEmail} from '../../components/textfield';
@@ -56,7 +55,6 @@ export const ForgotPassScreen = (props) => {
 
   return (
     <KeyboardView style={styles.containerBackground}>
-      {/* <ImageOverlay style={styles.container} source={require('../../assets/images/image-background.png')}> */}
         <View style={styles.forgotContainer}>
           <Text
             style={styles.forgotLabel}
@@ -92,8 +90,6 @@ export const ForgotPassScreen = (props) => {
         <Text style={styles.innerText}>Hesabınıza erişim ile ilgili sorun yaşıyorsanız lütfen iletişime geçin.</Text>
         <OpenURLButton url={"http://www.google.com"}>Hesap Yardım</OpenURLButton>
       </View>
-
-      {/* </ImageOverlay> */}
     </KeyboardView>
   )
 }

@@ -65,15 +65,12 @@ export const AuthNavigator = (props): React.ReactElement => {
     const isVerified =  verificated;
 
     if(loadEnd) {
-      if(isLoggedIn && !profile.phone) {
-        return ( <VerificationWithStack initialRouteName={'ChangePhone'}/> )
-      }
       if(isLoggedIn && isVerified) {
         return (<HomeNavigateStacks />)
       } 
       else {
         if(isLoggedIn && !isVerified) {
-          return (<VerificationWithStack initialRouteName={'Verification'}  />)
+          return (<VerificationWithStack initialRouteName={ !profile.phone ? 'PhoneScreen' : 'Verification'}  />)
         } 
       } 
       if(!isLoggedIn) {

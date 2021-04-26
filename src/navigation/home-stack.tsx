@@ -14,6 +14,7 @@ import User from '../screen/auth-user/user';
 import {UserDetail} from '../screen/auth-user/user-detail'
 import {EventDetail} from '../screen/events/event-detail';
 import ChangePhoneScreen from '../screen/auth-user/change-phone';
+import PhoneScreen from '../screen/auth-user/phone';
 import ChangePassScreen from '../screen/auth-user/change-pass';
 import Settings from '../screen/auth-user/setting';
 import Verification from '../screen/auth-user/verification';
@@ -145,6 +146,20 @@ const ChangePhoneStackScreen = ({navigation}) => (
   </ChangePhoneStack.Navigator>
 )
 
+
+/* Set Phone Screen Stack */
+const PhoneStack = createStackNavigator();
+const PhoneStackScreen = ({navigation}) => (
+  <PhoneStack.Navigator screenOptions={{
+    headerShown: false,
+    headerTitle: '',
+    headerTransparent: true,
+    headerTintColor: '#666',
+    headerPressColorAndroid: '#666',
+  }}>
+    <PhoneStack.Screen name='Phone' component={PhoneScreen}></PhoneStack.Screen>
+  </PhoneStack.Navigator>
+)
 
 /* Change Password Screen Stack */
 const ChangePassStack = createStackNavigator();
@@ -372,6 +387,7 @@ export const VerificationWithStack = (props): React.ReactElement => (
     <VerificationStacks.Navigator initialRouteName={props.initialRouteName}  headerMode="none">
       <VerificationStacks.Screen  name="Verification" component={VerificationStackScreen} />
       <VerificationStacks.Screen  name="ChangePhone" component={ChangePhoneStackScreen} />
+      <VerificationStacks.Screen  name="PhoneScreen" component={PhoneStackScreen} />
     </VerificationStacks.Navigator>
   </NavigationContainer>
 )
