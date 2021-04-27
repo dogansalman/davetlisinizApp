@@ -93,10 +93,6 @@ export const PhoneScreen = ({navigation}) => {
         <Input maxLength={10}  autoCapitalize='none' autoCorrect={false} value={phone} keyboardType='numeric' label='Gsm Numarası' placeholder='534xxxxxxx' onChangeText={(value => setPhone(value))}/>
         <Button style={styles.signUpButton} size='large' onPress={onChangePhoneButtonPress}>TAMAM</Button>
       </View>
-
-      <View>
-        <Button appearance='ghost'status='control'>Doğrulama kodunu tekrar gönder</Button>
-      </View>
     </KeyboardView>
   )
 }

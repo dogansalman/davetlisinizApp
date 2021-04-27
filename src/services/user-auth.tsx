@@ -5,7 +5,7 @@ import * as Notifications from 'expo-notifications';
 import * as GoogleSignIn from 'expo-google-sign-in';
 import * as Facebook from 'expo-facebook';
 import Constants from 'expo-constants';
-
+import {uploadImage} from '../services/storage';
 
 
 const userConverter = {
@@ -383,8 +383,21 @@ export const observeNotifications = () => {
   return firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).collection('notifications').where('viewed', '==', false);
 }
 
-/* Social Auth */
 
+/* Upload image to cloud */
+const imageToCloud = async (src) => {
+  let ref_ = firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid);
+  try {
+    const r = await uploadImage(src, `users/${firebase.default.auth().currentUser.uid}/profile`)
+    const url = await r.ref.getDownloadURL()
+    await ref_.update({  'photo': url })
+    return url;
+  } catch (error) {
+    console.log("Handling error", error) 
+  }
+}
+
+/* Social Auth */
 export const facebookAuth  = async () => {
 
   try {      
@@ -407,8 +420,14 @@ export const facebookAuth  = async () => {
         const credential = firebase.default.auth.FacebookAuthProvider.credential(token);
 
         const r = await firebase.default.auth().signInWithCredential(credential);
-        
+      
+
         if(r.additionalUserInfo.isNewUser) {
+          // get profile picture from graph api
+          const res = await fetch(`https://graph.facebook.com/${r.additionalUserInfo.profile.id}?fields=picture.type(large)&access_token=${token}`);
+          const json = await res.json();
+  
+          
           const user = {
             id:r.user.uid,
             email: r.additionalUserInfo.profile.email,
@@ -424,7 +443,9 @@ export const facebookAuth  = async () => {
             public_to_invitation: false,
             token: null
           };
-          await firebase.default.firestore().collection('users').doc(r.user.uid).set(user)
+          firebase.default.firestore().collection('users').doc(r.user.uid).set(user)
+          .then(() => imageToCloud(json.picture.data.url))
+        
         }        
         
       } else {
