@@ -299,12 +299,13 @@ export const removeProfilePhoto = (): any => {
 
 /* Save Device Token */
 export const saveTokenToFirestore = async (token) => {
+ 
   const user_id = firebase.default.auth().currentUser.uid;
+  var docRef = firebase.default.firestore().collection('users').doc(user_id);
+  const is_exist = (await docRef.get()).exists;
+  if(!is_exist) return;
   // Assume user is already signed in
-  await firebase.default.firestore().collection('users').doc(user_id)
-  .update({
-    token: token
-  });
+  await docRef.update({token: token});
 }
 
 /* Get Device Token FMC */
@@ -419,9 +420,10 @@ export const facebookAuth  = async () => {
         await firebase.default.auth().setPersistence(firebase.default.auth.Auth.Persistence.LOCAL);  // Set persistent auth state
         const credential = firebase.default.auth.FacebookAuthProvider.credential(token);
 
+        
         const r = await firebase.default.auth().signInWithCredential(credential);
       
-
+        
         if(r.additionalUserInfo.isNewUser) {
           // get profile picture from graph api
           const res = await fetch(`https://graph.facebook.com/${r.additionalUserInfo.profile.id}?fields=picture.type(large)&access_token=${token}`);
@@ -443,8 +445,9 @@ export const facebookAuth  = async () => {
             public_to_invitation: false,
             token: null
           };
-          firebase.default.firestore().collection('users').doc(r.user.uid).set(user)
-          .then(() => imageToCloud(json.picture.data.url))
+          
+          await firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).set(user)
+          imageToCloud(json.picture.data.url)
         
         }        
         
