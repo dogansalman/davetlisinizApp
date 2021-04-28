@@ -15,6 +15,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "729248088839-u8rkrnp18pqa05cr6ebekm1hklsk1pt1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.davetlisinizapp",
+            "certificate_hash": "8cece0bdc65916adf1132afa7e976267790bc394"
+          }
+        },
+        {
           "client_id": "729248088839-ft97l9fb3mmmjtpjpk3d25sc79fb3enh.apps.googleusercontent.com",
           "client_type": 3
         }

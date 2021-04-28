@@ -465,11 +465,19 @@ export const facebookAuth  = async () => {
 export const googleAuth = async () => {
 
   try {
+    await GoogleSignIn.initAsync({
+      //clientId: '{MY_CLIENT_ID}',
+      scopes: ['profile', 'email'],
+    });
+
     await GoogleSignIn.askForPlayServicesAsync();
     const { type, user } = await GoogleSignIn.signInAsync();
+
     if (type === 'success') {
       const user = await GoogleSignIn.signInSilentlyAsync();
-      console.log(user)
+      const credential = firebase.default.auth.GoogleAuthProvider.credential(user.auth.idToken, user.auth.accessToken);
+      await firebase.default.auth().signInWithCredential(credential);
+      
     }
   } catch ({ message }) {
     alert('login: Error:' + message);
