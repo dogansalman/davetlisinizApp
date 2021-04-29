@@ -96,7 +96,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
     if(invitedEventsId && invitedEventsId.length > 0) {
       (async() => {
         const events = await getInvitedEvents(invitedEventsId);
-        console.log(events);
         setInvitedEvents(events);
       })()
     }

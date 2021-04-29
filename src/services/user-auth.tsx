@@ -519,7 +519,6 @@ export const facebookAuth  = async () => {
       }
 
     } catch ({ message }) {
-      console.log(message)
       alert(`Facebook Login Error: ${message}`);
     }
 }
@@ -540,6 +539,27 @@ export const googleAuth = async () => {
       const user = await GoogleSignIn.signInSilentlyAsync();
       const credential = firebase.default.auth.GoogleAuthProvider.credential(user.auth.idToken, user.auth.accessToken);
       await firebase.default.auth().signInWithCredential(credential);
+
+    
+
+      const user_ = {
+        id: user.uid,
+        email: user.email,
+        firstname: user.firstName,
+        lastname: user.lastName,
+        phone: null,
+        created_at: firebase.default.firestore.FieldValue.serverTimestamp(),
+        last_login: firebase.default.firestore.FieldValue.serverTimestamp(),
+        otp_no: GenerateOTP(),
+        otp_last_validity: nextAvailableOPTDate(0),
+        photo: null,
+        verificated: false,
+        public_to_invitation: false,
+        token: null
+      };
+      
+      await firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).set(user_);
+      imageToCloud(user.photoURL)
       
     }
   } catch ({ message }) {
