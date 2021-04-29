@@ -7,13 +7,15 @@ import {
   Dimensions
 } from "react-native";
 import { Button, Input, Text, Icon } from "@ui-kitten/components";
-import {logOut, reSendOTP, Verify } from "../../services/user-auth";
+import {logOut, reSendOTP, Verify, getInvitedEventsFromPhone } from "../../services/user-auth";
 import { showToastr } from "../../services/toastr";
 import {LoaderContext} from "../../components/loader-context";
 import {WavyHeader} from '../../components/wavy-header';
+import { UserProfileContext } from '../../components/profile-context';
 
 const Verification = (props) => {
   const {setVisible} = useContext(LoaderContext);
+  const {profile} = useContext(UserProfileContext);
   const [verification_code, setVerificationCode] = useState(null)
 
   const renderIcon = (props) => (
@@ -31,6 +33,7 @@ const Verification = (props) => {
 
     Verify(verification_code)
       .then(() => {
+        (async() => await getInvitedEventsFromPhone(profile))()
         showToastr("Hesabınız doğrulandı.", "success");
         setVisible(false)
       })

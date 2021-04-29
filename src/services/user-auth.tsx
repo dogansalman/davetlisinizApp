@@ -49,6 +49,18 @@ export const observeUserProfile = () => {
   return firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).withConverter(userConverter);
 }
 
+
+// add notification to collection
+export const addNotification = async (message, title, userId, data = null) => {
+  return await firebase.default.firestore().collection('users').doc(userId).collection('notifications').doc().set({
+      title: title,
+      message: message,
+      date: firebase.default.firestore.FieldValue.serverTimestamp(),
+      data: data,
+      viewed: false
+  })
+}
+
 /* Get user  */
 export const getUser = async (userId) => {
   const user =  await firebase.default.firestore().collection('users').doc(userId).withConverter(userConverter).get();
@@ -398,6 +410,57 @@ const imageToCloud = async (src) => {
   }
 }
 
+
+/* Get invited events from phone number */
+// TODO TEST EDİLECEK
+export const getInvitedEventsFromPhone = async (user) => {
+  try {
+    /*
+      Eğer kullanıcı gsm numarasını onaylamadıysa ve normal akışta kayıt olduysa, onaylamadığı bir gsm numarasına ait davetlere katılabilir.
+      Bu nedenle davetlerin alınması işlemi gsm numarasının onayının sonucuna uygulama içinde bağlanmıştır.
+      ilgili işlev cloud function'dan kaldırıldı.
+    */
+    //const user = await getUser(firebase.default.auth().currentUser.uid);
+    const uref = firebase.default.firestore().collection('users').doc(user.uid)
+    if(user.phone) {
+      const invitation_ref = firebase.default.firestore().collection('invitations').doc(user.phone);
+      invitation_ref.get().then(r => {
+        if(!r.exists) return
+        const {is_registered_user} = r.data();
+
+        if(!is_registered_user) {
+           // add to invitation
+          r.ref.update({is_registered_user: true}).then(r => {
+            invitation_ref.collection('events').get().then(e => {
+              e.docs.forEach(i => {
+                uref.collection('invitations').doc(i.id).set({
+                  'attendance': false,
+                  'invited_date': i.data().invited_date
+                }).then(() => {
+                  // add notification 
+                  firebase.default.firestore().collection('events').doc(i.id).get()
+                  .then(evt => {
+                    firebase.default.firestore().collection('users').doc(evt.data().owner_user).get().then(usr_ => {
+                      const {firstname, lastname} = usr_.data();
+                      const message = `${firstname} ${lastname} size bir davet gönderdi.`;
+                      addNotification(message, "Yeni bir davetiniz var!", user.uid, {type: 'invitation', 'event_id': i.id})
+                      
+                    })
+                  })
+                })
+              })
+            })
+          })
+        }
+      })
+    }
+  } catch (error) {
+    alert('Invitation read error')
+  }
+  
+}
+
+
 /* Social Auth */
 export const facebookAuth  = async () => {
 
@@ -483,3 +546,5 @@ export const googleAuth = async () => {
     alert('login: Error:' + message);
   }
 };
+
+
