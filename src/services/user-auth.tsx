@@ -510,6 +510,7 @@ export const facebookAuth  = async () => {
           };
           
           await firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).set(user)
+          
           imageToCloud(json.picture.data.url)
         
         }        
@@ -538,12 +539,11 @@ export const googleAuth = async () => {
     if (type === 'success') {
       const user = await GoogleSignIn.signInSilentlyAsync();
       const credential = firebase.default.auth.GoogleAuthProvider.credential(user.auth.idToken, user.auth.accessToken);
-      await firebase.default.auth().signInWithCredential(credential);
-
+      const r = await firebase.default.auth().signInWithCredential(credential);
+      
     
-
       const user_ = {
-        id: user.uid,
+        id: r.user.uid,
         email: user.email,
         firstname: user.firstName,
         lastname: user.lastName,

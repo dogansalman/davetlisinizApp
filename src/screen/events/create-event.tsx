@@ -20,6 +20,7 @@ import { createOrUpdateEvent } from '../../services/events';
 import { uploadImage } from '../../services/storage';
 import {EventCoverPhoto} from './components/event-cover-photo'
 import ImageManipulation from '../../components/image-manipulation';
+import { format } from "date-fns";
 
 export const CreateEventScreen = ({route, navigation}) =>  {
   
@@ -74,7 +75,6 @@ export const CreateEventScreen = ({route, navigation}) =>  {
         previewMapRef.current.animateToRegion(cord, 1000);
         getMapRef().animateToRegion(cord, 1000)
 
-        console.log("DEĞİŞTİR SCROLL YAP !!!")
           /* Auto scroll to seconds screen */
         scrollViewRef.current.scrollTo({ x: 1 * deviceWidth, animated: true });
 
@@ -112,11 +112,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
 
   /* Event Date Format String */
   const formatDate = (date, is_date = true) => {
-    var day = String(date.getDate()).padStart(2, '0');
-    var month = String(date.getMonth()).padStart(2, '0');
-    var year = String(date.getFullYear());
-    var formattedDate = day + "." + month + "." + year;
-    return is_date ? formattedDate : date.toLocaleTimeString("tr").slice(0, 5).split(":").join(":")
+    return is_date ? format(date, "dd.LL.yyyy") : format(date, "HH:mm")
   }
 
   /* Datepicker'ın currentMode parametresine bağlı olarak gösterir */
@@ -213,8 +209,6 @@ export const CreateEventScreen = ({route, navigation}) =>  {
       .then(() => {   
         createOrUpdateEvent(eventModel)
         .then((event_id) => {
-    
-          console.log(event_id, "UPDATEDED")
           // Create event ref
           //let ref_ = firebase.firestore().collection('events').doc(event_id);
 
