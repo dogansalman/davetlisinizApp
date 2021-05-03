@@ -309,6 +309,10 @@ export const removeProfilePhoto = (): any => {
   })
 }
 
+export const getUserProvider = (): any => {
+  return firebase.default.auth().currentUser.providerData[0].providerId;
+}
+
 /* Save Device Token */
 export const saveTokenToFirestore = async (token) => {
  

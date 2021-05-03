@@ -9,7 +9,7 @@ import * as firebase from 'firebase';
 import { TextField } from '../../components/textfield';
 import { Validation } from '../../components/validation';
 import { showToastr } from '../../services/toastr';
-import { validateEmail, updateProfile, removeProfilePhoto} from '../../services/user-auth';
+import { validateEmail, updateProfile, removeProfilePhoto, getUserProvider} from '../../services/user-auth';
 import * as ImagePicker from 'expo-image-picker';
 import {uploadImage} from '../../services/storage';
 import  {UserProfileContext}  from '../../components/profile-context'
@@ -123,6 +123,7 @@ export const UserDetail = (props) => {
 
   /* Get and set global user provided value */
   useEffect(() => {
+    
     if(!user) {
       const _user =  profile
       setUser(_user)
@@ -170,16 +171,16 @@ export const UserDetail = (props) => {
             placeholder={user?.lastname}
             autoCapitalize={'words'} />
 
-          <TextField
+          {getUserProvider() == 'password' && <TextField
             label={'E-Posta'}
             validate={'email'}
             placeholder='E-posta'
             val={user?.email}
             onChangeText={value => setUser({...user, email: value})}
             value={user?.email}
-            keyboardType={'email-address'}/>
+            keyboardType={'email-address'}/>}
              
-          <Divider></Divider>
+
         </View>
 
       </ScrollView>
