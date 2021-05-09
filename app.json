@@ -3,6 +3,9 @@
     "notification": {
       "icon": "./src/assets/images/notification_icon.png"
     },
+    "updates": {
+      "enabled":true
+    },
     "name": "DavetlisinizApp",
     "slug": "789861a0963cdef351b3786e1bd3d76c",
     "description": "",
@@ -17,6 +20,7 @@
         }
       }
     },
+    
     "web": {
       "build": {
         "babel": {

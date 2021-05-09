@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from "react";
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
 import { EvaIconsPack } from '@ui-kitten/eva-icons';
 import { AppNavigator } from '../navigation/app.navigator';
 import * as eva from '@eva-design/eva';
 import {AppIconsPack} from './app-icon-pack';
-import {StatusBar} from 'react-native';
+import {StatusBar, Platform} from 'react-native';
 import { SplashImage } from '../components/splash-image.component';
 import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
 import { appTheme} from './app-theme';
@@ -15,6 +15,20 @@ import {SpinnerLoader} from '../components/spinnerloader';
 import {UserProfileProvider} from '../components/profile-context';
 import { LogBox } from 'react-native';
 import { ActionSheetProvider } from '@expo/react-native-action-sheet'
+import * as Notifications from "expo-notifications";
+import * as Permissions from "expo-permissions";
+import Constants from "expo-constants";
+
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: true,
+  }),
+  handleSuccess: async () => alert('handle success notification'),
+  handleError: async () => alert('handle error notification'),
+});
 
 
 /*
@@ -30,6 +44,41 @@ LogBox.ignoreLogs([
 LogBox.ignoreAllLogs(true);
 
 
+
+
+async function registerForPushNotificationsAsync() {
+  let token;
+  if (Constants.isDevice) {
+    const { status: existingStatus } = await Permissions.getAsync(
+      Permissions.NOTIFICATIONS
+    );
+    let finalStatus = existingStatus;
+    if (existingStatus !== "granted") {
+      const { status } = await Permissions.askAsync(Permissions.NOTIFICATIONS);
+      finalStatus = status;
+    }
+    if (finalStatus !== "granted") {
+      alert("Failed to get push token for push notification!");
+      return;
+    }
+    token = (await Notifications.getDevicePushTokenAsync()).data;
+    console.log(token);
+  } else {
+    alert("Must use physical device for Push Notifications");
+  }
+
+  if (Platform.OS === "android") {
+    Notifications.setNotificationChannelAsync("default", {
+      name: "default",
+      importance: Notifications.AndroidImportance.MAX,
+      vibrationPattern: [0, 250, 250, 250],
+      lightColor: "#FF231F7C",
+    });
+  }
+
+  return token;
+}
+
 const loadingTasks: Task[] = [
   // Should be used it when running Expo.
   // In Bare RN Project this is configured by react-native.config.js
@@ -39,8 +88,36 @@ const loadingTasks: Task[] = [
   })
 ];
 
+const onResponseReceived2 = async (response) => {
+  alert('calisti2');
+};
+Notifications.addNotificationResponseReceivedListener(onResponseReceived2);
+
 export const App = (): React.ReactElement => {
 
+  const notificationListener = useRef();
+  const responseListener = useRef();
+
+
+
+  useEffect(() => {
+
+    registerForPushNotificationsAsync();    
+       // This listener is fired whenever a notification is received while the app is foregrounded
+       notificationListener.current = Notifications.addNotificationReceivedListener(notification => {
+        alert('test1')
+      });
+  
+      // This listener is fired whenever a user taps on or interacts with a notification (works when app is foregrounded, backgrounded, or killed)
+      responseListener.current = Notifications.addNotificationResponseReceivedListener(response => {
+        alert('test2')
+      });
+
+      return () => {
+        Notifications.removeNotificationSubscription(notificationListener);
+        Notifications.removeNotificationSubscription(responseListener);
+      };
+  }, [])
   return (    
     <React.Fragment>
       <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>
