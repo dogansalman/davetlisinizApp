@@ -10,6 +10,7 @@ import { LoaderContext } from "../components/loader-context";
 import { UserProfileContext } from '../components/profile-context';
 import { LoadingCard } from '../components/skeleton-loaders';
 import { showToastr } from "../services/toastr";
+import LottieView from 'lottie-react-native';
 
 export const EventList = ({ navigation, route }): React.ReactElement => {
   /* Spinner global context */
@@ -148,7 +149,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   const EmptyMessage = (props): React.ReactElement => {
     return (
       <View style={styles.emptyContainer}>
-        <Image style={{width:175, height:150}} source={require('../assets/images/empty.png')}></Image>
+       <LottieView autoPlay={true} style={{height: 120,backgroundColor: '#fff'}}source={require('../assets/lottie/empty.json')}/>
         <Text style={{padding:20,  textAlign:'center'}} appearance='hint'  category='h5'>{props.message}</Text>
         {props.smallText && <Text category='p2' appearance='hint' style={{ padding:10, textAlign:'center'}}>{props.smallText}</Text>}
       </View>

@@ -1,13 +1,13 @@
 import React, {useContext} from 'react';
 import { StyleSheet, Dimensions } from 'react-native';
-import { Spinner, Modal } from '@ui-kitten/components';
+import { Modal } from '@ui-kitten/components';
 import {LoaderContext} from './loader-context';
-
+import LottieView from 'lottie-react-native';
 
 export const SpinnerLoader = (): React.ReactElement => {
-  const {visible, setVisible} = useContext(LoaderContext);
+  const {visible} = useContext(LoaderContext);
   return (
-    visible &&  <Modal visible={true} backdropStyle={styles.backdrop}><Spinner size='giant' style={styles.spinner}></Spinner></Modal>
+    visible &&  <Modal visible={true} backdropStyle={styles.backdrop}><LottieView autoPlay={true} style={{ width: 500, height: 281, backgroundColor: 'transparent', }} source={require('../assets/lottie/loader.json')} /></Modal>
   )
   
 }
@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
     alignContent:'center',
   },
   backdrop: {
-    backgroundColor: 'rgba(000, 000, 000, 0.6)',
+    backgroundColor: '#ffffff96',
   }
 
 });

@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, SafeAreaView, View, Dimensions, Image } from 'r
 import { Text, Button, Icon, IconElement } from '@ui-kitten/components';
 import { LoaderContext } from "../components/loader-context";
 import AsyncStorage from '@react-native-async-storage/async-storage';  
+import LottieView from 'lottie-react-native';
 
 const { width, height } = Dimensions.get('screen');
 const styles = StyleSheet.create({
@@ -27,11 +28,11 @@ const styles = StyleSheet.create({
         justifyContent:'center'
     },
     indicatorStyle: {
-        height:17,
-        width:17, 
-        marginRight:10, 
-        marginBottom:20, 
-        borderRadius:17
+        height:14,
+        width:14, 
+        marginRight:7, 
+        marginBottom:12, 
+        borderRadius:14
     }
 })
 
@@ -50,7 +51,7 @@ export const IntoScreen = (props) => {
 
     const skipToLogin = async () => {
         try {
-          await AsyncStorage.setItem("@applaunched", "launched")
+          await AsyncStorage.setItem("@applaunched3", "launched")
           props.navigation.navigate('Login')
         } catch (e) {
           // saving error
@@ -109,35 +110,35 @@ export const IntoScreen = (props) => {
                 ref={scrollViewRef}
                 showsHorizontalScrollIndicator={false}>
                 <View style={styles.inView}>
-                    <Image style={{width: 200, height: 200 }} source={require('../assets/images/intro-1.gif')}></Image>
+                    <LottieView autoPlay={true} style={{height: 400,backgroundColor: '#fff'}}source={require('../assets/lottie/welcome.json')}/>
                     <Text style={styles.inText} category='h2'>DAVET OLUŞTURUN</Text>
                     <Text style={styles.inText} category='p1'>
                         Hemen davetinizi oluşturabilir ve yakınlarınızı haberdar edebilirsiniz.
                     </Text>
                     <Text style={styles.inText} category='p1'>
-                        lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
+                        Sadece üç adım ile davetinizi ücretsiz ve kolayca oluşturun.
                     </Text>
                 </View>
 
                 <View style={styles.inView}>
                     <Text style={styles.inText} category='h1'>DAVET EDİN!</Text>
                     <Text style={styles.inText} category='p1'>
-                    lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
+                        Rehberinizdeki kayıtlı yakınlarınıza hemen dijital davet gönderin.
                     </Text>
                     <Text style={styles.inText} category='p1'>
-                        sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
+                        Dijital davetiyenizi sms ile hızlıca ulaştıralım. Üstelik ücretsiz!
                     </Text>
-                    <Image style={{width: 250, height: 250 }} source={require('../assets/images/intro-2.gif')}></Image>             
+                    <LottieView autoPlay={true} style={{height: 400,backgroundColor: '#fff'}} source={require('../assets/lottie/alert.json')}/>
                 </View>
 
                 <View style={styles.inView}>
-                    <Image style={{width: 200, height: 200 }} source={require('../assets/images/intro-3.gif')}></Image>
+                    <LottieView autoPlay={true} style={{height: 400,backgroundColor: '#fff'}} source={require('../assets/lottie/share.json')}/>
                     <Text style={styles.inText} category='h1'>PAYLAŞIN !</Text>
                     <Text style={styles.inText} category='p1'>
-                    lorem ipsum dolor sit amet, consetetur sadipscing elitr, 
+                        Anılarınızı kolayca yakınlarınız ile paylaşın.
                     </Text>
                     <Text style={styles.inText} category='p1'>
-                    lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat
+                        Fotoğraflarınız anlık olarak katılımcılarınız ile paylaşabilirsiniz.
                     </Text>
 
                      <Button style={{marginTop:20}} delayPressIn={0}  onPress={skipToLogin} status='primary'>HEMEN KAYIT OL</Button>

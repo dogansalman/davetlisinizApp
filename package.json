@@ -76,7 +76,8 @@
     "expo-sharing": "~9.1.2",
     "expo-google-sign-in": "~9.1.0",
     "expo-app-auth": "~10.1.2",
-    "expo-facebook": "~11.0.5"
+    "expo-facebook": "~11.0.5",
+    "lottie-react-native": "3.5.0"
   },
   "devDependencies": {
     "@babel/core": "~7.9.0",

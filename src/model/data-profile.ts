@@ -19,7 +19,7 @@ export class Profile {
     return new Profile(
       'Doğan',
       'Salman',
-      require('../assets/images/image-profile.png'),
+      require('../assets/images/profile-photo.jpg'),
       'Turkey/Tekirdağ',
       10,
       2,
@@ -35,63 +35,63 @@ export class Post {
 
   static plant1(): Post {
     return new Post(
-      require('../assets/images/wedding_photo.jpg'),
+      require('../assets/images/profile-photo.jpg'),
       '@Kerem & Aslı Düğünü',
     );
   }
 
   static plant2(): Post {
     return new Post(
-      require('../assets/images/wedding_photo.jpg'),
+      require('../assets/images/profile-photo.jpg'),
       '@Kerem & Aslı Düğünü',
     );
   }
 
   static plant3(): Post {
     return new Post(
-      require('../assets/images/wedding_photo.jpg'),
+      require('../assets/images/profile-photo.jpg'),
       '@Kerem & Aslı Düğünü',
     );
   }
 
   static travel1(): Post {
     return new Post(
-      require('../assets/images/wedding_photo.jpg'),
+      require('../assets/images/profile-photo.jpg'),
       '@Ayşe & Ali Düğünü',
     );
   }
 
   static travel2(): Post {
     return new Post(
-      require('../assets/images/wedding_photo.jpg'),
+      require('../assets/images/profile-photo.jpg'),
       '@Ayşe & Ali Düğünü',
     );
   }
 
   static travel3(): Post {
     return new Post(
-      require('../assets/images/wedding_photo.jpg'),
+      require('../assets/images/profile-photo.jpg'),
       '@Ayşe & Ali Düğünü',
     );
   }
 
   static style1(): Post {
     return new Post(
-      require('../assets/images/wedding_photo.jpg'),
+      require('../assets/images/profile-photo.jpg'),
       '@Fatma & Mustafa Düğünü',
     );
   }
 
   static style2(): Post {
     return new Post(
-      require('../assets/images/wedding_photo.jpg'),
+      require('../assets/images/profile-photo.jpg'),
       '@Fatma & Mustafa Düğünü',
     );
   }
 
   static style3(): Post {
     return new Post(
-      require('../assets/images/wedding_photo.jpg'),
+      require('../assets/images/profile-photo.jpg'),
       '@Fatma & Mustafa Düğünü',
     );
   }

@@ -9,6 +9,7 @@ import {LoadingList} from '../components/skeleton-loaders';
 import {Animated} from "react-native";
 import {LoaderContext} from '../components/loader-context';
 import { showToastr } from "../services/toastr";
+import LottieView from 'lottie-react-native';
 
 export const Notification = (navigation) => {
     const [animatedValue, setAnimatedValue] = useState(new Animated.Value(0))
@@ -83,7 +84,7 @@ export const Notification = (navigation) => {
     const EmptyMessage = (): React.ReactElement => {
         return (
           <View style={styles.emptyView}>
-            <Image source={require('../assets/images/empty.png')} style={{width: 175,height: 150}}/>
+           <LottieView autoPlay={true} style={{height: 120,backgroundColor: '#fff'}}source={require('../assets/lottie/empty.json')}/>
             <Text category='h4' appearance='hint' style={{alignSelf:'center'}}>Bildirim Bulunamadı. </Text>
             <Text appearance='hint' category='p2' style={{paddingTop:10}}>Bir bildirim aldığınızda burada görüntüleyebilirsiniz.</Text>
           </View>
