@@ -1,8 +1,8 @@
 import * as firebase from 'firebase';
-import * as Permissions from 'expo-permissions';
 import * as MediaLibrary from 'expo-media-library';
 import * as FileSystem from 'expo-file-system';
 import { showToastr } from "../services/toastr";
+import { Camera } from 'expo-camera';
 
 /* Generate uuidV4 */
 export const uuidv4 = () => {
@@ -16,13 +16,13 @@ export const uuidv4 = () => {
 export const  uploadImage = async (uri, path) => {
     const response = await fetch(uri);
     const blob = await response.blob();
-    var ref = firebase.storage().ref().child(`${path}/${uuidv4()}`);
+    var ref = firebase.default.storage().ref().child(`${path}/${uuidv4()}`);
     return ref.put(blob);
 }
 
 export const downloadFromUrl = async (url) => {
 
-    const perm = await Permissions.askAsync(Permissions.CAMERA_ROLL);
+    const perm = await Camera.getPermissionsAsync();
     if (perm.status != 'granted') {
       return;
     }

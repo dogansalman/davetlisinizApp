@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useState} from 'react'
-import {View, Image, StyleSheet, SafeAreaView, FlatList, Alert} from 'react-native';
+import {View, StyleSheet, SafeAreaView, FlatList, Alert} from 'react-native';
 import { LoaderContext } from '../../components/loader-context'
 import { getPublicUser } from '../../services/events';
 import { Icon, ListItem, Text, Button, Divider } from '@ui-kitten/components';
@@ -8,7 +8,7 @@ import { LoadingList } from '../../components/skeleton-loaders';
 import { useFocusEffect } from '@react-navigation/native';
 import { showToastr } from "../../services/toastr";
 import { addInvitation, getInvitations } from '../../services/events';
-
+import LottieView from 'lottie-react-native';
 
 export const InvitationPublic = (props) => {
   const {setVisible} = useContext(LoaderContext);
@@ -51,7 +51,7 @@ export const InvitationPublic = (props) => {
   
     return (
        !onload && <View style={styles.emptyView}>
-        <Image source={require('../../assets/images/empty.png')} style={{width: 130,height: 100, marginBottom:20}}/>
+        <LottieView autoPlay={true} style={{height: 120,backgroundColor: '#fff'}}source={require('../../assets/lottie/empty.json')}/>
         <Text category='h4' style={styles.locationName}>{geoplace?.province} / {geoplace?.district} </Text>
         <Text appearance='hint' style={styles.locationTint}> bölgesinde davete açık kişi bulunamadı!</Text>
         <Button  delayPressIn={0} style={styles.backButton} onPress={goBack}  size='small'>GERİ DÖN</Button>
@@ -93,7 +93,7 @@ export const InvitationPublic = (props) => {
         />
     )
   }
-
+ 
   const userPhoto = (item) => {
     if(item && item.photo) {
       return {uri: item.photo}
