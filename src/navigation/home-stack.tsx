@@ -10,7 +10,6 @@ import {MenuIcon, LeftBackButton, SettingForkIcon} from '../components/icons';
 
 /* Screens */
 import Home from '../screen/home'
-import User from '../screen/auth-user/user';
 import {UserDetail} from '../screen/auth-user/user-detail'
 import {EventDetail} from '../screen/events/event-detail';
 import ChangePhoneScreen from '../screen/auth-user/change-phone';
@@ -362,8 +361,7 @@ export const HomeNavigateStacks = (): React.ReactElement => (
   <BottomTab.Navigator tabBar={props => <HomeBottomNavigation {...props} />}>
     <BottomTab.Screen name='Home'  component={HomeStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name="Notification" component={NotificationStackScreen}></BottomTab.Screen>
-    <BottomTab.Screen name='User' component={UserStackScreen}></BottomTab.Screen>
-    <BottomTab.Screen name='UserDetail' options={{tabBarVisible:false}} component={UserDetailStackScreen}></BottomTab.Screen>
+    <BottomTab.Screen name='UserDetail' component={UserDetailStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='EventDetail' component={EventOrganizationStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='InvitationPublic' component={InvitationPublicStackScreen}></BottomTab.Screen>
     <BottomTab.Screen name='PublicInvitationPlace' component={PublicInvitationPlaceStackScreen}></BottomTab.Screen>

@@ -225,8 +225,9 @@ export const CreateEventScreen = ({route, navigation}) =>  {
             }
           })
 
+          
           // Show message
-          showToastr('Davetiniz oluşturuldu.', 'success');
+          showToastr(eventModel.uid ? 'Davetiniz güncellendi.' :'Davetiniz oluşturuldu.', 'success');
 
           // Clear states
           clearState()

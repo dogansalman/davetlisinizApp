@@ -1,6 +1,6 @@
 import React, {useState, useContext, useEffect} from 'react';
 import {useFocusEffect} from '@react-navigation/native'
-import { ListRenderItemInfo, View, StyleSheet, Alert, Pressable, Image} from 'react-native';
+import { ListRenderItemInfo, View, StyleSheet, Alert, Pressable, Image, Dimensions} from 'react-native';
 import { Button, Card, List, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { PlusOutLineIcon, EmailIcon} from '../components/icons';
@@ -11,6 +11,7 @@ import { UserProfileContext } from '../components/profile-context';
 import { LoadingCard } from '../components/skeleton-loaders';
 import { showToastr } from "../services/toastr";
 import LottieView from 'lottie-react-native';
+
 
 export const EventList = ({ navigation, route }): React.ReactElement => {
   /* Spinner global context */
@@ -124,13 +125,19 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   
   const AddEventButton = (): React.ReactElement  => {
     return (
-      <Pressable 
-      style={({ pressed }) => [ {backgroundColor: pressed  ? '#FFA8A8'  : '#EE5253'}, styles.addEventPressable]}
-      onPress={onCreateEventButtonPress}>
-        <Text style={{alignSelf:'center'}}> 
-          <PlusOutLineIcon fill={'#fff'} width={40} height={40}></PlusOutLineIcon>
-        </Text>
-      </Pressable>
+      <Button style={styles.addEventPressable} onPress={onCreateEventButtonPress} status='primary'  size='medium'>
+        YENİ DAVET OLUŞTUR
+      </Button>
+      
+      // <Pressable 
+      // style={({ pressed }) => [ {backgroundColor: pressed  ? '#FFA8A8'  : '#EE5253'}, styles.addEventPressable]}
+      // onPress={onCreateEventButtonPress}>
+     
+      
+      //   <Text style={{alignSelf:'center', color:'#fff'}}> 
+      //     <PlusOutLineIcon fill={'#fff'} width={20} height={20}></PlusOutLineIcon> Davet Oluştur
+      //   </Text>
+      // </Pressable>
     );
   }
 
@@ -219,13 +226,12 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
             
             {IsEmpty() && <EmptyMessage smallText={view == 'davetlerim' ? 'Hemen yeni bir davet oluşturabilirsiniz!' : 'Henüz bir katılımınız bulunmuyor. Yeni bir davet olduğunda size bildireceğiz.'} message={view == 'davetlerim' ? 'Henüz Davet Bulunmuyor.' : 'Henüz Katılım Bulunmuyor.'}></EmptyMessage>}
             
-            {(IsEmpty() && view == "davetlerim") && <AddEventButton></AddEventButton>}
-
             { !IsEmpty()  && <List
                 contentContainerStyle={styles.listContent}
                 data={view == 'katilimlarim' ? invitedEvents : events}
                 renderItem={renderItem}
               ></List>}
+              {view == 'davetlerim' && <AddEventButton></AddEventButton>}
           </View>
           }
       </View>
@@ -251,13 +257,15 @@ const styles = StyleSheet.create({
     marginBottom:20,
   },
   addEventPressable: {
-    width:60, 
-    height:60, 
-    borderRadius:60, 
-    marginRight:20,
-    marginBottom:20,
+    width: Dimensions.get('screen').width - 30,
+   // width:45,
+    height:35, 
+    borderRadius:5, 
     justifyContent:'center',
-    alignSelf:'flex-end'
+    position:'absolute',
+    bottom:10,
+    //right:20,
+    alignSelf:'center'
   },
   addButton: {
     marginHorizontal: 16,
