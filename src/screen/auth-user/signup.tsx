@@ -1,5 +1,5 @@
 import React, {useState, useContext} from 'react';
-import { View, StyleSheet, Dimensions} from 'react-native';
+import { View, StyleSheet, Dimensions, Modal} from 'react-native';
 import { Button, CheckBox, Text } from '@ui-kitten/components';
 import { TextField } from '../../components/textfield';
 import {ArrowForwardIconOutline } from '../../components/icons';
@@ -9,6 +9,7 @@ import {Validation} from '../../components/validation';
 import {SingUp, validateEmail, validatePhone, sendOTP} from '../../services/user-auth';
 import {showToastr} from '../../services/toastr';
 import {WavyHeader} from '../../components/wavy-header';
+import { WebView } from 'react-native-webview';
 
 export const SingUpScreen = (props) => {
 
@@ -20,6 +21,7 @@ export const SingUpScreen = (props) => {
   const [password_reply, setPasswordReply] = useState(null);
   const [gsm, setGsm] = useState(null);
   const [tersm_accepted, setTermAccepted] = useState(null);
+  const [showPolicy, setShowPolicy] = useState(false)
   
   const onSignInButtonPress = (navigation): void => {
     navigation && navigation.navigate('Login');
@@ -173,8 +175,32 @@ export const SingUpScreen = (props) => {
           onChange={(checked: boolean) => setTermAccepted(checked)}>
           Bir hesap oluşturarak, Davetlimsiniz kullanım sözleşmesini ve gizlilik politikasını kabul ediyorum.
         </CheckBox>
+        <Button
+          appearance='ghost'
+          size='medium'
+          onPress={() => setShowPolicy(true)}>
+          Kullanım Sözleşmesi ve Gizlilik Koşulları
+        </Button>
       </View>
     
+      <Modal animationType="slide" transparent={true} visible={showPolicy}
+      onRequestClose={() => {
+        setShowPolicy(false)
+      }}
+      >
+        <View style={{flex:1, backgroundColor:'#fff'}}>
+          <WebView source={{ uri: 'https://davetlimsiniz.com/policy' }} style={{ marginTop: 0 }} />          
+        </View>
+        <View style={{backgroundColor:'#fff'}}>
+            <Button
+              appearance='ghost'
+              size='medium'
+              onPress={() => setShowPolicy(false)}>
+              Gizlilik Koşullarını Okudum
+            </Button>
+          </View>
+      </Modal>
+
       <View>
         <Button
           disabled={!tersm_accepted}
