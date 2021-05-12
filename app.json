@@ -3,9 +3,9 @@
     "notification": {
       "icon": "./src/assets/images/notification_icon.png"
     },
-    "name": "DavetlisinizApp",
+    "name": "Davetlimsiniz",
     "slug": "789861a0963cdef351b3786e1bd3d76c",
-    "description": "",
+    "description": "Create and manage digital organizations. davetlisiniz.com - 2021",
     "android": {
       "package": "com.davetlisinizapp",
       "useNextNotificationsApi": true,
