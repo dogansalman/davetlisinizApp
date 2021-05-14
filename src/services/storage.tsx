@@ -2,7 +2,6 @@ import * as firebase from 'firebase';
 import * as MediaLibrary from 'expo-media-library';
 import * as FileSystem from 'expo-file-system';
 import { showToastr } from "../services/toastr";
-import { Camera } from 'expo-camera';
 
 /* Generate uuidV4 */
 export const uuidv4 = () => {
@@ -22,7 +21,12 @@ export const  uploadImage = async (uri, path) => {
 
 export const downloadFromUrl = async (url) => {
 
-    const perm = await Camera.getPermissionsAsync();
+    const perm = await MediaLibrary.getPermissionsAsync();
+    if(perm.status != 'granted') {
+      const rePerm = await MediaLibrary.requestPermissionsAsync();
+      if(rePerm.status != 'granted') return;
+    }
+    
     if (perm.status != 'granted') {
       return;
     }
@@ -51,21 +55,21 @@ export const downloadFromUrl = async (url) => {
       showToastr('İndirme Başarısız', 'error', 'bottom');
     }
 
-  }
+}
 
-  export const downloadToTemp = async (uri, ext = 'jpg') => {
-      
-    const downloadResumable = FileSystem.createDownloadResumable(
-      uri,
-      FileSystem.documentDirectory + uuidv4() + '.' +  ext,
-      {}
-    );
+export const downloadToTemp = async (uri, ext = 'jpg') => {
+    
+  const downloadResumable = FileSystem.createDownloadResumable(
+    uri,
+    FileSystem.documentDirectory + uuidv4() + '.' +  ext,
+    {}
+  );
 
-    try {
-      const { uri } = await downloadResumable.downloadAsync();
-      return uri;
-    } catch (e) {
-      showToastr('Kaynağa erişilemedi.', 'error')
-    }
+  try {
+    const { uri } = await downloadResumable.downloadAsync();
+    return uri;
+  } catch (e) {
+    showToastr('Kaynağa erişilemedi.', 'error')
   }
+}
   
