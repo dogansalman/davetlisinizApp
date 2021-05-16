@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect, useContext} from "react";
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
 import { EvaIconsPack } from '@ui-kitten/eva-icons';
@@ -6,8 +6,6 @@ import { AppNavigator } from '../navigation/app.navigator';
 import * as eva from '@eva-design/eva';
 import {AppIconsPack} from './app-icon-pack';
 import {StatusBar, Platform} from 'react-native';
-import { SplashImage } from '../components/splash-image.component';
-import { AppLoading, LoadFontsTask, Task } from './app-loading.component';
 import { appTheme} from './app-theme';
 import Toast from 'react-native-toast-message';
 import { LoaderProvider } from '../components/loader-context';
@@ -15,6 +13,9 @@ import {SpinnerLoader} from '../components/spinnerloader';
 import {UserProfileProvider} from '../components/profile-context';
 import { LogBox } from 'react-native';
 import { ActionSheetProvider } from '@expo/react-native-action-sheet'
+import * as Updates from 'expo-updates';
+import { showToastr } from "../services/toastr";
+import { LoaderContext } from "../components/loader-context";
 
 /*
  * Will warn because container view is ScrollView that contains 3 List components inside.
@@ -29,7 +30,30 @@ LogBox.ignoreLogs([
 LogBox.ignoreAllLogs(true);
 
 
+
+
 export const App = (): React.ReactElement => {
+  
+  const {setVisible} = useContext(LoaderContext)
+
+  /* Get new updates  */
+  useEffect(() => {
+    
+    (async() => {
+      try {
+        const update = await Updates.checkForUpdateAsync();
+        if (update.isAvailable) {
+          setVisible(true)
+          showToastr('Yeni güncelleme alınıyor...', 'success')
+          await Updates.fetchUpdateAsync();
+          await Updates.reloadAsync();
+        }
+      } catch (e) {
+        showToastr('Güncelleme alınamadı... Yeniden deneyin.', 'error')
+      }
+    })()
+
+  }, [])
   return (    
     <React.Fragment>
       <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>

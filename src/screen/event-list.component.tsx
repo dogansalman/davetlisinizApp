@@ -1,9 +1,8 @@
 import React, {useState, useContext, useEffect} from 'react';
 import {useFocusEffect} from '@react-navigation/native'
-import { ListRenderItemInfo, View, StyleSheet, Alert, Pressable, Image, Dimensions} from 'react-native';
+import { ListRenderItemInfo, View, StyleSheet, Alert, Dimensions} from 'react-native';
 import { Button, Card, List, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
-import { PlusOutLineIcon, EmailIcon} from '../components/icons';
 import { observeEvents, getInvitedEventId, getInvitedEvents, attendanceToEvent} from '../services/events'
 import { EventModel } from 'src/model/event-model';
 import { LoaderContext } from "../components/loader-context";
