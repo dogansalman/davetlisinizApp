@@ -104,8 +104,6 @@ export const Login = (props) => {
 
   return (
     <KeyboardView>
-   
-
       <View style={[styles.container, {backgroundColor:'#fff'}]}>
         <WavyHeader
         customStyles={styles.svgCurve}
@@ -162,11 +160,9 @@ export const Login = (props) => {
           <Pressable onPress={onForgotPassButtonPress}>
             <Text style={styles.forgotPasswordText}>Şifremi unuttum</Text>
           </Pressable>
-         
         </View>
       </View>
     </KeyboardView>
- 
   );
 }
 

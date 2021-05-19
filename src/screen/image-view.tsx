@@ -8,7 +8,7 @@ import { showToastr } from '../services/toastr';
 import { LoaderContext } from "../components/loader-context";
 import { useContext } from 'react'
 import { removePost } from '../services/post';
-import * as MediaLibrary from 'expo-media-library';
+
 
 const screen = Dimensions.get('screen');
 const scale = new Animated.Value(1);

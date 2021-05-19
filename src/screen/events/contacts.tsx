@@ -10,23 +10,6 @@ import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview
 import { UserProfileContext } from '../../components/profile-context';
 import { useFocusEffect } from '@react-navigation/native';
 
-/* Docs
-  https://docs.expo.io/versions/latest/sdk/contacts/
-  Daha performanslı flatlist alternatifi kullanılacak
-  https://snack.expo.io/@ethantran2/flipkart-reactessentials-recyclerlistview-example
-  https://github.com/Insomaniacgamer/React-Native-recyclerlistview-demo
-  // SELECTED 
-  https://snack.expo.io/@arunreddy10/rlv-extendedstate-demo
- */
-
- /* TODO 
-    [+] onSelect ContactItem ReRender list item
-    [+] Send Invitation to selected contact items
-    [+] Slow rendering when fast scrolling.! navite dönüştüğünde iyi görünüyor performans 
-    [-] route.params güncellenmiyor !
-    [-] Davet gönder işlemi events/{id}/invitation cloud function içinde dinlenebiliyor mu kontrol et.
-        üye işlemi gerçekleştiğinde push notification yapılacak !  
- */
 export const Contacts = ({ navigation, route }) => {
 
   const styles = StyleSheet.create({

@@ -50,7 +50,7 @@ export const observeUserProfile = () => {
 }
 
 
-// add notification to collection
+/* Add notification to collection */
 export const addNotification = async (message, title, userId, data = null) => {
   return await firebase.default.firestore().collection('users').doc(userId).collection('notifications').doc().set({
       title: title,
@@ -67,6 +67,7 @@ export const getUser = async (userId) => {
   return user.data();
 }
 
+/* Get user async */
 export const getUserAysnc =(userId) => {
   return firebase.default.firestore().collection('users').doc(userId).withConverter(userConverter).get();
 }
@@ -416,7 +417,6 @@ const imageToCloud = async (src) => {
 
 
 /* Get invited events from phone number */
-// TODO TEST EDİLECEK
 export const getInvitedEventsFromPhone = async (user) => {
   try {
     /*

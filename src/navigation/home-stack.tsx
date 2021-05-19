@@ -55,7 +55,7 @@ const UserDetailStackScreen = ({navigation}) => (
   <UserDetailStack.Navigator screenOptions={{
     headerShown: true,
     headerTitle: null,
-    headerTransparent: false,
+    headerTransparent: true,
     headerTintColor: '#666',
     headerPressColorAndroid: '#666',
     headerLeft: () => (

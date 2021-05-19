@@ -1,6 +1,6 @@
 import React, {useEffect, useContext, useState} from 'react';
 import { ScrollView, View, StyleSheet } from 'react-native';
-import { Button, Layout, Divider } from '@ui-kitten/components';
+import { Button, Layout } from '@ui-kitten/components';
 import { ProfileAvatar } from '../../components/profile-avatar.component';
 import { CameraIcon, TrashIcon } from '../../components/icons';
 import { KeyboardView } from '../../components/keyboard-view';

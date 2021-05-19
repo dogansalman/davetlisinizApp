@@ -1,4 +1,4 @@
-import React, {useEffect, useContext, useState} from "react";
+import React, {useContext, useState} from "react";
 import {useFocusEffect} from '@react-navigation/native';
 import { ScrollView, View, StyleSheet} from "react-native";
 import { Button, Layout, Divider, Text } from "@ui-kitten/components";
@@ -88,20 +88,9 @@ export const ChangePassScreen = (props) => {
   );
 
   return (
-    <KeyboardView>
-      <ScrollView
-        style={styles.container}
-        contentContainerStyle={styles.contentContainer}
-      >
-        <Layout style={styles.layoutSectionHeader}>
-          <Divider></Divider>
-        </Layout>
+    <View style={{flex:1}}>
+      <View style={styles.container}>
 
-        <Layout style={styles.layoutSection} level="1">
-          <Divider></Divider>
-        </Layout>
-
-        <View style={[styles.formContainer]}>
           <TextField
             label={"Mevcut Şifre"}
             validate={"password"}
@@ -131,8 +120,8 @@ export const ChangePassScreen = (props) => {
             placeholder={"*****"}
             autoCapitalize={"words"}
           />
-        </View>
-      </ScrollView>
+
+      </View>
 
       <View style={styles.footerContainer}>
         <Button
@@ -142,7 +131,7 @@ export const ChangePassScreen = (props) => {
           TAMAM
         </Button>
       </View>
-    </KeyboardView>
+    </View>
   );
 }
 
@@ -153,24 +142,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#ffffff",
-  },
-  layoutSectionHeader: {
-    flex: 1,
-    backgroundColor: "#ffffff",
-    marginTop: 60,
-  },
-  contentContainer: {
-    paddingBottom: 24,
-  },
-  layoutSection: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
-    marginTop: 10,
-  },
-  formContainer: {
-    marginTop: 25,
-    paddingHorizontal: 16,
+    paddingTop:60,
+    paddingHorizontal:24
   },
   description: {
     flex: 1,

@@ -51,17 +51,11 @@ export const ChangePhoneScreen = ({navigation}) => {
  
   }, [navigation])
 
-
-
   return (
       <View style={{flex:1}}>
         <View
           style={styles.container}>
-          <Layout
-            style={styles.layoutSection}
-            level='1'>
-              
-          </Layout>
+          <Layout style={styles.layoutSection} level='1'></Layout>
           <View style={styles.alternativeContainer}>
                 {!profile.phone && <Text category='h3' style={styles.textHeader}>Numaranızı Kaydedin ve Doğrulayın</Text>}
 

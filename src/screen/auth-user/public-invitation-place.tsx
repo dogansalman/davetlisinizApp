@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState, useRef } from 'react'
 import { View, Image, StyleSheet, Dimensions, FlatList, Alert, Easing, SafeAreaView, Animated, BackHandler} from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { LoaderContext } from '../../components/loader-context'
-import { Text, ListItem, Icon, Divider, Button, IconElement } from '@ui-kitten/components';
+import { Text, ListItem, Icon, Button, IconElement } from '@ui-kitten/components';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { setPublicPermissionPlace, getUserAllowedPlaces, deleteAllowedPlace } from '../../services/user-auth';
 import { UserProfileContext } from '../../components/profile-context';
@@ -38,15 +38,10 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
   }
 
 
-  /* TODO
-    Mutlaka nasıl çalıştığını öğren !
-    Docs: https://avarekodcu.com/konu/24/react-native-animasyonlar-animated-api
-
-    TODO: İl ilçe seçimi işlemi ilk kurguda hata yapıldığı ve hatalı kurgunun üzerine devam edildiği için 
-          oldukça karmaşık oldu. daha sonra yeniden iyileştirilmesi gerekebilir.
-          Geoplace ile uyumlu olarak province/district olarak kayıt tutulmakta aynı zamanda eğer seçim  
-          bir il(Merkez) ise il bilgiside ilçelerin tutulduğu district dizisine eklenmekte
-
+  /*  İl ilçe seçimi işlemi ilk kurguda hata yapıldığı ve hatalı kurgunun üzerine devam edildiği için 
+      oldukça karmaşık oldu. daha sonra yeniden iyileştirilmesi gerekebilir.
+      Geoplace ile uyumlu olarak province/district olarak kayıt tutulmakta aynı zamanda eğer seçim  
+      bir il(Merkez) ise il bilgiside ilçelerin tutulduğu district dizisine eklenmekte
   */
   
   const interpolatedHeight = animatedHeight.interpolate({
@@ -135,6 +130,7 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
 
   }
 
+  /* Contact selected checkmark icon */
   const renderItemIcon = (item, id) => {
     const isSelected = selectedPlaces.find(f => f.province == item.id && f.district == id);
     return (
@@ -163,9 +159,7 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
       idx < 0 ? sn_.push({province: item.id, district: selectedPlace}) : sn_.splice(idx, 1)
     }
     
-    
     setSelectedPlace(sn_);
-    
   }
 
   /* Render and sub render place item Province & District */
@@ -214,9 +208,6 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
       }, {
         text: "Tamam", onPress: () => {
           setVisible(true);
-
-
-       
           deleteAllowedPlace(selectedPlaces).then(() => {
             (async () => {
               setSelectedPlace([]);
