@@ -38,22 +38,23 @@ export const App = (): React.ReactElement => {
 
   /* Get new updates  */
   useEffect(() => {
-    
     (async() => {
+      if(__DEV__) return;
       try {
         const update = await Updates.checkForUpdateAsync();
         if (update.isAvailable) {
           setVisible(true)
-          showToastr('Yeni güncelleme alınıyor...', 'success')
+          showToastr('Yeni güncelleme alınıyor.', 'success')
           await Updates.fetchUpdateAsync();
           await Updates.reloadAsync();
         }
       } catch (e) {
-        showToastr('Güncelleme alınamadı... Yeniden deneyin.', 'error')
+        showToastr('Güncelleme alınamadı. Yeniden deneyin.', 'error')
       }
     })()
 
   }, [])
+
   return (    
     <React.Fragment>
       <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>

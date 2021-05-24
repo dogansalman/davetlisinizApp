@@ -3,6 +3,7 @@
     "notification": {
       "icon": "./src/assets/images/notification_icon.png"
     },
+    "version": "0.0.2",
     "name": "Davetlimsiniz",
     "slug": "789861a0963cdef351b3786e1bd3d76c",
     "description": "Create and manage digital organizations. davetlisiniz.com - 2021",
