@@ -1,8 +1,8 @@
 import React, {useEffect, useState} from 'react';
-import { StyleSheet, Dimensions, View } from 'react-native';
+import { StyleSheet, Dimensions, View, Linking, Pressable } from 'react-native';
 import {Button, Text, Divider} from '@ui-kitten/components';
 import MapView, {Marker} from 'react-native-maps';
-import {CloseXIcon} from '../../components/icons';
+import {CloseXIcon, NavigationIconOutline} from '../../components/icons';
 
 export const Maps = ({navigation, route}) => {
 
@@ -17,7 +17,10 @@ export const Maps = ({navigation, route}) => {
       <Divider style={{backgroundColor:'#e4e4e4', marginTop:10, height:1}}></Divider>
     </View>
   );
-  
+
+  const openNavigation = () => {
+    Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${region.latitude},${region.longitude}`);
+  }
 
   useEffect(() => {
      const unsubscribe = navigation.addListener('focus', () => {
@@ -44,11 +47,15 @@ export const Maps = ({navigation, route}) => {
         <MapView  ref={((r) => mapRef = r)} style={style.mapStyle} initialRegion={region}>
               {region && <Marker draggable={false} coordinate={region} />}
         </MapView>
-     
       </View>
-
+      <View>
+      <Pressable onPress={openNavigation} style={({ pressed }) => [{opacity: pressed ? .7 : .9}, style.navigationButton]}>
+        <View style={style.navigationButtonContainer}>
+          <NavigationIconOutline fill={'#F0F0F0'} width={25} height={25}></NavigationIconOutline>
+        </View>
+      </Pressable>
+      </View>
     </View>
-
   )
 }
 
@@ -66,5 +73,23 @@ const style = StyleSheet.create({
   card: {
     margin: 2,
   },
+  navigationButtonContainer: {
+    height:50, width:50, 
+    borderRadius:40,
+    alignContent:'center',
+    backgroundColor:'#A1A1A1',
+    alignItems:'center',
+    justifyContent:'center'
+  },
+  navigationButton: {
+    justifyContent:'flex-end',
+    alignSelf:'flex-end',
+    bottom:10,
+    right:20,
+    alignItems:'center',
+    alignContent:'center',
+    textAlign:'center',
+    
+  }
 })
 export default Maps
