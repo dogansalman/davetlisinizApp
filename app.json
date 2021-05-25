@@ -16,7 +16,8 @@
         "googleMaps": {
           "apiKey": "AIzaSyCkIx4yvBRoZzEVDTpVfn1GYm6xLnSvjV8"
         }
-      }
+      },
+      "versionCode": 2
     },
     
     "web": {
