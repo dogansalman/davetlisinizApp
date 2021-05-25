@@ -153,6 +153,7 @@ export const Contacts = ({ navigation, route }) => {
     render() {
         const selectedItems = this.props.extendedState.selected;
         const invitedItems = this.props.extendedState.invitated;
+      
         const id = this.props.item.id;
         const gsm = this.props.item.phone && this.props.item.phone.replace(/\s/g,'').trim().slice(-10)
         const isSelected = (id in selectedItems) ? true : false;
@@ -255,6 +256,7 @@ export const Contacts = ({ navigation, route }) => {
   }
 
   useEffect(() => {
+    /* get invitations when changed route param */
     getInvitations(route.params.event_id).then(r => {
       const _invitedPhones = [];
       r.forEach(i => _invitedPhones.push(i.gsm));
@@ -262,9 +264,10 @@ export const Contacts = ({ navigation, route }) => {
     })
     ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
     
-  }, [route.params?.event_id]);
+  }, [route.params]);
   
   useFocusEffect(
+    /* set null searchtext on focused screen */
     React.useCallback(() => {
       setSearchTxt('');
       setExtendedState({...extendedState, selected: {}});  
@@ -279,7 +282,6 @@ export const Contacts = ({ navigation, route }) => {
   }, [searchTxt])
 
   return (
-
     <View style={{flex:1}}>
       <View style={{flex:1, backgroundColor:'#fff'}}>
       <View style={styles.searchInputContainer}>
@@ -301,9 +303,7 @@ export const Contacts = ({ navigation, route }) => {
         <View>
           <Button onPress={onNavigatePublicInvitation} delayPressIn={0} appearance='ghost' status='basic' style={{borderRadius:0}} accessoryLeft={RegisterIcon}></Button>   
         </View>
-    
       </View>
-      
 
         { loading && <View style={{height:200}}>
           <LoadingList></LoadingList>
