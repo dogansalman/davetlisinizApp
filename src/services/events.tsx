@@ -79,7 +79,6 @@ export const getInvitations  = async (event_id) =>  {
   (await snapshot).docs.forEach(r => {
     invitations.push(r.data());
   });
-  
   return invitations;
 }
 
@@ -176,7 +175,7 @@ export const addInvitation = (event_id, contacts, auth_user_phone) => {
           "gsm": numb,
           "sended": false,
           "fullname": el.name,
-          "invitated_date": firebase.firestore.Timestamp.now().toDate()
+          "invitated_date": firebase.default.firestore.Timestamp.now().toDate()
         });
 
         return o
@@ -197,10 +196,17 @@ export const addInvitation = (event_id, contacts, auth_user_phone) => {
 export const getPublicUser = async (province, district) => {
   const publicUser = [];
   const snapshot = firebase.default.firestore().collection(`public/${province}/${district}`).get();
-  (await snapshot).docs.forEach(f => { 
-    const user = f.data();
-    publicUser.push(Object.assign(user, {'id': f.id}))
-   })
+
+  const snaps = (await snapshot).docs;
+  for (let i = 0; i < snaps.length; i++) {
+    const user = snaps[i].data();
+    const id = snaps[i].id;
+    const user_detail = (await firebase.default.firestore().collection('users').doc(id).get()).data();
+    if(user_detail.public_to_invitation) {
+      publicUser.push(Object.assign(user, {'id': id}))
+    }
+  }
+ 
    return publicUser;
 
 }

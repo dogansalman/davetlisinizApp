@@ -49,9 +49,9 @@ export const Maps = ({navigation, route}) => {
         </MapView>
       </View>
       <View>
-      <Pressable onPress={openNavigation} style={({ pressed }) => [{opacity: pressed ? .7 : .9}, style.navigationButton]}>
+      <Pressable onPress={openNavigation} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, style.navigationButton]}>
         <View style={style.navigationButtonContainer}>
-          <NavigationIconOutline fill={'#F0F0F0'} width={25} height={25}></NavigationIconOutline>
+          <NavigationIconOutline fill={'#EE5253'} width={25} height={25}></NavigationIconOutline>
         </View>
       </Pressable>
       </View>
@@ -75,9 +75,11 @@ const style = StyleSheet.create({
   },
   navigationButtonContainer: {
     height:50, width:50, 
+    borderColor:'#e8e8e8',
+    borderWidth:1,
     borderRadius:40,
     alignContent:'center',
-    backgroundColor:'#A1A1A1',
+    backgroundColor:'#fff',
     alignItems:'center',
     justifyContent:'center'
   },

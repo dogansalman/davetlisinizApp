@@ -9,6 +9,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { showToastr } from "../../services/toastr";
 import { addInvitation, getInvitations } from '../../services/events';
 import LottieView from 'lottie-react-native';
+import { UserProfileContext } from '../../components/profile-context';
 
 export const InvitationPublic = (props) => {
   const {setVisible} = useContext(LoaderContext);
@@ -17,6 +18,7 @@ export const InvitationPublic = (props) => {
   const [eventId, setEventId] = useState(0);
   const [onload, setLoad] = useState(true)
   const [extendedState, setExtendedState] = useState([])
+  const { profile } = useContext(UserProfileContext);
 
   const InviteUser = (item) => {
     Alert.alert("Onay", "Davet göndermek istediğinize emin misiniz ?", [
@@ -31,12 +33,12 @@ export const InvitationPublic = (props) => {
               name: item.fullname,
               phone: item.phone
             }]
-            addInvitation(eventId, invitedUser)
+            addInvitation(eventId, invitedUser, profile.phone)
             .then(() => {
               // navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: route.params.event_id} })
               showToastr("Davet isteğiniz iletildi.", "success");
             }).catch(e => {
-              showToastr("Ups! Bir sorun oldu. Tekrar deneyin", "error");
+              showToastr("Bir sorun oldu. Tekrar deneyin", "error");
             })
             
             }
@@ -47,27 +49,26 @@ export const InvitationPublic = (props) => {
     props.navigation.goBack();
   }
 
-  const EmptyMessage = (): React.ReactElement => {
-  
+  const EmptyMessage = (props): React.ReactElement => {
     return (
-       !onload && <View style={styles.emptyView}>
-        <LottieView autoPlay={true} style={{height: 120,backgroundColor: '#fff'}}source={require('../../assets/lottie/empty.json')}/>
-        <Text category='h4' style={styles.locationName}>{geoplace?.province} / {geoplace?.district} </Text>
-        <Text appearance='hint' style={styles.locationTint}> bölgesinde davete açık kişi bulunamadı!</Text>
-        <Button  delayPressIn={0} style={styles.backButton} onPress={goBack}  size='small'>GERİ DÖN</Button>
-        
-        <Divider></Divider>
-
+      <View style={styles.emptyContainer}>
+       <LottieView autoPlay={true} style={{height: 120,backgroundColor: '#fff'}}source={require('../../assets/lottie/empty.json')}/>
+        <Text style={{padding:20,  textAlign:'center'}} appearance='hint'  category='h5'>Özel katılımcı bulunamadı.</Text>
+        <Text category='p2' appearance='hint' style={{ padding:10, textAlign:'center'}}>
+        {geoplace?.province} / {geoplace?.district} bölgesinde kayıtlı özel katılımcı kaydı bulunamadı. 
+          </Text>
       </View>
     )
   }
 
+  const alreadInvited = (phone) => {
+    return extendedState.find(f => f == phone)
+  }
+
   const renderItemIcon = (phone) => {
-    const isSelected = extendedState .find(f => f == phone)
     return (
-        isSelected ? <Text style={styles.invitedText} category='s2'> Davet Edildi</Text> : null
+      alreadInvited(phone) ? <Text style={styles.invitedText} category='s2'> Davet Edildi</Text> : null
     )
-   
   }
 
 
@@ -81,12 +82,14 @@ export const InvitationPublic = (props) => {
   }
 
   const renderItem = ({ item }) => {
+    const invited = alreadInvited(item.phone) ? true : false
     return (
         <ListItem
             key={item.id}
             title={`${item.fullname}`}
             description={`${geoplace.province} / ${geoplace.district}`}
             delayPressIn={0}
+            disabled={invited}
             onPress={() => InviteUser(item)}
             accessoryLeft={() => <AvatarIcon item={item}></AvatarIcon> }
             accessoryRight={() =>  renderItemIcon(item.phone) }
@@ -134,15 +137,15 @@ export const InvitationPublic = (props) => {
       
       { onload && <LoadingList></LoadingList> }
 
-      {
-         !onload && publicUsers.length > 0 ?  <FlatList
+      { (!onload && publicUsers.length > 0) && <FlatList
            style={{marginTop:50}}
            data={publicUsers}
            renderItem={renderItem}
            extraData={extendedState}
            keyExtractor={item => item.id}
-       /> : <EmptyMessage></EmptyMessage>
-      }
+       />   }
+       {(publicUsers.length == 0 && !onload) &&  <EmptyMessage></EmptyMessage>}
+     
     </SafeAreaView>
   )
   
@@ -151,6 +154,15 @@ export const InvitationPublic = (props) => {
 const styles = StyleSheet.create({
   emptyView: {
     flex: 1,
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    backgroundColor: '#fff'
+  },
+  emptyContainer: {
+    flex: 1,
+    flexDirection: 'column',
     justifyContent: 'center',
     alignContent: 'center',
     alignItems: 'center',
