@@ -204,11 +204,16 @@ export const reSendOTP = async () => {
     firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).get()
       .then(snapshot => {
         const serverDateTime = firebase.default.firestore.Timestamp.now().toDate();
-        const lastValidityDate = new Date(snapshot.data().otp_last_validity.seconds * 1000)
-        if (lastValidityDate > serverDateTime) {
-          reject("Lütfen bir süre bekleyin ve tekrar deneyin.");
-          return;
+
+        /* Telefon dogrulandiginde last_validity null olacagi icin kontrol pas geciliyor. */
+        if(snapshot.data().otp_last_validity) {
+          const lastValidityDate = new Date(snapshot.data().otp_last_validity.seconds * 1000)
+          if (lastValidityDate > serverDateTime) {
+            reject("Lütfen bir süre bekleyin ve tekrar deneyin.");
+            return;
+          }
         }
+        
         serverDateTime.setMinutes(serverDateTime.getMinutes() + 4);
 
         const otp_no = GenerateOTP();
@@ -444,6 +449,7 @@ export const getInvitedEventsFromPhone = async (user) => {
                   // add notification 
                   firebase.default.firestore().collection('events').doc(i.id).get()
                   .then(evt => {
+                    if(!evt.data().owner_user) return;
                     firebase.default.firestore().collection('users').doc(evt.data().owner_user).get().then(usr_ => {
                       const {firstname, lastname} = usr_.data();
                       const message = `${firstname} ${lastname} size bir davet gönderdi.`;

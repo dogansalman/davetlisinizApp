@@ -1,8 +1,9 @@
 import React, {useEffect, useContext, useState} from 'react';
 import { View, StyleSheet } from 'react-native';
-import { Button, Layout, Text } from '@ui-kitten/components';
+import { Button, Layout } from '@ui-kitten/components';
 import { ProfileAvatar } from '../../components/profile-avatar.component';
-import { CameraIcon, TrashIcon } from '../../components/icons';
+import { TrashIcon } from '../../components/icons';
+import {KeyboardView} from '../../components/keyboard-view';
 import {LoaderContext} from '../../components/loader-context';
 import * as firebase from 'firebase';
 import { TextField } from '../../components/textfield';
@@ -15,7 +16,7 @@ import  {UserProfileContext}  from '../../components/profile-context'
 import ImageManipulation from '../../components/image-manipulation';
 
 
-export const UserDetail = (props) => {
+export const UserDetail = () => {
 
   const {setVisible} = useContext(LoaderContext)
   const { profile, setProfile } = useContext(UserProfileContext);
@@ -119,7 +120,8 @@ export const UserDetail = (props) => {
   }, [])
 
   return (
-    <View style={styles.container}>
+    <KeyboardView>
+  <View style={styles.container}>
       <View style={styles.container}>
         <Layout
           style={styles.photoSection}
@@ -132,11 +134,7 @@ export const UserDetail = (props) => {
           />
      
         </Layout>
-        {/* <Layout style={{ alignItems:'center', paddingTop:5}}>
-
-       
-
-        </Layout> */}
+  
         <View style={[styles.container, styles.formContainer]}>
 
           <TextField
@@ -195,6 +193,9 @@ export const UserDetail = (props) => {
           setVisibleEditor(!isVisibleEditor)
         }}></ImageManipulation>}
     </View>
+  
+    </KeyboardView>
+  
   );
 }
 
@@ -213,7 +214,7 @@ const styles = StyleSheet.create({
   photoSection: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor:'#f5f7fa',
+    backgroundColor:'#fff',
     marginTop:0,
     paddingTop:60,
     justifyContent: 'center',

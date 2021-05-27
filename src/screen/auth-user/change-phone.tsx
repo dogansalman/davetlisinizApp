@@ -31,14 +31,10 @@ export const ChangePhoneScreen = ({navigation}) => {
     .then(() => {
       setVisible(true)
       changePhone(phone).then(() => {
+        setVisible(false)
         navigation.navigate('Verification', {screen: 'Verification'});
         showToastr('Numaranız güncellendi', 'success')
-
-        setVisible(false)
-      }).catch(err =>  {
-        setVisible(false)
-          showToastr(err, 'error')
-        })
+      })
     }).catch(err => {
       showToastr(err, 'error')
       setVisible(false)
@@ -47,7 +43,9 @@ export const ChangePhoneScreen = ({navigation}) => {
 
   useEffect(() => {
     setPhone(profile.phone)
-    setVisible(false);   
+    setVisible(false);
+    
+    return () => {}
  
   }, [navigation])
 
@@ -78,19 +76,15 @@ export const ChangePhoneScreen = ({navigation}) => {
               keyboardType={'numeric'}/>    
           </View>
         </View>
-        <View style={styles.footerContainer}>
+          <View style={styles.footerContainer}>
 
-          <Button disabled={!phone || phone.length != 10}
-              style={styles.doneButton}
-              onPress={onChangePhoneButtonPress}>
-              TAMAM
-          </Button>
-
-          <TouchableOpacity style={styles.tinyButtonContainer} activeOpacity={0.8} onPress={onLogOutButtonPress}>
-              <Text style={styles.tinyButton}>Oturumu Kapat</Text>
-          </TouchableOpacity>
-
-        </View>
+            <Button disabled={!phone || phone.length != 10}
+                style={styles.doneButton}
+                onPress={onChangePhoneButtonPress}>
+                TAMAM
+            </Button>
+            
+          </View>
         </View>
   );
 }

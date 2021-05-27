@@ -209,7 +209,7 @@ const styles = StyleSheet.create({
       resizeMode: 'cover',
     },
     topBar: {
-      backgroundColor:'#f8f8f8',
+      backgroundColor:'#fff',
       justifyContent:'center',
       padding:20,
       alignItems: 'center',
