@@ -1,7 +1,7 @@
 import React, {useEffect, useState, useContext} from 'react'
 import {  View, StyleSheet, TouchableOpacity, Dimensions, TextInput} from 'react-native';
 import * as ContactApi from 'expo-contacts';
-import { Button, Divider, Icon, Text} from '@ui-kitten/components';
+import { Button, Icon, Text} from '@ui-kitten/components';
 import {addInvitation, getInvitations, getEventGeoplace} from '../../services/events';
 import {LeftBackButton, RegisterIcon} from '../../components/icons';
 import { showToastr } from "../../services/toastr";
@@ -188,7 +188,6 @@ export const Contacts = ({ navigation, route }) => {
               </View>
             </View>
           </TouchableOpacity>
-          <Divider></Divider>
         </View>
         );
     }

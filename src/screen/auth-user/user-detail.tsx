@@ -1,9 +1,8 @@
 import React, {useEffect, useContext, useState} from 'react';
-import { ScrollView, View, StyleSheet } from 'react-native';
-import { Button, Layout } from '@ui-kitten/components';
+import { View, StyleSheet } from 'react-native';
+import { Button, Layout, Text } from '@ui-kitten/components';
 import { ProfileAvatar } from '../../components/profile-avatar.component';
 import { CameraIcon, TrashIcon } from '../../components/icons';
-import { KeyboardView } from '../../components/keyboard-view';
 import {LoaderContext} from '../../components/loader-context';
 import * as firebase from 'firebase';
 import { TextField } from '../../components/textfield';
@@ -24,14 +23,14 @@ export const UserDetail = (props) => {
 
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
-  const renderPhotoButton = (): React.ReactElement => (
-    <Button
+  const renderRemovePhotoBtn = (): React.ReactElement => (
+    (user && user.photo) ? <Button
       style={styles.photoButton}
       size='medium'
       status='basic'
-      onPress={onChooseImagePress}
-      accessoryLeft={CameraIcon}
-    />
+      onPress={removePhoto}
+      accessoryLeft={TrashIcon}
+    /> : null
   );
 
 
@@ -73,18 +72,6 @@ export const UserDetail = (props) => {
       showToastr(err, 'error')
       setVisible(true)
     })
-  }
-
-  const RemoveProfilePhotoButton = (): React.ReactElement => {
-    if(user && user.photo) 
-    {
-      return (
-        <Button accessoryLeft={TrashIcon} appearance='ghost' onPress={removePhoto} size='small' status='basic'>
-        Fotoğrafı Kaldır
-        </Button>
-      )
-    } 
-    return ( null )
   }
 
 
@@ -132,24 +119,24 @@ export const UserDetail = (props) => {
   }, [])
 
   return (
-    <KeyboardView style={styles.container}>
-      <ScrollView
-        style={styles.container}
-        contentContainerStyle={styles.contentContainer}>
+    <View style={styles.container}>
+      <View style={styles.container}>
         <Layout
           style={styles.photoSection}
           level='1'>
           <ProfileAvatar
             style={styles.photo}
             source={profileImage()}
-            editButton={renderPhotoButton}
+            editButton={renderRemovePhotoBtn}
+            onPress={onChooseImagePress}
           />
+     
         </Layout>
-        <Layout style={{ alignItems:'center', paddingTop:5}}>
+        {/* <Layout style={{ alignItems:'center', paddingTop:5}}>
 
-        <RemoveProfilePhotoButton></RemoveProfilePhotoButton>
+       
 
-        </Layout>
+        </Layout> */}
         <View style={[styles.container, styles.formContainer]}>
 
           <TextField
@@ -183,7 +170,7 @@ export const UserDetail = (props) => {
 
         </View>
 
-      </ScrollView>
+      </View>
 
       <View style={styles.padding}>
         <Button
@@ -207,7 +194,7 @@ export const UserDetail = (props) => {
           setUri('');
           setVisibleEditor(!isVisibleEditor)
         }}></ImageManipulation>}
-    </KeyboardView>
+    </View>
   );
 }
 
@@ -226,14 +213,16 @@ const styles = StyleSheet.create({
   photoSection: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor:'#f5f7fa',
     marginTop:0,
-    paddingTop:20,
+    paddingTop:60,
     justifyContent: 'center',
-    alignContent: 'center'
+    alignContent: 'center',
   },
   photo: {
     aspectRatio: 1.0,
-    height: 140,
+    height: 200,
+    marginBottom:20,
   },
   formContainer: {
     marginTop: 48,

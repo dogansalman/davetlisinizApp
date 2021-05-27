@@ -1,8 +1,8 @@
-import React, {useContext, useEffect, useState} from 'react'
-import {View, StyleSheet, SafeAreaView, FlatList, Alert} from 'react-native';
+import React, {useContext, useState} from 'react'
+import {View, StyleSheet, FlatList, Alert} from 'react-native';
 import { LoaderContext } from '../../components/loader-context'
 import { getPublicUser } from '../../services/events';
-import { Icon, ListItem, Text, Button, Divider } from '@ui-kitten/components';
+import { Icon, ListItem, Text} from '@ui-kitten/components';
 import { Avatar } from '@ui-kitten/components';
 import { LoadingList } from '../../components/skeleton-loaders';
 import { useFocusEffect } from '@react-navigation/native';
@@ -45,18 +45,14 @@ export const InvitationPublic = (props) => {
       }]);
   }
   
-  const goBack = () => {
-    props.navigation.goBack();
-  }
-
-  const EmptyMessage = (props): React.ReactElement => {
+   const EmptyMessage = (props): React.ReactElement => {
     return (
       <View style={styles.emptyContainer}>
        <LottieView autoPlay={true} style={{height: 120,backgroundColor: '#fff'}}source={require('../../assets/lottie/empty.json')}/>
         <Text style={{padding:20,  textAlign:'center'}} appearance='hint'  category='h5'>Özel katılımcı bulunamadı.</Text>
         <Text category='p2' appearance='hint' style={{ padding:10, textAlign:'center'}}>
-        {geoplace?.province} / {geoplace?.district} bölgesinde kayıtlı özel katılımcı kaydı bulunamadı. 
-          </Text>
+          {geoplace?.province} / {geoplace?.district} bölgesinde kayıtlı özel katılımcı kaydı bulunamadı. 
+        </Text>
       </View>
     )
   }
@@ -84,16 +80,29 @@ export const InvitationPublic = (props) => {
   const renderItem = ({ item }) => {
     const invited = alreadInvited(item.phone) ? true : false
     return (
+   
         <ListItem
-            key={item.id}
-            title={`${item.fullname}`}
-            description={`${geoplace.province} / ${geoplace.district}`}
-            delayPressIn={0}
-            disabled={invited}
-            onPress={() => InviteUser(item)}
-            accessoryLeft={() => <AvatarIcon item={item}></AvatarIcon> }
-            accessoryRight={() =>  renderItemIcon(item.phone) }
-        />
+              key={item.id}
+              title={`${item.fullname}`}
+              description={`${geoplace.province} / ${geoplace.district}`}
+              delayPressIn={0}
+              disabled={invited}
+              onPress={() => InviteUser(item)}
+              accessoryLeft={() => <AvatarIcon item={item}></AvatarIcon> }
+              accessoryRight={() =>  renderItemIcon(item.phone) }
+          />
+      
+  
+    )
+  }
+
+  const HeaderTop = (): React.ReactElement => {
+    return (
+        <View style={[styles.topBar]}>
+            <Text style={[styles.locationText, {marginTop:40}]}>{geoplace?.province} / {geoplace?.district}</Text>
+            <Text style={[styles.desc, {marginTop:10}]}>Davetin gerçekleşeceği konumda tüm davetlere katılabilen özel kullanıcılara davet gönderebilirsiniz. 
+            </Text> 
+        </View>
     )
   }
  
@@ -127,18 +136,12 @@ export const InvitationPublic = (props) => {
   )  
 
   return (
-    <SafeAreaView style={[styles.container]}>
-
-     { !onload && <View style={[styles.topBar, {justifyContent:'center', padding:20}]}>
-          <Text style={[styles.locationText, {marginTop:40}]}>{geoplace?.province} / {geoplace?.district}</Text>
-          <Text style={[styles.desc, {marginTop:10}]}>Davetin gerçekleşeceği konumda tüm davetlere katılabilen özel kullanıcılara davet gönderebilirsiniz. 
-          </Text> 
-      </View>       }
-      
+    <View style={[styles.container]}>
+     
+      {(!onload && publicUsers.length > 0) && <HeaderTop></HeaderTop>}
       { onload && <LoadingList></LoadingList> }
 
       { (!onload && publicUsers.length > 0) && <FlatList
-           style={{marginTop:50}}
            data={publicUsers}
            renderItem={renderItem}
            extraData={extendedState}
@@ -146,7 +149,7 @@ export const InvitationPublic = (props) => {
        />   }
        {(publicUsers.length == 0 && !onload) &&  <EmptyMessage></EmptyMessage>}
      
-    </SafeAreaView>
+    </View>
   )
   
 }
@@ -171,7 +174,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex:1,
-    backgroundColor: '#fff'
+    backgroundColor: '#fff',
   },
   avatar: {
     alignSelf: 'center',
@@ -206,14 +209,13 @@ const styles = StyleSheet.create({
       resizeMode: 'cover',
     },
     topBar: {
-      marginTop: 70,
-      height: 70,
+      backgroundColor:'#f8f8f8',
+      justifyContent:'center',
+      padding:20,
       alignItems: 'center',
-      justifyContent: 'center',
       alignContent:'center',
       alignSelf:'center',
       textAlign:'center',
-      position: 'absolute',
       top: 0,
       left: 0,
       right: 0,
@@ -223,11 +225,11 @@ const styles = StyleSheet.create({
       fontSize: 20,
     },
     locationText: {
-      color: 'white',
+      color: '#b6b6b6',
       fontSize: 27,
     },
     desc: {
-      color: 'white',
+      color: '#b6b6b6',
       fontSize: 14,
       marginTop:0,
       padding:5

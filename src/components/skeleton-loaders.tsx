@@ -41,14 +41,14 @@ const SkeletonContactLoader = (props): React.ReactElement => (
 export const LoadingList = (props): React.ReactElement => {
   return (
     <View style={{ 
-            top: props.top || 40,
+            top: props.top || 60,
             alignItems: 'flex-start',
             alignSelf: 'flex-start',
             justifyContent: 'flex-start',
             alignContent: 'flex-start',
             backgroundColor: '#ffffff',
             width: Dimensions.get("screen").width,
-            height: Dimensions.get("screen").height - 40
+            height: Dimensions.get("screen").height - 60
           }}>
           <SkeletonContactLoader></SkeletonContactLoader>
       </View>
