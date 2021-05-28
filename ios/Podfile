@@ -56,6 +56,8 @@ target 'DavetlisinizApp' do
 
   pod 'RNCAsyncStorage', :path => '../node_modules/@react-native-async-storage/async-storage'
 
+  pod 'RNDateTimePicker', :path => '../node_modules/@react-native-community/datetimepicker'
+
   target 'DavetlisinizAppTests' do
     inherit! :complete
     # Pods for testing
