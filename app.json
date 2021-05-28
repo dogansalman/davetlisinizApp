@@ -3,6 +3,10 @@
     "notification": {
       "icon": "./src/assets/images/notification_icon.png"
     },
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "version": "0.0.3",
     "name": "Davetlimsiniz",
     "slug": "789861a0963cdef351b3786e1bd3d76c",
