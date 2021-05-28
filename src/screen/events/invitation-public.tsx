@@ -1,4 +1,4 @@
-import React, {useContext, useState} from 'react'
+import React, {useContext, useEffect, useState} from 'react'
 import {View, StyleSheet, FlatList, Alert} from 'react-native';
 import { LoaderContext } from '../../components/loader-context'
 import { getPublicUser } from '../../services/events';
@@ -18,6 +18,7 @@ export const InvitationPublic = (props) => {
   const [eventId, setEventId] = useState(0);
   const [onload, setLoad] = useState(true)
   const [extendedState, setExtendedState] = useState([])
+  const [refresh, setRefrest] = useState(false)
   const { profile } = useContext(UserProfileContext);
 
   const InviteUser = (item) => {
@@ -28,6 +29,7 @@ export const InvitationPublic = (props) => {
         style: "cancel"
       }, {  
            text: "Tamam", onPress: () => { 
+            setVisible(true)
             /* get user current gsm */
             const invitedUser = [{
               name: item.fullname,
@@ -35,10 +37,16 @@ export const InvitationPublic = (props) => {
             }]
             addInvitation(eventId, invitedUser, profile.phone)
             .then(() => {
-              // navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: route.params.event_id} })
+              // add invited list
+              const _invitedPhones = extendedState;
+              _invitedPhones.push(item.phone)
+              setExtendedState(_invitedPhones);   
+              setRefrest(true)  
+              setVisible(false)
               showToastr("Davet isteğiniz iletildi.", "success");
             }).catch(e => {
               showToastr("Bir sorun oldu. Tekrar deneyin", "error");
+              setVisible(false)
             })
             
             }
@@ -99,9 +107,8 @@ export const InvitationPublic = (props) => {
   const HeaderTop = (): React.ReactElement => {
     return (
         <View style={[styles.topBar]}>
-            <Text style={[styles.locationText, {marginTop:40}]}>{geoplace?.province} / {geoplace?.district}</Text>
-            <Text style={[styles.desc, {marginTop:10}]}>Davetin gerçekleşeceği konumda tüm davetlere katılabilen özel kullanıcılara davet gönderebilirsiniz. 
-            </Text> 
+          <Text style={{padding:5,  textAlign:'center'}} appearance='hint'  category='h5'>{geoplace?.province} / {geoplace?.district}</Text>
+          <Text category='p2' appearance='hint' style={{ padding:10, textAlign:'center'}}>Davetin gerçekleşeceği konumda tüm davetlere katılabilen özel kullanıcılara davet gönderebilirsiniz. </Text>
         </View>
     )
   }
@@ -129,11 +136,15 @@ export const InvitationPublic = (props) => {
               const data = await getPublicUser(props.route.params.geoplace.province, props.route.params.geoplace.district);
               setPublicUsers(data);
             }
-            setLoad(false)
+            
         })()
         return () => unsubscribe;
     }, [props.navigation, props.route.params?.event_id, props.route.params?.geoplace])
   )  
+
+  useEffect(() => {
+    setLoad(false)
+  }, [extendedState])
 
   return (
     <View style={[styles.container]}>
@@ -144,6 +155,7 @@ export const InvitationPublic = (props) => {
       { (!onload && publicUsers.length > 0) && <FlatList
            data={publicUsers}
            renderItem={renderItem}
+           refreshing={refresh}
            extraData={extendedState}
            keyExtractor={item => item.id}
        />   }
@@ -209,9 +221,9 @@ const styles = StyleSheet.create({
       resizeMode: 'cover',
     },
     topBar: {
-      backgroundColor:'#fff',
+      backgroundColor:'#f8f8f8',
       justifyContent:'center',
-      padding:20,
+      padding:25,
       alignItems: 'center',
       alignContent:'center',
       alignSelf:'center',
@@ -224,16 +236,7 @@ const styles = StyleSheet.create({
       color: 'white',
       fontSize: 20,
     },
-    locationText: {
-      color: '#b6b6b6',
-      fontSize: 27,
-    },
-    desc: {
-      color: '#b6b6b6',
-      fontSize: 14,
-      marginTop:0,
-      padding:5
-    },
+
     invitedText: {
       backgroundColor:'#00b894',
       padding:4,

@@ -1,4 +1,5 @@
 import React, {useState, useEffect} from 'react';
+import {Keyboard} from 'react-native';
 import { BottomNavigation, BottomNavigationTab, Divider, Text, Icon } from '@ui-kitten/components';
 import { PersonIcon, LayoutIcon} from '../components/icons';
 import { View, StyleSheet } from 'react-native';
@@ -8,7 +9,7 @@ export const HomeBottomNavigation = (props): React.ReactElement => {
 
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const [unreadedNotification, setUnreadNotification] = useState(0);
-
+  const [showBottomTab, setShowBottomTab] = useState(true)
   const onSelect = (index: number): void => {
     setSelectedIndex(index);
 
@@ -22,6 +23,9 @@ export const HomeBottomNavigation = (props): React.ReactElement => {
       setUnreadNotification(r.docs.length);
     })
 
+    Keyboard.addListener("keyboardDidShow", () => setShowBottomTab(false));
+    Keyboard.addListener("keyboardDidHide", () => setShowBottomTab(true));
+
     return () => {}
   }, [])
 
@@ -29,7 +33,7 @@ export const HomeBottomNavigation = (props): React.ReactElement => {
   if(props.state.index > 2) return null
 
   return (
-      <View>
+    showBottomTab && <View>
           <Divider/>
           <BottomNavigation 
             indicatorStyle={{backgroundColor: '#EE5253', height: 2}}
