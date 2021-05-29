@@ -95,7 +95,7 @@ export const ForgotPassScreen = (props) => {
 
       <View>
         <Text style={styles.innerText}>Hesabınıza erişim ile ilgili sorun yaşıyorsanız lütfen iletişime geçin.</Text>
-        <OpenURLButton url={"http://www.google.com"}>
+        <OpenURLButton url={"http://davetlimsiniz.com"}>
           <Text style={styles.innerText}>Hesap Yardım</Text>
         </OpenURLButton>
       </View>

@@ -2,7 +2,7 @@ import React, {useState, useRef, useContext, useEffect} from 'react'
 import { ScrollView, StyleSheet, SafeAreaView, View, Dimensions, Image } from 'react-native'
 import { Text, Button, Icon, IconElement } from '@ui-kitten/components';
 import { LoaderContext } from "../components/loader-context";
-//import AsyncStorage from '@react-native-async-storage/async-storage';  
+import AsyncStorage from '@react-native-async-storage/async-storage';  
 import LottieView from 'lottie-react-native';
 
 const { width, height } = Dimensions.get('screen');
@@ -51,7 +51,7 @@ export const IntoScreen = (props) => {
 
     const skipToLogin = async () => {
         try {
-          //await AsyncStorage.setItem("@applaunched5", "launched")
+          await AsyncStorage.setItem("@applaunched6", "launched")
           props.navigation.navigate('Login')
         } catch (e) {
           // saving error
@@ -97,10 +97,10 @@ export const IntoScreen = (props) => {
         <SafeAreaView style={styles.container}>
             <View style={{flexDirection:'row', justifyContent:'space-between', marginTop:5, height:60}}>
                 <View>
-                    {viewIndex > 0 && <Button delayPressIn={0} onPress={() => onScrollChange(1, true)} style={{margin:5}} appearance="ghost" size='medium' accessoryLeft={LeftBackButton} status="basic"></Button>}
+                    {viewIndex > 0 && <Button delayPressIn={0} onPress={() => onScrollChange(1, true)} style={{margin:5}} appearance="ghost" size='large' accessoryLeft={LeftBackButton} status="basic"></Button>}
                 </View>
                 <View>
-                    <Button onPress={skipToLogin} delayPressIn={0} status='basic' appearance="ghost" style={{margin:5}} size='medium'>Atla</Button>
+                    <Button onPress={skipToLogin} delayPressIn={0} status='basic' appearance="ghost" style={{margin:5}} size='large'>Atla</Button>
                 </View>
             </View>
             <ScrollView
@@ -138,7 +138,7 @@ export const IntoScreen = (props) => {
                         Anılarınızı kolayca yakınlarınız ile paylaşın.
                     </Text>
                     <Text style={styles.inText} category='p1'>
-                        Fotoğraflarınız anlık olarak katılımcılarınız ile paylaşabilirsiniz.
+                        Fotoğraflarınızı anlık olarak katılımcılarınız ile paylaşabilirsiniz.
                     </Text>
 
                      <Button style={{marginTop:20}} delayPressIn={0}  onPress={skipToLogin} status='primary'>HEMEN KAYIT OL</Button>

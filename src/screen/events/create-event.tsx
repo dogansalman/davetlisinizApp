@@ -31,7 +31,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
   let previewMapRef = useRef();
   let personModalRef = useRef();
   let scrollViewRef = useRef();
-  const contextLoader = useContext(LoaderContext);
+  const { setVisible } = useContext(LoaderContext);
 
   const [mode, setMode] = useState('date');
   const [showDateDialog, setDateDialog] = useState(false);
@@ -195,7 +195,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
   /* Save Button Press  */
   const onDoneButtonPress = (navigation): void => {
     setDoneButtonClick(true)
-    contextLoader.setVisible(true)
+    setVisible(true)
     
     Validation([
       { title: eventModel.title },
@@ -209,9 +209,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
       .then(() => {   
         createOrUpdateEvent(eventModel)
         .then((event_id) => {
-          // Create event ref
-          //let ref_ = firebase.firestore().collection('events').doc(event_id);
-
+          
           /* Upload & Update eventModel cover photo */
           if(eventModel.cover) {
             uploadImage(eventModel.cover, `${event_id}/cover`);
@@ -239,6 +237,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
           scrollViewRef.current.scrollTo({ x: 0, animated: true });
           
         
+          setVisible(false)
           // Route to home
           navigation.navigate('Home');
 
@@ -250,7 +249,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
       .catch(err => {
         showToastr(err, 'error');
         setDoneButtonClick(false);
-        contextLoader.setVisible(false)
+        setVisible(false)
       })
   };
 
@@ -289,7 +288,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
   }
   const _removeCoverPhoto = () => {
     setCoverUri('');
-    setEvent({...eventModel, cover: '' })
+    setEvent({...eventModel, cover: null })    
   }
 
 

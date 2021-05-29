@@ -6,7 +6,7 @@ import SingUpScreen from '../screen/auth-user/signup';
 import ForgotPassScreen from '../screen/auth-user/forgot-pass';
 import {IntoScreen} from '../screen/into';
 import {Icon} from '@ui-kitten/components';
-//import AsyncStorage from '@react-native-async-storage/async-storage';  
+import AsyncStorage from '@react-native-async-storage/async-storage';  
 
 const Stack = createStackNavigator()
 
@@ -64,12 +64,12 @@ export default function SignOutStack() {
   const [showInto, setShowIntro] = React.useState(false);
   const [loaded, setLoaded] = React.useState(false);
 
-  // useEffect(() => {
-  //   AsyncStorage.getItem("@applaunched5").then(launched => {
-  //     setShowIntro(launched ? false : true)
-  //     setLoaded(true)
-  //   })
-  // }, [])
+  useEffect(() => {
+    AsyncStorage.getItem("@applaunched6").then(launched => {
+      setShowIntro(launched ? false : true)
+      setLoaded(true)
+    })
+  }, [])
 
   const renderStacksConditional = () => {
     return (

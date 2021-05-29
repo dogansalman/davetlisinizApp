@@ -259,6 +259,28 @@ export const EventDetail = ({ navigation, route }) => {
     )
   }
 
+  const EventStaticsHead = (): React.ReactElement => {
+    return (
+      <View style={{ alignItems: 'flex-end', flexDirection: 'row', flex:1 }}>
+          <ProfileSocial
+            style={styles.profileSocial}
+            hint='Medya'
+            value={posts.length.toString()}
+          />
+          <ProfileSocial
+            style={styles.profileSocial}
+            hint='Katılımcı'
+            value={`${attendances.length}`}
+          />
+          <ProfileSocial
+            style={styles.profileSocial}
+            hint='Davet Tipi'
+            value={eventDetail.event_type}
+          />
+      </View>
+    )
+  }
+
   // listening posts in event
   useEffect(() => {
     
@@ -352,7 +374,6 @@ export const EventDetail = ({ navigation, route }) => {
               <Button delayPressIn={0} style={{ position: 'absolute', top: 20, zIndex: 10, left: 20 }} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
               <Button delayPressIn={0} onPress={togglePersonModal} style={{ position: 'absolute', top: 20, zIndex: 10, right: 20 }} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
 
-
               {eventDetail.owner_user == profile.uid && <Layout style={{ backgroundColor: 'transparent', position: 'absolute', top: 27, zIndex: 10, right: 70 }} level='1'>
                 <OverflowMenu
                   anchor={renderToggleButton}
@@ -363,27 +384,13 @@ export const EventDetail = ({ navigation, route }) => {
                   <MenuItem accessoryLeft={TrashIcon} style={{ width: 230 }} title='Daveti İptal Et' />
                 </OverflowMenu>
               </Layout>}
-            
-              <View style={{ alignItems: 'flex-end', flexDirection: 'row', flex:1 }}>
-                <ProfileSocial
-                  style={styles.profileSocial}
-                  hint='Medya'
-                  value={posts.length.toString()}
-                />
-                <ProfileSocial
-                  style={styles.profileSocial}
-                  hint='Katılımcı'
-                  value={`${attendances.length}`}
-                />
-                <ProfileSocial
-                  style={styles.profileSocial}
-                  hint='Davet Tipi'
-                  value={eventDetail.event_type}
-                />
-              </View>
+              <EventStaticsHead></EventStaticsHead>
             </ImageOverlay>
 
+            
             <View style={{ backgroundColor: '#0000001a' }}>
+
+           
             {(loadEvent || eventDetail.uid != route.params.uid) && <ButtonsLoading></ButtonsLoading>}
             { (!loadEvent && eventDetail.uid == route.params.uid) &&  <View style={styles.profileButtonsContainer}>
                 {eventDetail.owner_user == profile.uid && <Button
@@ -409,7 +416,7 @@ export const EventDetail = ({ navigation, route }) => {
                   KONUM
                 </Button>
               </View>}
-
+              
               {(loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
 
               {(!loadEvent && eventDetail.uid == route.params.uid) && <View style={styles.timeDetail}>
@@ -430,9 +437,11 @@ export const EventDetail = ({ navigation, route }) => {
                   hint='BİTİŞ'
                   value={format(eventDetail.end_time, "HH:mm")}
                 />
+
               </View>
             }
             </View>
+        
 
             {(loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
             {(!loadEvent && eventDetail.uid == route.params.uid)  && <Text style={styles.sectionLabel} category='h6'> {eventDetail.title} </Text>}
@@ -517,12 +526,11 @@ const themedStyle = StyleService.create({
   profileSocial: {
     flex: 1,
     height: 50,
-    color: 'white',
+    color: '#fff',
   },
   date_label: {
     flex: 1,
     color: '#505050',
-    fontWeight: 'bold'
   },
   timeDetail: {
     flex: 1,

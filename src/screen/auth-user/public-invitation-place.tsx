@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState, useRef } from 'react'
-import { View, Image, StyleSheet, Dimensions, FlatList, Alert, Easing, SafeAreaView, Animated, BackHandler} from 'react-native';
+import { View, StyleSheet, Dimensions, FlatList, Alert, Easing, SafeAreaView, Animated, BackHandler} from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { LoaderContext } from '../../components/loader-context'
 import { Text, ListItem, Icon, Button, IconElement } from '@ui-kitten/components';
@@ -9,6 +9,7 @@ import { UserProfileContext } from '../../components/profile-context';
 import { showToastr } from '../../services/toastr'
 import { TrashIcon } from '../../components/icons';
 import { LoadingList } from '../../components/skeleton-loaders';
+import LottieView from 'lottie-react-native';
 
 export const PublicInvitationPlace = ({ navigation, route }) => {
 
@@ -70,15 +71,17 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
   }
 
   /* Empty list place message */
+
   const EmptyMessage = (): React.ReactElement => {
     return (
       <View style={styles.emptyView}>
-        <Image source={require('../../assets/images/no-message.png')} style={{ width: 150, height: 150 }} />
-        <Text category='h4' style={{ alignSelf: 'center' }}> Konum Bulunmuyor. </Text>
-        <Text appearance='hint' style={{ paddingTop: 10, alignSelf:'center', textAlign:'center'}}>Seçtiğiniz bölgeden gelebilecek davetlere açık olduğunuzu belirtebilirsiniz.</Text>
+       <LottieView autoPlay={true} style={{height: 120,backgroundColor: '#fff'}}source={require('../../assets/lottie/empty.json')}/>
+        <Text category='h4' appearance='hint' style={{alignSelf:'center'}}>Konum Bulunamadı. </Text>
+        <Text appearance='hint' category='p2' style={{paddingTop:10}}>Seçtiğiniz bölgeden gelebilecek davetlere açık olduğunuzu belirtebilirsiniz.</Text>
       </View>
     )
-  }
+}
+
   
   /* Toggle button container animated view */
   const toggleTrashContainer = () => {
@@ -271,7 +274,8 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
       alignContent: 'center',
       alignItems: 'center',
       alignSelf: 'center',
-      backgroundColor: '#fff'
+      backgroundColor: '#fff',
+      padding:20
     },
     container: {
       backgroundColor: '#fff',

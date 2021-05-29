@@ -149,8 +149,9 @@ export const InvitationPublic = (props) => {
   return (
     <View style={[styles.container]}>
      
-      {(!onload && publicUsers.length > 0) && <HeaderTop></HeaderTop>}
       { onload && <LoadingList></LoadingList> }
+      {(!onload && publicUsers.length > 0) && <HeaderTop></HeaderTop>}
+      
 
       { (!onload && publicUsers.length > 0) && <FlatList
            data={publicUsers}
