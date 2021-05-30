@@ -16,7 +16,6 @@ export const InvitationPublic = (props) => {
   const [geoplace, setGeoplace] = useState(null);
   const [publicUsers, setPublicUsers] = useState([]);
   const [eventId, setEventId] = useState(0);
-  const [onload, setLoad] = useState(true)
   const [extendedState, setExtendedState] = useState([])
   const [refresh, setRefrest] = useState(false)
   const { profile } = useContext(UserProfileContext);
@@ -122,13 +121,12 @@ export const InvitationPublic = (props) => {
 
   useFocusEffect(
     React.useCallback(() => {
-        setLoad(true)
         const unsubscribe =  (async () => {
             if(props.route.params.event_id) {
               getInvitations(props.route.params.event_id).then(r => {
                 const _invitedPhones = [];
                 r.forEach(i => _invitedPhones.push(i.gsm));
-                setExtendedState(_invitedPhones);        
+                setExtendedState(_invitedPhones);    
               })
 
               setEventId(props.route.params.event_id)
@@ -142,25 +140,22 @@ export const InvitationPublic = (props) => {
     }, [props.navigation, props.route.params?.event_id, props.route.params?.geoplace])
   )  
 
-  useEffect(() => {
-    setLoad(false)
-  }, [extendedState])
-
   return (
     <View style={[styles.container]}>
      
-      { onload && <LoadingList></LoadingList> }
-      {(!onload && publicUsers.length > 0) && <HeaderTop></HeaderTop>}
+      {publicUsers.length == 0 && <LoadingList></LoadingList> }
+      {(publicUsers.length == 0) &&  <EmptyMessage></EmptyMessage>}
+      {(publicUsers.length > 0) && <HeaderTop></HeaderTop>}
       
 
-      { (!onload && publicUsers.length > 0) && <FlatList
+      {(publicUsers.length > 0) && <FlatList
            data={publicUsers}
            renderItem={renderItem}
            refreshing={refresh}
            extraData={extendedState}
            keyExtractor={item => item.id}
-       />   }
-       {(publicUsers.length == 0 && !onload) &&  <EmptyMessage></EmptyMessage>}
+       /> }
+       
      
     </View>
   )

@@ -35,7 +35,6 @@ export const EventDetail = ({ navigation, route }) => {
   const [eventOwner, setEventOwner] = useState(null);
   const [showPersonModal, setShowPersonModal] = useState(false);
   const [postLoad, setPostLoad] = useState(true)
-  const [loadEvent, setLoadEvent] = useState(true)
   const [loadAttendance, setLoadAttendance] = useState(true)
   const [isVisibleEditor, setVisibleEditor] = useState(false);
   const [uri, setUri] = useState('');
@@ -283,11 +282,7 @@ export const EventDetail = ({ navigation, route }) => {
 
   // listening posts in event
   useEffect(() => {
-    
-    setLoadEvent(!(eventDetail.uid == route.params.uid))
-    
     if (!eventDetail || !eventDetail.uid) return;
-
   
     if(eventDetail.owner_user == profile.uid || isAttendance) {
       observePosts(eventDetail).onSnapshot(f => {
@@ -342,7 +337,6 @@ export const EventDetail = ({ navigation, route }) => {
     setAttendances([]);
     setPosts([]);
     setPostLoad(true);
-    setLoadEvent(true);
     setLoadAttendance(true);
 
     (async () => {
@@ -370,7 +364,7 @@ export const EventDetail = ({ navigation, route }) => {
           <>
             <ImageOverlay
               style={[styles.header, { height: 400 }]}
-              source={eventDetail?.cover && (!loadEvent && eventDetail.uid == route.params.uid) ? { uri: eventDetail.cover_thumbnail } : require('../../assets/images/image-background.png')}>
+              source={eventDetail?.cover && ( eventDetail.uid == route.params.uid) ? { uri: eventDetail.cover_thumbnail } : require('../../assets/images/image-background.png')}>
               <Button delayPressIn={0} style={{ position: 'absolute', top: 20, zIndex: 10, left: 20 }} appearance="ghost" accessoryLeft={LeftBackButton} onPress={() => navigation.goBack()} status="basic"></Button>
               <Button delayPressIn={0} onPress={togglePersonModal} style={{ position: 'absolute', top: 20, zIndex: 10, right: 20 }} status='control' appearance='ghost' accessoryRight={PeopleIcon}></Button>
 
@@ -391,8 +385,8 @@ export const EventDetail = ({ navigation, route }) => {
             <View style={{ backgroundColor: '#0000001a' }}>
 
            
-            {(loadEvent || eventDetail.uid != route.params.uid) && <ButtonsLoading></ButtonsLoading>}
-            { (!loadEvent && eventDetail.uid == route.params.uid) &&  <View style={styles.profileButtonsContainer}>
+            {(eventDetail.uid != route.params.uid) && <ButtonsLoading></ButtonsLoading>}
+            { ( eventDetail.uid == route.params.uid) &&  <View style={styles.profileButtonsContainer}>
                 {eventDetail.owner_user == profile.uid && <Button
                   style={styles.profileButton}
                   accessoryLeft={PersonAddIcon}
@@ -417,9 +411,9 @@ export const EventDetail = ({ navigation, route }) => {
                 </Button>
               </View>}
               
-              {(loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
+              {(eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
 
-              {(!loadEvent && eventDetail.uid == route.params.uid) && <View style={styles.timeDetail}>
+              {( eventDetail.uid == route.params.uid) && <View style={styles.timeDetail}>
                 <ProfileSocial
                   style={styles.date_label}
                   hint='TARİH'
@@ -443,9 +437,9 @@ export const EventDetail = ({ navigation, route }) => {
             </View>
         
 
-            {(loadEvent || eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
-            {(!loadEvent && eventDetail.uid == route.params.uid)  && <Text style={styles.sectionLabel} category='h6'> {eventDetail.title} </Text>}
-            {(!loadEvent && eventDetail.uid == route.params.uid) && <Text style={styles.profileDescription}> {eventDetail.description}</Text>}
+            {(eventDetail.uid != route.params.uid) && <TextLoading></TextLoading> }
+            {( eventDetail.uid == route.params.uid)  && <Text style={styles.sectionLabel} category='h6'> {eventDetail.title} </Text>}
+            {( eventDetail.uid == route.params.uid) && <Text style={styles.profileDescription}> {eventDetail.description}</Text>}
             
             
             {(loadAttendance || eventDetail.uid != route.params.uid) && <LoadAvatars></LoadAvatars>}
