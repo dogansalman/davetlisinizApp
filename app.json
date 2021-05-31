@@ -65,7 +65,7 @@
     "facebookAppId": "278315534003825",
     "facebookDisplayName": "DavetlimsinizApp",
     "ios": {
-      "bundleIdentifier": "1570119747"
+      "bundleIdentifier": "com.davetlisinizapp"
     }
   }
 }
