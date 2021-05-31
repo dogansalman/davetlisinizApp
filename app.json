@@ -26,7 +26,9 @@
     "web": {
       "build": {
         "babel": {
-          "include": ["static-container"]
+          "include": [
+            "static-container"
+          ]
         }
       }
     },
@@ -51,7 +53,7 @@
     "icon": "./src/assets/images/image-app-icon.png",
     "splash": {
       "image": "./src/assets/images/image-splash.png",
-      "resizeMode": "cover",   
+      "resizeMode": "cover",
       "ldpi": "./src/assets/images/image-splash.png",
       "mdpi": "./src/assets/images/image-splash.png",
       "hdpi": "./src/assets/images/image-splash.png",
@@ -61,9 +63,9 @@
       "backgroundColor": "#fff"
     },
     "facebookAppId": "278315534003825",
-    "facebookDisplayName":"DavetlimsinizApp"
+    "facebookDisplayName": "DavetlimsinizApp",
+    "ios": {
+      "bundleIdentifier": "com.davetlisinizapp"
+    }
   }
-  
 }
-
-

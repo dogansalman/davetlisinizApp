@@ -9,6 +9,8 @@ import {LoadingList} from '../../components/skeleton-loaders';
 import { RecyclerListView, DataProvider, LayoutProvider } from "recyclerlistview";
 import { UserProfileContext } from '../../components/profile-context';
 import { useFocusEffect } from '@react-navigation/native';
+import ShowActionSheetButton from '../../components/actionsheet-button'
+import { useActionSheet } from '@expo/react-native-action-sheet'
 
 export const Contacts = ({ navigation, route }) => {
 
@@ -58,7 +60,7 @@ export const Contacts = ({ navigation, route }) => {
       color:'#fff'
     },
     searchInput: {
-      backgroundColor: '#FCFCFC',
+      backgroundColor: '#fff',
       height: 50,
       fontSize: 14,
       padding: 10,
@@ -84,7 +86,8 @@ export const Contacts = ({ navigation, route }) => {
   const [loading, setLoading] =  useState(true);
   const { profile } = useContext(UserProfileContext);
   const [searchTxt, setSearchTxt] =  useState('');
-
+  const { showActionSheetWithOptions } = useActionSheet();
+  
   // Recycler List View Provider & Layout
   const { width } = Dimensions.get("window");
   let _dataProvider = new DataProvider((r1, r2) => {  return r1 !== r2;});  
@@ -134,8 +137,10 @@ export const Contacts = ({ navigation, route }) => {
     
     addInvitation(route.params.event_id, contacts, profile.phone)
     .then(() => {
-      navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: route.params.event_id} })
+      setSearchTxt('')
       showToastr("Davet isteğiniz iletildi.", "success");
+      fetchInvitedContacts();
+     
     }).catch(e => {
       showToastr("Ups! Bir sorun oldu. Tekrar deneyin", "error");
     })
@@ -217,6 +222,16 @@ export const Contacts = ({ navigation, route }) => {
         .replace('ç','c');
   };
 
+
+  const fetchInvitedContacts = () => {
+      /* get invitations when changed route param */
+      getInvitations(route.params.event_id).then(r => {
+        const _invitedPhones = [];
+        r.forEach(i => _invitedPhones.push(i.gsm));
+        setExtendedState({...extendedState, invitated: _invitedPhones});        
+      })
+  }
+
   /* onSearch value changed */
   const searchContacts = value => {
     /* search and filter contact item */
@@ -254,13 +269,52 @@ export const Contacts = ({ navigation, route }) => {
     }
   }
 
+  /* Format phone number 5340000000 */
+  const convertValidPhoneFormat = (phone) => {
+    return phone.replace(/\s/g,'').trim().slice(-10)
+  }
+  /* On choose image  */
+  const onChooseFilter = async (selectedIndex) => {
+
+    /* Filter invited  conctacts */
+    if(selectedIndex == 0) {
+      const filteredContact = contactList.filter(f => {
+        return (extendedState.invitated.find(i => i == convertValidPhoneFormat(f.phone))) ? true : false;
+      })
+      setDataProvider(_dataProvider.cloneWithRows(filteredContact))
+    }
+    /* Filter not invited conctacts */
+    if(selectedIndex == 1) {
+      const filteredContact = contactList.filter(f => {
+        return (extendedState.invitated.find(i => i == convertValidPhoneFormat(f.phone))) ? false : true;
+      })
+      setDataProvider(_dataProvider.cloneWithRows(filteredContact))
+    }
+    
+    if(selectedIndex == 2) {
+      /* Remove filter */
+      setDataProvider(_dataProvider.cloneWithRows(contactList))
+    }
+  }
+
+  const FilterButton = (): React.ReactElement => {
+    return (
+      <View style={{ backgroundColor: 'transparent', position: 'absolute', right:20, bottom: 70, alignSelf: 'center' }}>
+        <ShowActionSheetButton
+          withIcons={false}
+          btnIcon='funnel'
+          optionList={['Davet Gönderdiklerim', 'Davet Gönderilmeyenler', 'Tümü']}
+          onSelection={(index) => onChooseFilter(index)}
+          showActionSheetWithOptions={showActionSheetWithOptions}
+        />
+      </View>
+    );
+  }
+
+
   useEffect(() => {
     /* get invitations when changed route param */
-    getInvitations(route.params.event_id).then(r => {
-      const _invitedPhones = [];
-      r.forEach(i => _invitedPhones.push(i.gsm));
-      setExtendedState({...extendedState, invitated: _invitedPhones});        
-    })
+    fetchInvitedContacts()
     ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
     
   }, [route.params]);
@@ -299,7 +353,8 @@ export const Contacts = ({ navigation, route }) => {
               }}
             />
         </View>
-        <View>
+  
+        <View style={{margin:0, padding:0, backgroundColor:'#fff'}}>
           <Button onPress={onNavigatePublicInvitation} delayPressIn={0} appearance='ghost' status='basic' style={{borderRadius:0}} accessoryLeft={RegisterIcon}></Button>   
         </View>
       </View>
@@ -318,6 +373,8 @@ export const Contacts = ({ navigation, route }) => {
       <View>
         <Button status='primary' style={{borderRadius:0}} onPress={addInvitationFromContact}> DAVET GÖNDER</Button>   
       </View>
+
+      <FilterButton></FilterButton>
     
     </View>
   )  

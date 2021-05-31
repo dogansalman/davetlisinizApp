@@ -11,6 +11,7 @@ import { addInvitation, getInvitations } from '../../services/events';
 import LottieView from 'lottie-react-native';
 import { UserProfileContext } from '../../components/profile-context';
 
+
 export const InvitationPublic = (props) => {
   const {setVisible} = useContext(LoaderContext);
   const [geoplace, setGeoplace] = useState(null);
@@ -18,7 +19,9 @@ export const InvitationPublic = (props) => {
   const [eventId, setEventId] = useState(0);
   const [extendedState, setExtendedState] = useState([])
   const [refresh, setRefrest] = useState(false)
+  const [loadEnd, setLoadEnd] = useState(false)
   const { profile } = useContext(UserProfileContext);
+
 
   const InviteUser = (item) => {
     Alert.alert("Onay", "Davet göndermek istediğinize emin misiniz ?", [
@@ -126,13 +129,14 @@ export const InvitationPublic = (props) => {
               getInvitations(props.route.params.event_id).then(r => {
                 const _invitedPhones = [];
                 r.forEach(i => _invitedPhones.push(i.gsm));
-                setExtendedState(_invitedPhones);    
+                setExtendedState(_invitedPhones);
               })
 
               setEventId(props.route.params.event_id)
               setGeoplace(props.route.params.geoplace)
               const data = await getPublicUser(props.route.params.geoplace.province, props.route.params.geoplace.district);
-              setPublicUsers(data);
+              if(publicUsers.length != data.length) setPublicUsers(data);
+              setLoadEnd(true)
             }
             
         })()
@@ -140,14 +144,19 @@ export const InvitationPublic = (props) => {
     }, [props.navigation, props.route.params?.event_id, props.route.params?.geoplace])
   )  
 
+  useEffect(() => {
+    setLoadEnd(false)
+    return () => {   }
+  }, [publicUsers])
+
+
   return (
     <View style={[styles.container]}>
-     
-      {publicUsers.length == 0 && <LoadingList></LoadingList> }
-      {(publicUsers.length == 0) &&  <EmptyMessage></EmptyMessage>}
+    
+      {(loadEnd == false && publicUsers.length == 0) && <LoadingList></LoadingList> }
+      {(loadEnd == true && publicUsers.length == 0) &&  <EmptyMessage></EmptyMessage>}
       {(publicUsers.length > 0) && <HeaderTop></HeaderTop>}
       
-
       {(publicUsers.length > 0) && <FlatList
            data={publicUsers}
            renderItem={renderItem}
