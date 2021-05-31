@@ -7,7 +7,12 @@
     },
     "ios": {
       "release": {
-        "workflow": "generic"
+        "workflow": "generic",
+        "cache": {
+          "disabled": false,
+          "key": "Jj2Os1xx12zzk2UUKj190wP",
+          "customPaths": []
+        }
       }
     }
   }
