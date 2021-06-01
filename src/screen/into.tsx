@@ -2,7 +2,7 @@ import React, {useState, useRef, useContext, useEffect} from 'react'
 import { ScrollView, StyleSheet, SafeAreaView, View, Dimensions, Image } from 'react-native'
 import { Text, Button, Icon, IconElement } from '@ui-kitten/components';
 import { LoaderContext } from "../components/loader-context";
-import AsyncStorage from '@react-native-async-storage/async-storage';  
+//import AsyncStorage from '@react-native-async-storage/async-storage';  
 import LottieView from 'lottie-react-native';
 
 const { width, height } = Dimensions.get('screen');
@@ -51,7 +51,7 @@ export const IntoScreen = (props) => {
 
     const skipToLogin = async () => {
         try {
-          await AsyncStorage.setItem("@applaunched6", "launched")
+          //await AsyncStorage.setItem("@applaunched6", "launched")
           props.navigation.navigate('Login')
         } catch (e) {
           // saving error
