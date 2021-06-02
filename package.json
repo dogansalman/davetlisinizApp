@@ -33,7 +33,7 @@
     "expo-blur": "~9.0.3",
     "expo-camera": "~11.0.2",
     "expo-clipboard": "~1.0.2",
-    "expo-contacts": "~9.1.2",
+
     "expo-facebook": "~11.0.5",
     "expo-file-system": "~11.0.2",
     "expo-firebase-core": "~3.0.0",

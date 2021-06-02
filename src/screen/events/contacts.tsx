@@ -1,6 +1,6 @@
 import React, {useEffect, useState, useContext} from 'react'
 import {  View, StyleSheet, TouchableOpacity, Dimensions, TextInput} from 'react-native';
-import * as ContactApi from 'expo-contacts';
+//import * as ContactApi from 'expo-contacts';
 import { Button, Icon, Text} from '@ui-kitten/components';
 import {addInvitation, getInvitations, getEventGeoplace} from '../../services/events';
 import {LeftBackButton, RegisterIcon} from '../../components/icons';
@@ -249,24 +249,24 @@ export const Contacts = ({ navigation, route }) => {
 
   /* Get Async Contact in Device  */
   const getContacts = async ()  =>  {
-    const { data } = await ContactApi.getPagedContactsAsync({
-      fields: [ContactApi.Fields.PhoneNumbers, ContactApi.Fields.FirstName, ContactApi.Fields.LastName, ContactApi.Fields.Name],
-    })
+    // const { data } = await ContactApi.getPagedContactsAsync({
+    //   fields: [ContactApi.Fields.PhoneNumbers, ContactApi.Fields.FirstName, ContactApi.Fields.LastName, ContactApi.Fields.Name],
+    // })
     
-    if (data.length > 0) {
-      let arr = [];
-      const _items = data.filter(f => f.phoneNumbers);
-      _items.forEach((f, idx) => arr.push({
-        id: idx, 
-        name: f.name,
-        phone: f.phoneNumbers && f.phoneNumbers[0].number,
-        sended: false, 
-        selected: false,
-      }))
-      setDataProvider(_dataProvider.cloneWithRows(arr))
-      setContacts(arr);
-      setLoading(false);
-    }
+    // if (data.length > 0) {
+    //   let arr = [];
+    //   const _items = data.filter(f => f.phoneNumbers);
+    //   _items.forEach((f, idx) => arr.push({
+    //     id: idx, 
+    //     name: f.name,
+    //     phone: f.phoneNumbers && f.phoneNumbers[0].number,
+    //     sended: false, 
+    //     selected: false,
+    //   }))
+    //   setDataProvider(_dataProvider.cloneWithRows(arr))
+    //   setContacts(arr);
+    //   setLoading(false);
+    // }
   }
 
   /* Format phone number 5340000000 */
@@ -315,7 +315,7 @@ export const Contacts = ({ navigation, route }) => {
   useEffect(() => {
     /* get invitations when changed route param */
     fetchInvitedContacts()
-    ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
+    //ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
     
   }, [route.params]);
   
