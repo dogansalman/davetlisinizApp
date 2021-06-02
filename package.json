@@ -33,7 +33,6 @@
     "expo-blur": "~9.0.3",
     "expo-camera": "~11.0.2",
     "expo-clipboard": "~1.0.2",
-
     "expo-facebook": "~11.0.5",
     "expo-file-system": "~11.0.2",
     "expo-firebase-core": "~3.0.0",
@@ -75,7 +74,8 @@
     "validate.js": "^0.13.1",
     "@react-native-async-storage/async-storage": "^1.13.0",
     "expo-intent-launcher": "~9.0.0",
-    "expo-updates": "~0.5.4"
+    "expo-updates": "~0.5.4",
+    "expo-contacts": "~9.1.2"
   },
   "devDependencies": {
     "@babel/core": "~7.9.0",
