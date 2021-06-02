@@ -2,12 +2,12 @@
   "builds": {
     "android": {
       "release": {
-        "workflow": "bare"
+        "workflow": "generic"
       }
     },
     "ios": {
       "release": {
-        "workflow": "bare",
+        "workflow": "generic",
         "cache": {
           "disabled": false,
           "key": "Jj2Os1xx12zzk2UUKj190w2-2sP",
