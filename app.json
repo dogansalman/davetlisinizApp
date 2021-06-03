@@ -65,7 +65,8 @@
     "facebookAppId": "278315534003825",
     "facebookDisplayName": "DavetlimsinizApp",
     "ios": {
-      "bundleIdentifier": "com.davetlimsinizapp.app"
+      "bundleIdentifier": "com.davetlimsinizapp.app",
+      "googleServicesFile": "./GoogleService-Info.plist"
     }
   }
 }
