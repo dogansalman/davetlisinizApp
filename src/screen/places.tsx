@@ -1,7 +1,6 @@
 import React, {useEffect} from 'react'
-import { Dimensions, SafeAreaView } from 'react-native';
+import { Dimensions, View } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
-import { Divider } from '@ui-kitten/components'
 
 /* Google Places Docs
   https://github.com/FaridSafi/react-native-google-places-autocomplete
@@ -31,51 +30,55 @@ export const PlacesAutoComplete = ({navigation, route}) => {
 
 
   return (
-  <SafeAreaView style={{ backgroundColor: '#fff', paddingTop: 50, flex: 1 }}>
-    <Divider></Divider>
-    <GooglePlacesAutocomplete
-      ref={placesRef}
-      placeholder='Konum Arayın (Örnek: İstanbul)'
-      minLength={2}
-      fetchDetails={true}
-      renderDescription={row => row.description} // custom description render
-      onPress={(data, details = null) => { onSelectPlace(details.geometry.location) }}
-      enablePoweredByContainer={false}
-      query={{
-        key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
-        language: 'tr', // language of the results
-        types: ['administrative_area_level_2', 'administrative_area_level_1', 'cities'], // default: 'geocode'
-        components: 'country:tr',
-      }}
-      styles={{
-        textInputContainer: {
-          backgroundColor: '#fff',
-        },
-        row: {
-          width: deviceWidth
-        },
-        description: {
-          fontWeight: 'bold'
-        },
-        predefinedPlacesDescription: {
-          color: '#1faadb'
-        }
-      }}
-      currentLocation={false}
-      currentLocationLabel="Konumumu Kullan"
-      nearbyPlacesAPI='GooglePlacesSearch'
-      GooglePlacesSearchQuery={{
-        rankby: 'distance',
-        type: 'cafe'
-      }}
-      GooglePlacesDetailsQuery={{fields: 'geometry'}}
-      filterReverseGeocodingByTypes={['locality', 'administrative_area_level_3']} 
-      debounce={0}
-    />
-  </SafeAreaView>
-
-
-  )
+      <View style={{flex:1}}>
+        <View style={{height:60 }}>  
+        </View>
+        <View style={{flex:1, backgroundColor:'#fff'}}>
+        <GooglePlacesAutocomplete
+                ref={placesRef}
+                placeholder='Konum Arayın (Örnek: İstanbul)'
+                minLength={2}
+                fetchDetails={true}
+                renderDescription={row => row.description} // custom description render
+                onPress={(data, details = null) => { onSelectPlace(details.geometry.location) }}
+                enablePoweredByContainer={false}
+                query={{
+                  key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
+                  language: 'tr', // language of the results
+                  types: ['administrative_area_level_2', 'administrative_area_level_1', 'cities'], // default: 'geocode'
+                  components: 'country:tr',
+                }}
+                styles={{
+                  textInputContainer: {
+                    height:50,
+                    backgroundColor: '#fff',
+                    borderBottomColor:'#f6f6f6',
+                    borderBottomWidth:1
+                  },
+                  row: {
+                    width: deviceWidth
+                  },
+                  description: {
+                    fontWeight: 'bold'
+                  },
+                  predefinedPlacesDescription: {
+                    color: '#fff'
+                  }
+                }}
+                currentLocation={false}
+                currentLocationLabel="Konumumu Kullan"
+                nearbyPlacesAPI='GooglePlacesSearch'
+                GooglePlacesSearchQuery={{
+                  rankby: 'distance',
+                  type: 'cafe'
+                }}
+                GooglePlacesDetailsQuery={{fields: 'geometry'}}
+                filterReverseGeocodingByTypes={['locality', 'administrative_area_level_3']} 
+                debounce={0}
+              />
+        </View>
+      </View>
+ )
 }
 
 

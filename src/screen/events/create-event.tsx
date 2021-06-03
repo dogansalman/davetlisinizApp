@@ -578,7 +578,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
               {eventModel.latlng && <Marker draggable={false} coordinate={eventModel.latlng} />}
             </MapView>
           </View>
-          <ScrollView style={{ flex: .8, marginBottom: 0 }}>
+          <ScrollView style={{ flex: .7, marginBottom: 0 }}>
 
             <View style={{ padding: 16 }}>
 
@@ -615,8 +615,11 @@ export const CreateEventScreen = ({route, navigation}) =>  {
               {eventModel.eventPersons.length == 0 && <Text style={{ padding: 16 }} category="p1">Henüz bir kayıt bulunmamakta.</Text>}
               <PersonInList disableEdit={true} eventPersons={eventModel.eventPersons}></PersonInList>
             </View>
+         
+   
+         
           </ScrollView>
-          <View style={{ flex: .2, bottom: 0 }}>
+          <View style={{ flex: .3, bottom: 0 }}>
             <Button disabled={doneButtonClicked} onPress={() => onDoneButtonPress(navigation)}>TAMAM</Button>
           </View>
         </View>
