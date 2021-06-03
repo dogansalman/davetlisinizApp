@@ -2,7 +2,7 @@
   "builds": {
     "android": {
       "release": {
-        "workflow": "generic",
+        "workflow": "managed",
         "cache": {
           "disabled": false,
           "key": "Jj2Os1xx1s2zzk2UUKj190w2-2sP2211",
