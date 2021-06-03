@@ -407,6 +407,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
         {
           viewIndex < 3 && <Button appearance="ghost" accessoryRight={ChevronIconRight} onPress={() => onScrollChange(1)} status="basic">{arrowTexts[viewIndex +1]}</Button>
         }
+        {viewIndex == 3 && <Button size='large' appearance="ghost" disabled={doneButtonClicked}  onPress={() => onDoneButtonPress(navigation)}> Kaydet</Button>}
           
       </View>
 
@@ -578,8 +579,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
               {eventModel.latlng && <Marker draggable={false} coordinate={eventModel.latlng} />}
             </MapView>
           </View>
-          <ScrollView style={{ flex: .7, marginBottom: 0 }}>
-
+          <ScrollView style={{ marginBottom: 0 }}>
             <View style={{ padding: 16 }}>
 
               <Text category="h5">
@@ -615,16 +615,10 @@ export const CreateEventScreen = ({route, navigation}) =>  {
               {eventModel.eventPersons.length == 0 && <Text style={{ padding: 16 }} category="p1">Henüz bir kayıt bulunmamakta.</Text>}
               <PersonInList disableEdit={true} eventPersons={eventModel.eventPersons}></PersonInList>
             </View>
-         
-   
-         
           </ScrollView>
-          <View style={{ flex: .3, bottom: 0 }}>
-            <Button disabled={doneButtonClicked} onPress={() => onDoneButtonPress(navigation)}>TAMAM</Button>
-          </View>
         </View>
       </ScrollView>
-    
+      
       {isVisibleEditor && <ImageManipulation uri={coverUri} showDescription={false} setUri={setCoverUri} isVisible={isVisibleEditor}
        onSelection={(e) => { 
           let evt = eventModel;

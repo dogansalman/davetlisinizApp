@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, ScrollView, StyleSheet, Dimensions, Alert } from 'react-native'
+import { View, ScrollView, StyleSheet, Dimensions, Alert, Platform } from 'react-native'
 import { Button, Text, Toggle, Input} from '@ui-kitten/components';
 import { TextField } from '../../../components/textfield'
 import { KeyboardView } from '../../../components/keyboard-view';
@@ -12,6 +12,7 @@ import Modal from 'react-native-modal';
 const deviceHeight = Dimensions.get('window').height;
 const deviceWidth = Dimensions.get('window').width;
 
+
 /* TODO
  Function component'e çevirilecek. PersonelList ile birlikte çalıştığı için sorun yaşanıyor.
  Function component'i ref olarak bir başka component'ın içine props olarak gönderemiyoruz.
@@ -19,7 +20,10 @@ const deviceWidth = Dimensions.get('window').width;
 */
 
 export default class EventPersonModal extends React.Component { 
-   
+  
+  
+     
+  
   /* Toggle Modal  */
   setPersonModalShow = (visible) => {
     this.setState({ showModal: visible });
@@ -153,19 +157,20 @@ export default class EventPersonModal extends React.Component {
                 { this.props.eventType == "Düğün" && <Text style={{}} category='label' appearance='hint'>
                   SEÇİN
                   </Text>}
-                { this.props.eventType == "Düğün" && <View style={styles.pickerContainer}>
+          
+                { (this.props.eventType == "Düğün") && <View style={ Platform.OS == 'android' ?  styles.pickerContainer: null}>
                     <Picker
                         selectedValue={ ['Gelin', 'Damat'].includes(this.state.selectedPerson?.description) ? this.state.selectedPerson?.description : 'Diger' }
-                        selectedValue={  this.state.selectedPerson?.description }
+                        selectedValue={ this.state.selectedPerson?.description }
                         mode='dropdown'
-                        itemStyle={{ backgroundColor: "#F7F9FC", color: "#666",  fontSize:17, padding:8 }}
-                        style={{ height: 30, backgroundColor:'#F7F9FC', width: Dimensions.get('screen').width -30 , padding:10 }}
+                        itemStyle={ Platform.OS == 'android' ?  styles.pickerItem : null}
+                        style={Platform.OS == 'android' ?  styles.pickerStyle : null}
                         onValueChange={(itemValue, itemIndex) => this.onSelectPersonType(itemValue, itemIndex)}>
                         <Picker.Item color='#8F9BB3' label="Diğer" value="Diger" />
                         <Picker.Item color='#8F9BB3' label="Gelin" value="Gelin" />
                         <Picker.Item color='#8F9BB3' label="Damat" value="Damat" />
                     </Picker>
-                    <ArrowDownWardOutlineIcon style={styles.pickerIcon} fill='#666' width='15' height='15' ></ArrowDownWardOutlineIcon>
+                    { Platform.OS == 'android' && <ArrowDownWardOutlineIcon style={styles.pickerIcon} fill='#666' width='15' height='15' ></ArrowDownWardOutlineIcon>}
                   </View> }
                   { ((this.props.eventType == "Düğün" &&  ['Gelin', 'Damat'].includes(this.state.selectedPerson?.description) == false ) || this.props.eventType != "Düğün")  && <TextField
                     label={"AÇIKLAMA"}
@@ -235,6 +240,12 @@ const styles = StyleSheet.create(
       height:40,
       paddingTop:3
     },
+    pickerItem: {
+      backgroundColor: "#F7F9FC", color: "#666",  fontSize:17, padding:8
+    },
+    pickerStyle: {
+      height: 30, backgroundColor:'#F7F9FC', width: Dimensions.get('screen').width -30 , padding:10
+    },
     pickerIcon: {
       position: "absolute",
       bottom: 5,
@@ -249,7 +260,7 @@ const styles = StyleSheet.create(
       margin: 10,
       backgroundColor: "white",
       borderRadius: 10,
-      height: deviceHeight,
+      minHeight: deviceHeight,
       width: deviceWidth,
       padding: 15,
       alignItems: "stretch",
