@@ -22,6 +22,7 @@ interface Props {
   withCustomStyles?: boolean;
   withAnchor?: boolean;
   useModal?: boolean;
+  cancelButtonIndex?: number
 }
 
 // A custom button that shows examples of different share sheet configurations
@@ -33,6 +34,7 @@ export default class ShowActionSheetButton extends React.PureComponent<Props> {
     withSeparators: false,
     withCustomStyles: false,
     withAnchor: false,
+    cancelButtonIndex: null,
     onSelection: null,
     useModal: false,
   };
@@ -47,6 +49,7 @@ export default class ShowActionSheetButton extends React.PureComponent<Props> {
       withIcons,
       withSeparators,
       withCustomStyles,
+      cancelButtonIndex,
       onSelection,
       showActionSheetWithOptions,
       useModal,
@@ -62,7 +65,7 @@ export default class ShowActionSheetButton extends React.PureComponent<Props> {
       ? withMessage
       : undefined;
     const destructiveButtonIndex = 0;
-    const cancelButtonIndex = 3;
+    //const cancelButtonIndex = 3;
     const textStyle: TextStyle | undefined = withCustomStyles
       ? {
           fontSize: 20,

@@ -190,7 +190,7 @@ const styles = StyleSheet.create(
       backgroundColor:'#00000061',
       padding:5,  
       width:screen.width,
-      height:90, 
+      height:165, 
       justifyContent:'space-between', 
       flexDirection:'column'
     },

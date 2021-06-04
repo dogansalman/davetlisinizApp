@@ -1,6 +1,6 @@
 import React, {useEffect, useState, useContext} from 'react'
 import {  View, StyleSheet, TouchableOpacity, Dimensions, TextInput} from 'react-native';
-//import * as ContactApi from 'expo-contacts';
+import * as ContactApi from 'expo-contacts';
 import { Button, Icon, Text} from '@ui-kitten/components';
 import {addInvitation, getInvitations, getEventGeoplace} from '../../services/events';
 import {LeftBackButton, RegisterIcon} from '../../components/icons';
@@ -11,6 +11,7 @@ import { UserProfileContext } from '../../components/profile-context';
 import { useFocusEffect } from '@react-navigation/native';
 import ShowActionSheetButton from '../../components/actionsheet-button'
 import { useActionSheet } from '@expo/react-native-action-sheet'
+import LottieView from 'lottie-react-native';
 
 export const Contacts = ({ navigation, route }) => {
 
@@ -22,6 +23,15 @@ export const Contacts = ({ navigation, route }) => {
       backgroundColor: '#ef5255',
       overflow: 'hidden',
       height: 170,
+    },
+    emptyView: {
+      flex: 1,
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignContent: 'center',
+      alignItems: 'center',
+      alignSelf: 'center',
+      backgroundColor: '#fff'
     },
     headerBackground: {
       position: 'absolute',
@@ -76,6 +86,17 @@ export const Contacts = ({ navigation, route }) => {
       justifyContent:'space-between'
       }
   });
+
+
+  const EmptyMessage = (): React.ReactElement => {
+    return (
+      <View style={styles.emptyView}>
+       <LottieView autoPlay={true} style={{height: 120,backgroundColor: '#fff'}}source={require('../../assets/lottie/empty.json')}/>
+        <Text category='h4' appearance='hint' style={{alignSelf:'center'}}>Rehber kaydı bulunamadı.</Text>
+        <Text appearance='hint' category='p2' style={{paddingTop:10}}>Rehberinizde kayıtlı kişi bulunmuyor.</Text>
+      </View>
+    )
+}
 
   /* Extended state for use rececylerlistview 
     selected: selected contact item id
@@ -249,24 +270,25 @@ export const Contacts = ({ navigation, route }) => {
 
   /* Get Async Contact in Device  */
   const getContacts = async ()  =>  {
-    // const { data } = await ContactApi.getPagedContactsAsync({
-    //   fields: [ContactApi.Fields.PhoneNumbers, ContactApi.Fields.FirstName, ContactApi.Fields.LastName, ContactApi.Fields.Name],
-    // })
+    const { data } = await ContactApi.getPagedContactsAsync({
+      fields: [ContactApi.Fields.PhoneNumbers, ContactApi.Fields.FirstName, ContactApi.Fields.LastName, ContactApi.Fields.Name],
+    })
     
-    // if (data.length > 0) {
-    //   let arr = [];
-    //   const _items = data.filter(f => f.phoneNumbers);
-    //   _items.forEach((f, idx) => arr.push({
-    //     id: idx, 
-    //     name: f.name,
-    //     phone: f.phoneNumbers && f.phoneNumbers[0].number,
-    //     sended: false, 
-    //     selected: false,
-    //   }))
-    //   setDataProvider(_dataProvider.cloneWithRows(arr))
-    //   setContacts(arr);
-    //   setLoading(false);
-    // }
+    if (data.length > 0) {
+      let arr = [];
+      const _items = data.filter(f => f.phoneNumbers);
+      _items.forEach((f, idx) => arr.push({
+        id: idx, 
+        name: f.name,
+        phone: f.phoneNumbers && f.phoneNumbers[0].number,
+        sended: false, 
+        selected: false,
+      }))
+      setDataProvider(_dataProvider.cloneWithRows(arr))
+      setContacts(arr);
+    }
+
+    setLoading(false);
   }
 
   /* Format phone number 5340000000 */
@@ -303,7 +325,8 @@ export const Contacts = ({ navigation, route }) => {
         <ShowActionSheetButton
           withIcons={false}
           btnIcon='funnel'
-          optionList={['Davet Gönderdiklerim', 'Davet Gönderilmeyenler', 'Tümü']}
+          optionList={['Davet Gönderdiklerim', 'Davet Gönderilmeyenler', 'Tümü', 'İptal']}
+          cancelButtonIndex={3}
           onSelection={(index) => onChooseFilter(index)}
           showActionSheetWithOptions={showActionSheetWithOptions}
         />
@@ -315,7 +338,7 @@ export const Contacts = ({ navigation, route }) => {
   useEffect(() => {
     /* get invitations when changed route param */
     fetchInvitedContacts()
-    //ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
+    ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
     
   }, [route.params]);
   
@@ -362,12 +385,13 @@ export const Contacts = ({ navigation, route }) => {
         { loading && <View style={{height:200}}>
           <LoadingList></LoadingList>
         </View>}
+        {!loading && contactList.length == 0 && <EmptyMessage></EmptyMessage>}
         
-        <RecyclerListView
+        {contactList.length > 0 && <RecyclerListView
           layoutProvider={_layoutProvider}
           dataProvider={dataProvider}
           rowRenderer={rowRenderer}
-          extendedState={extendedState}  />
+          extendedState={extendedState}  />}
       </View>
 
       <View>
