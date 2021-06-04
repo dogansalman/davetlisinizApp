@@ -18,11 +18,14 @@ export const ImageManipulation = (props): React.ReactElement<Props> => {
     const styles = StyleSheet.create({
         imageCoverBackground: {
             justifyContent: 'center', 
-            padding: 20, 
+            padding: 0, 
             alignItems: 'center', 
             height,
             width, 
             backgroundColor: 'black',
+            position:'absolute',
+            zIndex:20,
+            top:0
         }
     })
     return (
