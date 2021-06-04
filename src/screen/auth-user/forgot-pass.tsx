@@ -1,4 +1,4 @@
-import React, {useState, useContext, useCallback} from 'react';
+import React, {useState, useContext, useCallback, SafeAreaView} from 'react';
 import { View, StyleSheet, Linking, Dimensions} from 'react-native';
 import {KeyboardView} from '../../components/keyboard-view';
 import {LoaderContext} from '../../components/loader-context';

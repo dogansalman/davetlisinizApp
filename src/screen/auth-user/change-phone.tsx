@@ -1,5 +1,5 @@
 import React, {useState, useContext, useEffect} from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, SafeAreaView } from 'react-native';
 import { Button, Layout, Text } from '@ui-kitten/components';
 import {LoaderContext} from '../../components/loader-context';
 import {TextField} from '../../components/textfield';
@@ -50,8 +50,8 @@ export const ChangePhoneScreen = ({navigation}) => {
   }, [navigation])
 
   return (
-      <View style={{flex:1}}>
-        <View
+      <SafeAreaView style={{flex:1}}>
+          <View
           style={styles.container}>
           <Layout style={styles.layoutSection} level='1'></Layout>
           <View style={styles.alternativeContainer}>
@@ -85,7 +85,7 @@ export const ChangePhoneScreen = ({navigation}) => {
             </Button>
             
           </View>
-        </View>
+      </SafeAreaView>
   );
 }
   

@@ -1,9 +1,8 @@
 import React, {useContext, useState} from "react";
 import {useFocusEffect} from '@react-navigation/native';
-import { ScrollView, View, StyleSheet} from "react-native";
-import { Button, Layout, Divider, Text } from "@ui-kitten/components";
+import { SafeAreaView, View, StyleSheet} from "react-native";
+import { Button } from "@ui-kitten/components";
 import * as firebase from "firebase";
-import { KeyboardView } from "../../components/keyboard-view";
 import {LoaderContext} from "../../components/loader-context";
 import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
@@ -88,7 +87,7 @@ export const ChangePassScreen = (props) => {
   );
 
   return (
-    <View style={{flex:1}}>
+    <SafeAreaView style={{flex:1}}>
       <View style={styles.container}>
 
           <TextField
@@ -122,7 +121,6 @@ export const ChangePassScreen = (props) => {
           />
 
       </View>
-
       <View style={styles.footerContainer}>
         <Button
           style={styles.doneButton}
@@ -131,7 +129,7 @@ export const ChangePassScreen = (props) => {
           TAMAM
         </Button>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

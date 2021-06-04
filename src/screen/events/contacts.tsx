@@ -1,5 +1,5 @@
 import React, {useEffect, useState, useContext} from 'react'
-import {  View, StyleSheet, TouchableOpacity, Dimensions, TextInput} from 'react-native';
+import {  View, StyleSheet, TouchableOpacity, Dimensions, TextInput, SafeAreaView} from 'react-native';
 import * as ContactApi from 'expo-contacts';
 import { Button, Icon, Text} from '@ui-kitten/components';
 import {addInvitation, getInvitations, getEventGeoplace} from '../../services/events';
@@ -358,7 +358,7 @@ export const Contacts = ({ navigation, route }) => {
   }, [searchTxt])
 
   return (
-    <View style={{flex:1}}>
+    <SafeAreaView style={{flex:1}}>
       <View style={{flex:1, backgroundColor:'#fff'}}>
       <View style={styles.searchInputContainer}>
         <View>
@@ -400,6 +400,6 @@ export const Contacts = ({ navigation, route }) => {
 
       <FilterButton></FilterButton>
     
-    </View>
+    </SafeAreaView>
   )  
 }

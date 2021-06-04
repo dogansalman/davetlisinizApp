@@ -1,5 +1,5 @@
 import React, {useContext, useState} from "react";""
-import { View, StyleSheet, Modal } from "react-native";
+import { View, StyleSheet, Modal, SafeAreaView } from "react-native";
 import { Button } from "@ui-kitten/components";
 import { Setting } from "../../components/settings-section.component";
 import * as firebase from 'firebase'
@@ -22,19 +22,40 @@ export const Settings = (props) => {
     })
   }
 
+  
+
   return (
-    <View style={styles.container}>
-        <Setting style={styles.setting} hint="Şifre Değiştir" onPress={() => props.navigation.navigate('ChangePass')} />
-        <Setting style={[styles.setting]} hint="Gsm Numarasını Değiştir" onPress={() => props.navigation.navigate('ChangePhone')}/>
-        <Setting style={styles.setting} onPress={() => setShowPolicy(true)} hint="Gizlilik ve Kullanım Koşulları" />
-        {profile.public_to_invitation && <Setting style={styles.setting}  hint="Özel Davetli Bölge İzinleri" onPress={() => props.navigation.navigate('PublicInvitationPlace')}></Setting>}
-        <Setting style={styles.setting} hint="Oturumu Kapat" onPress={onLogoutButtonPress} />
-      
-        <Modal animationType="slide" transparent={true} visible={showPolicy}
-        onRequestClose={() => {
-          setShowPolicy(false)
-        }}
-      >
+    <SafeAreaView style={styles.container}>
+     
+     
+        <Button onPress={() => props.navigation.navigate('ChangePass')}  appearance='ghost' status='basic'>
+          Şifre Değiştir
+        </Button>
+        
+        
+        <Button onPress={() => props.navigation.navigate('ChangePhone')}  appearance='ghost' status='basic'>
+          Gsm Numarasını Değiştir
+        </Button>
+
+
+        <Button onPress={() => props.navigation.navigate('ChangePhone')}  appearance='ghost' status='basic'>
+          Gsm Numarasını Değiştir
+        </Button>
+        
+
+        <Button onPress={() => setShowPolicy(true)}  appearance='ghost' status='basic'>
+          Gsm Numarasını Değiştir
+        </Button>
+        
+        { profile.public_to_invitation && <Button onPress={() => setShowPolicy(true)}  appearance='ghost' status='basic'>
+          Gizlilik Politikası
+        </Button>}
+        
+        <Button onPress={onLogoutButtonPress}  appearance='ghost' status='basic'>
+          Oturumu Kapat
+        </Button>
+
+        <Modal animationType="slide" transparent={true} visible={showPolicy} onRequestClose={() => {setShowPolicy(false)}}>
           <View style={{backgroundColor:'#fff', flexDirection:'row', justifyContent:'flex-end' }}>
             <Button appearance='ghost' status='basic' size='medium' accessoryLeft={CloseXIcon} onPress={() => setShowPolicy(false)}>
             </Button>
@@ -44,8 +65,12 @@ export const Settings = (props) => {
           <WebView source={{ uri: 'https://davetlimsiniz.com/policy' }} style={{ marginTop: 0 }} />          
         </View>
   
-      </Modal>
-    </View>
+      </Modal>  
+
+        
+    </SafeAreaView>
+
+    
   );
 }
 /* Styles */
