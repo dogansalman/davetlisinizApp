@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState  } from 'react';
-import { ImageBackground, ListRenderItemInfo, View, Alert, Pressable } from 'react-native';
+import { ImageBackground, ListRenderItemInfo, View, Alert, Pressable, SafeAreaView } from 'react-native';
 import { Button, List, StyleService, Text, useStyleSheet, Icon, IconElement, MenuItem, Layout, OverflowMenu } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
@@ -359,7 +359,7 @@ export const EventDetail = ({ navigation, route }) => {
   }, [route.params])
 
   return (
-    <View style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }}>
         <List  ListHeaderComponent={
           <>
             <ImageOverlay
@@ -480,7 +480,7 @@ export const EventDetail = ({ navigation, route }) => {
         }}
         onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
 
-    </View>
+    </SafeAreaView>
   );
 };
 
