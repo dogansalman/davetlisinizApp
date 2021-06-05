@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ShareIcon, CloseXIcon, DownloadOutlineIcon, TrashIcon } from '../components/icons';
-import { StyleSheet, View, Dimensions, Animated, FlatList, Pressable, Text, Alert} from 'react-native';
+import { StyleSheet, View, Dimensions, Animated, FlatList, Pressable, Text, Alert, SafeAreaView} from 'react-native';
 import { PinchGestureHandler, State } from 'react-native-gesture-handler';
 import { downloadFromUrl, downloadToTemp} from '../services/storage';
 import * as Sharing from 'expo-sharing';
@@ -164,6 +164,7 @@ export const ImageView = ({navigation, route}) => {
       />
     
     </View>
+
   );
 };
 

@@ -203,7 +203,7 @@ const SettingStack = createStackNavigator();
 const SettingStackScreen = ({navigation}) => (
   <SettingStack.Navigator screenOptions={{
     headerShown: true,
-    headerTitle: null,
+    headerTitle: 'Hesabım',
     headerTransparent: true,
     headerTintColor: '#666',
     headerPressColorAndroid: '#666',

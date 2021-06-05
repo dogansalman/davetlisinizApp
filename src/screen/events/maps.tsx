@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import { StyleSheet, Dimensions, View, Linking, Pressable } from 'react-native';
+import { StyleSheet, Dimensions, View, Linking, Pressable, SafeAreaView } from 'react-native';
 import {Button, Text, Divider} from '@ui-kitten/components';
 import MapView, {Marker} from 'react-native-maps';
 import {CloseXIcon, NavigationIconOutline} from '../../components/icons';
@@ -36,26 +36,27 @@ export const Maps = ({navigation, route}) => {
     return unsubscribe;
   })
   return (
-    <View style={{flex:1, backgroundColor:'#fff'}}>
-      
-         <Button onPress={navigation.goBack} accessoryLeft={CloseXIcon} style={style.backButton} appearance="ghost" size='giant' status='basic'></Button>
-
-      <View style={{flex:.2}}>
-      <Header></Header>
-      </View>
-      <View style={{flex:.8}}>
-        <MapView  ref={((r) => mapRef = r)} style={style.mapStyle} initialRegion={region}>
-              {region && <Marker draggable={false} coordinate={region} />}
-        </MapView>
-      </View>
-      <View>
-      <Pressable onPress={openNavigation} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, style.navigationButton]}>
-        <View style={style.navigationButtonContainer}>
-          <NavigationIconOutline fill={'#EE5253'} width={25} height={25}></NavigationIconOutline>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }}>
+        <View style={{flex:1, backgroundColor:'#fff'}}>
+          <Button onPress={navigation.goBack} accessoryLeft={CloseXIcon} style={style.backButton} appearance="ghost" size='giant' status='basic'></Button>
+          <View style={{flex:.2}}>
+          <Header></Header>
+          </View>
+          <View style={{flex:.8}}>
+            <MapView  ref={((r) => mapRef = r)} style={style.mapStyle} initialRegion={region}>
+                  {region && <Marker draggable={false} coordinate={region} />}
+            </MapView>
+          </View>
+          <View>
+          <Pressable onPress={openNavigation} style={({ pressed }) => [{opacity: pressed ? .7 : 1}, style.navigationButton]}>
+            <View style={style.navigationButtonContainer}>
+              <NavigationIconOutline fill={'#EE5253'} width={25} height={25}></NavigationIconOutline>
+            </View>
+          </Pressable>
+          </View>
         </View>
-      </Pressable>
-      </View>
-    </View>
+    </SafeAreaView>
+
   )
 }
 

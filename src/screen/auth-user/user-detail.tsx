@@ -121,7 +121,7 @@ export const UserDetail = () => {
 
   return (
     <KeyboardView>
-  <View style={styles.container}>
+    <View style={styles.container}>
       <View style={styles.container}>
         <Layout
           style={styles.photoSection}

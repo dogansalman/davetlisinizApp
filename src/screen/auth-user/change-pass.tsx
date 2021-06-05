@@ -87,7 +87,7 @@ export const ChangePassScreen = (props) => {
   );
 
   return (
-    <SafeAreaView style={{flex:1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.container}>
 
           <TextField

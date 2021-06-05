@@ -1,5 +1,5 @@
 import React, {useContext, useEffect, useState} from 'react'
-import {View, StyleSheet, FlatList, Alert} from 'react-native';
+import {View, StyleSheet, FlatList, Alert, SafeAreaView} from 'react-native';
 import { LoaderContext } from '../../components/loader-context'
 import { getPublicUser } from '../../services/events';
 import { Icon, ListItem, Text} from '@ui-kitten/components';
@@ -151,22 +151,21 @@ export const InvitationPublic = (props) => {
 
 
   return (
-    <View style={[styles.container]}>
-    
-      {(loadEnd == false && publicUsers.length == 0) && <LoadingList></LoadingList> }
-      {(loadEnd == true && publicUsers.length == 0) &&  <EmptyMessage></EmptyMessage>}
-      {(publicUsers.length > 0) && <HeaderTop></HeaderTop>}
-      
-      {(publicUsers.length > 0) && <FlatList
-           data={publicUsers}
-           renderItem={renderItem}
-           refreshing={refresh}
-           extraData={extendedState}
-           keyExtractor={item => item.id}
-       /> }
-       
-     
-    </View>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }}>
+        <View style={[styles.container]}>
+        {(loadEnd == false && publicUsers.length == 0) && <LoadingList></LoadingList> }
+        {(loadEnd == true && publicUsers.length == 0) &&  <EmptyMessage></EmptyMessage>}
+        {(publicUsers.length > 0) && <HeaderTop></HeaderTop>}
+        
+        {(publicUsers.length > 0) && <FlatList
+            data={publicUsers}
+            renderItem={renderItem}
+            refreshing={refresh}
+            extraData={extendedState}
+            keyExtractor={item => item.id}
+        /> }
+      </View>
+    </SafeAreaView>
   )
   
 }

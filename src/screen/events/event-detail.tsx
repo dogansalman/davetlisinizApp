@@ -459,15 +459,18 @@ export const EventDetail = ({ navigation, route }) => {
           onSwipeComplete={togglePersonModal}
           swipeDirection={['down']}
           style={{ justifyContent: 'flex-end', margin: 0 }}>
-          <View style={styles.modalView}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
-              <Text style={styles.headerText}> DAVET SAHİPLERİ</Text>
-              <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={togglePersonModal} status="basic"></Button>
+          <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }}>
+            <View style={styles.modalView}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
+                <Text style={styles.headerText}> DAVET SAHİPLERİ</Text>
+                <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={togglePersonModal} status="basic"></Button>
+              </View>
             </View>
-          </View>
-          <View style={{ flex: 1, paddingLeft: 20, backgroundColor: '#fff' }}>
-            <PersonInList disableEdit={true} eventPersons={eventDetail.eventPersons}></PersonInList>
-          </View>
+            <View style={{ flex: 1, paddingLeft: 20, backgroundColor: '#fff' }}>
+              <PersonInList disableEdit={true} eventPersons={eventDetail.eventPersons}></PersonInList>
+            </View>
+          </SafeAreaView>
+         
         </Modal>
      
       {(eventDetail.owner_user == profile.uid || isAttendance) && <AddPostMedia></AddPostMedia>}
