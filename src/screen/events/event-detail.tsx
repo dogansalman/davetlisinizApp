@@ -22,6 +22,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { uploadImage } from '../../services/storage';
 import { LoadingPost, TextLoading, ButtonsLoading, LoadAvatars } from '../../components/skeleton-loaders';
 import { format } from "date-fns";
+import ImageView from "react-native-image-viewing";
 
 
 export const EventDetail = ({ navigation, route }) => {
@@ -40,7 +41,7 @@ export const EventDetail = ({ navigation, route }) => {
   const [uri, setUri] = useState('');
   const [posts, setPosts] = useState([])
   const [showOption, setShowOption] = useState(false);
-
+  const [showImages, setShowImages] = useState(false);
 
 
   
@@ -237,7 +238,8 @@ export const EventDetail = ({ navigation, route }) => {
 
     const url = renderPhoto(info.item)
     return (
-      <Pressable style={({ pressed }) => [{ opacity: pressed ? .8 : 1 }, { flex: 1 }]} onPress={() => OpenImageView(info.item, selectedIndex)}>
+      // <Pressable style={({ pressed }) => [{ opacity: pressed ? .8 : 1 }, { flex: 1 }]} onPress={() => OpenImageView(info.item, selectedIndex)}>
+      <Pressable style={({ pressed }) => [{ opacity: pressed ? .8 : 1 }, { flex: 1 }]} onPress={() => setShowImages(true)}>
         <View>
           {!info.item.approved && profile.uid == eventDetail.owner_user &&
             <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -280,6 +282,17 @@ export const EventDetail = ({ navigation, route }) => {
     )
   }
 
+  const getImageSources = () => {
+    if(!posts) return [];
+    const srcs = posts.map(s => s.photo)
+    const imgs = [];
+    srcs.forEach(i => {
+      imgs.push({
+        uri: i
+      });
+    })
+    return imgs;
+  }
   // listening posts in event
   useEffect(() => {
     if (!eventDetail || !eventDetail.uid) return;
@@ -324,7 +337,7 @@ export const EventDetail = ({ navigation, route }) => {
     return () => {};
 
   }, [eventDetail])
-
+  
 
   useEffect(() => {
 
@@ -357,6 +370,8 @@ export const EventDetail = ({ navigation, route }) => {
 
     return () => {  }
   }, [route.params])
+
+
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
@@ -483,6 +498,21 @@ export const EventDetail = ({ navigation, route }) => {
         }}
         onToggle={() => setVisibleEditor(!isVisibleEditor)}></ImageManipulation>}
 
+      <ImageView
+        images={getImageSources()}
+        imageIndex={0}
+        visible={showImages}
+        swipeToCloseEnabled={false}
+        HeaderComponent={
+          ({ imageIndex }) => {
+            const title = imageIndex;
+            return (
+              <Text>title asdjkashdjkashjdk</Text>
+            );
+          }
+        }
+        onRequestClose={() => setShowImages(false)}
+      />
     </SafeAreaView>
   );
 };
