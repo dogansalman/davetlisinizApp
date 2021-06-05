@@ -22,7 +22,10 @@ import * as ImagePicker from 'expo-image-picker';
 import { uploadImage } from '../../services/storage';
 import { LoadingPost, TextLoading, ButtonsLoading, LoadAvatars } from '../../components/skeleton-loaders';
 import { format } from "date-fns";
+
 import ImageView from "react-native-image-viewing";
+import ImageHeader from './components/image-header'
+import ImageFooter from "./components/image-footer";
 
 
 export const EventDetail = ({ navigation, route }) => {
@@ -282,6 +285,8 @@ export const EventDetail = ({ navigation, route }) => {
     )
   }
 
+  const onRequestClose = () => setShowImages(false);
+
   const getImageSources = () => {
     if(!posts) return [];
     const srcs = posts.map(s => s.photo)
@@ -503,15 +508,19 @@ export const EventDetail = ({ navigation, route }) => {
         imageIndex={0}
         visible={showImages}
         swipeToCloseEnabled={false}
+     
+        FooterComponent={({ imageIndex }) => (
+          <ImageFooter imageIndex={imageIndex} imagesCount={posts.length} />
+        )}
+        onRequestClose={() => setShowImages(false)}
         HeaderComponent={
           ({ imageIndex }) => {
-            const title = imageIndex;
+            const title = "asdasd";
             return (
-              <Text>title asdjkashdjkashjdk</Text>
+              <ImageHeader title={title} onRequestClose={onRequestClose} />
             );
           }
         }
-        onRequestClose={() => setShowImages(false)}
       />
     </SafeAreaView>
   );
