@@ -16,7 +16,7 @@ import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from './components/event-person-modal';
 import { EventModel } from '../../model/event-model'
 import { InfoLabel } from '../../components/info-label.component';
-import { createOrUpdateEvent } from '../../services/events';
+import { createOrUpdateEvent, getEvent } from '../../services/events';
 import { uploadImage } from '../../services/storage';
 import {EventCoverPhoto} from './components/event-cover-photo'
 import ImageManipulation from '../../components/image-manipulation';
@@ -60,14 +60,20 @@ export const CreateEventScreen = ({route, navigation}) =>  {
   useEffect(() => {
     
     // if route has event detail set event for update
-    setEvent(route.params.event || new EventModel())
+    if(route.params.event) {
+      getEvent(route.params.event).then(event => {
+        setEvent(event)
+      })
+    } else {
+      setEvent(new EventModel())
+    }
 
     // MapView set region view area and zoom
     setTimeout(() => {
       if(route.params.event) {
         const cord = {
-          latitude: route.params.event.latlng.latitude,
-          longitude: route.params.event.latlng.longitude,
+          latitude: eventModel.latlng.latitude,
+          longitude: eventModel.latlng.longitude,
           latitudeDelta: .0009,
           longitudeDelta: .0009
         }

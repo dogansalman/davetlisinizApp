@@ -109,7 +109,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   }
 
   const onCreateEventButtonPress = (): void => {
-    navigation && navigation.navigate('CreateEvent', {screen: 'CreateEvent', params: {start_scroll: true}});
+    navigation && navigation.navigate('CreateEvent', {screen: 'CreateEvent', params: {start_scroll: true, event: null}});
   }
 
   const IsEmpty = () => {
@@ -127,16 +127,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
       <Button style={styles.addEventPressable} onPress={onCreateEventButtonPress} status='primary'  size='medium'>
         YENİ DAVET OLUŞTUR
       </Button>
-      
-      // <Pressable 
-      // style={({ pressed }) => [ {backgroundColor: pressed  ? '#FFA8A8'  : '#EE5253'}, styles.addEventPressable]}
-      // onPress={onCreateEventButtonPress}>
-     
-      
-      //   <Text style={{alignSelf:'center', color:'#fff'}}> 
-      //     <PlusOutLineIcon fill={'#fff'} width={20} height={20}></PlusOutLineIcon> Davet Oluştur
-      //   </Text>
-      // </Pressable>
     );
   }
 

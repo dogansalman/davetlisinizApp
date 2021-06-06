@@ -22,6 +22,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { uploadImage } from '../../services/storage';
 import { LoadingPost, TextLoading, ButtonsLoading, LoadAvatars } from '../../components/skeleton-loaders';
 import { format } from "date-fns";
+import { Camera } from 'expo-camera';
 
 import ImageView from "react-native-image-viewing";
 import ImageHeader from './components/image-header'
@@ -45,6 +46,8 @@ export const EventDetail = ({ navigation, route }) => {
   const [posts, setPosts] = useState([])
   const [showOption, setShowOption] = useState(false);
   const [showImages, setShowImages] = useState(false);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  
 
 
   
@@ -108,15 +111,24 @@ export const EventDetail = ({ navigation, route }) => {
     })
   }
 
+  const openCamera =  async () => {
+    const { status } = await Camera.requestPermissionsAsync();
+    if(status != 'granted') {
+      showToastr('Kamera erişim izni bulunmuyor.', 'error');
+      return;
+    }
+    return await ImagePicker.launchCameraAsync()
+  }
   /* On choose image  */
   const onChooseImagePress = async (selectedIndex) => {
-    if (selectedIndex == 3) {
+
+    if (selectedIndex == 2) {
       setVisibleEditor(false)
       return;
     };
 
     // From libary
-    let result = selectedIndex ? await ImagePicker.launchImageLibraryAsync() : await ImagePicker.launchCameraAsync();
+    let result = selectedIndex ? await ImagePicker.launchImageLibraryAsync() : await openCamera();
     if (!result.cancelled) {
       setUri(result.uri)
       setVisibleEditor(true)
@@ -130,7 +142,8 @@ export const EventDetail = ({ navigation, route }) => {
         <ShowActionSheetButton
           withIcons
           btnIcon='circle-with-plus'
-          optionList={['Kamera', 'Galeri']}
+          optionList={['Kamera', 'Galeri', 'İptal']}
+          cancelButtonIndex={2}
           iconList={['camera-enhance', 'folder-open']}
           onSelection={(index) => onChooseImagePress(index)}
           showActionSheetWithOptions={showActionSheetWithOptions}
@@ -149,7 +162,8 @@ export const EventDetail = ({ navigation, route }) => {
   };
 
   const onNavigateToEdit = (): void => {
-    navigation && navigation.navigate('CreateEvent', { screen: 'CreateEvent', params: { event: eventDetail } });
+
+    navigation && navigation.navigate('CreateEvent', { screen: 'CreateEvent', params: { event: eventDetail.uid } });
   };
 
   const onShowLocation = (): void => {
@@ -191,12 +205,6 @@ export const EventDetail = ({ navigation, route }) => {
     )
   }
 
-  const OpenImageView = (post, selectedIndex) => {
-    const allow_edit = profile.uid == eventDetail.owner_user;
-
-    navigation && navigation.navigate("ImageView", { screen: "ImageView", params: { event_id: eventDetail.uid, selected: selectedIndex, posts: posts, allow_edit } })
-  }
-
   const renderPhoto = (item) => {
     if (item.photo) {
       return { uri: item.photo_thumb }
@@ -235,14 +243,21 @@ export const EventDetail = ({ navigation, route }) => {
     ]);
   }
 
+  /* Show image view 
+     index: Selected post index
+  */
+  const openImageView = (index) => {
+    setShowImages(true);
+    setSelectedImageIndex(index)
+  }
+
   const renderPostItem = (info: ListRenderItemInfo<Post>): React.ReactElement => {
 
     const selectedIndex = posts.findIndex(f => f.photo == info.item.photo);
 
     const url = renderPhoto(info.item)
     return (
-      // <Pressable style={({ pressed }) => [{ opacity: pressed ? .8 : 1 }, { flex: 1 }]} onPress={() => OpenImageView(info.item, selectedIndex)}>
-      <Pressable style={({ pressed }) => [{ opacity: pressed ? .8 : 1 }, { flex: 1 }]} onPress={() => setShowImages(true)}>
+      <Pressable style={({ pressed }) => [{ opacity: pressed ? .8 : 1 }, { flex: 1 }]} onPress={() => openImageView(selectedIndex)}>
         <View>
           {!info.item.approved && profile.uid == eventDetail.owner_user &&
             <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -505,19 +520,18 @@ export const EventDetail = ({ navigation, route }) => {
 
       <ImageView
         images={getImageSources()}
-        imageIndex={0}
+        imageIndex={selectedImageIndex}
         visible={showImages}
         swipeToCloseEnabled={false}
      
         FooterComponent={({ imageIndex }) => (
-          <ImageFooter imageIndex={imageIndex} imagesCount={posts.length} />
+          <ImageFooter imagesTitle={posts[imageIndex].description} imageIndex={imageIndex} imagesCount={posts.length} />
         )}
         onRequestClose={() => setShowImages(false)}
         HeaderComponent={
           ({ imageIndex }) => {
-            const title = "asdasd";
             return (
-              <ImageHeader title={title} onRequestClose={onRequestClose} />
+              <ImageHeader event_id={eventDetail.uid} allow_delete={profile.uid == eventDetail.owner_user} post={posts[imageIndex]} onRequestClose={onRequestClose} />
             );
           }
         }

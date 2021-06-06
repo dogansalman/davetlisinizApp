@@ -5,11 +5,12 @@ import { View, Text, StyleSheet } from "react-native";
 type Props = {
   imageIndex: number;
   imagesCount: number;
+  imagesTitle?: String;
 };
 
-const ImageFooter = ({ imageIndex, imagesCount }: Props) => (
+const ImageFooter = ({ imageIndex, imagesCount, imagesTitle}: Props) => (
   <View style={styles.root}>
-    <Text style={styles.text}>{`${imageIndex + 1} / ${imagesCount}`}</Text>
+    <Text style={styles.text}>{imagesTitle}</Text>
   </View>
 );
 
