@@ -567,27 +567,26 @@ export const CreateEventScreen = ({route, navigation}) =>  {
         </View>
 
         {/* Preview */}
-        <View style={[styles.viewInScroll, { padding: 0 }]}>
-          <View style={{ height: Dimensions.get('window').height / 3.5, justifyContent: 'flex-start' }}>
-            <MapView style={{ width: Dimensions.get('window').width, height: Dimensions.get('window').height / 3.5 }}
-              pitchEnabled={false}
-              rotateEnabled={false}
-              scrollEnabled={false}
-              zoomEnabled={false}
-              ref={previewMapRef}
-              initialRegion={{
-                latitude: 39.030310,
-                longitude: 33.676938,
-                latitudeDelta: 7,
-                longitudeDelta: 7,
-              }}
-            >
-              {eventModel.latlng && <Marker draggable={false} coordinate={eventModel.latlng} />}
-            </MapView>
-          </View>
-          <ScrollView style={{ marginBottom: 0 }}>
+        <ScrollView style={{ marginBottom: 0 }}>
+          <View style={[styles.viewInScroll, { padding: 0 }]}>
+            <View style={{ height: Dimensions.get('window').height / 3.5, justifyContent: 'flex-start' }}>
+              <MapView style={{ width: Dimensions.get('window').width, height: Dimensions.get('window').height / 3.5 }}
+                pitchEnabled={false}
+                rotateEnabled={false}
+                scrollEnabled={false}
+                zoomEnabled={false}
+                ref={previewMapRef}
+                initialRegion={{
+                  latitude: 39.030310,
+                  longitude: 33.676938,
+                  latitudeDelta: 7,
+                  longitudeDelta: 7,
+                }}
+              >
+                {eventModel.latlng && <Marker draggable={false} coordinate={eventModel.latlng} />}
+              </MapView>
+            </View>
             <View style={{ padding: 16 }}>
-
               <Text category="h5">
                 {eventModel.title}
               </Text>
@@ -620,9 +619,10 @@ export const CreateEventScreen = ({route, navigation}) =>  {
               <Text style={{ padding: 16 }} category="h5">DAVET SAHİBİ ve YAKINLARI</Text>
               {eventModel.eventPersons.length == 0 && <Text style={{ padding: 16 }} category="p1">Henüz bir kayıt bulunmamakta.</Text>}
               <PersonInList disableEdit={true} eventPersons={eventModel.eventPersons}></PersonInList>
-            </View>
-          </ScrollView>
-        </View>
+              </View>
+          </View>
+        </ScrollView>
+     
       </ScrollView>
       
       {isVisibleEditor && <ImageManipulation uri={coverUri} showDescription={false} setUri={setCoverUri} isVisible={isVisibleEditor}
