@@ -267,11 +267,13 @@ const styles = StyleSheet.create({
   },
   container: {
     backgroundColor: 'white',
-    flex:1
+    flex:1,    
   },
   listContent: {
     paddingHorizontal: 16,
     paddingVertical: 8,
+    paddingBottom:45
+    
   },
   item: {
     marginVertical: 8,

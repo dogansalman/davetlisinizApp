@@ -98,20 +98,30 @@ export const CreateEventScreen = ({route, navigation}) =>  {
   const onChangePickerValue = (event, selectedDate) => {
     
     setDateDialog(Platform.OS === 'ios');
-    
+  
     if (!selectedDate) return;
 
     if (key == 'start_time') {
       const currentDate = selectedDate || eventModel.start_time;
-      if (currentDate) setEvent({...eventModel, start_time: currentDate})
+      if (currentDate) {
+        setDateValue(currentDate)
+        setEvent({...eventModel, start_time: currentDate})
+      }
+      
     }
     if (key == 'end_time') {
       const currentDate = selectedDate || eventModel.end_time;
-      if (currentDate) setEvent({...eventModel, end_time: currentDate})
+      if (currentDate) {
+        setDateValue(currentDate)
+        setEvent({...eventModel, end_time: currentDate})
+      }
     }
     if (key == 'date') {
       const currentDate = selectedDate || eventModel.date;
-      if (currentDate) setEvent({...eventModel, date: currentDate});
+      if (currentDate) {
+        setDateValue(currentDate)
+        setEvent({...eventModel, date: currentDate});
+      }
     }
 
   };

@@ -1,5 +1,5 @@
 import React, {useContext, useState} from "react";""
-import { View, StyleSheet, Modal, SafeAreaView, StatusBar  } from "react-native";
+import { View, StyleSheet, Modal, SafeAreaView} from "react-native";
 import { Button } from "@ui-kitten/components";
 import * as firebase from 'firebase'
 import {showToastr} from '../../services/toastr'
@@ -7,7 +7,7 @@ import {UserProfileContext } from '../../components/profile-context';
 import { WebView } from 'react-native-webview';
 import { CloseXIcon } from '../../components/icons';
 import { Menu, MenuItem} from '@ui-kitten/components';
-import Constants from 'expo-constants';
+
 
 export const Settings = (props) => {
 
@@ -15,7 +15,7 @@ export const Settings = (props) => {
   const {profile} = useContext(UserProfileContext);
   
  
-  /* Logout */
+  /* Logout b*/
   const onLogoutButtonPress = (): void => {
     
     firebase.default.auth().signOut().then(r => {

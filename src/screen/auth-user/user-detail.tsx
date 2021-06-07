@@ -201,22 +201,16 @@ export const UserDetail = () => {
 
 /* Styles */
 const styles = StyleSheet.create({
-  containerInputButton: {
-    flexDirection: 'row',
-  },
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
-  },
-  contentContainer: {
-    paddingBottom: 24,
+    backgroundColor: '#fff',
   },
   photoSection: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor:'#fff',
     marginTop:0,
-    paddingTop:60,
+    paddingTop:70,
     justifyContent: 'center',
     alignContent: 'center',
   },
@@ -234,25 +228,11 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: 16,
   },
-  nameSection: {
-    flex: 1,
-    marginHorizontal: 8,
-  },
   doneButton: {
     marginTop: 24,
   },
   padding: {
     padding: 16,
-  },
-  tinyButtonContainer: {
-    alignItems: 'center',
-    marginTop: 10,
-    padding: 5
-  },
-  tinyButton: {
-    color: '#d5d5d5',
-    fontSize: 14,
-    marginVertical: 0
   }
 })
 
