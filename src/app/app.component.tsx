@@ -16,6 +16,7 @@ import { ActionSheetProvider } from '@expo/react-native-action-sheet'
 import * as Updates from 'expo-updates';
 import { showToastr } from "../services/toastr";
 import { LoaderContext } from "../components/loader-context";
+import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
 
 /*
  * Will warn because container view is ScrollView that contains 3 List components inside.
@@ -39,8 +40,13 @@ export const App = (): React.ReactElement => {
   /* Get new updates  */
   useEffect(() => {
     (async() => {
+      // get tracking permissions
+      const { status } = await requestTrackingPermissionsAsync();
+      console.log(status)
+
       if(__DEV__) return;
       try {
+        
         const update = await Updates.checkForUpdateAsync();
         if (update.isAvailable) {
           setVisible(true)
