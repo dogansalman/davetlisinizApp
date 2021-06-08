@@ -41,9 +41,8 @@ export const App = (): React.ReactElement => {
   useEffect(() => {
     (async() => {
       // get tracking permissions
-      const { status } = await requestTrackingPermissionsAsync();
-      console.log(status)
-
+      await requestTrackingPermissionsAsync();
+      
       if(__DEV__) return;
       try {
         

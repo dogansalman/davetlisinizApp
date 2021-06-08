@@ -8,6 +8,7 @@ import {showToastr} from '../../services/toastr';
 import {LoaderContext} from '../../components/loader-context';
 import {WavyHeader} from '../../components/wavy-header';
 import {facebookAuth, googleAuth} from '../../services/user-auth';
+import * as AppleAuthentication from 'expo-apple-authentication';
 
 export const Login = (props) => {
 
@@ -69,13 +70,10 @@ export const Login = (props) => {
   
   const FacebookAuthBtn = (): React.ReactElement  => {
     return (
-      <Pressable  style={({ pressed }) => [ {backgroundColor: pressed  ? '#4767a8'  : '#3b5998'}, styles.pressableBtn]} onPress={facebookAuth}>
+      <Pressable  style={({ pressed }) => [ {backgroundColor: pressed  ? '#f4f4f4'  : '#fff'}, styles.pressableBtn, {width:60, margin:8, margin:8}]} onPress={facebookAuth}>
         <View style={{flexDirection:'row', height:50, alignSelf:'center'}}>
           <View style={{alignSelf:'center', width:40}}>
-            <FacebookIcon fill={'#fff'} width={30} height={30}></FacebookIcon>
-          </View>
-          <View style={{alignSelf:'center', width:190}}>
-            <Text category='p1'  style={{color:'#fff', fontWeight:'bold'}}> Facebook ile Oturum Aç </Text>
+            <FacebookIcon fill={'#4767a8'} width={30} height={30}></FacebookIcon>
           </View>
         </View>
       </Pressable>
@@ -84,16 +82,44 @@ export const Login = (props) => {
 
   const GoogleAuthBtn = (): React.ReactElement  => {
     return (
-      <Pressable  style={({ pressed }) => [ {backgroundColor: pressed  ? '#717171'  : '#8C8C8C'}, styles.pressableBtn]} onPress={googleAuth}>
+      <Pressable  style={({ pressed }) => [ {backgroundColor: pressed  ? '#f4f4f4'  : '#fff'}, styles.pressableBtn, {width:60, margin:8}]} onPress={googleAuth}>
         <View style={{flexDirection:'row', height:50, alignSelf:'center'}}>
           <View style={{alignSelf:'center', width:40}}>
-            <GoogleIcon fill={'#fff'} width={25} height={25}></GoogleIcon>
-          </View>
-          <View style={{alignSelf:'center', width:190}}>
-            <Text category='p1'  style={{color:'#fff', fontWeight:'bold'}}> Google ile Oturum Aç </Text>
+            <GoogleIcon fill={'#666'} width={25} height={25}></GoogleIcon>
           </View>
         </View>
       </Pressable>
+    );
+  }
+
+  const AppleAuthBtn = (): React.ReactElement  => {
+    return (
+      <AppleAuthentication.AppleAuthenticationButton
+        buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+        buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
+        cornerRadius={5}
+        style={{ marginTop:20, height: 50 }}
+        onPress={async () => {
+          try {
+            const credential = await AppleAuthentication.signInAsync({
+              requestedScopes: [
+                AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+                AppleAuthentication.AppleAuthenticationScope.EMAIL,
+              ],
+            });
+            console.log(credential)
+
+            
+            // signed in
+          } catch (e) {
+            if (e.code === 'ERR_CANCELED') {
+              // handle that the user canceled the sign-in flow
+            } else {
+              // handle other errors
+            }
+          }
+        }}
+      />
     );
   }
 
@@ -155,9 +181,12 @@ export const Login = (props) => {
 
        
         <SingInBtn></SingInBtn>
-        <FacebookAuthBtn></FacebookAuthBtn>
-        <GoogleAuthBtn></GoogleAuthBtn>
+        <AppleAuthBtn></AppleAuthBtn>
 
+        <View style={{flexDirection:'row', justifyContent:'center'}}>
+          <FacebookAuthBtn></FacebookAuthBtn>
+          <GoogleAuthBtn></GoogleAuthBtn>
+        </View>
        
         <View style={styles.forgotPassworContainer}>
           <Pressable onPress={onForgotPassButtonPress}>

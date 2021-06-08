@@ -67,9 +67,10 @@
     "ios": {
       "bundleIdentifier": "com.davetlimsinizapp.app",
       "googleServicesFile": "./GoogleService-Info.plist",
+      "usesAppleSignIn": true,
       "config": {
         "googleSignIn": {
-          "reservedClientId": "729248088839-ft97l9fb3mmmjtpjpk3d25sc79fb3enh.apps.googleusercontent.com"
+          "reservedClientId": "com.googleusercontent.apps.729248088839-iqot9332ptmmuqvshoacbqqt3pp3jfvt"
         }
       }
     }
