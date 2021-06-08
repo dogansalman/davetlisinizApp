@@ -7,7 +7,7 @@ import * as firebase from 'firebase';
 import {showToastr} from '../../services/toastr';
 import {LoaderContext} from '../../components/loader-context';
 import {WavyHeader} from '../../components/wavy-header';
-import {facebookAuth, googleAuth} from '../../services/user-auth';
+import {facebookAuth, googleAuth, appleAuth, signInWithApple} from '../../services/user-auth';
 import * as AppleAuthentication from 'expo-apple-authentication';
 
 export const Login = (props) => {
@@ -101,13 +101,21 @@ export const Login = (props) => {
         style={{ marginTop:20, height: 50 }}
         onPress={async () => {
           try {
-            const credential = await AppleAuthentication.signInAsync({
-              requestedScopes: [
-                AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
-                AppleAuthentication.AppleAuthenticationScope.EMAIL,
-              ],
-            });
-            console.log(credential)
+            console.log("girdi")
+            const asd = await signInWithApple();
+            console.log(asd, "asdjhasjkd");
+            // const credential = await AppleAuthentication.signInAsync({
+            //   requestedScopes: [
+            //     AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+            //     AppleAuthentication.AppleAuthenticationScope.EMAIL,
+            //   ],
+            // });
+            // console.log(credential);
+
+            // signInWithApple()
+            //appleAuth(credential.identityToken);
+
+            
 
             
             // signed in

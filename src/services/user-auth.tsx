@@ -6,6 +6,8 @@ import * as GoogleSignIn from 'expo-google-sign-in';
 import * as Facebook from 'expo-facebook';
 import Constants from 'expo-constants';
 import {uploadImage} from '../services/storage';
+import * as Crypto from 'expo-crypto';
+import * as AppleAuthentication from 'expo-apple-authentication';
 
 
 const userConverter = {
@@ -578,7 +580,6 @@ export const googleAuth = async () => {
       
       
       
-      
     }
   } catch ({ message }) {
     alert('login: Error:' + message);
@@ -586,3 +587,85 @@ export const googleAuth = async () => {
 };
 
 
+export const signInWithApple = async () => {
+  /// docs
+  ////https://medium.com/nerd-for-tech/apple-google-authentication-in-expo-apps-using-firebase-997125440032
+  try {
+    const nonce = Math.random().toString(36).substring(2, 10);
+    const hashedNonce = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, nonce);
+    console.log(hashedNonce, "HASHED")
+    const appleCredential = await AppleAuthentication.signInAsync({
+      requestedScopes: [
+          AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+          AppleAuthentication.AppleAuthenticationScope.EMAIL
+      ],
+      nonce: hashedNonce
+    });
+    const { identityToken } = appleCredential;
+    console.log(identityToken, "identityToken")
+    const provider = new firebase.default.auth.OAuthProvider('apple.com');
+    const credential = provider.credential({
+      idToken: identityToken!,
+      rawNonce: nonce
+    });
+    console.log(credential, "credential")
+  
+    return await firebase.default.auth().signInWithCredential(credential);
+  }
+  catch(error) {
+    console.log(error)
+    alert("on error occured auth")
+  }
+  
+};
+
+
+export const appleAuth = async (token) => {
+ // const credential = firebase.default.auth.FacebookAuthProvider.credential(token);
+  let credential = new firebase.default.auth.OAuthProvider('apple.com').credential(token);
+  console.log(credential, "IDENTITY");
+  return firebase.default.auth().signInWithCredential(credential);
+  
+  return credential;
+  
+  // .credential(
+  //   withProviderID: "apple.com",
+  //   IDToken: appleIdToken,
+  //   rawNonce: rawNonce
+  // )
+  
+  
+  // const provider = new firebase.default.auth.OAuthProvider('apple.com');
+  // provider.addScope('email');
+  // provider.addScope('name');
+  // firebase
+  // .default
+  // .auth()
+  // .signInWithPopup(provider)
+  // .then((result) => {
+
+  //   alert('test')
+  //   /** @type {firebase.auth.OAuthCredential} */
+  //   var credential = result.credential;
+
+  //   // The signed-in user info.
+  //   var user = result.user;
+  //   console.log(user, "user")
+  //   // You can also get the Apple OAuth Access and ID Tokens.
+  //   var accessToken = credential.accessToken;
+  //   var idToken = credential.idToken;
+
+  //   // ...
+  // })
+  // .catch((error) => {
+  //   // Handle Errors here.
+  //   var errorCode = error.code;
+  //   var errorMessage = error.message;
+  //   // The email of the user's account used.
+  //   var email = error.email;
+  //   // The firebase.auth.AuthCredential type that was used.
+  //   var credential = error.credential;
+
+  //   // ...
+  // });
+}
