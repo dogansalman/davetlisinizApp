@@ -6,7 +6,6 @@ import * as GoogleSignIn from 'expo-google-sign-in';
 import * as Facebook from 'expo-facebook';
 import Constants from 'expo-constants';
 import {uploadImage} from '../services/storage';
-import * as Crypto from 'expo-crypto';
 import * as AppleAuthentication from 'expo-apple-authentication';
 
 

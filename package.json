@@ -78,8 +78,7 @@
     "recyclerlistview": "^3.0.0",
     "validate.js": "^0.13.1",
     "expo-tracking-transparency": "~1.0.1",
-    "expo-apple-authentication": "~3.1.0",
-    "expo-crypto": "~9.1.0"
+    "expo-apple-authentication": "~3.1.0"
   },
   "devDependencies": {
     "@babel/core": "~7.9.0",

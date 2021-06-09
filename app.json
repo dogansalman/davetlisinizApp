@@ -63,7 +63,7 @@
       "backgroundColor": "#fff"
     },
     "facebookAppId": "278315534003825",
-    "facebookDisplayName": "DavetlimsinizApp",
+    "facebookDisplayName": "Davetlimsiniz",
     "ios": {
       "bundleIdentifier": "com.davetlimsinizapp.app",
       "googleServicesFile": "./GoogleService-Info.plist",
@@ -72,6 +72,11 @@
         "googleSignIn": {
           "reservedClientId": "com.googleusercontent.apps.729248088839-iqot9332ptmmuqvshoacbqqt3pp3jfvt"
         }
+      },
+      "infoPlist": {
+        "NSCameraUsageDescription": "Fotoğraf yüklemek için kamera kullanılmaktadır.",
+        "NSUserTrackingUsageDescription": "Bu tanımlayıcı size kişiselleştirilmiş reklamlar sunmak için kullanılacaktır.",
+        "NSContactsUsageDescription": "Rehberinizdeki kayıtlı numaralara davetiye göndermek için kullanılacaktır."
       }
     }
   }
