@@ -101,29 +101,14 @@ export const Login = (props) => {
         style={{ marginTop:20, height: 50 }}
         onPress={async () => {
           try {
-            console.log("girdi")
-            const asd = await signInWithApple();
-            console.log(asd, "asdjhasjkd");
-            // const credential = await AppleAuthentication.signInAsync({
-            //   requestedScopes: [
-            //     AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
-            //     AppleAuthentication.AppleAuthenticationScope.EMAIL,
-            //   ],
-            // });
-            // console.log(credential);
-
-            // signInWithApple()
-            //appleAuth(credential.identityToken);
-
-            
-
-            
+            await signInWithApple();
             // signed in
           } catch (e) {
             if (e.code === 'ERR_CANCELED') {
               // handle that the user canceled the sign-in flow
             } else {
               // handle other errors
+              alert(e)
             }
           }
         }}

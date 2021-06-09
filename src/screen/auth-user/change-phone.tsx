@@ -1,6 +1,7 @@
 import React, {useState, useContext, useEffect} from 'react';
 import { View, StyleSheet, SafeAreaView } from 'react-native';
 import { Button, Layout, Text } from '@ui-kitten/components';
+import {KeyboardView} from '../../components/keyboard-view';
 import {LoaderContext} from '../../components/loader-context';
 import {TextField} from '../../components/textfield';
 import {Validation} from '../../components/validation';
@@ -51,40 +52,44 @@ export const ChangePhoneScreen = ({navigation}) => {
 
   return (
       <SafeAreaView style={{flex:1}}>
+        <KeyboardView>
           <View
-          style={styles.container}>
-          <Layout style={styles.layoutSection} level='1'></Layout>
-          <View style={styles.alternativeContainer}>
-                {!profile.phone && <Text category='h3' style={styles.textHeader}>Numaranızı Kaydedin ve Doğrulayın</Text>}
+            style={styles.container}>
+            <Layout style={styles.layoutSection} level='1'></Layout>
+            <View style={styles.alternativeContainer}>
+                  {!profile.phone && <Text category='h3' style={styles.textHeader}>Numaranızı Kaydedin ve Doğrulayın</Text>}
 
-                <Text style={styles.text} appearance='alternative'>
-                  {profile.phone ?  'GSM numaranızı değiştirdiğinizde gönderilen onay kodu ile gsm numarasının size ait olduğunu onaylamanız gerekmektedir.': 'Lütfen gsm numaranızı kayıt edin ve doğrulayın.'}
-                  
-                </Text>
-          </View>
+                  <Text style={styles.text} appearance='alternative'>
+                    {profile.phone ?  'GSM numaranızı değiştirdiğinizde gönderilen onay kodu ile gsm numarasının size ait olduğunu onaylamanız gerekmektedir.': 'Lütfen gsm numaranızı kayıt edin ve doğrulayın.'}
+                    
+                  </Text>
+            </View>
 
-          <View style={[styles.formContainer, {marginTop:50}]}>
-            <TextField
-              label={"GSM"}
-              validate={'gsm'}
-              val={phone}
-              onChangeText={value => setPhone(value)}
-              placeholder={"5xxxxxxxx"}
-              autoCapitalize={'words'}
-              value={phone}
-              maxlen={10}
-              keyboardType={'numeric'}/>    
+            <View style={[styles.formContainer, {marginTop:50}]}>
+              <TextField
+                label={"GSM"}
+                validate={'gsm'}
+                val={phone}
+                onChangeText={value => setPhone(value)}
+                placeholder={"5xxxxxxxx"}
+                autoCapitalize={'words'}
+                value={phone}
+                maxlen={10}
+                keyboardType={'numeric'}/>    
+            </View>
           </View>
-        </View>
-          <View style={styles.footerContainer}>
+            <View style={styles.footerContainer}>
 
-            <Button disabled={!phone || phone.length != 10}
-                style={styles.doneButton}
-                onPress={onChangePhoneButtonPress}>
-                TAMAM
-            </Button>
-            
-          </View>
+              <Button disabled={!phone || phone.length != 10}
+                  style={styles.doneButton}
+                  onPress={onChangePhoneButtonPress}>
+                  TAMAM
+              </Button>
+              
+            </View>
+      
+        </KeyboardView>
+ 
       </SafeAreaView>
   );
 }

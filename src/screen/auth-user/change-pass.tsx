@@ -8,6 +8,7 @@ import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import {changePass} from '../../services/user-auth';
+import {KeyboardView} from '../../components/keyboard-view';
 
 export const ChangePassScreen = (props) => {
 
@@ -88,47 +89,51 @@ export const ChangePassScreen = (props) => {
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
-      <View style={styles.container}>
+      <KeyboardView>
+        <View style={styles.container}>
 
-          <TextField
-            label={"Mevcut Şifre"}
-            validate={"password"}
-            secureTextEntry={true}
-            val={password}
-            onChangeText={(value) => setPassword(value)}
-            placeholder={"*****"}
-            autoCapitalize={"words"}
-          />
+            <TextField
+              label={"Mevcut Şifre"}
+              validate={"password"}
+              secureTextEntry={true}
+              val={password}
+              onChangeText={(value) => setPassword(value)}
+              placeholder={"*****"}
+              autoCapitalize={"words"}
+            />
 
-          <TextField
-            label={"Yeni Şifre"}
-            validate={"password"}
-            val={new_password}
-            secureTextEntry={true}
-            onChangeText={(value) => setNewPassword(value)}
-            placeholder={"*****"}
-            autoCapitalize={"words"}
-          />
+            <TextField
+              label={"Yeni Şifre"}
+              validate={"password"}
+              val={new_password}
+              secureTextEntry={true}
+              onChangeText={(value) => setNewPassword(value)}
+              placeholder={"*****"}
+              autoCapitalize={"words"}
+            />
 
-          <TextField
-            label={"Yeni Şifre (Tekrar)"}
-            validate={"password"}
-            val={reply_password}
-            secureTextEntry={true}
-            onChangeText={(value) => {setReplyPassword(value)}}
-            placeholder={"*****"}
-            autoCapitalize={"words"}
-          />
+            <TextField
+              label={"Yeni Şifre (Tekrar)"}
+              validate={"password"}
+              val={reply_password}
+              secureTextEntry={true}
+              onChangeText={(value) => {setReplyPassword(value)}}
+              placeholder={"*****"}
+              autoCapitalize={"words"}
+            />
 
-      </View>
-      <View style={styles.footerContainer}>
-        <Button
-          style={styles.doneButton}
-          onPress={onChangePassButtonPress}
-        >
-          TAMAM
-        </Button>
-      </View>
+        </View>
+        <View style={styles.footerContainer}>
+          <Button
+            style={styles.doneButton}
+            onPress={onChangePassButtonPress}
+          >
+            TAMAM
+          </Button>
+        </View>
+      
+      </KeyboardView>
+
     </SafeAreaView>
   );
 }

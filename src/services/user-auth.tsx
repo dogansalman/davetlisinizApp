@@ -588,35 +588,46 @@ export const googleAuth = async () => {
 
 
 export const signInWithApple = async () => {
-  /// docs
   ////https://medium.com/nerd-for-tech/apple-google-authentication-in-expo-apps-using-firebase-997125440032
-  try {
-    const nonce = Math.random().toString(36).substring(2, 10);
-    const hashedNonce = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, nonce);
-    console.log(hashedNonce, "HASHED")
     const appleCredential = await AppleAuthentication.signInAsync({
       requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
           AppleAuthentication.AppleAuthenticationScope.EMAIL
       ],
-      nonce: hashedNonce
     });
-    const { identityToken } = appleCredential;
-    console.log(identityToken, "identityToken")
+    const { identityToken, email, fullName } = appleCredential;
+    
+    
+    
     const provider = new firebase.default.auth.OAuthProvider('apple.com');
     const credential = provider.credential({
       idToken: identityToken!,
-      rawNonce: nonce
     });
-    console.log(credential, "credential")
-  
-    return await firebase.default.auth().signInWithCredential(credential);
-  }
-  catch(error) {
-    console.log(error)
-    alert("on error occured auth")
-  }
-  
+   
+ 
+    const r =  await firebase.default.auth().signInWithCredential(credential);
+    
+    if(r.additionalUserInfo.isNewUser) {
+      if(!email || !fullName.givenName || !fullName.familyName) {
+        throw("E-posta veya ad soyad bilgisine erişilemedi.")
+      }
+      const user_ = {
+        id: r.user.uid,
+        email: email,
+        firstname: fullName.givenName,
+        lastname: fullName.familyName,
+        phone: null,
+        created_at: firebase.default.firestore.FieldValue.serverTimestamp(),
+        last_login: firebase.default.firestore.FieldValue.serverTimestamp(),
+        otp_no: GenerateOTP(),
+        otp_last_validity: nextAvailableOPTDate(0),
+        photo: null,
+        verificated: false,
+        public_to_invitation: false,
+        token: null
+      };
+      await firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).set(user_);
+    }  
 };
 
 
