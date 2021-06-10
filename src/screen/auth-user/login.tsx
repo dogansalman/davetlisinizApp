@@ -7,7 +7,7 @@ import * as firebase from 'firebase';
 import {showToastr} from '../../services/toastr';
 import {LoaderContext} from '../../components/loader-context';
 import {WavyHeader} from '../../components/wavy-header';
-import {facebookAuth, googleAuth, appleAuth, signInWithApple} from '../../services/user-auth';
+import {facebookAuth, googleAuth, signInWithApple} from '../../services/user-auth';
 import * as AppleAuthentication from 'expo-apple-authentication';
 
 export const Login = (props) => {

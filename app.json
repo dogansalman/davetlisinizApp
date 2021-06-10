@@ -62,6 +62,7 @@
       "xxxhdpi": "./src/assets/images/image-splash.png",
       "backgroundColor": "#fff"
     },
+    "facebookScheme": "fb278315534003825",
     "facebookAppId": "278315534003825",
     "facebookDisplayName": "Davetlimsiniz",
     "ios": {
@@ -74,13 +75,9 @@
         }
       },
       "infoPlist": {
-        "NSCameraUsageDescription": "Fotoğraf yüklemek için kamera kullanılmaktadır.",
+        "NSCameraUsageDescription": "Bu tanımlayıcı fotoğraf yüklemek için kullanılmaktadır.",
         "NSUserTrackingUsageDescription": "Bu tanımlayıcı size kişiselleştirilmiş reklamlar sunmak için kullanılacaktır.",
-        "NSContactsUsageDescription": "Rehberinizdeki kayıtlı numaralara davetiye göndermek için kullanılacaktır.",
-        "LSApplicationQueriesSchemes": [
-          "fbapi",
-          "fbauth2"
-        ]
+        "NSContactsUsageDescription": "Bu tanımlayıcı rehberinizdeki kayıtlı numaralara davetiye göndermek için kullanılacaktır."
       }
     }
   }

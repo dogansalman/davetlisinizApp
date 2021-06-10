@@ -476,13 +476,14 @@ export const getInvitedEventsFromPhone = async (user) => {
 export const facebookAuth  = async () => {
 
   try {      
-      await Facebook.initializeAsync({ appId: Constants.manifest.facebookAppId, appName: Constants.manifest.facebookDisplayName })
+     
+      await Facebook.initializeAsync({ appId: Constants.manifest.facebookAppId, appName: Constants.manifest.facebookDisplayName})
       const options = {
         permissions: ["public_profile", "email"]
       }
-      const {type, token } = await Facebook.logInWithReadPermissionsAsync(options)
-
-      
+      const {type, token} = await Facebook.logInWithReadPermissionsAsync(options)
+     
+  
       if (type === 'success') {
       
         await firebase.default.auth().setPersistence(firebase.default.auth.Auth.Persistence.LOCAL);  // Set persistent auth state
