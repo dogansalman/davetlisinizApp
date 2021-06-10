@@ -21,6 +21,7 @@ import { uploadImage } from '../../services/storage';
 import {EventCoverPhoto} from './components/event-cover-photo'
 import ImageManipulation from '../../components/image-manipulation';
 import { format } from "date-fns";
+import Modal from 'react-native-modal';
 
 export const CreateEventScreen = ({route, navigation}) =>  {
   
@@ -96,8 +97,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
 
   /* On Datepicker Change Value */
   const onChangePickerValue = (event, selectedDate) => {
-    
-    setDateDialog(Platform.OS === 'ios');
+    setDateDialog(!(Platform.OS === 'android'));
   
     if (!selectedDate) return;
 
@@ -526,7 +526,24 @@ export const CreateEventScreen = ({route, navigation}) =>  {
                 />
             </TouchableOpacity>
 
-            {showDateDialog && (
+          {(Platform.OS == 'android' && showDateDialog) && <DateTimePicker
+              testID="dateTimePicker"
+              value={dateValue}
+              mode={mode}
+              is24Hour={true}
+              display='spinner'
+              onChange={onChangePickerValue}
+            />}
+
+           { Platform.OS == 'ios' &&  <Modal
+              coverScreen={true}
+              isVisible={showDateDialog}
+              backdropColor={'#fff'}
+              backdropOpacity={.9}
+              onSwipeComplete={() => setDateDialog(false)}
+              style={{justifyContent: 'flex-end', margin: 0}}
+              onBackButtonPress={() => setDateDialog(false)}
+              >
               <DateTimePicker
                 testID="dateTimePicker"
                 value={dateValue}
@@ -535,8 +552,11 @@ export const CreateEventScreen = ({route, navigation}) =>  {
                 display='spinner'
                 onChange={onChangePickerValue}
               />
-            )}
-   
+              <Button onPress={() =>  setDateDialog(false)}  size='medium' appearance="ghost" status='primary'>
+                TAMAM
+              </Button>
+            </Modal>}
+
             <Divider style={styles.DividerStyle}></Divider>
            
             <View style={{height:70,  alignContent:'center', backgroundColor:'#f5f7fa'}} onPress={() => personModalRef && personModalRef.current.addNewPerson()}> 

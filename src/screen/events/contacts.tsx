@@ -152,6 +152,7 @@ export const Contacts = ({ navigation, route }) => {
     const contacts = [];
 
     const selectedIdx = Object.keys(extendedState.selected);
+    
     selectedIdx.forEach(i => contacts.push(contactList[Number(i)]));
     
     if(contacts.length == 0) return;
@@ -179,9 +180,11 @@ export const Contacts = ({ navigation, route }) => {
     render() {
         const selectedItems = this.props.extendedState.selected;
         const invitedItems = this.props.extendedState.invitated;
-      
+        console.log(invitedItems)
         const id = this.props.item.id;
-        const gsm = this.props.item.phone && this.props.item.phone.replace(/\s/g,'').trim().slice(-10)
+        
+        
+        const gsm = this.props.item.phone && convertValidPhoneFormat(this.props.item.phone)
         const isSelected = (id in selectedItems) ? true : false;
         const isInvited = (invitedItems.findIndex(i => i == gsm) > -1) ? true : false;
         
@@ -277,6 +280,7 @@ export const Contacts = ({ navigation, route }) => {
     if (data.length > 0) {
       let arr = [];
       const _items = data.filter(f => f.phoneNumbers);
+
       _items.forEach((f, idx) => arr.push({
         id: idx, 
         name: f.name,
@@ -293,7 +297,7 @@ export const Contacts = ({ navigation, route }) => {
 
   /* Format phone number 5340000000 */
   const convertValidPhoneFormat = (phone) => {
-    return phone.replace(/\s/g,'').trim().slice(-10)
+    return phone.replace(/[^0-9&]/g,'').trim().slice(-10)
   }
   /* On choose image  */
   const onChooseFilter = async (selectedIndex) => {

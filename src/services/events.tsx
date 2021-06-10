@@ -163,7 +163,8 @@ export const addInvitation = (event_id, contacts, auth_user_phone) => {
 
       /// Convert contact data
       let contactList = contacts.map((el) => {
-        let numb = el.phone.replace(/\s/g,'').trim();
+        let numb = el.phone.replace(/[^0-9&]/g,'').trim();
+        
         
         // phone number lenght is not valid
         if(numb.length < 10) return;
