@@ -477,18 +477,12 @@ export const facebookAuth  = async () => {
 
   try {      
       await Facebook.initializeAsync({ appId: Constants.manifest.facebookAppId, appName: Constants.manifest.facebookDisplayName })
+      const options = {
+        permissions: ["public_profile", "email"]
+      }
+      const {type, token } = await Facebook.logInWithReadPermissionsAsync(options)
 
-      const {
-        type,
-        token,
-        expires,
-        permissions,
-        declinedPermissions
-      } = await Facebook.logInWithReadPermissionsAsync({
-      permissions: [ 'public_profile', 'email']
-      })
-
-
+      
       if (type === 'success') {
       
         await firebase.default.auth().setPersistence(firebase.default.auth.Auth.Persistence.LOCAL);  // Set persistent auth state
@@ -628,54 +622,3 @@ export const signInWithApple = async () => {
       await firebase.default.firestore().collection('users').doc(firebase.default.auth().currentUser.uid).set(user_);
     }  
 };
-
-
-export const appleAuth = async (token) => {
- // const credential = firebase.default.auth.FacebookAuthProvider.credential(token);
-  let credential = new firebase.default.auth.OAuthProvider('apple.com').credential(token);
-  console.log(credential, "IDENTITY");
-  return firebase.default.auth().signInWithCredential(credential);
-  
-  return credential;
-  
-  // .credential(
-  //   withProviderID: "apple.com",
-  //   IDToken: appleIdToken,
-  //   rawNonce: rawNonce
-  // )
-  
-  
-  // const provider = new firebase.default.auth.OAuthProvider('apple.com');
-  // provider.addScope('email');
-  // provider.addScope('name');
-  // firebase
-  // .default
-  // .auth()
-  // .signInWithPopup(provider)
-  // .then((result) => {
-
-  //   alert('test')
-  //   /** @type {firebase.auth.OAuthCredential} */
-  //   var credential = result.credential;
-
-  //   // The signed-in user info.
-  //   var user = result.user;
-  //   console.log(user, "user")
-  //   // You can also get the Apple OAuth Access and ID Tokens.
-  //   var accessToken = credential.accessToken;
-  //   var idToken = credential.idToken;
-
-  //   // ...
-  // })
-  // .catch((error) => {
-  //   // Handle Errors here.
-  //   var errorCode = error.code;
-  //   var errorMessage = error.message;
-  //   // The email of the user's account used.
-  //   var email = error.email;
-  //   // The firebase.auth.AuthCredential type that was used.
-  //   var credential = error.credential;
-
-  //   // ...
-  // });
-}

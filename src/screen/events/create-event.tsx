@@ -313,15 +313,6 @@ export const CreateEventScreen = ({route, navigation}) =>  {
     setEvent({...eventModel, ...new EventModel() })
   };
 
-  const AddPersonButton = (): React.ReactElement  => {
-    return (
-      <View  style={styles.addEventPressable}>
-        <Text style={{alignSelf:'center'}}> 
-          <PersonAddIcon  fill={'#fff'} width={20} height={20}></PersonAddIcon>
-        </Text>
-      </View>
-    );
-  }
   
   /* Styles */
   const styles = StyleSheet.create({
@@ -554,9 +545,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
                       <Text>DAVETİNİZE YENİ KİŞİ EKLEYİN</Text> 
                       <Text category='p2'>Davet sahiplerini ve değerli yakınlarınızı ekleyiniz.</Text> 
                     </View>
-                    <View style={{marginLeft:10}}>
-                      <AddPersonButton></AddPersonButton>
-                    </View>
+                
                   </View>
             </View>
 
