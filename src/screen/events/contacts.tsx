@@ -180,7 +180,6 @@ export const Contacts = ({ navigation, route }) => {
     render() {
         const selectedItems = this.props.extendedState.selected;
         const invitedItems = this.props.extendedState.invitated;
-        console.log(invitedItems)
         const id = this.props.item.id;
         
         
@@ -231,6 +230,7 @@ export const Contacts = ({ navigation, route }) => {
 
   /* Convert turkish chars  */
   const trToEnChars = (str) => {
+    if(!str || str == undefined) return "";
     return str.replace('Ğ','g')
         .replace('Ü','u')
         .replace('Ş','s')
@@ -260,6 +260,7 @@ export const Contacts = ({ navigation, route }) => {
   const searchContacts = value => {
     /* search and filter contact item */
     let filteredContacts = contactList.filter(contact  => {
+
       let contactLowercase = trToEnChars(contact.name).toLowerCase()
       let searchTermLowercase = trToEnChars(value).toLowerCase();
       return contactLowercase.indexOf(searchTermLowercase) > -1;
