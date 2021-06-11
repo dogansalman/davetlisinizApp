@@ -17,6 +17,7 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
   let placesRef = useRef();
   const { setVisible } = useContext(LoaderContext);
   const screenWidth = Dimensions.get('screen').width;
+  const screenHeight = Dimensions.get('screen').height;
   const { profile } = useContext(UserProfileContext);
   const [animatedValue, setAnimatedValue] = useState(new Animated.Value(0))
   const [onload, setLoad] = useState(true);
@@ -26,6 +27,7 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
   const deviceWidth = Dimensions.get("window").width;
   const [animatedHeight, setAnimatedHeight] = useState(new Animated.Value(0))
   const [isCollapseSearchInput, setCollapseSearchInput] = useState(false);
+  const [showList, setShowList] = useState(true);
 
   const whiteBackArrowButton = (): IconElement => (
     <Icon fill={'#8f9bb3'}  style={{width: 25, height:25}} name='arrow-back-outline'></Icon>
@@ -75,6 +77,7 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
   /* Empty list place message */
 
   const EmptyMessage = (): React.ReactElement => {
+    
     return (
       <View style={styles.emptyView}>
        <LottieView autoPlay={true} style={{height: 120,backgroundColor: '#fff'}}source={require('../../assets/lottie/empty.json')}/>
@@ -126,6 +129,8 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
         // rerender list update state
         setPlaces(p);
         setVisible(false);
+        placesRef.current.clear();
+        setShowList(true)
         showToastr('Davete açık konum güncellendi', 'success')
       } catch (err) {
         showToastr(err, 'error')
@@ -240,6 +245,7 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
   }, [selectedPlaces, places])
 
   useEffect(() => {
+    console.log(isCollapseSearchInput,"asdhas")
     const backHandler = BackHandler.addEventListener(
       "hardwareBackPress",
       backAction
@@ -249,6 +255,7 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
   /* Get notification on focus screen */
   useFocusEffect(
     React.useCallback(() => {
+      console.log(searchTerm);
       const unsubscribe = (async () => {
         // Clear selected geoplace when focus screen
         setSelectedPlace([]);
@@ -308,7 +315,6 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
       }
   })
 
-  // TODOO........
   return (
     
     <SafeAreaView style={styles.container}>
@@ -321,11 +327,9 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
 
       { onload && <LoadingList top={60}></LoadingList>}
 
-
-
-      <View style={{flex:1, backgroundColor:'#fff'}}>
+      <View style={{backgroundColor:'#fff', height:50, flex: showList ? 0 : 1}}>
  
-        <View style={{flex:1, backgroundColor:'#fff'}}>
+        <View style={{ flex:1, backgroundColor:'#fff'}}>
           <GooglePlacesAutocomplete
               ref={placesRef}
               placeholder='Konum Arayın (Örnek: İstanbul)'
@@ -336,7 +340,7 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
               renderDescription={row => row.description}
               onPress={(data, details = null) => { onSelectPlace(details) }}
               enablePoweredByContainer={false}
-              getDefaultValue={() => ''}
+              getDefaultValue={() => null}
               query={{
                 key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
                 language: 'tr', 
@@ -346,15 +350,15 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
               styles={{
 
                 textInputContainer: {
-                  backgroundColor: '#f5f6fa',
-                  height:60,
+                  backgroundColor: '#fff',
+                  marginBottom:20,
                   width: deviceWidth,
                   alignSelf:'center',
                   alignItems:'center',
                   alignContent:'center',
                 },
                 row: {
-                  width: deviceWidth
+                  width: deviceWidth,
                 },
                 description: {
                   fontWeight: 'bold'
@@ -381,8 +385,15 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
                   toggleHeightPlaceList(4);
                   setCollapseSearchInput(true);
                 },
-                onTextInput: () => {
-                  setSearchTerm(placesRef.current.getAddressText());
+                onTextInput: (e, s) => {
+                  
+                  if(e.nativeEvent.range.start == 0 && e.nativeEvent.text == ""){
+                    setShowList(true)
+                    console.log("CLEAR")
+                  } else {
+                    setShowList(false)
+                  }
+                  
                   if(placesRef.current.getAddressText().length == 0) {
                     toggleHeightPlaceList(4);
                   } else {
@@ -393,16 +404,14 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
             />
         </View>
       </View>
-
-
+        
       {
-       searchTerm.length == 0 &&   <FlatList
-         style={{paddingTop:0}}
-          data={places}
-          renderItem={renderItem}
-          keyExtractor={item => item.id}
-          // ListEmptyComponent={EmptyMessage}
+        showList && <View style={{flex:1, width:deviceWidth, height:screenHeight, backgroundColor:'#fff'}}>
+        <FlatList style={{paddingTop:0}} data={places} renderItem={renderItem} keyExtractor={item => item.id}
+         ListEmptyComponent={EmptyMessage}
         />
+        </View>
+       
       }
     </SafeAreaView>
   )
