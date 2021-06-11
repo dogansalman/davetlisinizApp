@@ -112,7 +112,7 @@ export const Contacts = ({ navigation, route }) => {
   // Recycler List View Provider & Layout
   const { width } = Dimensions.get("window");
   let _dataProvider = new DataProvider((r1, r2) => {  return r1 !== r2;});  
-  const [dataProvider, setDataProvider] = useState(_dataProvider.cloneWithRows([{}]))
+  const [dataProvider, setDataProvider] = useState(_dataProvider.cloneWithRows([]))
   let _layoutProvider = new LayoutProvider(index => 0, (type, dim) => {dim.width = width; dim.height = 80;});
 
   const onBackPress = () => {
@@ -223,8 +223,9 @@ export const Contacts = ({ navigation, route }) => {
 
   /* Contact Item Renderer */
   const rowRenderer = (type, item, index, extendedState)  => {
+    
     return (
-      <ContactItem item={item} index={index} extendedState={extendedState}  onSelectContact={onSelectContact}/>
+      (item && dataProvider.getSize() > 0) && <ContactItem item={item} index={index} extendedState={extendedState}  onSelectContact={onSelectContact}/>
       )
   }
 
@@ -260,16 +261,13 @@ export const Contacts = ({ navigation, route }) => {
   const searchContacts = value => {
     /* search and filter contact item */
     let filteredContacts = contactList.filter(contact  => {
-
       let contactLowercase = trToEnChars(contact.name).toLowerCase()
       let searchTermLowercase = trToEnChars(value).toLowerCase();
       return contactLowercase.indexOf(searchTermLowercase) > -1;
 
     });
 
-    if(filteredContacts && filteredContacts.length > 0) {
-      setDataProvider(_dataProvider.cloneWithRows(filteredContacts))
-    } 
+    setDataProvider(_dataProvider.cloneWithRows(filteredContacts.length > 0 ? filteredContacts: []))
   };
 
   /* Get Async Contact in Device  */
@@ -392,7 +390,7 @@ export const Contacts = ({ navigation, route }) => {
         </View>}
         {!loading && contactList.length == 0 && <EmptyMessage></EmptyMessage>}
         
-        {contactList.length > 0 && <RecyclerListView
+        {(contactList.length > 0 && dataProvider.getSize() > 0) && <RecyclerListView
           layoutProvider={_layoutProvider}
           dataProvider={dataProvider}
           rowRenderer={rowRenderer}
