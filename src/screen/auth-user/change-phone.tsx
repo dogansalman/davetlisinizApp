@@ -8,6 +8,7 @@ import {Validation} from '../../components/validation';
 import {showToastr} from '../../services/toastr'
 import {changePhone, logOut} from '../../services/user-auth';
 import { UserProfileContext } from '../../components/profile-context';
+import {ScreenHeader} from '../../components/screen-header'   
 
 export const ChangePhoneScreen = ({navigation}) => {
   const {setVisible} = useContext(LoaderContext)
@@ -51,7 +52,8 @@ export const ChangePhoneScreen = ({navigation}) => {
   }, [navigation])
 
   return (
-      <SafeAreaView style={{flex:1}}>
+      <SafeAreaView style={{flex:1, backgroundColor:'#fff'}}>
+        <ScreenHeader title="Gsm Numarası Değiştir" backPress={navigation.goBack}></ScreenHeader>
         <KeyboardView>
           <View
             style={styles.container}>
@@ -99,13 +101,13 @@ export const ChangePhoneScreen = ({navigation}) => {
     container: {
       flex: 1,
       backgroundColor: '#fff',
-      paddingBottom: 24,
+      paddingBottom: 14,
     },
     layoutSection: {
       flexDirection: 'row',
       alignItems: 'center',
       paddingHorizontal: 16,
-      marginTop:30
+      marginTop:10
     },
     formContainer: {
       marginTop: 0,
@@ -115,7 +117,7 @@ export const ChangePhoneScreen = ({navigation}) => {
     description: {
       flex: 1,
       marginHorizontal: 8,
-      marginTop:30,
+      marginTop:10,
       padding: 5,
       backgroundColor: '#fff',
     },
@@ -138,11 +140,8 @@ export const ChangePhoneScreen = ({navigation}) => {
       borderRadius: 4,
       marginVertical: 2,
       backgroundColor:'#fff',
-      paddingTop:30,
       padding:10,
-      height:120,
-      marginTop:50,
-      marginBottom:20
+ 
     },
     tinyButtonContainer: {
       alignItems: "center",

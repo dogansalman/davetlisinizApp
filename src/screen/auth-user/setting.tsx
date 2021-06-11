@@ -7,7 +7,7 @@ import {UserProfileContext } from '../../components/profile-context';
 import { WebView } from 'react-native-webview';
 import { CloseXIcon } from '../../components/icons';
 import { Menu, MenuItem} from '@ui-kitten/components';
-
+import {ScreenHeader} from '../../components/screen-header'
 
 export const Settings = (props) => {
 
@@ -26,6 +26,7 @@ export const Settings = (props) => {
 
   return (
   <SafeAreaView style={{ flex: 1, backgroundColor:'#fff' }}>
+      <ScreenHeader title={'Hesabım'} backPress={props.navigation.goBack}></ScreenHeader>
       <View style={styles.settingContainer}>
         <Menu style={styles.container}>
           <MenuItem title='Şifre Değiştir' onPress={() => props.navigation.navigate('ChangePass')} />
@@ -59,7 +60,6 @@ const styles = StyleSheet.create({
 
   settingContainer: {
     flex:1,
-    marginTop: 60
   },
 });
 

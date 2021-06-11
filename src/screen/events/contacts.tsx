@@ -324,7 +324,7 @@ export const Contacts = ({ navigation, route }) => {
 
   const FilterButton = (): React.ReactElement => {
     return (
-      <View style={{ backgroundColor: 'transparent', position: 'absolute', right:20, bottom: 70, alignSelf: 'center' }}>
+      <View style={{ backgroundColor: 'transparent', position: 'absolute', right:20, bottom: 100, alignSelf: 'center' }}>
         <ShowActionSheetButton
           withIcons={false}
           btnIcon='funnel'
@@ -400,9 +400,9 @@ export const Contacts = ({ navigation, route }) => {
       <View>
         <Button status='primary' style={{borderRadius:0}} onPress={addInvitationFromContact}> DAVET GÖNDER</Button>   
       </View>
-
       <FilterButton></FilterButton>
-    
     </SafeAreaView>
+    
+    
   )  
 }

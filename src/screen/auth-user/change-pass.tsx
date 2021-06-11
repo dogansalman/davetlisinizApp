@@ -9,7 +9,7 @@ import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import {changePass} from '../../services/user-auth';
 import {KeyboardView} from '../../components/keyboard-view';
-
+import {ScreenHeader} from '../../components/screen-header'
 export const ChangePassScreen = (props) => {
 
   const [password, setPassword] = useState('')
@@ -88,8 +88,9 @@ export const ChangePassScreen = (props) => {
   );
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor:'#fff' }}>
       <KeyboardView>
+        <ScreenHeader title={'Şifre Değiştir'} backPress={props.navigation.goBack}></ScreenHeader>
         <View style={styles.container}>
 
             <TextField
@@ -144,8 +145,7 @@ export default ChangePassScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#ffffff",
-    paddingTop:60,
+    backgroundColor: "#fff",
     paddingHorizontal:24
   },
   description: {
@@ -153,13 +153,13 @@ const styles = StyleSheet.create({
     marginHorizontal: 8,
     marginTop: 10,
     padding: 5,
-    backgroundColor: "#ffffff",
+    backgroundColor: "#fff",
   },
   doneButton: {
     marginTop: 24,
   },
   footerContainer: {
     padding: 16,
-    backgroundColor: "white",
+    backgroundColor: "#fff",
   },
 });

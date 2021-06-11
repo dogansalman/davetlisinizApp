@@ -130,8 +130,8 @@ const VerificationStackScreen = ({navigation}) => (
 const ChangePhoneStack = createStackNavigator();
 const ChangePhoneStackScreen = ({navigation}) => (
   <ChangePhoneStack.Navigator screenOptions={{
-    headerShown: true,
-    headerTitle: 'Gsm Numaranısı Değiştir',
+    headerShown: false,
+    headerTitle: '',
     headerTransparent: true,
     headerTintColor: '#666',
     headerPressColorAndroid: '#666',
@@ -164,7 +164,7 @@ const PhoneStackScreen = ({navigation}) => (
 const ChangePassStack = createStackNavigator();
 const ChangePassStackScreen = ({navigation}) => (
   <ChangePassStack.Navigator screenOptions={{
-    headerShown: true,
+    headerShown: false,
     headerTitle: 'Şifre Değiştir',
     headerTransparent: true,
     headerTintColor: '#666',
@@ -202,7 +202,7 @@ const CreateEventStackScreen = ({navigation}) => (
 const SettingStack = createStackNavigator();
 const SettingStackScreen = ({navigation}) => (
   <SettingStack.Navigator screenOptions={{
-    headerShown: true,
+    headerShown: false,
     headerTitle: 'Hesabım',
     headerTransparent: true,
     headerTintColor: '#666',
@@ -279,7 +279,7 @@ const ContactsStackScreen = ({navigation}) => (
 const InvitationPublicStack = createStackNavigator();
 const InvitationPublicStackScreen = ({navigation}) => (
   <InvitationPublicStack.Navigator screenOptions={{
-    headerShown: true,
+    headerShown: false,
     headerTitle: null,
     headerTransparent: true,
     headerTintColor: '#666',
@@ -339,8 +339,8 @@ const NotificationStackScreen = ({navigation}) => (
 const GooglePlaces = createStackNavigator();
 const GooglePlacesScreen = ({navigation}) => (
   <GooglePlaces.Navigator screenOptions={{
-    headerShown: true,
-    headerTitle: 'Konum Arayın',
+    headerShown: false,
+    headerTitle: '',
     headerTransparent: true,
     headerTintColor: '#666',
     headerPressColorAndroid: '#666',

@@ -1,6 +1,8 @@
 import React, {useEffect} from 'react'
-import { Dimensions, View } from 'react-native';
+import { Dimensions, View, SafeAreaView} from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
+import { useHeaderHeight } from '@react-navigation/stack';
+import {ScreenHeader} from '../components/screen-header'  
 
 /* Google Places Docs
   https://github.com/FaridSafi/react-native-google-places-autocomplete
@@ -30,11 +32,13 @@ export const PlacesAutoComplete = ({navigation, route}) => {
 
 
   return (
-      <View style={{flex:1}}>
-        <View style={{height:60 }}>  
-        </View>
-        <View style={{flex:1, backgroundColor:'#fff'}}>
-        <GooglePlacesAutocomplete
+      <SafeAreaView style={{flex:1, backgroundColor:'#fff'}}>
+        
+        <View style={{flex:1}}>
+        <ScreenHeader title='Konum Arayın' backPress={navigation.goBack}></ScreenHeader>
+          <View style={{backgroundColor:'#fff', flex:1, marginTop: useHeaderHeight()}}>
+        
+            <GooglePlacesAutocomplete
                 ref={placesRef}
                 placeholder='Konum Arayın (Örnek: İstanbul)'
                 minLength={2}
@@ -75,9 +79,11 @@ export const PlacesAutoComplete = ({navigation, route}) => {
                 GooglePlacesDetailsQuery={{fields: 'geometry'}}
                 filterReverseGeocodingByTypes={['locality', 'administrative_area_level_3']} 
                 debounce={0}
-              />
+            />
+          </View> 
         </View>
-      </View>
+      </SafeAreaView>
+    
  )
 }
 

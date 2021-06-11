@@ -10,6 +10,7 @@ import { showToastr } from "../../services/toastr";
 import { addInvitation, getInvitations } from '../../services/events';
 import LottieView from 'lottie-react-native';
 import { UserProfileContext } from '../../components/profile-context';
+import {ScreenHeader} from '../../components/screen-header'     
 
 
 export const InvitationPublic = (props) => {
@@ -152,7 +153,9 @@ export const InvitationPublic = (props) => {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }}>
+     
         <View style={[styles.container]}>
+        <ScreenHeader backPress={props.navigation.goBack}></ScreenHeader>
         {(loadEnd == false && publicUsers.length == 0) && <LoadingList></LoadingList> }
         {(loadEnd == true && publicUsers.length == 0) &&  <EmptyMessage></EmptyMessage>}
         {(publicUsers.length > 0) && <HeaderTop></HeaderTop>}

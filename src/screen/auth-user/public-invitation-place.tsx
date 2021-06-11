@@ -10,6 +10,7 @@ import { showToastr } from '../../services/toastr'
 import { TrashIcon } from '../../components/icons';
 import { LoadingList } from '../../components/skeleton-loaders';
 import LottieView from 'lottie-react-native';
+import {ScreenHeader} from '../../components/screen-header'   
 
 export const PublicInvitationPlace = ({ navigation, route }) => {
 
@@ -21,6 +22,7 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
   const [onload, setLoad] = useState(true);
   const [places, setPlaces] = useState([]);
   const [selectedPlaces, setSelectedPlace] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
   const deviceWidth = Dimensions.get("window").width;
   const [animatedHeight, setAnimatedHeight] = useState(new Animated.Value(0))
   const [isCollapseSearchInput, setCollapseSearchInput] = useState(false);
@@ -299,102 +301,107 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
       borderRadius: 5,
       backgroundColor: "rgba(0,0,0,0)",
       justifyContent: 'center'
-    }
+    },
+    searchInputContainer: {
+      height:50,
+      flexDirection:'row', 
+      }
   })
 
+  // TODOO........
   return (
+    
     <SafeAreaView style={styles.container}>
-
-      { onload && <LoadingList top={60}></LoadingList>}
-
+    <ScreenHeader title='Konum Seçin' backPress={navigation.goBack}></ScreenHeader>
       <Animated.View style={styles.deleteContainer}>
         <View style={{ flex: 1, flexDirection: 'row', alignSelf: 'flex-end' }}>
           <Button onPress={onTrash} delayPressIn={0} appearance='ghost' style={{ width: 50, height: 50 }} accessoryLeft={TrashIcon} />
         </View>
       </Animated.View>
 
-      <View style={{flexDirection:'row', height:0, }}>
-        <View style={{flex:1, width:60, height:120, alignContent:'center', alignItems:'center', alignSelf:'center', position:'absolute', backgroundColor:'#f5f6fa', zIndex:2, paddingLeft:14, paddingTop:60}}>
-           <Button appearance='ghost'  status='basic'  size='giant' accessoryLeft={whiteBackArrowButton} onPress={() => navigation.goBack()}></Button>
-        </View>
-    
-        <Animated.View style={[{flex:1, height: interpolatedHeight, backgroundColor:'#fff', position:'absolute', zIndex:1}]}>
-          <GooglePlacesAutocomplete
-            ref={placesRef}
-            placeholder='Konum Arayın (Örnek: İstanbul)'
-            minLength={2} 
-            returnKeyType={'search'} 
-            keyboardAppearance={'light'} 
-            fetchDetails={true}
-            renderDescription={row => row.description}
-            onPress={(data, details = null) => { onSelectPlace(details) }}
-            enablePoweredByContainer={false}
-            getDefaultValue={() => ''}
-            query={{
-              key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
-              language: 'tr', 
-              types: '(regions)',
-              components: 'country:tr',
-            }}
-            styles={{
+      { onload && <LoadingList top={60}></LoadingList>}
 
-              textInputContainer: {
-                backgroundColor: '#f5f6fa',
-                marginLeft:60,
-                height:60,
-                width: deviceWidth,
-                alignSelf:'center',
-                alignItems:'center',
-                alignContent:'center',
-              },
-              row: {
-                width: deviceWidth
-              },
-              description: {
-                fontWeight: 'bold'
-              },
-              predefinedPlacesDescription: {
-                color: '#1faadb'
-              }
-            }}
-            currentLocation={false}
-            nearbyPlacesAPI='GoogleReverseGeocoding'
-            renderRow={(item) => {            
-              return (
-                <Text>{item.description}</Text>
-              )
-            }}
-            filterReverseGeocodingByTypes={['locality', 'administrative_area_level_2']} 
-            debounce={100}
-            textInputProps={{
-              onFocus: () => {
-                toggleHeightPlaceList(100);
-                setCollapseSearchInput(true);
-              },
-              onBlur: () => { 
-                toggleHeightPlaceList(4);
-                setCollapseSearchInput(true);
-              },
-              onTextInput: () => {
-                if(placesRef.current.getAddressText().length == 0) {
-                  toggleHeightPlaceList(4);
-                } else {
-                  toggleHeightPlaceList(100);
+
+
+      <View style={{flex:1, backgroundColor:'#fff'}}>
+ 
+        <View style={{flex:1, backgroundColor:'#fff'}}>
+          <GooglePlacesAutocomplete
+              ref={placesRef}
+              placeholder='Konum Arayın (Örnek: İstanbul)'
+              minLength={2} 
+              returnKeyType={'search'} 
+              keyboardAppearance={'light'} 
+              fetchDetails={true}
+              renderDescription={row => row.description}
+              onPress={(data, details = null) => { onSelectPlace(details) }}
+              enablePoweredByContainer={false}
+              getDefaultValue={() => ''}
+              query={{
+                key: 'AIzaSyCf0SYxdYtxoSDWGXDNqdf73Rn1eawzQMQ',
+                language: 'tr', 
+                types: '(regions)',
+                components: 'country:tr',
+              }}
+              styles={{
+
+                textInputContainer: {
+                  backgroundColor: '#f5f6fa',
+                  height:60,
+                  width: deviceWidth,
+                  alignSelf:'center',
+                  alignItems:'center',
+                  alignContent:'center',
+                },
+                row: {
+                  width: deviceWidth
+                },
+                description: {
+                  fontWeight: 'bold'
+                },
+                predefinedPlacesDescription: {
+                  color: '#1faadb'
                 }
-              }
-            }}
-          />
-       
-        </Animated.View>
+              }}
+              currentLocation={false}
+              nearbyPlacesAPI='GoogleReverseGeocoding'
+              renderRow={(item) => {            
+                return (
+                  <Text>{item.description}</Text>
+                )
+              }}
+              filterReverseGeocodingByTypes={['locality', 'administrative_area_level_2']} 
+              debounce={100}
+              textInputProps={{
+                onFocus: () => {
+                  toggleHeightPlaceList(100);
+                  setCollapseSearchInput(true);
+                },
+                onBlur: () => { 
+                  toggleHeightPlaceList(4);
+                  setCollapseSearchInput(true);
+                },
+                onTextInput: () => {
+                  setSearchTerm(placesRef.current.getAddressText());
+                  if(placesRef.current.getAddressText().length == 0) {
+                    toggleHeightPlaceList(4);
+                  } else {
+                    toggleHeightPlaceList(100);
+                  }
+                }
+              }}
+            />
+        </View>
       </View>
 
+
       {
-         <FlatList
-         style={{paddingTop:70}}
+       searchTerm.length == 0 &&   <FlatList
+         style={{paddingTop:0}}
           data={places}
           renderItem={renderItem}
           keyExtractor={item => item.id}
-          ListEmptyComponent={EmptyMessage}
+          // ListEmptyComponent={EmptyMessage}
         />
       }
     </SafeAreaView>
