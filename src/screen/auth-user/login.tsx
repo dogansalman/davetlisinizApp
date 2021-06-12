@@ -1,7 +1,7 @@
 import React, {useEffect, useState, useContext} from 'react';
-import {StyleSheet, View, Image, Pressable, Dimensions } from 'react-native';
+import {StyleSheet, View, Image, Pressable, Dimensions, Platform } from 'react-native';
 import {Button, Input, Text } from '@ui-kitten/components';
-import {ArrowForwardIcon, FacebookIcon, GoogleIcon } from '../../components/icons';
+import {ArrowForwardIcon, FacebookIcon, GoogleIcon, AppleIcon } from '../../components/icons';
 import {KeyboardView} from '../../components/keyboard-view';
 import * as firebase from 'firebase';
 import {showToastr} from '../../services/toastr';
@@ -9,6 +9,7 @@ import {LoaderContext} from '../../components/loader-context';
 import {WavyHeader} from '../../components/wavy-header';
 import {facebookAuth, googleAuth, signInWithApple} from '../../services/user-auth';
 import * as AppleAuthentication from 'expo-apple-authentication';
+
 
 export const Login = (props) => {
 
@@ -72,7 +73,7 @@ export const Login = (props) => {
     return (
       <Pressable  style={({ pressed }) => [ {backgroundColor: pressed  ? '#f4f4f4'  : '#fff'}, styles.pressableBtn, {width:60, margin:8, margin:8}]} onPress={facebookAuth}>
         <View style={{flexDirection:'row', height:50, alignSelf:'center'}}>
-          <View style={{alignSelf:'center', width:40}}>
+          <View style={{alignSelf:'center'}}>
             <FacebookIcon fill={'#4767a8'} width={30} height={30}></FacebookIcon>
           </View>
         </View>
@@ -84,7 +85,7 @@ export const Login = (props) => {
     return (
       <Pressable  style={({ pressed }) => [ {backgroundColor: pressed  ? '#f4f4f4'  : '#fff'}, styles.pressableBtn, {width:60, margin:8}]} onPress={googleAuth}>
         <View style={{flexDirection:'row', height:50, alignSelf:'center'}}>
-          <View style={{alignSelf:'center', width:40}}>
+          <View style={{alignSelf:'center'}}>
             <GoogleIcon fill={'#666'} width={25} height={25}></GoogleIcon>
           </View>
         </View>
@@ -94,25 +95,51 @@ export const Login = (props) => {
 
   const AppleAuthBtn = (): React.ReactElement  => {
     return (
-      <AppleAuthentication.AppleAuthenticationButton
-        buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-        buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
-        cornerRadius={5}
-        style={{ marginTop:20, height: 50 }}
+      <Pressable  style={({ pressed }) => [ {backgroundColor: pressed  ? '#f4f4f4'  : '#fff'}, styles.pressableBtn, {width:60, margin:8}]} 
         onPress={async () => {
-          try {
-            await signInWithApple();
-            // signed in
-          } catch (e) {
-            if (e.code === 'ERR_CANCELED') {
-              // handle that the user canceled the sign-in flow
-            } else {
-              // handle other errors
-              alert(e)
+            try {
+              await signInWithApple();
+              // signed in
+            } catch (e) {
+              if (e.code === 'ERR_CANCELED') {
+                // handle that the user canceled the sign-in flow
+              } else {
+                // handle other errors
+                alert(e)
+              }
             }
-          }
-        }}
-      />
+      }}>
+      <View style={{flexDirection:'row', height:50, alignSelf:'center'}}>
+        <View style={{alignSelf:'center'}}>
+          <AppleIcon backgroundColor={'#666'} fill={'#000'} width={25} height={25}></AppleIcon>
+        </View>
+      </View>
+    </Pressable>
+
+     
+        
+         
+      
+   
+//    <AppleAuthentication.AppleAuthenticationButton
+//    buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+//    buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
+//    cornerRadius={5}
+//    style={{ marginTop:20, height: 50 }}
+//    onPress={async () => {
+//      try {
+//        await signInWithApple();
+//        // signed in
+//      } catch (e) {
+//        if (e.code === 'ERR_CANCELED') {
+//          // handle that the user canceled the sign-in flow
+//        } else {
+//          // handle other errors
+//          alert(e)
+//        }
+//      }
+//    }}
+//  />
     );
   }
 
@@ -174,11 +201,12 @@ export const Login = (props) => {
 
        
         <SingInBtn></SingInBtn>
-        <AppleAuthBtn></AppleAuthBtn>
+
 
         <View style={{flexDirection:'row', justifyContent:'center'}}>
-          <FacebookAuthBtn></FacebookAuthBtn>
+         {Platform.OS == 'android' && <FacebookAuthBtn></FacebookAuthBtn>}
           <GoogleAuthBtn></GoogleAuthBtn>
+          <AppleAuthBtn></AppleAuthBtn>
         </View>
        
         <View style={styles.forgotPassworContainer}>
@@ -247,6 +275,7 @@ const styles = StyleSheet.create({
   pressableBtn: {
     marginTop:10,
     justifyContent:'center',
+    alignContent:'center',
   },
 });
 
