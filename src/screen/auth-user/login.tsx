@@ -206,7 +206,7 @@ export const Login = (props) => {
         <View style={{flexDirection:'row', justifyContent:'center'}}>
          {Platform.OS == 'android' && <FacebookAuthBtn></FacebookAuthBtn>}
           <GoogleAuthBtn></GoogleAuthBtn>
-          <AppleAuthBtn></AppleAuthBtn>
+         {Platform.OS == 'ios' && <AppleAuthBtn></AppleAuthBtn>}
         </View>
        
         <View style={styles.forgotPassworContainer}>
