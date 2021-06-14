@@ -18,6 +18,7 @@ import { showToastr } from "../services/toastr";
 import { LoaderContext } from "../components/loader-context";
 import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
 
+import * as ExpoAdsAdmob from 'expo-ads-admob';
 /*
  * Will warn because container view is ScrollView that contains 3 List components inside.
  * Better workaround depends on the user needs.
@@ -42,7 +43,10 @@ export const App = (): React.ReactElement => {
     (async() => {
       // get tracking permissions
       await requestTrackingPermissionsAsync();
-      
+      const reqAdmob = await ExpoAdsAdmob.getPermissionsAsync();
+
+      if(reqAdmob.status != 'granted') await ExpoAdsAdmob.requestPermissionsAsync();
+
       if(__DEV__) return;
       try {
         
