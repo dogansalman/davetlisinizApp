@@ -44,15 +44,9 @@ export const App = (): React.ReactElement => {
       // get tracking permissions
       await requestTrackingPermissionsAsync();
 
-      // const permission = await ExpoAdsAdmob.requestPermissionsAsync();
+      const reqAdmob = await ExpoAdsAdmob.getPermissionsAsync();
 
-      // if (permission.status == 'granted') {
-      //   // profit
-      // }
-
-      //const reqAdmob = await ExpoAdsAdmob.getPermissionsAsync();
-
-      //if(reqAdmob.status != 'granted') await ExpoAdsAdmob.requestPermissionsAsync();
+      if(reqAdmob.status != 'granted') await ExpoAdsAdmob.requestPermissionsAsync();
 
       if(__DEV__) return;
       try {
