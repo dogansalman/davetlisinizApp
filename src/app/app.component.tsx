@@ -1,4 +1,4 @@
-import React, {useEffect, useContext} from "react";
+import React, {useEffect, useContext, } from "react";
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
 import { EvaIconsPack } from '@ui-kitten/eva-icons';
@@ -17,8 +17,10 @@ import * as Updates from 'expo-updates';
 import { showToastr } from "../services/toastr";
 import { LoaderContext } from "../components/loader-context";
 import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
-
+import * as Notifications from 'expo-notifications';
+import Constants from 'expo-constants';
 import * as ExpoAdsAdmob from 'expo-ads-admob';
+
 /*
  * Will warn because container view is ScrollView that contains 3 List components inside.
  * Better workaround depends on the user needs.
@@ -35,12 +37,44 @@ LogBox.ignoreAllLogs(true);
 
 
 export const App = (): React.ReactElement => {
+
+  const registerForPushNotificationsAsync = async () => {
+    
+    if (Constants.isDevice) {
+      const { status: existingStatus } = await Notifications.getPermissionsAsync();
+      let finalStatus = existingStatus;
+      if (existingStatus !== 'granted') {
+        const { status } = await Notifications.requestPermissionsAsync();
+        finalStatus = status;
+      }
+      if (finalStatus !== 'granted') {
+        alert('Failed to get push token for push notification!');
+        return;
+      }
+    } else {
+      alert('Must use physical device for Push Notifications');
+    }
   
+    if (Platform.OS === 'android') {
+      Notifications.setNotificationChannelAsync('default', {
+        name: 'default',
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: '#FF231F7C',
+      });
+    }
+    };
+
+
   const {setVisible} = useContext(LoaderContext)
 
   /* Get new updates  */
   useEffect(() => {
     (async() => {
+      
+      // Get permission push notifications
+      await registerForPushNotificationsAsync();
+
       // get tracking permissions
       await requestTrackingPermissionsAsync();
 
