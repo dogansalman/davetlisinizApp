@@ -111,7 +111,7 @@ export const SingUp = (email, password, firstname, lastname, gsm): any => {
     return firebase.default.auth().createUserWithEmailAndPassword(email, password)
       .then((response) => {
 
-        Notifications.getDevicePushTokenAsync().then(t => {  
+        Notifications.getExpoPushTokenAsync().then(t => {  
           const token = t.data;
           const user = {
             id: response.user.uid,
@@ -335,7 +335,8 @@ export const saveTokenToFirestore = async (token) => {
 export const getDeviceToken = async () => {
 
   //https://docs.expo.io/push-notifications/sending-notifications-custom/#how-do-i-write-my-own-apns
-  const {data} =  (await Notifications.getDevicePushTokenAsync())
+  //const {data} =  (await Notifications.getDevicePushTokenAsync())
+  const {data} =  (await Notifications.getExpoPushTokenAsync())
   
   saveTokenToFirestore(data)
   return data;
