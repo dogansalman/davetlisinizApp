@@ -1,6 +1,6 @@
 import React, {useState, useContext, useEffect} from 'react';
 import {useFocusEffect} from '@react-navigation/native'
-import { ListRenderItemInfo, View, StyleSheet, Alert, Dimensions} from 'react-native';
+import { ListRenderItemInfo, View, StyleSheet, Alert, Dimensions, SafeAreaView} from 'react-native';
 import { Button, Card, List, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
 import { observeEvents, getInvitedEventId, getInvitedEvents, attendanceToEvent} from '../services/events'
@@ -208,7 +208,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   );
 
   return (    
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
 
           {onload && <LoadingCard></LoadingCard>}
           {!onload &&     <View style={{flex:1, backgroundColor:'#fff'}}>
@@ -223,7 +223,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
               {view == 'davetlerim' && <AddEventButton></AddEventButton>}
           </View>
           }
-      </View>
+      </SafeAreaView>
   );
 };
 

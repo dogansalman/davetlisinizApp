@@ -1,5 +1,5 @@
 import React, {useEffect, useContext, useState} from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, SafeAreaView } from 'react-native';
 import { Button, Layout } from '@ui-kitten/components';
 import { ProfileAvatar } from '../../components/profile-avatar.component';
 import { TrashIcon } from '../../components/icons';
@@ -120,81 +120,84 @@ export const UserDetail = () => {
   }, [])
 
   return (
-    <KeyboardView>
-    <View style={styles.container}>
-      <View style={styles.container}>
-        <Layout
-          style={styles.photoSection}
-          level='1'>
-          <ProfileAvatar
-            style={styles.photo}
-            source={profileImage()}
-            editButton={renderRemovePhotoBtn}
-            onPress={onChooseImagePress}
-          />
-     
-        </Layout>
-  
-        <View style={[styles.container, styles.formContainer]}>
+    <SafeAreaView style={{flex:1}}>
+        <KeyboardView>
+        
+          <View style={styles.container}>
+          <View style={styles.container}>
+            <Layout
+              style={styles.photoSection}
+              level='1'>
+              <ProfileAvatar
+                style={styles.photo}
+                source={profileImage()}
+                editButton={renderRemovePhotoBtn}
+                onPress={onChooseImagePress}
+              />
+        
+            </Layout>
+      
+            <View style={[styles.container, styles.formContainer]}>
 
-          <TextField
-            label={"AD"}
-            validate={'required'}
-            val={user?.firstname}
-            onChangeText={value => setUser({ ...user, firstname: value})}
-            value={user?.firstname}
-            placeholder={user?.firstname}
-            autoCapitalize={'words'}
-          />
+              <TextField
+                label={"AD"}
+                validate={'required'}
+                val={user?.firstname}
+                onChangeText={value => setUser({ ...user, firstname: value})}
+                value={user?.firstname}
+                placeholder={user?.firstname}
+                autoCapitalize={'words'}
+              />
 
-          <TextField
-            label={"SOYAD"}
-            validate={'required'}
-            val={user?.lastname}
-            onChangeText={value => setUser({...user, lastname: value})}
-            value={user?.lastname}
-            placeholder={user?.lastname}
-            autoCapitalize={'words'} />
+              <TextField
+                label={"SOYAD"}
+                validate={'required'}
+                val={user?.lastname}
+                onChangeText={value => setUser({...user, lastname: value})}
+                value={user?.lastname}
+                placeholder={user?.lastname}
+                autoCapitalize={'words'} />
 
-          {getUserProvider() == 'password' && <TextField
-            label={'E-Posta'}
-            validate={'email'}
-            placeholder='E-posta'
-            val={user?.email}
-            onChangeText={value => setUser({...user, email: value})}
-            value={user?.email}
-            keyboardType={'email-address'}/>}
-             
+              {getUserProvider() == 'password' && <TextField
+                label={'E-Posta'}
+                validate={'email'}
+                placeholder='E-posta'
+                val={user?.email}
+                onChangeText={value => setUser({...user, email: value})}
+                value={user?.email}
+                keyboardType={'email-address'}/>}
+                
 
-        </View>
+            </View>
 
-      </View>
+          </View>
 
-      <View style={styles.padding}>
-        <Button
-          style={styles.doneButton}
-          onPress={onDoneButtonPress}>
-          TAMAM
-          </Button>
-      </View>
-    
-      {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
-       onSelection={(e) => { 
-          setVisibleEditor(false);
-          setVisible(false);
-          showToastr('Bilgileriniz güncellendi.', 'success');
-          
-          // upload to cloud 
-          imageToCloud(e)
+          <View style={styles.padding}>
+            <Button
+              style={styles.doneButton}
+              onPress={onDoneButtonPress}>
+              TAMAM
+              </Button>
+          </View>
+        
+          {isVisibleEditor && <ImageManipulation uri={uri} setUri={setUri} isVisible={isVisibleEditor}
+          onSelection={(e) => { 
+              setVisibleEditor(false);
+              setVisible(false);
+              showToastr('Bilgileriniz güncellendi.', 'success');
+              
+              // upload to cloud 
+              imageToCloud(e)
 
-        }}
-        onToggle={() => {
-          setUri('');
-          setVisibleEditor(!isVisibleEditor)
-        }}></ImageManipulation>}
-    </View>
-  
-    </KeyboardView>
+            }}
+            onToggle={() => {
+              setUri('');
+              setVisibleEditor(!isVisibleEditor)
+            }}></ImageManipulation>}
+          </View>
+        
+        </KeyboardView>
+      </SafeAreaView>
   
   );
 }

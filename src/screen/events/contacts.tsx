@@ -287,6 +287,8 @@ export const Contacts = ({ navigation, route }) => {
         sended: false, 
         selected: false,
       }))
+       arr.sort((a, b) => String(a.name).localeCompare(String(b.name)))
+
       setDataProvider(_dataProvider.cloneWithRows(arr))
       setContacts(arr);
     }

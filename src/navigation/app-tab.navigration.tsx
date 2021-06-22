@@ -36,6 +36,7 @@ export const HomeBottomNavigation = (props): React.ReactElement => {
     showBottomTab && <View>
           <Divider/>
           <BottomNavigation 
+            style={{height:65, alignItems:'flex-start'}}
             indicatorStyle={{backgroundColor: '#EE5253', height: 2}}
             selectedIndex={props.state.index}
             onSelect={onSelect}>
