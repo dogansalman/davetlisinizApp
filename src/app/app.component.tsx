@@ -5,7 +5,7 @@ import { EvaIconsPack } from '@ui-kitten/eva-icons';
 import { AppNavigator } from '../navigation/app.navigator';
 import * as eva from '@eva-design/eva';
 import {AppIconsPack} from './app-icon-pack';
-import {StatusBar, Platform} from 'react-native';
+import {StatusBar, Platform, TextInput} from 'react-native';
 import { appTheme} from './app-theme';
 import Toast from 'react-native-toast-message';
 import { LoaderProvider } from '../components/loader-context';
@@ -20,6 +20,15 @@ import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
 import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 import * as ExpoAdsAdmob from 'expo-ads-admob';
+
+import { Text } from 'react-native';
+  
+  /* Disable font scaling  */
+  if ((Text as any).defaultProps == null) (Text as any).defaultProps = {};
+  (Text as any).defaultProps.allowFontScaling = false; 
+
+  if ((TextInput as any).defaultProps == null) (TextInput as any).defaultProps = {};
+  (TextInput as any).defaultProps.allowFontScaling = false; 
 
 /*
  * Will warn because container view is ScrollView that contains 3 List components inside.

@@ -6,7 +6,7 @@ import Clipboard from 'expo-clipboard';
 
 /* Remove Event Person Button Press  */
 const RemoveEventPersonButton = (props): React.ReactElement => (
-  <Button size='small'  accessoryLeft={CloseXIcon} onPress={() => props.removePerson(props.index)}></Button>
+  <Button size='tiny'  accessoryLeft={CloseXIcon} onPress={() => props.removePerson(props.index)}></Button>
 );
 
 const copyToClipboard = (str) => {

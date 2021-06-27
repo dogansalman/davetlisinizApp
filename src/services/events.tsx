@@ -61,7 +61,6 @@ export const getEventGeoplace = async (event_id) => {
 
 /* Observing events */
 export const getInvitedEvents = async (invitedIdList) => {
-  //console.log(invitedIdList, "ID")
   const events = [];
   for (let i = 0; i < invitedIdList.length; i++) {
     const e =  await (await firebase.default.firestore().collection('events').withConverter(eventConverter).doc(invitedIdList[i]).get()).data();

@@ -245,7 +245,6 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
   }, [selectedPlaces, places])
 
   useEffect(() => {
-    console.log(isCollapseSearchInput,"asdhas")
     const backHandler = BackHandler.addEventListener(
       "hardwareBackPress",
       backAction
@@ -255,7 +254,6 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
   /* Get notification on focus screen */
   useFocusEffect(
     React.useCallback(() => {
-      console.log(searchTerm);
       const unsubscribe = (async () => {
         // Clear selected geoplace when focus screen
         setSelectedPlace([]);
@@ -389,7 +387,6 @@ export const PublicInvitationPlace = ({ navigation, route }) => {
                   
                   if(e.nativeEvent.range.start == 0 && e.nativeEvent.text == ""){
                     setShowList(true)
-                    console.log("CLEAR")
                   } else {
                     setShowList(false)
                   }

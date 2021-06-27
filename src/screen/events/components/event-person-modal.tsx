@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, ScrollView, StyleSheet, Dimensions, Alert, Platform } from 'react-native'
+import { View, StyleSheet, Dimensions, Alert, Platform, ScrollView, } from 'react-native'
 import { Button, Text, Toggle, Input} from '@ui-kitten/components';
 import { TextField } from '../../../components/textfield'
 import { KeyboardView } from '../../../components/keyboard-view';
@@ -7,6 +7,7 @@ import { CloseXIcon, ArrowDownWardOutlineIcon } from '../../../components/icons'
 import { EventPersonModel } from '../../../model/event-person-model';
 import {Picker} from '@react-native-picker/picker';
 import ProfileAvatarPhotoPicker from './profile-avatar-picker.component';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Modal from 'react-native-modal';
 
 const deviceHeight = Dimensions.get('window').height;
@@ -134,44 +135,44 @@ export default class EventPersonModal extends React.Component {
 
   render() {
     return (
-      <Modal
-      coverScreen={true}
-      isVisible={this.state.showModal}
-      backdropColor={'#dfe6e9'}
-      backdropOpacity={0}
-      onSwipeComplete={() => this.setPersonModalShow(false)}
-      // swipeDirection={['down']}
-      style={{justifyContent: 'flex-end', margin: 0}}
-      onBackButtonPress={() => this.backAction()}
-      >
-      <KeyboardView>
-        <ScrollView>
-            <View style={styles.centeredView}>
-              <View style={styles.modalView}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
-                  <Text style={styles.headerText}> KİŞİ EKLE</Text>
-                  <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={() => this.setPersonModalShow(false)} status="basic"></Button>
-                </View>
-                <ProfileAvatarPhotoPicker setPhoto={this.setPhoto} eventPerson={this.state.selectedPerson}></ProfileAvatarPhotoPicker>
-               
-                { this.props.eventType == "Düğün" && <Text style={{}} category='label' appearance='hint'>
-                  SEÇİN
-                  </Text>}
-          
-                { (this.props.eventType == "Düğün") && <View style={ Platform.OS == 'android' ?  styles.pickerContainer: null}>
-                    <Picker
-                        selectedValue={ ['Gelin', 'Damat'].includes(this.state.selectedPerson?.description) ? this.state.selectedPerson?.description : 'Diger' }
-                        selectedValue={ this.state.selectedPerson?.description }
-                        mode='dropdown'
-                        itemStyle={ Platform.OS == 'android' ?  styles.pickerItem : null}
-                        style={Platform.OS == 'android' ?  styles.pickerStyle : null}
-                        onValueChange={(itemValue, itemIndex) => this.onSelectPersonType(itemValue, itemIndex)}>
-                        <Picker.Item color='#8F9BB3' label="Diğer" value="Diger" />
-                        <Picker.Item color='#8F9BB3' label="Gelin" value="Gelin" />
-                        <Picker.Item color='#8F9BB3' label="Damat" value="Damat" />
-                    </Picker>
-                    { Platform.OS == 'android' && <ArrowDownWardOutlineIcon style={styles.pickerIcon} fill='#666' width='15' height='15' ></ArrowDownWardOutlineIcon>}
-                  </View> }
+      
+        <Modal
+          coverScreen={true}
+          isVisible={this.state.showModal}
+          backdropColor={'#dfe6e9'}
+          backdropOpacity={0}
+          onSwipeComplete={() => this.setPersonModalShow(false)}
+          style={{justifyContent: 'flex-end', margin: 0}}
+          onBackButtonPress={() => this.backAction()}
+        >
+        <SafeAreaView style={{flex:1}}>
+        <ScrollView style={{flex:1}}>
+              <View style={styles.centeredView}>
+                <View style={styles.modalView}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
+                    <Text style={styles.headerText}> KİŞİ EKLE</Text>
+                    <Button appearance="ghost" accessoryRight={CloseXIcon} onPress={() => this.setPersonModalShow(false)} status="basic"></Button>
+                  </View>
+                  <ProfileAvatarPhotoPicker setPhoto={this.setPhoto} eventPerson={this.state.selectedPerson}></ProfileAvatarPhotoPicker>
+                
+                  { this.props.eventType == "Düğün" && <Text style={{}} category='label' appearance='hint'>
+                    SEÇİN
+                    </Text>}
+            
+                  { (this.props.eventType == "Düğün") && <View style={ Platform.OS == 'android' ?  styles.pickerContainer: null}>
+                      <Picker
+                          selectedValue={ ['Gelin', 'Damat'].includes(this.state.selectedPerson?.description) ? this.state.selectedPerson?.description : 'Diger' }
+                          selectedValue={ this.state.selectedPerson?.description }
+                          mode='dropdown'
+                          itemStyle={ Platform.OS == 'android' ?  styles.pickerItem : null}
+                          style={Platform.OS == 'android' ?  styles.pickerStyle : null}
+                          onValueChange={(itemValue, itemIndex) => this.onSelectPersonType(itemValue, itemIndex)}>
+                          <Picker.Item color='#8F9BB3' label="Diğer" value="Diger" />
+                          <Picker.Item color='#8F9BB3' label="Gelin" value="Gelin" />
+                          <Picker.Item color='#8F9BB3' label="Damat" value="Damat" />
+                      </Picker>
+                      { Platform.OS == 'android' && <ArrowDownWardOutlineIcon style={styles.pickerIcon} fill='#666' width='15' height='15' ></ArrowDownWardOutlineIcon>}
+                    </View> }
                   { ((this.props.eventType == "Düğün" &&  ['Gelin', 'Damat'].includes(this.state.selectedPerson?.description) == false ) || this.props.eventType != "Düğün")  && <TextField
                     label={"AÇIKLAMA"}
                     placeholder={this.setPlaceholderbyType()}
@@ -180,49 +181,50 @@ export default class EventPersonModal extends React.Component {
                     onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, description: value } })}
                     autoCapitalize={'words'} />
                   }
-                  
-                <TextField
-                  label={"AD"}
-                  validate={'required'}
-                  placeholder={'Ad'}
-                  val={this.state.selectedPerson && this.state.selectedPerson.firstName}
-                  value={this.state.selectedPerson && this.state.selectedPerson.firstName}
-                  onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, firstName: value } })}
-                  autoCapitalize={'words'} />
-
-                <TextField
-                  label={"SOYAD"}
-                  validate={'required'}
-                  placeholder={'Soyad'}
-                  val={this.state.selectedPerson && this.state.selectedPerson.lastName}
-                  value={this.state.selectedPerson && this.state.selectedPerson.lastName}
-                  onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, lastName: value } })}
-                  autoCapitalize={'words'} />
-
-                
-                <Toggle style={{justifyContent: 'flex-start', marginTop:15, marginBottom:15}} checked={this.state.has_bank_account} onChange={this.setBankAccount}>
-                  Banka Hesap Bilgisi Ekle
-                </Toggle>
-
-
-                {this.state.has_bank_account &&  <View style={{flexDirection:'column'}}>
-                  <Input
-                    label={"IBAN"}
-                    placeholder={'TR33000 61005 1978 6457 8413 26'}
-                    value={this.state.iban}
-                    keyboardType='number-pad'
-                    onChangeText={value => this.setIBAN(value)}
-                    maxLength={32}
-                    editable={false}
+                    
+                  <TextField
+                    label={"AD"}
+                    validate={'required'}
+                    placeholder={'Ad'}
+                    val={this.state.selectedPerson && this.state.selectedPerson.firstName}
+                    value={this.state.selectedPerson && this.state.selectedPerson.firstName}
+                    onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, firstName: value } })}
                     autoCapitalize={'words'} />
-                  </View>}
-                <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>  
-              </View>
-            </View>    
-        </ScrollView>
-      </KeyboardView>
-      </Modal>
 
+                  <TextField
+                    label={"SOYAD"}
+                    validate={'required'}
+                    placeholder={'Soyad'}
+                    val={this.state.selectedPerson && this.state.selectedPerson.lastName}
+                    value={this.state.selectedPerson && this.state.selectedPerson.lastName}
+                    onChangeText={value => this.setState({ selectedPerson: { ...this.state.selectedPerson, lastName: value } })}
+                    autoCapitalize={'words'} />
+
+                  
+                  <Toggle style={{justifyContent: 'flex-start', marginTop:15, marginBottom:15}} checked={this.state.has_bank_account} onChange={this.setBankAccount}>
+                    Banka Hesap Bilgisi Ekle
+                  </Toggle>
+
+
+                  {this.state.has_bank_account &&  <View style={{flexDirection:'column'}}>
+                    <Input
+                      label={"IBAN"}
+                      placeholder={'TR33000 61005 1978 6457 8413 26'}
+                      value={this.state.iban}
+                      keyboardType='number-pad'
+                      onChangeText={value => this.setIBAN(value)}
+                      maxLength={32}
+                      editable={false}
+                      autoCapitalize={'words'} />
+                    </View>}
+                  <Button disabled={this.validateEventPerson()} onPress={this.doneButtonPress}>TAMAM</Button>  
+                </View>
+              </View>    
+          
+        </ScrollView>
+        </SafeAreaView>
+        </Modal>  
+     
     )
   }
 }

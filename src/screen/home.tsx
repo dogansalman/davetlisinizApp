@@ -8,8 +8,9 @@ const TopTabs = createMaterialTopTabNavigator();
 export const  Home = ({navigation}) =>  {
   return (
     <SafeAreaView  style={{flex:1}}>
-      <TopTabs.Navigator 
+      <TopTabs.Navigator
         tabBarOptions={{
+          allowFontScaling: false,
           activeTintColor: '#EE5253',
           inactiveTintColor: '#EE5253',
           style: {
@@ -27,7 +28,7 @@ export const  Home = ({navigation}) =>  {
           },
         }}
       >
-          <TopTabs.Screen name='davetlerim'  component={EventList}/>
+          <TopTabs.Screen name='davetlerim' component={EventList}/>
           <TopTabs.Screen name='katilimlarim' component={EventList}/>
       </TopTabs.Navigator>
     </SafeAreaView>
