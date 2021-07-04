@@ -139,6 +139,10 @@ export const attendanceToEvent = (eventId, user) => {
   return Promise.all(promises)
 
 }
+/* Reject invitation  */
+export const rejectEventInvitation = (eventId, userId) => {
+  return firebase.default.firestore().collection('users').doc(userId).collection('invitations').doc(eventId).delete();
+}
 
 /* Get attendances  */
 export const getAttendances = async (eventId) => {

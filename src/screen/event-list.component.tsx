@@ -3,7 +3,7 @@ import {useFocusEffect} from '@react-navigation/native'
 import { ListRenderItemInfo, View, StyleSheet, Alert, Dimensions, SafeAreaView} from 'react-native';
 import { Button, Card, List, Text } from '@ui-kitten/components';
 import { ImageOverlay } from '../components/image-overlay.component';
-import { observeEvents, getInvitedEventId, getInvitedEvents, attendanceToEvent} from '../services/events'
+import { observeEvents, getInvitedEventId, getInvitedEvents, attendanceToEvent, rejectEventInvitation} from '../services/events'
 import { EventModel } from 'src/model/event-model';
 import { LoaderContext } from "../components/loader-context";
 import { UserProfileContext } from '../components/profile-context';
@@ -32,7 +32,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   
 
   const attendaceEvent = (eventId) => {
-    Alert.alert("Onay", "Davete katılmak üzeresiniz ?", [
+    Alert.alert("Onay", "Davete katılmak üzeresiniz. Devam etmek istediğinize emin misiniz ?", [
       {
         text: "Hayır",
         onPress: () => null,
@@ -45,6 +45,27 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
           attendanceToEvent(eventId, profile).then(() => {
             setVisible(false);
             showToastr("Davete katıldınız", 'success');
+          }).catch((err) => showToastr("Üzgünüm bir sorun oluştu.", 'error'))
+      }}
+    ]);
+  }
+
+  const rejectEvent = (eventId) => {
+    Alert.alert("Onay", "Davete katılımını reddetmek istediğinize emin misiniz ? Katılmadığınız davetler bildirim olarak davet sahibine iletilmemektedir.", [
+      {
+        text: "Hayır",
+        onPress: () => null,
+        style: "cancel"
+      },
+      { 
+        text: "Tamam",
+        onPress: () => { 
+          setVisible(true);
+          rejectEventInvitation(eventId, profile.uid).then(() => {
+            const event_ = invitedEvents.filter(q => q.uid != eventId)
+            setInvitedEvents(event_)
+            setVisible(false);
+            showToastr("Davet reddedildi.", 'success');
           }).catch((err) => showToastr("Üzgünüm bir sorun oluştu.", 'error'))
       }}
     ]);
@@ -104,7 +125,6 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   }, [invitedEventsId])
 
   const OnPressEventOrganizationCard = (id): void => {
-    //setVisible(true)
     navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: id} })
   }
 
@@ -175,7 +195,14 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
 
   const renderItemFooter = (event: ListRenderItemInfo<EventModel>): React.ReactElement => (
     <View style={styles.itemFooter}>
-      <View style={styles.itemReactionsContainer}></View>
+      {(!isAttendanceEvent(event.item.uid) && event.item.owner_user != profile.uid) && <View style={styles.itemReactionsContainer}>
+        <Button
+          style={styles.itemAddButton}
+          appearance='ghost'
+          onPress={() => rejectEvent(event.item.uid)}>
+          Katılma
+        </Button>
+      </View>}
 
       {(!isAttendanceEvent(event.item.uid) && event.item.owner_user != profile.uid)  && <Button
         style={styles.itemAddButton}
@@ -195,7 +222,7 @@ export const EventList = ({ navigation, route }): React.ReactElement => {
   );
 
   const renderItem = (info: ListRenderItemInfo<EventModel>): React.ReactElement => (
-    !IsEmpty() && <Card delayPressIn={200} onPress={() => OnPressEventOrganizationCard(info.item.uid)}
+    !IsEmpty() && <Card onPress={() => OnPressEventOrganizationCard(info.item.uid)}
           style={styles.item}
           header={() => renderItemHeader(info)}
           footer={() => renderItemFooter(info)}>

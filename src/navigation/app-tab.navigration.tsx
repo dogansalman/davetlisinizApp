@@ -83,7 +83,9 @@ const style = StyleSheet.create({
     alignContent:'center', 
     alignSelf:'center', 
     textAlign: "center", 
-    fontSize: 10, 
+    fontSize: 12, 
+    fontWeight:'600',
+    paddingTop:2,
     textAlignVertical:'center' 
   },
   iconContainer: {

@@ -28,8 +28,9 @@ export const  Home = ({navigation}) =>  {
           },
         }}
       >
-          <TopTabs.Screen name='davetlerim' component={EventList}/>
           <TopTabs.Screen name='katilimlarim' component={EventList}/>
+          <TopTabs.Screen name='davetlerim' component={EventList}/>
+          
       </TopTabs.Navigator>
     </SafeAreaView>
     )

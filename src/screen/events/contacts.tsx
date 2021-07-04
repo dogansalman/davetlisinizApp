@@ -150,10 +150,12 @@ export const Contacts = ({ navigation, route }) => {
   /* Add Invitation  */
   const addInvitationFromContact = () => {
     const contacts = [];
-
     const selectedIdx = Object.keys(extendedState.selected);
     
-    selectedIdx.forEach(i => contacts.push(contactList[Number(i)]));
+    selectedIdx.forEach(i => {
+      let idx = contactList.findIndex(f => f.id == i)
+      contacts.push(contactList[Number(idx)])
+    });
     
     if(contacts.length == 0) return;
     
@@ -171,7 +173,9 @@ export const Contacts = ({ navigation, route }) => {
   /* Contact Item PureComponent */
   class ContactItem extends React.PureComponent {
 
-    onSelectContact = () => { this.props.onSelectContact(this.props.item.id) }
+    onSelectContact = () => { 
+      this.props.onSelectContact(this.props.item.id)
+     }
     
     constructor(args) {
         super(args);
@@ -279,6 +283,7 @@ export const Contacts = ({ navigation, route }) => {
     if (data.length > 0) {
       let arr = [];
       const _items = data.filter(f => f.phoneNumbers);
+      
 
       _items.forEach((f, idx) => arr.push({
         id: idx, 
