@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect, useRef } from "react";
-import { ScrollView, View, StyleSheet, Dimensions, Platform, TouchableOpacity, SafeAreaView,  } from "react-native";
+import { ScrollView, View, StyleSheet, Dimensions, Platform,  SafeAreaView, Pressable  } from "react-native";
 import {useFocusEffect} from '@react-navigation/native'
 import { Button, Card, Divider, Text} from "@ui-kitten/components";
 import { PersonInList } from './components/event-person-list';
@@ -10,7 +10,7 @@ import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { EventTypes } from "../../model/event-types";
-import { BirthDaySvgIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, PersonAddIcon, PlusOutLineIcon, ChevronIconRight, ChevronIconLeft } from '../../components/icons';
+import { BirthDaySvgIcon, ClockOutlineIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, CalendarOutlineIcon, PlusOutLineIcon, ChevronIconRight, ChevronIconLeft } from '../../components/icons';
 import {Gmap, getMapRef, initialLatLng } from '../../components/map-component';
 import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from './components/event-person-modal';
@@ -492,39 +492,61 @@ export const CreateEventScreen = ({route, navigation}) =>  {
               onChangeText={value => setEvent({...eventModel, 'description': value })}
                />
 
+          <View style={{flexDirection:'row', marginTop:20}}>
+            <View style={{flex:1}}>          
+              <Pressable onPress={() => showDatepicker('date')} style={({ pressed }) => [{opacity: pressed ? .7 : 1}]}>
+                <View>
+                  <Text category="p2" appearance="hint" >Organizasyon Tarihi</Text>
+                </View>
+                <View style={{flexDirection:'row'}}>
+                  <View style={{flex:1}}>
+                    <Text appearance="hint" category="h2">{formatDate(eventModel.date)}</Text>
+                  </View>
+                  <View>
+                    <CalendarOutlineIcon fill={'#ee5253'} width={30} height={30}></CalendarOutlineIcon>
+                  </View>
+                </View>
+              </Pressable>
+            </View>
+          </View>
 
-            <TouchableOpacity onPress={() => showDatepicker('date')} activeOpacity={1}>
-              <TextField
-                label={"Organizasyon Tarihi"}
-                validate={'required'}
-                placeholder={'../../....'}
-                val={eventModel.date}
-                value={formatDate(eventModel.date)}
-                disabled={true}
-             />
-            </TouchableOpacity>
+          <View style={{flexDirection:'row', marginTop:20}}>
+            <View style={{flex:1}}>          
+              <Pressable onPress={() => showTimepicker('start_time')} style={({ pressed }) => [{opacity: pressed ? .7 : 1}]}>
+                <View>
+                  <Text category="p2" appearance="hint" >Başlangıç Saati</Text>
+                </View>
+                <View style={{flexDirection:'row'}}>
+                  <View style={{flex:1}}>
+                    <Text appearance="hint" category="h2">{formatDate(eventModel.start_time, false)}</Text>
+                  </View>
+                  <View>
+                    <ClockOutlineIcon fill={'#ee5253'} width={30} height={30}></ClockOutlineIcon>
+                  </View>
+                </View>
+              </Pressable>
+            </View>
+          </View>
 
-            <TouchableOpacity onPress={() => showTimepicker('start_time')} activeOpacity={1}>
-              <TextField
-                label={"Başlangıç Saati"}
-                validate={'required'}
-                placeholder={'../../....'}
-                val={eventModel.start_time}
-                value={formatDate(eventModel.start_time, false)}
-                disabled={true}
-                />
-            </TouchableOpacity>
-
-            <TouchableOpacity onPress={() => showTimepicker('end_time')} activeOpacity={1}>
-              <TextField
-                label={"Bitiş Saati"}
-                validate={'required'}
-                placeholder={'../../....'}
-                disabled={true}
-                val={eventModel.end_time}
-                value={formatDate(eventModel.end_time, false)}
-                />
-            </TouchableOpacity>
+          
+          <View style={{flexDirection:'row', marginTop:20}}>
+            <View style={{flex:1}}>          
+              <Pressable onPress={() => showTimepicker('end_time')} style={({ pressed }) => [{opacity: pressed ? .7 : 1}]}>
+                <View>
+                  <Text category="p2" appearance="hint" >Bitiş Saati</Text>
+                </View>
+                <View style={{flexDirection:'row'}}>
+                  <View style={{flex:1}}>
+                    <Text appearance="hint" category="h2">{formatDate(eventModel.end_time, false)}</Text>
+                  </View>
+                  <View>
+                    <ClockOutlineIcon fill={'#ee5253'} width={30} height={30}></ClockOutlineIcon>
+                  </View>
+                </View>
+              </Pressable>
+            </View>
+          </View>
+            
 
           {(Platform.OS == 'android' && showDateDialog) && <DateTimePicker
               testID="dateTimePicker"

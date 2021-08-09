@@ -1,18 +1,14 @@
 {
-  "builds": {
-    "android": {
-      "release": {
-        "workflow": "managed",
+  "build": {
+    "release": {
+      "android": {
         "cache": {
           "disabled": false,
           "key": "Jj2Os1xx1s2zzk2UUKj190w2-2sP2211",
           "customPaths": []
         }
-      }
-    },
-    "ios": {
-      "release": {
-        "workflow": "managed",
+      },
+      "ios": {
         "cache": {
           "disabled": false,
           "key": "Jj2Os1xx12zzk2UUKj121d90w2-2sP",

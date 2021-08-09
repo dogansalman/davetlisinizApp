@@ -22,6 +22,9 @@ export const ArrowDownWardOutlineIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='arrow-ios-downward-outline'/>
 );
 
+export const CalendarOutlineIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='calendar-outline'></Icon>
+);
 
 
 export const DownloadOutlineIcon = (style: ImageStyle): IconElement => (
@@ -350,7 +353,7 @@ export const AssetCheckBoxDarkIcon = (style: ImageStyle): IconElement => (
 );
 
 export const AssetDatepickerIcon = (style: ImageStyle): IconElement => (
-  <Icon {...style} pack='app' name='datepicker'/>
+  <Icon {...style} pack='app' name='music-outline'/>
 );
 
 export const AssetDatepickerDarkIcon = (style: ImageStyle): IconElement => (
