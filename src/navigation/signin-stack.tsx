@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react'
+import React, {useEffect, useState} from 'react'
 import {NavigationContainer} from '@react-navigation/native'
 import {createStackNavigator} from '@react-navigation/stack'
 import Login from '../screen/auth-user/login'
@@ -6,6 +6,7 @@ import SingUpScreen from '../screen/auth-user/signup';
 import ForgotPassScreen from '../screen/auth-user/forgot-pass';
 import {IntoScreen} from '../screen/into';
 import {Icon} from '@ui-kitten/components';
+import { View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';  
 
 const Stack = createStackNavigator()
@@ -59,34 +60,33 @@ const ForgotPassStackScreen = ({navigation}) => (
   </ForgotPassStack.Navigator>
 )
 
-export default function SignOutStack() {
+export default function SignOutStack() {  
 
-  const [showInto, setShowIntro] = React.useState(false);
-  const [loaded, setLoaded] = React.useState(false);
+  const [screenName, setScreenName] = useState(null);
 
   useEffect(() => {
-    setLoaded(true)
-    AsyncStorage.getItem("@applaunched6").then(launched => {
-      setShowIntro(launched ? false : true)
-      setLoaded(true)
+    AsyncStorage.getItem("@applaunched999").then(launched => {
+      setScreenName(launched ? 'Login' : 'Intro')
     })
   }, [])
 
-  const renderStacksConditional = () => {
-    return (
-      <NavigationContainer>
-        <Stack.Navigator initialRouteName={showInto ? 'Intro': 'Login'}  headerMode="none">
+
+  /** NavigationContainer with initial route Intro or Login Screen */
+  const Layout = (initialRouteName) => {
+    if (initialRouteName !== null) {
+      return (
+        <NavigationContainer>
+        <Stack.Navigator initialRouteName={initialRouteName} headerMode="none">
           <Stack.Screen name="Intro" component={IntoStackScreen} />
           <Stack.Screen name="Login" component={LoginStackScreen} />
           <Stack.Screen name="Signup" component={SignUpStackScreen} />
           <Stack.Screen name="Forgot" component={ForgotPassStackScreen} />
         </Stack.Navigator>
       </NavigationContainer>
-    )
+      );
+    } else {
+      return (<View></View>);
+    }
   }
-
-  return(
-    loaded && renderStacksConditional()
-   )
-  
+  return( Layout(screenName) )
 }
