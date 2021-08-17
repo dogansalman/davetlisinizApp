@@ -1,20 +1,23 @@
 {
   "build": {
     "release": {
-      "android": {
+      "ios": {
         "cache": {
-          "disabled": true,
-          "key": "Jj2Os1xx1s2zzk2UUKj190w2-2sP2211s223",
-          "customPaths": []
+          "disabled": true
         }
+      }
+    },
+    "staging": {
+      "android": {
+        "buildType": "apk"
       },
       "ios": {
         "cache": {
-          "disabled": true,
-          "key": "Jj2Os1xx12zzk2UUKj121d90w2-2sP231sd",
-          "customPaths": []
+          "disabled": true
         }
-      }
+      },
+      "releaseChannel": "staging",
+      "distribution": "internal"
     }
   }
 }
