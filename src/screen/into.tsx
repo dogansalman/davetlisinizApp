@@ -51,7 +51,7 @@ export const IntoScreen = (props) => {
 
     const skipToLogin = async () => {
         try {
-          await AsyncStorage.setItem("@applaunched999", "launched")
+          await AsyncStorage.setItem("@applaunched992", "launched")
           props.navigation.navigate('Login')
         } catch (e) {
           // saving error
@@ -110,38 +110,50 @@ export const IntoScreen = (props) => {
                 ref={scrollViewRef}
                 showsHorizontalScrollIndicator={false}>
                 <View style={styles.inView}>
-                    <LottieView autoPlay={true} style={{height: 400,backgroundColor: '#fff'}}source={require('../assets/lottie/welcome.json')}/>
-                    <Text style={styles.inText} category='h2'>DAVET OLUŞTURUN</Text>
-                    <Text style={styles.inText} category='p1'>
-                        Hemen davetinizi oluşturabilir ve yakınlarınızı haberdar edebilirsiniz.
-                    </Text>
-                    <Text style={styles.inText} category='p1'>
-                        Sadece üç adım ile davetinizi ücretsiz ve kolayca oluşturun.
-                    </Text>
+                    <View style={{ flex:.5, alignItems:'center', justifyContent:'center' }}>
+                        <LottieView autoPlay={true} style={{height: 'auto',backgroundColor: '#fff'}} source={require('../assets/lottie/welcome.json')}/>
+                    </View>
+                    <View style={{flex:.5}}>
+                        <Text style={styles.inText} category='h2'>DAVET OLUŞTURUN</Text>
+                        <Text style={styles.inText} category='p1'>
+                            Hemen davetinizi oluşturabilir ve yakınlarınızı haberdar edebilirsiniz.
+                        </Text>
+                        <Text style={styles.inText} category='p1'>
+                            Sadece üç adım ile davetinizi ücretsiz ve kolayca oluşturun.
+                        </Text>
+                    </View>
+                    
                 </View>
 
                 <View style={styles.inView}>
-                    <Text style={styles.inText} category='h1'>DAVET EDİN!</Text>
-                    <Text style={styles.inText} category='p1'>
-                        Rehberinizdeki kayıtlı yakınlarınıza hemen dijital davet gönderin.
-                    </Text>
-                    <Text style={styles.inText} category='p1'>
-                        Dijital davetiyenizi sms ile hızlıca ulaştıralım. Üstelik ücretsiz!
-                    </Text>
-                    <LottieView autoPlay={true} style={{height: 400,backgroundColor: '#fff'}} source={require('../assets/lottie/alert.json')}/>
+                    <View style={{flex:.5,  alignItems:'center', justifyContent:'center'}}>
+                        <Text style={styles.inText} category='h1'>DAVET EDİN!</Text>
+                        <Text style={styles.inText} category='p1'>
+                            Rehberinizdeki kayıtlı yakınlarınıza hemen dijital davet gönderin.
+                        </Text>
+                        <Text style={styles.inText} category='p1'>
+                            Dijital davetiyenizi sms ile hızlıca ulaştıralım. Üstelik ücretsiz!
+                        </Text>
+                    </View>
+                    <View style={{flex:.5}}>
+                        <LottieView autoPlay={true} style={{height: 'auto',backgroundColor: '#fff'}} source={require('../assets/lottie/alert.json')}/>
+                    </View>
                 </View>
 
                 <View style={styles.inView}>
-                    <LottieView autoPlay={true} style={{height: 400,backgroundColor: '#fff'}} source={require('../assets/lottie/share.json')}/>
-                    <Text style={styles.inText} category='h1'>PAYLAŞIN !</Text>
-                    <Text style={styles.inText} category='p1'>
-                        Anılarınızı kolayca yakınlarınız ile paylaşın.
-                    </Text>
-                    <Text style={styles.inText} category='p1'>
-                        Fotoğraflarınızı anlık olarak katılımcılarınız ile paylaşabilirsiniz.
-                    </Text>
-
-                     <Button style={{marginTop:20}} delayPressIn={0}  onPress={skipToLogin} status='primary'>HEMEN KAYIT OL</Button>
+                    <View style={{flex:.5}}>
+                        <LottieView autoPlay={true} style={{height: 'auto',backgroundColor: '#fff'}} source={require('../assets/lottie/share.json')}/>
+                    </View>
+                    <View style={{flex:.5}}>
+                        <Text style={styles.inText} category='h1'>PAYLAŞIN !</Text>
+                        <Text style={styles.inText} category='p1'>
+                            Anılarınızı kolayca yakınlarınız ile paylaşın.
+                        </Text>
+                        <Text style={styles.inText} category='p1'>
+                            Fotoğraflarınızı anlık olarak katılımcılarınız ile paylaşabilirsiniz.
+                        </Text>
+                        <Button style={{marginTop:20}} delayPressIn={0}  onPress={skipToLogin} status='primary'>HEMEN KAYIT OL</Button>
+                    </View>
                 </View>
 
             </ScrollView>

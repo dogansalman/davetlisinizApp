@@ -3,7 +3,7 @@ import { ImageBackground, ListRenderItemInfo, View, Alert, Pressable, SafeAreaVi
 import { Button, List, StyleService, Text, useStyleSheet, Icon, IconElement, MenuItem, Layout, OverflowMenu } from '@ui-kitten/components';
 import { ImageOverlay } from '../../components/image-overlay.component';
 import { ProfileSocial } from '../../components/profile-social.component';
-import { PersonAddIcon, MapPinIcon, PeopleIcon, EditIcon, TrashIcon, CloseXIcon, ClockOutlineIcon, SettingForkIcon } from '../../components/icons';
+import { PersonAddIcon, MapPinIcon, PeopleIcon, EditIcon, TrashIcon, GiftIcon, CloseXIcon, ClockOutlineIcon, BankIcon, ShoppingBagIcon, SettingForkIcon } from '../../components/icons';
 import { Post } from '../../model/post';
 import { getEvent, getInvitedEventAttendances, attendanceToEvent, getAttendancedUsers, deleteEvent } from '../../services/events';
 import { getUser } from '../../services/user-auth';
@@ -45,13 +45,15 @@ export const EventDetail = ({ navigation, route }) => {
   const [uri, setUri] = useState('');
   const [posts, setPosts] = useState([])
   const [showOption, setShowOption] = useState(false);
+  const [showGiftOption, setShowGiftOption] = useState(false);
+
   const [showImages, setShowImages] = useState(false);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   
 
 
   
-  /* On select overflow menu */
+  /* On select overflow option menu */
   const onItemSelect = (itm) => {
 
     // Selected edit
@@ -81,12 +83,32 @@ export const EventDetail = ({ navigation, route }) => {
     setShowOption(false)
   };
 
+  /* ON select overfow gift menu */
+  const onSelectGiftOption = (itm) => {
+
+    // Havale/EFT 
+    if (itm.row == 1) setShowPersonModal(true);
+    
+    // Online Credit Card
+    if (itm.row == 1) {   }
+
+    setShowGiftOption(false)
+  };
+
  /* Overflow menu buttons */
   const renderToggleButton = () => (
     <Pressable onPress={() => setShowOption(true)} style={({ pressed }) => [{ opacity: pressed ? .8 : 1 }, { backgroundColor: 'transparent', flexDirection: 'row', padding: 5, borderRadius: 4, marginRight: 15 }]}>
       <SettingForkIcon width={22} height={22} fill={'#fff'}></SettingForkIcon>
     </Pressable>
   );
+
+   /* Gift menu button */
+   const renderToggleGiftButton = () => (
+    <Button style={styles.profileButton} accessoryLeft={GiftIcon} onPress={() => setShowGiftOption(true)}>
+      HEDİYE GÖNDER
+    </Button>
+  );
+
 
 
   /* Upload image to cloud  */
@@ -156,6 +178,7 @@ export const EventDetail = ({ navigation, route }) => {
   const togglePersonModal = () => {
     setShowPersonModal(!showPersonModal)
   }
+
 
   const onNavigateContacts = (): void => {
     navigation && navigation.navigate('Contacts', { screen: 'Contacts', params: { event_id: eventDetail.uid, geoplace: eventDetail.geoplace } });
@@ -437,6 +460,18 @@ export const EventDetail = ({ navigation, route }) => {
                   DAVETE KATIL
                 </Button>}
 
+                {eventDetail.owner_user != profile.uid && isAttendance && <Layout style={{ backgroundColor: 'transparent'}} level='1'>
+                <OverflowMenu
+                  style={{width:300}}
+                  anchor={renderToggleGiftButton}
+                  visible={showGiftOption}
+                  onSelect={onSelectGiftOption}
+                  onBackdropPress={() => setShowGiftOption(false)}>
+                  <MenuItem disabled accessoryLeft={BankIcon} style={{ width: 430 }} title='KREDİ KARTI İLE (YAKINDA)' />
+                  <MenuItem accessoryLeft={ShoppingBagIcon} style={{ width: 430 }} title='HAVALE/EFT' />
+                </OverflowMenu>
+              </Layout>}
+
                 <Button
                   style={styles.profileButton}
                   status='control'
@@ -488,7 +523,7 @@ export const EventDetail = ({ navigation, route }) => {
         } ListEmptyComponent={EmptyMessage} data={posts} numColumns={3} renderItem={renderPostItem} />
 
         <Modal isVisible={showPersonModal}
-          backdropColor={'#dfe6e9'}
+          backdropColor={'#ee5253'}
           backdropOpacity={1}
           coverScreen={true}
           onSwipeComplete={togglePersonModal}

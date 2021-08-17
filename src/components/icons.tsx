@@ -18,6 +18,10 @@ export const ArrowIosForwardIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='arrow-ios-forward'/>
 );
 
+export const GiftIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} name='gift-outline'></Icon>
+)
+
 export const ArrowDownWardOutlineIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='arrow-ios-downward-outline'/>
 );
@@ -71,6 +75,12 @@ export const EditIcon = (style: ImageStyle): IconElement => (
 export const BankIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} width={20} height={20} name='credit-card-outline'></Icon>
 )
+
+export const ShoppingBagIcon = (style: ImageStyle): IconElement => (
+  <Icon {...style} width={20} height={20} name='shopping-bag-outline'></Icon>
+)
+
+
 
 export const EmailIcon = (style: ImageStyle): IconElement => (
   <Icon {...style} name='email-outline'></Icon>

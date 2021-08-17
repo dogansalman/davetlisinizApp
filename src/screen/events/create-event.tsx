@@ -500,7 +500,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
                 </View>
                 <View style={{flexDirection:'row'}}>
                   <View style={{flex:1}}>
-                    <Text appearance="hint" category="h2">{formatDate(eventModel.date)}</Text>
+                    <Text appearance="hint" category="h6">{formatDate(eventModel.date)}</Text>
                   </View>
                   <View>
                     <CalendarOutlineIcon fill={'#ee5253'} width={30} height={30}></CalendarOutlineIcon>
@@ -518,7 +518,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
                 </View>
                 <View style={{flexDirection:'row'}}>
                   <View style={{flex:1}}>
-                    <Text appearance="hint" category="h2">{formatDate(eventModel.start_time, false)}</Text>
+                    <Text appearance="hint" category="h6">{formatDate(eventModel.start_time, false)}</Text>
                   </View>
                   <View>
                     <ClockOutlineIcon fill={'#ee5253'} width={30} height={30}></ClockOutlineIcon>
@@ -537,7 +537,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
                 </View>
                 <View style={{flexDirection:'row'}}>
                   <View style={{flex:1}}>
-                    <Text appearance="hint" category="h2">{formatDate(eventModel.end_time, false)}</Text>
+                    <Text appearance="hint" category="h6">{formatDate(eventModel.end_time, false)}</Text>
                   </View>
                   <View>
                     <ClockOutlineIcon fill={'#ee5253'} width={30} height={30}></ClockOutlineIcon>

@@ -65,7 +65,7 @@ export default function SignOutStack() {
   const [screenName, setScreenName] = useState(null);
 
   useEffect(() => {
-    AsyncStorage.getItem("@applaunched999").then(launched => {
+    AsyncStorage.getItem("@applaunched992").then(launched => {
       setScreenName(launched ? 'Login' : 'Intro')
     })
   }, [])
