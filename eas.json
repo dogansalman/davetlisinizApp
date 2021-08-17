@@ -3,15 +3,15 @@
     "release": {
       "android": {
         "cache": {
-          "disabled": false,
-          "key": "Jj2Os1xx1s2zzk2UUKj190w2-2sP2211",
+          "disabled": true,
+          "key": "Jj2Os1xx1s2zzk2UUKj190w2-2sP2211s223",
           "customPaths": []
         }
       },
       "ios": {
         "cache": {
-          "disabled": false,
-          "key": "Jj2Os1xx12zzk2UUKj121d90w2-2sP",
+          "disabled": true,
+          "key": "Jj2Os1xx12zzk2UUKj121d90w2-2sP231sd",
           "customPaths": []
         }
       }
