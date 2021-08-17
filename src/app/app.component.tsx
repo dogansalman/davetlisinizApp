@@ -18,7 +18,7 @@ import { showToastr } from "../services/toastr";
 import { LoaderContext } from "../components/loader-context";
 import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
 import * as Notifications from 'expo-notifications';
-import Constants from 'expo-constants';
+//import Constants from 'expo-constants';
 import * as ExpoAdsAdmob from 'expo-ads-admob';
 
 import { Text } from 'react-native';
@@ -49,8 +49,7 @@ export const App = (): React.ReactElement => {
 
   const registerForPushNotificationsAsync = async () => {
     
-    if (Constants.isDevice) {
-      const { status: existingStatus } = await Notifications.getPermissionsAsync();
+    const { status: existingStatus } = await Notifications.getPermissionsAsync();
       let finalStatus = existingStatus;
       if (existingStatus !== 'granted') {
         const { status } = await Notifications.requestPermissionsAsync();
@@ -60,9 +59,21 @@ export const App = (): React.ReactElement => {
         alert('Failed to get push token for push notification!');
         return;
       }
-    } else {
-      alert('Must use physical device for Push Notifications');
-    }
+
+    // if (Constants.isDevice) {
+    //   const { status: existingStatus } = await Notifications.getPermissionsAsync();
+    //   let finalStatus = existingStatus;
+    //   if (existingStatus !== 'granted') {
+    //     const { status } = await Notifications.requestPermissionsAsync();
+    //     finalStatus = status;
+    //   }
+    //   if (finalStatus !== 'granted') {
+    //     alert('Failed to get push token for push notification!');
+    //     return;
+    //   }
+    // } else {
+    //   alert('Must use physical device for Push Notifications');
+    // }
   
     if (Platform.OS === 'android') {
       Notifications.setNotificationChannelAsync('default', {

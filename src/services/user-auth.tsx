@@ -4,7 +4,7 @@ import * as Notifications from 'expo-notifications';
 
 import * as GoogleSignIn from 'expo-google-sign-in';
 import * as Facebook from 'expo-facebook';
-import Constants from 'expo-constants';
+///import Constants from 'expo-constants';
 import {uploadImage} from '../services/storage';
 import * as AppleAuthentication from 'expo-apple-authentication';
 
@@ -478,7 +478,8 @@ export const facebookAuth  = async () => {
 
   try {      
      
-      await Facebook.initializeAsync({ appId: Constants.manifest.facebookAppId, appName: Constants.manifest.facebookDisplayName})
+      //await Facebook.initializeAsync({ appId: Constants.manifest.facebookAppId, appName: Constants.manifest.facebookDisplayName})
+      await Facebook.initializeAsync({ appId: "278315534003825", appName: "Davetlimsiniz"})
       const options = {
         permissions: ["public_profile", "email"]
       }
