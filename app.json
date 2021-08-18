@@ -7,7 +7,19 @@
       "ios",
       "android"
     ],
-    "version": "0.1.8",
+    "hooks": {
+      "postPublish": [
+        {
+          "file": "sentry-expo/upload-sourcemaps",
+          "config": {
+            "organization": "davetlimsiniz",
+            "project": "davetlimsiniz",
+            "authToken": "28cc7455988f41e0b8f8854aa15aba131417746448a842c3838c1b86119f8f12"
+          }
+        }
+      ]
+    },
+    "version": "0.1.9",
     "name": "Davetlimsiniz",
     "slug": "789861a0963cdef351b3786e1bd3d76c",
     "description": "Create and manage digital organizations. davetlisiniz.com - 2021",
@@ -21,7 +33,7 @@
           "apiKey": "AIzaSyCkIx4yvBRoZzEVDTpVfn1GYm6xLnSvjV8"
         }
       },
-      "versionCode": 18
+      "versionCode": 19
     },
     "web": {
       "build": {
@@ -79,6 +91,9 @@
         "NSUserTrackingUsageDescription": "Bu tanımlayıcı size kişiselleştirilmiş reklamlar sunmak için kullanılacaktır.",
         "NSContactsUsageDescription": "Bu tanımlayıcı rehberinizdeki kayıtlı numaralara davetiye göndermek için kullanılacaktır."
       }
-    }
+    },
+    "plugins": [
+      "sentry-expo"
+    ]
   }
 }

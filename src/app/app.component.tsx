@@ -18,7 +18,8 @@ import { showToastr } from "../services/toastr";
 import { LoaderContext } from "../components/loader-context";
 import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
 import * as Notifications from 'expo-notifications';
-//import Constants from 'expo-constants';
+import * as Sentry from 'sentry-expo';
+import Constants from 'expo-constants';
 import * as ExpoAdsAdmob from 'expo-ads-admob';
 
 import { Text } from 'react-native';
@@ -44,12 +45,21 @@ LogBox.ignoreAllLogs(true);
 
 
 
+Sentry.init({
+  dsn: 'https://d170a9123f2146b8b0d0c38425244da2@o965289.ingest.sentry.io/5916065',
+  enableInExpoDevelopment: true,
+  debug: false, // Sentry will try to print out useful debugging information if something goes wrong with sending an event. Set this to `false` in production.
+});
+
+
 
 export const App = (): React.ReactElement => {
 
   const registerForPushNotificationsAsync = async () => {
     
-    const { status: existingStatus } = await Notifications.getPermissionsAsync();
+
+    if (Constants.isDevice) {
+      const { status: existingStatus } = await Notifications.getPermissionsAsync();
       let finalStatus = existingStatus;
       if (existingStatus !== 'granted') {
         const { status } = await Notifications.requestPermissionsAsync();
@@ -59,21 +69,9 @@ export const App = (): React.ReactElement => {
         alert('Failed to get push token for push notification!');
         return;
       }
-
-    // if (Constants.isDevice) {
-    //   const { status: existingStatus } = await Notifications.getPermissionsAsync();
-    //   let finalStatus = existingStatus;
-    //   if (existingStatus !== 'granted') {
-    //     const { status } = await Notifications.requestPermissionsAsync();
-    //     finalStatus = status;
-    //   }
-    //   if (finalStatus !== 'granted') {
-    //     alert('Failed to get push token for push notification!');
-    //     return;
-    //   }
-    // } else {
-    //   alert('Must use physical device for Push Notifications');
-    // }
+    } else {
+      alert('Must use physical device for Push Notifications');
+    }
   
     if (Platform.OS === 'android') {
       Notifications.setNotificationChannelAsync('default', {
