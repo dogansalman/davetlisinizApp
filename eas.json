@@ -1,8 +1,6 @@
 {
   "build": {
     "base": {
-      "node": "12.13.0",
-      "yarn": "1.22.5",
       "env": {
         "EXAMPLE_ENV": "example value"
       },
