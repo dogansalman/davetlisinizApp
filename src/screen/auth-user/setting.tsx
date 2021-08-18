@@ -4,7 +4,7 @@ import { Button } from "@ui-kitten/components";
 import * as firebase from 'firebase'
 import {showToastr} from '../../services/toastr'
 import {UserProfileContext } from '../../components/profile-context';
-import { WebView } from 'react-native-webview';
+//import { WebView } from 'react-native-webview';
 import { CloseXIcon } from '../../components/icons';
 import { Menu, MenuItem} from '@ui-kitten/components';
 import {ScreenHeader} from '../../components/screen-header'
@@ -44,7 +44,7 @@ export const Settings = (props) => {
           </View>
 
           <View style={{flex:1, backgroundColor:'#fff'}}>
-            <WebView source={{ uri: 'https://davetlimsiniz.com/policy' }} style={{ marginTop: 0 }} />          
+            {/* <WebView source={{ uri: 'https://davetlimsiniz.com/policy' }} style={{ marginTop: 0 }} />           */}
           </View>
         </SafeAreaView>
       </Modal>  

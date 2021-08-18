@@ -9,7 +9,7 @@ import {Validation} from '../../components/validation';
 import {SingUp, validateEmail, validatePhone, sendOTP} from '../../services/user-auth';
 import {showToastr} from '../../services/toastr';
 import {WavyHeader} from '../../components/wavy-header';
-import { WebView } from 'react-native-webview';
+// import { WebView } from 'react-native-webview';
 
 export const SingUpScreen = (props) => {
 
@@ -189,7 +189,7 @@ export const SingUpScreen = (props) => {
       }}
       >
         <View style={{flex:1, backgroundColor:'#fff'}}>
-          <WebView source={{ uri: 'https://davetlimsiniz.com/policy' }} style={{ marginTop: 0 }} />          
+          {/* <WebView source={{ uri: 'https://davetlimsiniz.com/policy' }} style={{ marginTop: 0 }} />           */}
         </View>
         <View style={{backgroundColor:'#fff'}}>
             <Button
