@@ -20,7 +20,7 @@ import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
 import * as Notifications from 'expo-notifications';
 import * as Sentry from 'sentry-expo';
 import Constants from 'expo-constants';
-import * as ExpoAdsAdmob from 'expo-ads-admob';
+//import * as ExpoAdsAdmob from 'expo-ads-admob';
 
 import { Text } from 'react-native';
   
@@ -96,9 +96,9 @@ export const App = (): React.ReactElement => {
       // get tracking permissions
       await requestTrackingPermissionsAsync();
 
-      const reqAdmob = await ExpoAdsAdmob.getPermissionsAsync();
+      //const reqAdmob = await ExpoAdsAdmob.getPermissionsAsync();
 
-      if(reqAdmob.status != 'granted') await ExpoAdsAdmob.requestPermissionsAsync();
+      ///if(reqAdmob.status != 'granted') await ExpoAdsAdmob.requestPermissionsAsync();
 
       if(__DEV__) return;
       try {
