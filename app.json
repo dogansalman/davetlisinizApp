@@ -19,7 +19,7 @@
         }
       ]
     },
-    "version": "0.1.9",
+    "version": "0.2.0",
     "name": "Davetlimsiniz",
     "slug": "789861a0963cdef351b3786e1bd3d76c",
     "description": "Create and manage digital organizations. davetlisiniz.com - 2021",
@@ -33,7 +33,7 @@
           "apiKey": "AIzaSyCkIx4yvBRoZzEVDTpVfn1GYm6xLnSvjV8"
         }
       },
-      "versionCode": 19
+      "versionCode": 20
     },
     "web": {
       "build": {
