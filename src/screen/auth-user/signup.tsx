@@ -1,5 +1,5 @@
 import React, {useState, useContext} from 'react';
-import { View, StyleSheet, Dimensions, Modal} from 'react-native';
+import { View, StyleSheet, Dimensions} from 'react-native';
 import { Button, CheckBox, Text } from '@ui-kitten/components';
 import { TextField } from '../../components/textfield';
 import {ArrowForwardIconOutline } from '../../components/icons';
@@ -9,7 +9,7 @@ import {Validation} from '../../components/validation';
 import {SingUp, validateEmail, validatePhone, sendOTP} from '../../services/user-auth';
 import {showToastr} from '../../services/toastr';
 import {WavyHeader} from '../../components/wavy-header';
-// import { WebView } from 'react-native-webview';
+import { Policy } from '../policy';
 
 export const SingUpScreen = (props) => {
 
@@ -183,23 +183,7 @@ export const SingUpScreen = (props) => {
         </Button>
       </View>
     
-      <Modal animationType="slide" transparent={true} visible={showPolicy}
-      onRequestClose={() => {
-        setShowPolicy(false)
-      }}
-      >
-        <View style={{flex:1, backgroundColor:'#fff'}}>
-          {/* <WebView source={{ uri: 'https://davetlimsiniz.com/policy' }} style={{ marginTop: 0 }} />           */}
-        </View>
-        <View style={{backgroundColor:'#fff'}}>
-            <Button
-              appearance='ghost'
-              size='medium'
-              onPress={() => setShowPolicy(false)}>
-              Gizlilik Koşullarını Okudum
-            </Button>
-          </View>
-      </Modal>
+      <Policy showPolicy={showPolicy} setShowPolicy={setShowPolicy}></Policy>
 
       <View>
         <Button

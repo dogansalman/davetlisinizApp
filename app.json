@@ -3,6 +3,10 @@
     "notification": {
       "icon": "./src/assets/images/notification_icon.png"
     },
+    "androidStatusBar": {
+      "backgroundColor": "#EE5253",
+      "translucent": false
+    },
     "platforms": [
       "ios",
       "android"

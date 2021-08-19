@@ -1,14 +1,11 @@
 import React, {useContext, useState} from "react";""
-import { View, StyleSheet, Modal, SafeAreaView} from "react-native";
-import { Button } from "@ui-kitten/components";
+import { View, StyleSheet, SafeAreaView} from "react-native";
 import * as firebase from 'firebase'
 import {showToastr} from '../../services/toastr'
 import {UserProfileContext } from '../../components/profile-context';
-//import { WebView } from 'react-native-webview';
-import { CloseXIcon } from '../../components/icons';
 import { Menu, MenuItem} from '@ui-kitten/components';
 import {ScreenHeader} from '../../components/screen-header'
-
+import { Policy } from "../policy";
 export const Settings = (props) => {
 
   const [showPolicy, setShowPolicy] = useState(false)
@@ -37,17 +34,8 @@ export const Settings = (props) => {
         </Menu>
       </View>
     
-      <Modal animationType="slide" transparent={true} visible={showPolicy} onRequestClose={() => {setShowPolicy(false)}}>
-        <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }}>
-          <View style={{backgroundColor:'#fff', flexDirection:'row', justifyContent:'flex-end' }}>
-                <Button appearance='ghost' status='basic' size='medium' accessoryLeft={CloseXIcon} onPress={() => setShowPolicy(false)}></Button>
-          </View>
-
-          <View style={{flex:1, backgroundColor:'#fff'}}>
-            {/* <WebView source={{ uri: 'https://davetlimsiniz.com/policy' }} style={{ marginTop: 0 }} />           */}
-          </View>
-        </SafeAreaView>
-      </Modal>  
+      <Policy showPolicy={showPolicy} setShowPolicy={setShowPolicy}></Policy>
+      
     </SafeAreaView>
   );
 }

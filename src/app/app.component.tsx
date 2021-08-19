@@ -123,7 +123,7 @@ export const App = (): React.ReactElement => {
       <ApplicationProvider {...eva} theme={{...eva.light, ...appTheme}}>
       <ActionSheetProvider>
         <SafeAreaProvider>
-            <StatusBar></StatusBar>
+            <StatusBar backgroundColor={'#ee5253'} hidden={true}></StatusBar>
             <UserProfileProvider>
               <LoaderProvider>   
                   <SpinnerLoader></SpinnerLoader>
