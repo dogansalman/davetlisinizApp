@@ -2,7 +2,9 @@ import React from 'react';
 import {View, TouchableOpacity} from 'react-native';
 import {CloseXIcon, BankIcon} from '../../../components/icons';
 import { Avatar, Button, Text} from '@ui-kitten/components';
-import Clipboard from 'expo-clipboard';
+//import Clipboard from 'expo-clipboard';
+/// TODO clipboard SDK42 de çalışmıyor geçiçi olarak react-native kullanılmakta.
+import { Clipboard } from 'react-native'
 
 /* Remove Event Person Button Press  */
 const RemoveEventPersonButton = (props): React.ReactElement => (
