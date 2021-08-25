@@ -6,7 +6,11 @@ import {CloseXIcon, NavigationIconOutline} from '../../components/icons';
 
 export const Maps = ({navigation, route}) => {
 
+  // Default zoom level
+  const defaultDelta = .0009;
+  // Mapview ref
   let mapRef = React.useRef();  
+
   const [region, setRegion] = useState(null);
   const [geoplace, setGeoplace] = useState(null);
 
@@ -23,18 +27,26 @@ export const Maps = ({navigation, route}) => {
   }
 
   useEffect(() => {
-     const unsubscribe = navigation.addListener('focus', () => {
-      const cord = Object.assign(route.params.latlng, {
-        latitudeDelta: .0099,
-        longitudeDelta: .0099,
-      })
-      setRegion(cord);
-      setGeoplace(route.params.geoplace)
-      
-      mapRef.animateToRegion(cord);
-    })
-    return unsubscribe;
-  })
+    
+    const latitude_ = route.params.latlng.latitude;
+    const longitude_ = route.params.latlng.longitude;
+    // If region exist and latlng not change
+    if(region && (region.latitude == latitude_ && region.longitude ==  longitude_)) {
+      setRegion({...region, longitudeDelta: defaultDelta })
+      setRegion({...region, latitudeDelta: defaultDelta })
+    } else { 
+      // If region is not exist
+      let latlng = route.params.latlng;
+      latlng['latitudeDelta'] =  defaultDelta;
+      latlng['longitudeDelta'] =  defaultDelta;
+      setRegion(latlng)
+    }    
+    setGeoplace(route.params.geoplace)
+  }, [route.params])
+
+  /* change region state navigate to marker */
+  useEffect(() => { mapRef.animateToRegion(region)}, [region])
+  
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }}>
         <View style={{flex:1, backgroundColor:'#fff'}}>
@@ -43,7 +55,7 @@ export const Maps = ({navigation, route}) => {
           <Header></Header>
           </View>
           <View style={{flex:.8}}>
-            <MapView  ref={((r) => mapRef = r)} style={style.mapStyle} initialRegion={region}>
+            <MapView  ref={((r) => mapRef = r)} zoomEnabled={true} style={style.mapStyle} initialRegion={region}>
                   {region && <Marker draggable={false} coordinate={region} />}
             </MapView>
           </View>

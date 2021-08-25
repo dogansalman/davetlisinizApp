@@ -166,7 +166,7 @@ export const EventDetail = ({ navigation, route }) => {
           btnIcon='circle-with-plus'
           optionList={['Kamera', 'Galeri', 'İptal']}
           cancelButtonIndex={2}
-          iconList={['camera-enhance', 'folder-open']}
+          iconList={['camera-enhance', 'folder-open', 'close']}
           onSelection={(index) => onChooseImagePress(index)}
           showActionSheetWithOptions={showActionSheetWithOptions}
         />
