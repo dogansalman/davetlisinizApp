@@ -80,7 +80,8 @@
     "react-refresh": "^0.9.0",
     "recyclerlistview": "^3.0.0",
     "sentry-expo": "^4.0.0",
-    "validate.js": "^0.13.1"
+    "validate.js": "^0.13.1",
+    "expo-background-fetch": "~9.2.2"
   },
   "devDependencies": {
     "@babel/core": "~7.9.0",

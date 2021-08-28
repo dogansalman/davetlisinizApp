@@ -164,6 +164,7 @@ export const Contacts = ({ navigation, route }) => {
       setSearchTxt('')
       showToastr("Davet isteğiniz iletildi.", "success");
       fetchInvitedContacts();
+      navigation && navigation.navigate("EventDetail", { screen: "EventDetail", params: { uid: route.params.event_id} })
      
     }).catch(e => {
       showToastr("Ups! Bir sorun oldu. Tekrar deneyin", "error");
@@ -349,7 +350,6 @@ export const Contacts = ({ navigation, route }) => {
     /* get invitations when changed route param */
     fetchInvitedContacts()
     ContactApi.requestPermissionsAsync().then((r => {  if(r.status == 'granted') getContacts() }))
-    
   }, [route.params]);
   
   useFocusEffect(

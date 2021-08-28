@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect, useRef } from "react";
-import { ScrollView, View, StyleSheet, Dimensions, Platform,  SafeAreaView, Pressable  } from "react-native";
+import { ScrollView, View, StyleSheet, Dimensions, Platform,  SafeAreaView, Pressable, Keyboard  } from "react-native";
 import {useFocusEffect} from '@react-navigation/native'
 import { Button, Card, Divider, Text} from "@ui-kitten/components";
 import { PersonInList } from './components/event-person-list';
@@ -10,7 +10,7 @@ import { TextField } from "../../components/textfield";
 import { Validation } from "../../components/validation";
 import { showToastr } from "../../services/toastr";
 import { EventTypes } from "../../model/event-types";
-import { BirthDaySvgIcon, ClockOutlineIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, CalendarOutlineIcon, PlusOutLineIcon, ChevronIconRight, ChevronIconLeft } from '../../components/icons';
+import { BirthDaySvgIcon, ClockOutlineIcon, WeddingSvgIcon, JobInvitationSvgIcon, EngagementSvgIcon, CalendarOutlineIcon, PlusOutLineIcon, ChevronIconRight, ChevronIconLeft, EntertainmentSvgIcon, EventSvgIcon, OtherTypeSvgIcon } from '../../components/icons';
 import {Gmap, getMapRef, initialLatLng } from '../../components/map-component';
 import { EventPersonModel } from '../../model/event-person-model';
 import EventPersonModal from './components/event-person-modal';
@@ -269,6 +269,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
       })
   };
 
+
   /* On Select Event Type */
   const onSelectEventType = (index) => {
     setEvent({...eventModel, 'event_type': EventTypes[index].name})
@@ -277,17 +278,36 @@ export const CreateEventScreen = ({route, navigation}) =>  {
 
   };
 
+
+
+  /* On Change ScrollView */
+  const onChangeScrollView = () => {
+    // Close keyboard
+    Keyboard.dismiss();
+  }
+
   /* On ScrollView Change Scroll */
-  const onScrollChange = (index, is_back = false) => {
+  const changeScrollView = (index, is_back = false) => {
+
     const changedIndex = is_back ? viewIndex - index : viewIndex + index
 
-    if (changedIndex < 0) navigation.goBack();
-
-    if (changedIndex < 0 || changedIndex >= 4) {
+    if (changedIndex < 0) {
+      navigation.goBack();
       return;
     }
-    setViewIndex(changedIndex)
-    scrollViewRef.current.scrollTo({ x: changedIndex * deviceWidth, animated: true });
+
+    if(changedIndex == 0) {
+      scrollViewRef.current.scrollTo({ x: changedIndex * deviceWidth, animated: true });
+      return;
+    }
+
+    // Validation ScrollView before change
+    validateBeforeViewScroll(changedIndex).then(() => {
+      setViewIndex(changedIndex)
+      scrollViewRef.current.scrollTo({ x: changedIndex * deviceWidth, animated: true });
+
+    }).catch(err => showToastr(err, 'error'))
+
   };
 
   /* ScrollView Scrolling End Event */
@@ -297,11 +317,36 @@ export const CreateEventScreen = ({route, navigation}) =>  {
     setViewIndex(index)
   }
 
+  /* Validation before change scroll view .  */
+  const validateBeforeViewScroll = (viewIndex_) => {
+
+    let validation_rules = [
+      { title: eventModel.title },
+      { description: eventModel.description },
+    ]
+
+    /* Validate in Category */
+    if(viewIndex_ == 1) {
+      return Validation(validation_rules) 
+    }
+ 
+    if(viewIndex_ == 2) {
+      // If event type is wedding. 
+      if(eventModel.event_type == EventTypes[0].name) {
+        validation_rules.push({required: eventModel.eventPersons})
+      }
+    }
+
+    return Validation(validation_rules)
+   
+  };
+
   /* Change Cover Photo */
   const _setCoverPhoto = (uri) => {
     setCoverUri(uri);
     if(uri) setVisibleEditor(true)
   }
+
   const _removeCoverPhoto = () => {
     setCoverUri('');
     setEvent({...eventModel, cover: null })    
@@ -410,17 +455,20 @@ export const CreateEventScreen = ({route, navigation}) =>  {
     <SafeAreaView style={styles.container}>
       {/* Üst Buttonlar */}
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignContent: 'center' }}>
-        <Button appearance="ghost" accessoryLeft={ChevronIconLeft} onPress={() => onScrollChange(1, true)} status="basic"> {viewIndex == 0 ?  'ÇIKIŞ' : arrowTexts[viewIndex -1] }</Button>
+        <Button appearance="ghost" accessoryLeft={ChevronIconLeft} onPress={() => changeScrollView(1, true)} status="basic"> {viewIndex == 0 ?  'ÇIKIŞ' : arrowTexts[viewIndex -1] }</Button>
         {
-          viewIndex < 3 && <Button appearance="ghost" accessoryRight={ChevronIconRight} onPress={() => onScrollChange(1)} status="basic">{arrowTexts[viewIndex +1]}</Button>
+          viewIndex < 3 && <Button appearance="ghost" accessoryRight={ChevronIconRight} onPress={() => changeScrollView(1)} status="basic">{arrowTexts[viewIndex +1]}</Button>
         }
         {viewIndex == 3 && <Button size='large' appearance="ghost" disabled={doneButtonClicked}  onPress={() => onDoneButtonPress(navigation)}> Kaydet</Button>}
           
       </View>
 
       <ScrollView
+        scrollEventThrottle={50}
         horizontal={true}
         pagingEnabled={true}
+        scrollEnabled={false}
+        onScroll={onChangeScrollView}
         showsHorizontalScrollIndicator={true}
         persistentScrollbar={true}
         keyboardShouldPersistTaps='handled'
@@ -460,6 +508,32 @@ export const CreateEventScreen = ({route, navigation}) =>  {
               </Card>
             </View>
           </View>
+
+          <View style={styles.typeContainerRow}>
+            <View style={styles.typeColumn}>
+              <Card status='danger' onPress={() => onSelectEventType(4)}  style={eventModel.event_type == EventTypes[4].name ? styles.typeCardActive : styles.typeCard}>
+                <EventSvgIcon alignSelf={'center'} fill={eventModel.event_type != EventTypes[4].name ? '#666' : '#fff'} width={50} height={50}></EventSvgIcon>
+                <Text style={eventModel.event_type != EventTypes[4].name ? styles.typeText : styles.typeTextActive}>ETKİNLİK</Text>
+              </Card>
+            </View>
+            <View style={styles.typeColumn}>
+              <Card status='danger' onPress={() => onSelectEventType(5)} style={eventModel.event_type == EventTypes[5].name ? styles.typeCardActive : styles.typeCard}>
+                <EntertainmentSvgIcon alignSelf={'center'} fill={eventModel.event_type != EventTypes[5].name ? '#666' : '#fff'} width={50} height={50}></EntertainmentSvgIcon>
+                <Text style={eventModel.event_type != EventTypes[5].name ? styles.typeText : styles.typeTextActive}>EĞLENCE</Text>
+              </Card>
+            </View>
+          </View>
+
+
+          <View style={styles.typeContainerRow}>
+            <View style={[styles.typeColumn, {flex:1}]}>
+              <Card status='danger' onPress={() => onSelectEventType(6)}  style={eventModel.event_type == EventTypes[6].name ? styles.typeCardActive : styles.typeCard}>
+                <OtherTypeSvgIcon alignSelf={'center'} fill={eventModel.event_type != EventTypes[6].name ? '#666' : '#fff'} width={50} height={50}></OtherTypeSvgIcon>
+                <Text style={eventModel.event_type != EventTypes[6].name ? styles.typeText : styles.typeTextActive}>DİĞER</Text>
+              </Card>
+            </View>
+          </View>
+
         </View>
 
         {/* Information */}

@@ -4,8 +4,8 @@
       "icon": "./src/assets/images/notification_icon.png"
     },
     "androidStatusBar": {
-      "backgroundColor": "#EE5253",
-      "translucent": false
+      "backgroundColor": "#ee5253",
+      "translucent": true
     },
     "platforms": [
       "ios",
@@ -93,7 +93,10 @@
       "infoPlist": {
         "NSCameraUsageDescription": "Bu tanımlayıcı fotoğraf yüklemek için kullanılmaktadır.",
         "NSUserTrackingUsageDescription": "Bu tanımlayıcı size kişiselleştirilmiş reklamlar sunmak için kullanılacaktır.",
-        "NSContactsUsageDescription": "Bu tanımlayıcı rehberinizdeki kayıtlı numaralara davetiye göndermek için kullanılacaktır."
+        "NSContactsUsageDescription": "Bu tanımlayıcı rehberinizdeki kayıtlı numaralara davetiye göndermek için kullanılacaktır.",
+        "UIBackgroundModes": [
+          "fetch"
+        ]
       }
     },
     "plugins": [

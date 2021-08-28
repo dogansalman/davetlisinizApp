@@ -1,16 +1,16 @@
-import React, {useEffect, useContext, } from "react";
+import React, { useEffect, useContext, } from "react";
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApplicationProvider, IconRegistry } from '@ui-kitten/components';
 import { EvaIconsPack } from '@ui-kitten/eva-icons';
 import { AppNavigator } from '../navigation/app.navigator';
 import * as eva from '@eva-design/eva';
-import {AppIconsPack} from './app-icon-pack';
-import {StatusBar, Platform, TextInput} from 'react-native';
-import { appTheme} from './app-theme';
+import { AppIconsPack } from './app-icon-pack';
+import { StatusBar, Platform, TextInput } from 'react-native';
+import { appTheme } from './app-theme';
 import Toast from 'react-native-toast-message';
 import { LoaderProvider } from '../components/loader-context';
-import {SpinnerLoader} from '../components/spinnerloader';
-import {UserProfileProvider} from '../components/profile-context';
+import { SpinnerLoader } from '../components/spinnerloader';
+import { UserProfileProvider } from '../components/profile-context';
 import { LogBox } from 'react-native';
 import { ActionSheetProvider } from '@expo/react-native-action-sheet'
 import * as Updates from 'expo-updates';
@@ -20,16 +20,18 @@ import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
 import * as Notifications from 'expo-notifications';
 import * as Sentry from 'sentry-expo';
 import Constants from 'expo-constants';
-//import * as ExpoAdsAdmob from 'expo-ads-admob';
-
 import { Text } from 'react-native';
-  
-  /* Disable font scaling  */
-  if ((Text as any).defaultProps == null) (Text as any).defaultProps = {};
-  (Text as any).defaultProps.allowFontScaling = false; 
+import { registerBackgroundFetchAsync } from '../services/reminder-task';
 
-  if ((TextInput as any).defaultProps == null) (TextInput as any).defaultProps = {};
-  (TextInput as any).defaultProps.allowFontScaling = false; 
+// Register Background Taks
+//registerBackgroundFetchAsync();
+
+/* Disable font scaling  */
+if ((Text as any).defaultProps == null) (Text as any).defaultProps = {};
+(Text as any).defaultProps.allowFontScaling = false;
+
+if ((TextInput as any).defaultProps == null) (TextInput as any).defaultProps = {};
+(TextInput as any).defaultProps.allowFontScaling = false;
 
 /*
  * Will warn because container view is ScrollView that contains 3 List components inside.
@@ -37,14 +39,15 @@ import { Text } from 'react-native';
  */
 LogBox.ignoreLogs([
   'VirtualizedLists should never be nested inside plain ScrollViews',
-   'Setting a timer',
-   'Non-serializable values were found in the navigation >state',
-   'Setting a timer',
-   'Remote debugger']);
+  'Setting a timer',
+  'Non-serializable values were found in the navigation >state',
+  'Setting a timer',
+  'Remote debugger']);
 LogBox.ignoreAllLogs(true);
 
 
 
+/* Sentry Init */
 Sentry.init({
   dsn: 'https://d170a9123f2146b8b0d0c38425244da2@o965289.ingest.sentry.io/5916065',
   enableInExpoDevelopment: true,
@@ -56,7 +59,7 @@ Sentry.init({
 export const App = (): React.ReactElement => {
 
   const registerForPushNotificationsAsync = async () => {
-    
+
 
     if (Constants.isDevice) {
       const { status: existingStatus } = await Notifications.getPermissionsAsync();
@@ -72,7 +75,7 @@ export const App = (): React.ReactElement => {
     } else {
       alert('Must use physical device for Push Notifications');
     }
-  
+
     if (Platform.OS === 'android') {
       Notifications.setNotificationChannelAsync('default', {
         name: 'default',
@@ -81,28 +84,24 @@ export const App = (): React.ReactElement => {
         lightColor: '#FF231F7C',
       });
     }
-    };
+  };
 
 
-  const {setVisible} = useContext(LoaderContext)
+  const { setVisible } = useContext(LoaderContext)
 
   /* Get new updates  */
   useEffect(() => {
-    (async() => {
-      
+    (async () => {
+
       // Get permission push notifications
       await registerForPushNotificationsAsync();
 
       // get tracking permissions
       await requestTrackingPermissionsAsync();
 
-      //const reqAdmob = await ExpoAdsAdmob.getPermissionsAsync();
-
-      ///if(reqAdmob.status != 'granted') await ExpoAdsAdmob.requestPermissionsAsync();
-
-      if(__DEV__) return;
+      if (__DEV__) return;
       try {
-        
+
         const update = await Updates.checkForUpdateAsync();
         if (update.isAvailable) {
           setVisible(true)
@@ -117,21 +116,21 @@ export const App = (): React.ReactElement => {
 
   }, [])
 
-  return (    
+  return (
     <React.Fragment>
-      <IconRegistry icons={[EvaIconsPack, AppIconsPack]}/>
-      <ApplicationProvider {...eva} theme={{...eva.light, ...appTheme}}>
-      <ActionSheetProvider>
-        <SafeAreaProvider>
-            <StatusBar backgroundColor={'#ee5253'} hidden={true}></StatusBar>
+      <IconRegistry icons={[EvaIconsPack, AppIconsPack]} />
+      <ApplicationProvider {...eva} theme={{ ...eva.light, ...appTheme }}>
+        <ActionSheetProvider>
+          <SafeAreaProvider>
+            <StatusBar backgroundColor={'#ee5253'}></StatusBar>
             <UserProfileProvider>
-              <LoaderProvider>   
-                  <SpinnerLoader></SpinnerLoader>
-                  <AppNavigator/>
+              <LoaderProvider>
+                <SpinnerLoader></SpinnerLoader>
+                <AppNavigator />
               </LoaderProvider>
-              </UserProfileProvider>
+            </UserProfileProvider>
             <Toast ref={(ref) => Toast.setRef(ref)} />
-        </SafeAreaProvider>
+          </SafeAreaProvider>
         </ActionSheetProvider>
       </ApplicationProvider>
     </React.Fragment>
