@@ -185,7 +185,6 @@ export const EventDetail = ({ navigation, route }) => {
   };
 
   const onNavigateToEdit = (): void => {
-
     navigation && navigation.navigate('CreateEvent', { screen: 'CreateEvent', params: { event: eventDetail.uid } });
   };
 

@@ -46,6 +46,8 @@ export const CreateEventScreen = ({route, navigation}) =>  {
   const [uri, setUri] = useState('');
   const [coverUri, setCoverUri] = useState('');
 
+  const initialRegion = { latitude: 39.030310, longitude: 33.676938, latitudeDelta: 7, longitudeDelta: 7,}
+
   useFocusEffect(
     React.useCallback(() => {
       // Set focused screen in scrollview
@@ -58,41 +60,33 @@ export const CreateEventScreen = ({route, navigation}) =>  {
     setEvent({...eventModel, cover: uri })
   }, [uri])
 
+
   useEffect(() => {
-    
-    // if route has event detail set event for update
-    if(route.params.event) {
-      getEvent(route.params.event).then(event => {
-        setEvent(event)
-      })
-    } else {
-      setEvent(new EventModel())
-    }
+
+      // if route has event detail set event for update
+      if(route.params.event) {
+        getEvent(route.params.event).then(event => {
+          setEvent(event)
+        })
+      } else {
+        setEvent(new EventModel())
+      }
+
+  }, [route.params.event])
+  
+  useEffect(() => {
 
     // MapView set region view area and zoom
     setTimeout(() => {
       if(route.params.event) {
-        const cord = {
-          latitude: eventModel.latlng.latitude,
-          longitude: eventModel.latlng.longitude,
-          latitudeDelta: .0009,
-          longitudeDelta: .0009
-        }
-        // set region in maps
-        previewMapRef.current.animateToRegion(cord, 1000);
-        getMapRef().animateToRegion(cord, 1000)
-
-          /* Auto scroll to seconds screen */
+        /* Auto scroll to seconds screen */
         scrollViewRef.current.scrollTo({ x: 1 * deviceWidth, animated: true });
 
       } else {
         // Auto scroll to first screen
         scrollViewRef.current.scrollTo({ x: 0, animated: true });
       }
-
     }, 500)
-
- 
   }, [navigation, route.params])
 
   /* On Datepicker Change Value */
@@ -312,6 +306,23 @@ export const CreateEventScreen = ({route, navigation}) =>  {
 
   /* ScrollView Scrolling End Event */
   const _onMomentumScrollEnd = ({ nativeEvent }: any) => {
+    
+    let cord = initialRegion;
+
+    // Pan to region 
+    if(route.params.event) {
+      cord = {
+        latitude: eventModel.latlng.latitude,
+        longitude: eventModel.latlng.longitude,
+        latitudeDelta: .0009,
+        longitudeDelta: .0009
+      }
+    }
+  
+    // set region in maps
+    previewMapRef.current.animateToRegion(cord, false);
+    getMapRef().animateToRegion(cord, false)
+
     // Set ScrollView View Index
     const index = Math.round(nativeEvent.contentOffset.x / deviceWidth);
     setViewIndex(index)
@@ -691,12 +702,7 @@ export const CreateEventScreen = ({route, navigation}) =>  {
                 scrollEnabled={false}
                 zoomEnabled={false}
                 ref={previewMapRef}
-                initialRegion={{
-                  latitude: 39.030310,
-                  longitude: 33.676938,
-                  latitudeDelta: 7,
-                  longitudeDelta: 7,
-                }}
+                initialRegion={initialRegion}
               >
                 {eventModel.latlng && <Marker draggable={false} coordinate={eventModel.latlng} />}
               </MapView>
