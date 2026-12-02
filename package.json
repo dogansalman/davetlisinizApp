@@ -86,7 +86,7 @@
   "devDependencies": {
     "@babel/core": "^7.12.9",
     "@babel/runtime": "^7.6.2",
-    "@expo/webpack-config": "^0.16.2",
+    "@expo/webpack-config": "^19.0.1",
     "@react-native-community/eslint-config": "^1.0.0",
     "@types/jest": "^26.0.7",
     "@types/react": "~17.0.21",
